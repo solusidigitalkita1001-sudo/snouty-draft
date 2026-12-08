@@ -6333,3 +6333,34 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       sendiri ditambahkan, dan empat contoh jalur bertekanan pabrik yang membawa debit dan
       jaraknya. Kasus evalnya parafrasa, ditambah satu kontrol jaringan supaya sisi sebelah tidak
       ikut tertarik. Eval tetap 234/235 (99,6 %).
+
+- [x] P40-29 Pertanyaan dasar ("jenis pipa apa aja", "pipa pvc itu apa") dijawab ngaco dan terlalu
+      teknis
+
+      Pemilik melaporkan pertanyaan paling umum justru dijawab paling ngawur. Probe produksi
+      memastikannya: "jenis pipa apa aja sih?" dijawab esai "Tidak ada satu bahan generasi
+      berikutnya yang menggantikan uPVC dan HDPE…" (topik "jenis pipa baru"); "pipa buat air bersih
+      di rumah pakai apa yang bagus?" dijawab panduan "pipa yang dicor di dinding"; dan "pipa pvc
+      itu apa?" dijawab "Material untuk Pipa (Bell End) Kelas B 355 mm belum tercantum di katalog".
+
+      Sebabnya bukan ambang yang kurang tinggi — justru salah-cocoknya berskor tinggi (0,85–0,90),
+      jadi menaikkan ambang hanya menghapus jawaban yang benar (diukur: 0,80 → tiga miss baru, 0,85
+      → tujuh belas). Sebabnya DATA: contoh berlabel terlalu lebar. Topik "jenis pipa baru"
+      (material generasi berikutnya) memuat contoh ragam produk ("lini produk pralon apa aja
+      sekarang", "jenis pipa yang tersedia apa saja"), dan topik "pipa dicor" memuat contoh
+      rekomendasi umum ("untuk pipa air bersih di dalam dinding sebaiknya pakai pipa apa?"). Dua
+      kalimat berbentuk serupa langsung tertarik ke sana.
+
+      Contoh yang salah tempat itu dikeluarkan. Pertanyaan ragam ("jenis pipa apa aja",
+      "pipa ada berapa macam", "macam-macam pipa air") dipindah ke intent `product_range` supaya
+      dijawab daftar keluarga katalog — jawaban yang memang benar untuknya. "apa itu pipa PVC/HDPE"
+      ("pipa pvc itu apa?") dipindah ke `product_concept` supaya dijelaskan konsepnya, bukan dicari
+      sebagai SKU di katalog lalu gagal. Contoh negatif untuk pertanyaan umum ditambahkan ke `none`
+      di katalog topik. Satu golden case yang ikut salah ("what pipe types does pralon offer?"
+      berlabel topik "jenis pipa baru") dikoreksi jadi tanpa topik — ragam produk, bukan material
+      baru.
+
+      Lima golden case parafrasa ditambahkan sebagai pagar regresi. Eval pemahaman 239/240
+      (99,6 %), tanpa kegagalan wajib; 245 unit test modul terkait hijau. Perbaikan ini di tataran
+      perutean (embedding): prosa akhir "pipa pvc itu apa?" bergantung model generatif dan belum
+      diprobe ulang end-to-end karena itu menuntut stack penuh menunjuk qwen produksi.

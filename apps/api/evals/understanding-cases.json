@@ -37,13 +37,41 @@
     {
       "text": "what pipe types does pralon offer?",
       "intent": "product_range",
-      "source": "produksi 2026-10-27",
+      "source": "produksi 2026-10-27; P40-29: pertanyaan ragam produk, bukan topik \"jenis pipa baru\" (material generasi baru) — dijawab daftar keluarga katalog",
       "companyTopic": "products",
       "depth": null,
       "format": null,
       "productAspect": null,
-      "topics": ["jenis pipa baru"],
+      "topics": [],
       "useCase": null
+    },
+    {
+      "text": "jenis pipa apa aja ya?",
+      "intent": "product_range",
+      "source": "P40-29: pertanyaan dasar ragam pipa — daftar keluarga katalog, bukan esai material generasi baru",
+      "topics": []
+    },
+    {
+      "text": "pipa ada jenis apa aja?",
+      "intent": "product_range",
+      "source": "P40-29: ragam pipa",
+      "topics": []
+    },
+    {
+      "text": "pipa pvc tu apaan?",
+      "intent": "product_concept",
+      "source": "P40-29: 'apa itu pipa PVC' — penjelasan konsep, bukan pencarian produk katalog"
+    },
+    {
+      "text": "pvc itu pipa yang gimana?",
+      "intent": "product_concept",
+      "source": "P40-29: konsep PVC"
+    },
+    {
+      "text": "pipa buat air di rumah yang bagus apa?",
+      "intent": "advice_request",
+      "source": "P40-29: minta saran — bukan topik 'pipa dicor'",
+      "topics": []
     },
     {
       "text": "pralon itu apa?",
