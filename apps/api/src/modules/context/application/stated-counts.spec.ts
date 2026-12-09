@@ -170,6 +170,13 @@ describe('permintaan BOQ yang menyebut pilihan suplai (produksi 2026-12-09)', ()
     expect(recorded(BOQ, 'water.wellDepthM')).toBeUndefined();
   });
 
+  it('panjang batang pipa bukan panjang jalur utama', () => {
+    expect(recorded(BOQ, 'building.dimensions')).toBeUndefined();
+    expect(recorded('rumah 1 lantai, jalur utama 8 meter', 'building.dimensions')).toEqual({
+      mainRunMeters: 8,
+    });
+  });
+
   it('kedalaman yang memang disebut tetap terbaca', () => {
     expect(recorded('air dari sumur, dalam 12 meter', 'water.wellDepthM')).toBe(12);
     expect(recorded('sumur bor kedalaman kira-kira 30 m', 'water.wellDepthM')).toBe(30);

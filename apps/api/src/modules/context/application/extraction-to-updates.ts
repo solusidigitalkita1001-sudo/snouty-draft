@@ -397,7 +397,9 @@ const OBVIOUS = {
       // kedalamannya berdiri ("water comes from a deep well, about 30 m" tercatat jalur utama
       // ±30 m di produksi 2026-10-26).
       if (Number(match[1]!.replace(',', '.')) === OBVIOUS.wellDepth(m)) return false;
-      return !/(dalam|kedalaman|tinggi|setinggi|muka air|sumur|bor|batang|tower|menara|tiang|pipa\s*$|deep|depth|high|height)\s*,?\s*(?:sekitar|kira-kira|kurang lebih|about|approximately|roughly)?\s*[±~]?\s*$/.test(
+      // Panjang batang boleh diselingi satu kata sifat: "batang standar 4 meter" tercatat jalur
+      // utama ±4 m di produksi 2026-12-09.
+      return !/(dalam|kedalaman|tinggi|setinggi|muka air|sumur|bor|batang(?:\s+[a-z]+)?|tower|menara|tiang|pipa\s*$|deep|depth|high|height)\s*,?\s*(?:sekitar|kira-kira|kurang lebih|about|approximately|roughly)?\s*[±~]?\s*$/.test(
         before,
       );
     });

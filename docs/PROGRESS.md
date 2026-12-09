@@ -6392,3 +6392,7 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
 
       Tes: `temperature-parser.spec.ts`, `stated-counts.spec.ts`. 2347 tes lulus; suite yang butuh
       MySQL/Redis tes tidak dijalankan di mesin ini (Docker mati).
+
+      Probe produksi sesudah rilis memperlihatkan satu salah baca yang sebelumnya tertutup oleh
+      kedalaman sumur yang keliru: "batang standar 4 meter" tercatat jalur utama ±4 m. Panjang
+      batang sekarang dikenali walau diselingi satu kata sifat.
