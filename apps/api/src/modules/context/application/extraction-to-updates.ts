@@ -129,6 +129,21 @@ const SHARED_BATHROOM =
   /kamar mandi(?:nya)? (?:bersama|bareng|umum|luar|di luar|sharing)|shared bathroom|common bathroom/i;
 
 /**
+ * Dua ASAL air disebut sekaligus — jaringan kota dan sumur. Satu instalasi punya satu susunan
+ * suplai, jadi pesan yang menyebut keduanya sedang menyebut kemungkinan, bukan menyatakan
+ * susunannya: "…sistem suplai air (PDAM, sumur bor/pompa pendorong, toren atas) yang perlu
+ * disesuaikan" tercatat toren atap + pompa pendorong + pompa transfer, semuanya sebagai ucapan
+ * pengguna, di produksi 2026-12-09. Sumber dan pompanya lalu ditanyakan lewat kartu, bukan dipilih
+ * dari daftar itu.
+ */
+function namesCompetingOrigins(message: string): boolean {
+  return (
+    /\b(pdam|ledeng|pam|municipal|mains|city water|town water)\b/i.test(message) &&
+    /\b(sumur|wells?|boreholes?|air tanah|groundwater)\b/i.test(message)
+  );
+}
+
+/**
  * Kebalikan dari pagar grounding: fakta yang **tersurat** di pesan tetapi dilewatkan model.
  * Model 7B mengembalikan `{}` untuk "lebih bagus PVC atau HDPE buat rumah 2 lantai?" — lalu
  * sistem bertanya "bangunannya berapa lantai?" kepada orang yang baru saja mengatakannya.
@@ -197,6 +212,9 @@ const OBVIOUS = {
    * pesan yang menyebutnya tidak dibaca di sini. Dulu hanya dari model (diet rumah, 2026-10-21).
    */
   outlets: (m: string) => (mentionsWudhu(m) ? undefined : countOf(`titik(?: air)?|${TAP}`, m, 3)),
+  /** Titik air yang disebut per jalur, dijumlahkan (`repeatedTotal`). */
+  outletsPerRun: (m: string) =>
+    mentionsWudhu(m) ? undefined : repeatedTotal(`titik(?: air)?|${TAP}`, m),
   /**
    * Keran luar dan keran lantai atas (P33-04). Disebut tanpa angka berarti satu: "ada keran taman
    * di luar juga" menyebut keberadaannya, dan nol bukan bacaan yang jujur untuk kalimat itu.
@@ -219,14 +237,20 @@ const OBVIOUS = {
    */
   wellDepth: (m: string): number | undefined => {
     const NUM = String.raw`(\d+(?:[.,]\d+)?)\s*(?:m|meter|metre|meters|metres)\b`;
-    const DEPTH_WORD = String.raw`kedalaman|dalamnya|dalam|sedalam|muka air(?:nya)?|water level|deep|depth`;
+    const DEPTH_NOUN = String.raw`kedalaman|dalamnya|sedalam|muka air(?:nya)?|water level|deep|depth`;
+    const DEPTH_WORD = String.raw`${DEPTH_NOUN}|dalam`;
     const FILLER = String.raw`[^\d;.]{0,20}?`;
+    // "dalam" telanjang lebih sering kata depan: "panjang pipa (dalam batang standar 4 meter)"
+    // tercatat muka air sumur ±4 m di produksi 2026-12-09. Ia hanya kedalaman bila angkanya
+    // langsung menyusul, paling jauh diselingi kata kira-kira.
+    const ABOUT = String.raw`\s*(?:sekitar|kira-kira|kurang lebih|±|~)?\s*`;
     const match =
       new RegExp(
         String.raw`\b(?:sumur(?:\s*bor)?|wells?|boreholes?)\b[^\d.,;]{0,20}?` + NUM,
         'i',
       ).exec(m) ??
-      new RegExp(String.raw`\b(?:${DEPTH_WORD})\b` + FILLER + NUM, 'i').exec(m) ??
+      new RegExp(String.raw`\b(?:${DEPTH_NOUN})\b` + FILLER + NUM, 'i').exec(m) ??
+      new RegExp(String.raw`\bdalam\b` + ABOUT + NUM, 'i').exec(m) ??
       new RegExp(NUM + String.raw`[\s,]*(?:${DEPTH_WORD})\b`, 'i').exec(m);
     if (!match) return undefined;
     const value = Number(match[1]!.replace(',', '.'));
@@ -276,6 +300,7 @@ const OBVIOUS = {
   // Produksi 2026-10-07: "toren di atap" → model menulis `ground_tank`. Letak toren tersurat
   // di teks mengalahkan tebakan model; tanpa penanda letak, nilai model yang dipakai.
   source: (m: string): NonNullable<Extraction['water']>['source'] => {
+    if (namesCompetingOrigins(m)) return undefined;
     // Klitik "-nya" ikut: "torennya pindah ke bawah" (audit live 2026-10-08).
     const tank = /\b(toren|tandon|tangki|tanks?)(?:nya)?\b/i.test(m);
     if (
@@ -297,6 +322,7 @@ const OBVIOUS = {
    * (`pumpSource`). Yang dibaca: namanya ("pompa transfer"), atau air yang dipompa ke toren atas.
    */
   transferPump: (m: string): boolean | undefined => {
+    if (namesCompetingOrigins(m)) return undefined;
     if (/\b(pompa transfer|transfer pump)\b/i.test(m)) return true;
     return /\b(?:di)?pompa\w*\b[^.;]{0,40}\b(?:toren|tandon|tangki|tank)\w*\b[^.;]{0,20}\b(?:atas|atap|rooftop|roof)\b/i.test(
       m,
@@ -327,6 +353,7 @@ const OBVIOUS = {
   // Cadangan bila model dilewati (diet 2026-10-07): sumur atau pompa yang disebut sebagai sumber,
   // bukan pompa pendorong ("pompa booster/pendorong/dorong" adalah `boosterPump`).
   pumpSource: (m: string): NonNullable<Extraction['water']>['source'] => {
+    if (namesCompetingOrigins(m)) return undefined;
     if (/\b(toren|tandon|tangki|tanks?)(?:nya)?\b/i.test(m)) return undefined;
     if (/\b(sumur|wells?|borehole|jet pump|pompa air|pompa sumur)\b/i.test(m)) return 'pump';
     if (/\b(?<!booster )(pompa|pumps?)\b(?!\s*(booster|pendorong|dorong))/i.test(m)) return 'pump';
@@ -340,7 +367,7 @@ const OBVIOUS = {
   boosterPump: (m: string): boolean | undefined => {
     const named =
       /\b(booster(?:\s*pumps?)?|pompa\s*(?:booster|pendorong|dorong|tekan)|pressure pumps?)\b/i;
-    if (!named.test(m)) return undefined;
+    if (!named.test(m) || namesCompetingOrigins(m)) return undefined;
     return !/\b(tanpa|tidak pakai|tidak ada|nggak pakai|gak pakai|ga pakai|no|without)\s+(?:a\s+)?(booster|pompa|pressure)/i.test(
       m,
     );
@@ -569,6 +596,13 @@ const NEGATION =
 const GAP = '[\\s:=-]*(?:[a-z]+[\\s:=-]+){0,2}';
 
 /**
+ * Angka yang membawa satuan adalah UKURAN, bukan jumlah. "1 kamar mandi … jarak toren ke kamar
+ * mandi 6 meter" tercatat 7 kamar mandi di produksi 2026-12-09: enam meternya dibaca enam kamar
+ * mandi, lalu dijumlahkan dengan yang satu sebagai "jumlah yang dibagi per posisi".
+ */
+const NOT_A_MEASURE = String.raw`(?!\s*(?:(?:m|meters?|metres?|cm|mm|inch|inchi|inci|dim|liters?|litres?|ltr|kubik|m2|m3)\b|x\s*\d|["×%²³°]))`;
+
+/**
  * Apakah pesan menyebut `n` buah `noun` — digit atau kata bilangan, sebelum atau sesudah kata
  * bendanya, atau awalan "se-" ("sekamar mandi"). `0` hanya bila ada peniadaan di dekat kata benda.
  * Angka yang jauh dari kata bendanya tidak dihitung: "rumah 2 lantai" bukan bukti untuk 2 wastafel.
@@ -577,7 +611,7 @@ export function mentionsCount(message: string, n: number, noun: string): boolean
   const text = message.toLowerCase();
   if (n === 0) return new RegExp(`\\b(?:${NEGATION})${GAP}(?:${noun})\\b`).test(text);
   const words = NUMBER_WORDS[n];
-  const digits = `(?<![\\d.,])${n}(?![\\d.,]*\\d)`;
+  const digits = `(?<![\\d.,])${n}(?![\\d.,]*\\d)${NOT_A_MEASURE}`;
   const num = words === undefined ? digits : `(?:${digits}|\\b(?:${words})\\b)`;
   if (new RegExp(`${num}${GAP}(?:${noun})\\b`).test(text)) return true;
   if (new RegExp(`\\b(?:${noun})${GAP}${num}`).test(text)) return true;
@@ -807,6 +841,23 @@ function countOf(nouns: string, message: string, digits = 2): number | undefined
       message,
     ) ?? wordCountOf(nouns, message)
   );
+}
+
+/**
+ * Jumlah yang disebut per JALUR dengan angka yang sama: "ke kamar mandi 6 meter dengan 2 keran,
+ * dan ke depan 10 meter dengan 2 keran" adalah empat keran, tercatat dua di produksi 2026-12-09
+ * — bagian pertama dipakai sebagai total. Pembaca jumlah yang lain mengumpulkan angka yang
+ * BERBEDA, jadi dua kali "2 keran" terlihat seperti satu. Kalimat yang membetulkan angka atau
+ * memakai satuan per lantai tidak dijumlah.
+ */
+function repeatedTotal(nouns: string, message: string): number | undefined {
+  if (CORRECTION.test(message) || mentionsPerFloor(message, nouns)) return undefined;
+  const counts = [
+    ...message.matchAll(new RegExp(`(?<![\\d.,/])(\\d{1,3})\\s*(?:${nouns})\\b`, 'gi')),
+  ].map((match) => Number(match[1]));
+  if (counts.length < 2) return undefined;
+  const total = counts.reduce((sum, n) => sum + n, 0);
+  return total > 0 && total <= PLAUSIBLE_COUNT_MAX ? total : undefined;
 }
 
 /** Keran berletak: angkanya bila ditulis, satu bila hanya disebut. */
@@ -1098,7 +1149,13 @@ export function extractionToUpdates(extraction: Extraction, message = ''): Field
   // PDAM → tandon bawah → pompa transfer → toren atap (temuan 9): susunan yang dulu tidak bisa
   // dinyatakan sama sekali. Pembagiannya tetap gravitasi dari toren atap; ketiga nilai ini yang
   // menambahkan tandon bawah dan pompa di antaranya.
-  add('water.transferPump', extraction.water?.transferPump ?? OBVIOUS.transferPump(message));
+  // Dua asal air sekaligus: susunan suplainya belum dinyatakan, jadi bacaan model pun tidak
+  // dipakai untuk sumber dan pompanya — keduanya ditanyakan.
+  const originOpen = namesCompetingOrigins(message);
+  add(
+    'water.transferPump',
+    originOpen ? undefined : (extraction.water?.transferPump ?? OBVIOUS.transferPump(message)),
+  );
   add('water.groundTankL', extraction.water?.groundTankL ?? OBVIOUS.groundTankL(message));
   add('water.roofTankL', extraction.water?.roofTankL ?? OBVIOUS.roofTankL(message));
   // Tujuan air bekas (temuan 10): yang tersurat menang atas tebakan model, seperti letak toren.
@@ -1133,9 +1190,15 @@ export function extractionToUpdates(extraction: Extraction, message = ''): Field
   // Keran yang sudah tercatat sebagai keran taman atau keran lantai atas bukan jumlah titik air
   // rumah: "2 keran taman di luar" berarti dua keran itu, bukan rumah dengan dua titik air.
   const placedTaps = outdoorTaps !== undefined || upperFloorTaps !== undefined;
+  // Di kalimat renovasi dua angka titik air adalah titik LAMA dan titik TAMBAHAN — bukan dua
+  // jalur yang dijumlahkan.
+  const perRun =
+    renovation.existingOutlets === undefined && added === undefined
+      ? OBVIOUS.outletsPerRun(message)
+      : undefined;
   const outlets = placedTaps
     ? undefined
-    : (extraction.fixtures?.outletCount ?? OBVIOUS.outlets(message));
+    : (perRun ?? extraction.fixtures?.outletCount ?? OBVIOUS.outlets(message));
   add(
     'fixtures.outletCount',
     (renovation.existingOutlets !== undefined && outlets === renovation.existingOutlets) ||
@@ -1151,7 +1214,7 @@ export function extractionToUpdates(extraction: Extraction, message = ''): Field
   add(
     'water.source',
     OBVIOUS.source(message) ??
-      (tankWithoutLocation ? undefined : extraction.water?.source) ??
+      (tankWithoutLocation || originOpen ? undefined : extraction.water?.source) ??
       OBVIOUS.pumpSource(message),
   );
   // Air bersih adalah anggapan bawaan: hanya sisi buangan yang perlu disebut supaya ada. Karena itu
@@ -1163,7 +1226,10 @@ export function extractionToUpdates(extraction: Extraction, message = ''): Field
       ? statedInstallation
       : (extraction.water?.installationType ?? statedInstallation),
   );
-  add('water.boosterPump', extraction.water?.boosterPump ?? OBVIOUS.boosterPump(message));
+  add(
+    'water.boosterPump',
+    originOpen ? undefined : (extraction.water?.boosterPump ?? OBVIOUS.boosterPump(message)),
+  );
   add('water.wellDepthM', extraction.water?.wellDepthM ?? OBVIOUS.wellDepth(message));
   add('water.replaceExisting', extraction.water?.replaceExisting);
   // Renovasi (P23-03): ukuran pipa lama dinormalkan ke label kanonik; label yang tidak terbaca

@@ -120,3 +120,64 @@ describe('statedCounts membaca angka yang menempel kata bendanya', () => {
     expect(statedCounts('ada dapur di belakang', KITCHEN)).toEqual([]);
   });
 });
+
+/** Nilai yang tercatat untuk satu field, dibaca dari teks saja (model dilewati). */
+const recorded = (message: string, path: string): unknown =>
+  extractionToUpdates({} as Extraction, message).find((update) => update.path === path)?.value;
+
+describe('angka bersatuan adalah ukuran, bukan jumlah (produksi 2026-12-09)', () => {
+  const TERRACE =
+    'saya bangun rumah dengan 1 kamar mandi, dan keran air ke teras dan kolam ikan hias di depan rumah, jarak toren ke kamar mandi 6 meter dengan 2 keran, dan ke depan 10 meter dengan 2 keran saya pakai pipa 1/2 inch, hitung kebutuhan pipa dan fitting';
+
+  it('"kamar mandi 6 meter" bukan enam kamar mandi', () => {
+    expect(statedCounts(TERRACE, BATH)).toEqual([1]);
+    expect(recorded(TERRACE, 'fixtures.bathrooms')).toBe(1);
+  });
+
+  it('jarak di depan kata bendanya juga bukan jumlah', () => {
+    expect(statedCounts('jarak 6 meter ke kamar mandi, kamar mandinya 2', BATH)).toEqual([2]);
+    expect(statedCounts('dapur 3x4 m, 1 dapur', KITCHEN)).toEqual([1]);
+  });
+
+  it('keran yang disebut per jalur dijumlahkan', () => {
+    expect(recorded(TERRACE, 'fixtures.outletCount')).toBe(4);
+  });
+
+  it('titik lama dan titik tambahan tidak dijumlahkan menjadi titik air rumah', () => {
+    const message = 'rumah sudah ada 4 titik air, mau tambah 2 titik air di belakang';
+    expect(recorded(message, 'fixtures.outletCount')).toBeUndefined();
+  });
+});
+
+describe('permintaan BOQ yang menyebut pilihan suplai (produksi 2026-12-09)', () => {
+  const BOQ =
+    'Buatkan estimasi kebutuhan pipa uPVC untuk rumah 2 lantai. Kamar mandi: 2 unit (1 di lantai dasar, 1 di lantai atas). Dapur: 1 unit. Bedakan pipa air bersih dan air buangan. Panjang pipa (dalam batang standar 4 meter, cadangan 10–15%) serta fitting utama (elbow/knee 90° dan 45°, tee). Pertanyaan klarifikasi jika ada data sistem suplai air (PDAM, sumur bor/pompa pendorong, toren atas) yang perlu disesuaikan.';
+
+  it('yang dinyatakan tetap tercatat', () => {
+    expect(recorded(BOQ, 'building.floors')).toBe(2);
+    expect(recorded(BOQ, 'fixtures.bathrooms')).toBe(2);
+    expect(recorded(BOQ, 'fixtures.kitchens')).toBe(1);
+    expect(recorded(BOQ, 'water.installationType')).toBe('both');
+  });
+
+  it('daftar kemungkinan sumber bukan sumber yang dinyatakan', () => {
+    expect(recorded(BOQ, 'water.source')).toBeUndefined();
+    expect(recorded(BOQ, 'water.boosterPump')).toBeUndefined();
+    expect(recorded(BOQ, 'water.transferPump')).toBeUndefined();
+  });
+
+  it('"dalam batang standar 4 meter" bukan kedalaman sumur', () => {
+    expect(recorded(BOQ, 'water.wellDepthM')).toBeUndefined();
+  });
+
+  it('kedalaman yang memang disebut tetap terbaca', () => {
+    expect(recorded('air dari sumur, dalam 12 meter', 'water.wellDepthM')).toBe(12);
+    expect(recorded('sumur bor kedalaman kira-kira 30 m', 'water.wellDepthM')).toBe(30);
+  });
+
+  it('satu asal air tetap terbaca seperti biasa', () => {
+    expect(recorded('rumah 2 lantai, air PDAM masuk toren atas', 'water.source')).toBe(
+      'rooftop_tank',
+    );
+  });
+});

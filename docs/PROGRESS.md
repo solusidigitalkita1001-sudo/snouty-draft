@@ -6364,3 +6364,31 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       (99,6 %), tanpa kegagalan wajib; 245 unit test modul terkait hijau. Perbaikan ini di tataran
       perutean (embedding): prosa akhir "pipa pvc itu apa?" bergantung model generatif dan belum
       diprobe ulang end-to-end karena itu menuntut stack penuh menunjuk qwen produksi.
+
+- [x] P40-30 Sudut fitting bukan suhu, dan angka bermeter bukan jumlah kamar mandi
+
+      Dua laporan pemilik 2026-12-09, keduanya pembaca nilai yang salah mengambil angka.
+
+      Permintaan BOQ rumah 2 lantai (2 kamar mandi, 1 dapur, daftar fitting "elbow/knee 90° dan
+      45°") dijawab "Yang ini perlu dihitung oleh tim teknis Pralon" dengan alasan air panas di
+      atas 45 °C. Pembaca suhu menerima derajat tanpa skala sebagai suhu, jadi sudut belokan 90°
+      terbaca air 90 °C. Sekarang derajat tanpa skala hanya suhu bila besarannya disebut di
+      dekatnya ("suhu", "panas", …) atau angkanya bukan sudut belokan fitting; °C dan Celsius
+      selalu suhu, dan yang terpanas di pesan yang dipakai.
+
+      Pesan yang sama, begitu lolos, masih mencatat tiga hal yang tidak pernah dikatakan: toren
+      atap, pompa pendorong, dan pompa transfer — dari "sistem suplai air (PDAM, sumur bor/pompa
+      pendorong, toren atas) yang perlu disesuaikan" — serta muka air sumur ±4 m dari "dalam batang
+      standar 4 meter". Pesan yang menyebut jaringan kota DAN sumur sekaligus sedang menyebut
+      kemungkinan, bukan susunan suplainya: sumber dan pompanya tidak dicatat, ditanyakan lewat
+      kartu. "dalam" telanjang hanya kedalaman bila angkanya langsung menyusul.
+
+      "rumah dengan 1 kamar mandi … jarak toren ke kamar mandi 6 meter dengan 2 keran, dan ke
+      depan 10 meter dengan 2 keran" tercatat 7 kamar mandi dan 2 titik air. Enam meternya dibaca
+      enam kamar mandi lalu dijumlah dengan yang satu; angka yang membawa satuan (m, cm, mm, inci,
+      liter, "x") tidak lagi dihitung sebagai jumlah, di depan maupun di belakang kata bendanya.
+      Dua kali "2 keran" di dua jalur dijumlah menjadi 4 — kecuali di kalimat renovasi, di mana
+      dua angkanya adalah titik lama dan titik tambahan.
+
+      Tes: `temperature-parser.spec.ts`, `stated-counts.spec.ts`. 2347 tes lulus; suite yang butuh
+      MySQL/Redis tes tidak dijalankan di mesin ini (Docker mati).
