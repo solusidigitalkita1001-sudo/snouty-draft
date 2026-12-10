@@ -6396,3 +6396,17 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       Probe produksi sesudah rilis memperlihatkan satu salah baca yang sebelumnya tertutup oleh
       kedalaman sumur yang keliru: "batang standar 4 meter" tercatat jalur utama ±4 m. Panjang
       batang sekarang dikenali walau diselingi satu kata sifat.
+
+- [x] P40-31 Layar muat tampil minimal 1,5 detik, dan maskotnya bergerak
+
+      Permintaan pemilik 2026-12-10. Di jaringan kantor sesi dan keadaan onboarding selesai dalam
+      sepersekian detik, jadi layar muat hanya berkedip — maskotnya tidak sempat terlihat. Layar
+      itu sekarang bertahan paling sedikit 1,5 detik (`MIN_VISIBLE_MS`); batas menyerah 5 detik
+      tidak berubah.
+
+      Gerak `idle` maskot (ayun 3,2 detik, kedip tiap 4,2 detik) terlalu pelan untuk terlihat
+      dalam 1,5 detik, sehingga ia tampak seperti gambar diam. Di layar ini maskot melompat masuk
+      lalu mendarat (1,2 detik, bentuknya mengikuti `mkHop`); komponen maskot dan mood-nya tidak
+      diubah. Dengan gerak dimatikan di perangkat, aturan global tetap menjadikannya frame diam.
+
+      Dipotret di lokal pada 150–1350 ms: lompat, mendarat, diam; layar hilang pada ±1,6 detik.

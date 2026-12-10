@@ -26,6 +26,13 @@ const ALL_STEPS: readonly BootStep[] = ['session', 'onboarding'];
 /** Batas menunggu; lewat ini isinya tampil apa adanya, berapa pun yang belum selesai. */
 const MAX_WAIT_MS = 5_000;
 
+/**
+ * Lama minimum layar ini tampil (pemilik 2026-12-10: "kasih loading 1.5 s biar keliatan snouty
+ * nya"). Di jaringan kantor kedua pekerjaannya selesai dalam sepersekian detik, jadi layarnya
+ * hanya berkedip dan maskotnya tidak sempat terlihat, apalagi bergerak.
+ */
+export const MIN_VISIBLE_MS = 1_500;
+
 const BootContext = createContext<(step: BootStep) => void>(() => {});
 
 /**
@@ -46,16 +53,21 @@ export function BootGate({
 }) {
   const [done, setDone] = useState<readonly BootStep[]>([]);
   const [timedOut, setTimedOut] = useState(false);
+  const [shownLongEnough, setShownLongEnough] = useState(false);
   const markReady = useCallback((step: BootStep) => {
     setDone((current) => (current.includes(step) ? current : [...current, step]));
   }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setTimedOut(true), MAX_WAIT_MS);
-    return () => clearTimeout(timer);
+    const minimum = setTimeout(() => setShownLongEnough(true), MIN_VISIBLE_MS);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(minimum);
+    };
   }, []);
 
-  const ready = timedOut || steps.every((step) => done.includes(step));
+  const ready = timedOut || (shownLongEnough && steps.every((step) => done.includes(step)));
 
   return (
     <BootContext.Provider value={markReady}>

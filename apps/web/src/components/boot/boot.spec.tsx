@@ -6,7 +6,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BootGate, useBootStep, type BootStep } from './boot';
+import { BootGate, MIN_VISIBLE_MS, useBootStep, type BootStep } from './boot';
 
 function Ready({ steps }: { readonly steps: readonly BootStep[] }) {
   const markReady = useBootStep();
@@ -40,6 +40,7 @@ describe('BootGate', () => {
         <Ready steps={['session', 'onboarding']} />
       </BootGate>,
     );
+    await vi.advanceTimersByTimeAsync(MIN_VISIBLE_MS);
     await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
     expect(screen.getByText('ruang konsultasi')).toBeTruthy();
   });
@@ -50,6 +51,19 @@ describe('BootGate', () => {
         <Ready steps={['session']} />
       </BootGate>,
     );
+    await vi.advanceTimersByTimeAsync(MIN_VISIBLE_MS);
+    await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
+  });
+
+  it('pekerjaan yang selesai seketika tetap memperlihatkan maskotnya selama lama minimum', async () => {
+    render(
+      <BootGate>
+        <Ready steps={['session', 'onboarding']} />
+      </BootGate>,
+    );
+    await vi.advanceTimersByTimeAsync(MIN_VISIBLE_MS - 100);
+    expect(screen.getByRole('status')).toBeTruthy();
+    await vi.advanceTimersByTimeAsync(100);
     await waitFor(() => expect(screen.queryByRole('status')).toBeNull());
   });
 
