@@ -10,6 +10,7 @@ import { DatabaseService } from '../../shared/database/database.service.js';
 import { InternalRoleGuard } from '../../shared/http/internal-role.guard.js';
 import { LoggerService } from '../../shared/logging/logger.service.js';
 import { MarketEventService } from './application/market-event.service.js';
+import { DistrictFile } from './infrastructure/district-file.js';
 import { GeoIpLookup } from './infrastructure/geoip.js';
 import { MysqlMarketEventStore } from './infrastructure/mysql-market-event.store.js';
 import { InternalMarketController } from './presentation/internal-market.controller.js';
@@ -22,7 +23,7 @@ const marketEventServiceProvider = {
     const log = logger.child({ module: 'market' });
     return new MarketEventService(
       new MysqlMarketEventStore(database),
-      new GeoIpLookup(loadEnv().GEOIP_DB_PATH, log),
+      new GeoIpLookup(loadEnv().GEOIP_DB_PATH, log, new DistrictFile(undefined, log)),
       log,
     );
   },

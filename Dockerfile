@@ -42,6 +42,8 @@ COPY data/understanding ./data/understanding
 COPY data/knowledge ./data/knowledge
 # Tabel standar pipa Pralon (handbook PROD/STD, P21-08) — tebal dinding dan berat per kelas.
 COPY data/standards ./data/standards
+# Daftar kota/kabupaten (GeoNames, CC BY 4.0) untuk wilayah event pasar (P40-52).
+COPY data/places ./data/places
 RUN pnpm build:types \
   && pnpm --filter @snouty/api build \
   && pnpm --filter @snouty/worker build

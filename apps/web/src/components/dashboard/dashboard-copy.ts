@@ -134,7 +134,7 @@ export const DASHBOARD_COPY = {
       tidak_diketahui: 'skala tidak diketahui',
     } as Record<string, string>,
     attribution:
-      'Wilayah dari alamat IP: DB-IP (db-ip.com), CC BY 4.0. Peta: Natural Earth (domain publik).',
+      'Wilayah dari lokasi yang diizinkan pengguna, selebihnya dari alamat IP: DB-IP (db-ip.com), CC BY 4.0. Kota/kabupaten: GeoNames (geonames.org), CC BY 4.0. Peta: Natural Earth (domain publik).',
   },
   map: {
     title: 'Peta permintaan',
@@ -483,7 +483,7 @@ export const DASHBOARD_COPY_EN: CopyShape<typeof DASHBOARD_COPY> = {
       tidak_diketahui: 'unknown scale',
     },
     attribution:
-      'Region from IP address: DB-IP (db-ip.com), CC BY 4.0. Map: Natural Earth (public domain).',
+      'Region from the location users allow, otherwise from the IP address: DB-IP (db-ip.com), CC BY 4.0. Districts: GeoNames (geonames.org), CC BY 4.0. Map: Natural Earth (public domain).',
   },
   map: {
     title: 'Demand map',

@@ -9,6 +9,7 @@
 #   deploy/deploy.sh db-backup-daily  cadangan + hapus yang lebih dari 14 hari + salin ke luar (cron)
 #   deploy/deploy.sh db-backup-offsite salinan terenkripsi gpg ke BACKUP_REMOTE (bila diisi)
 #   deploy/deploy.sh db-grants  user aplikasi hanya SELECT/INSERT/UPDATE/DELETE (ikut migrate)
+#   deploy/deploy.sh market-places [--apply]  nama kota event pasar lama → kota/kabupaten (P40-52)
 #   deploy/deploy.sh release    = git pull → build → up → smoke   (migration TIDAK termasuk)
 #   deploy/deploy.sh geoip      unduh DB-IP Lite (bulan ini, atau bulan lalu) ke .geoip/ — bulanan
 #   deploy/deploy.sh logs [svc] ikuti log
@@ -61,6 +62,13 @@ case "$cmd" in
       -e DB_USERNAME=root -e DB_PASSWORD="${DB_ROOT_PASSWORD}" \
       "snouty-api:${SNOUTY_TAG:-latest}" node scripts/db-apply.mjs
     "$0" db-grants
+    ;;
+  market-places)
+    # Tanpa --apply hanya melaporkan apa yang akan diganti. Jalur koneksinya sama dengan `migrate`.
+    docker run --rm --network host \
+      -e DB_HOST=127.0.0.1 -e DB_PORT="${DB_PORT:-3316}" -e DB_DATABASE="${DB_DATABASE:-snouty}" \
+      -e DB_USERNAME=root -e DB_PASSWORD="${DB_ROOT_PASSWORD}" \
+      "snouty-api:${SNOUTY_TAG:-latest}" node scripts/normalize-market-places.mjs "${@:2}"
     ;;
   db-grants)
     # Least privilege (SPEC §17, audit keamanan 2026-10-14): user aplikasi hanya baca/tulis data —

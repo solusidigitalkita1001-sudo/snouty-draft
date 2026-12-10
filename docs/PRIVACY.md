@@ -101,6 +101,11 @@ Butir ketiga bukan sekadar kalimat pemasaran; ia mengikat arsitektur. Maka:
 
 - Koordinat dari browser **segera** diringkas menjadi kota/kabupaten dan koordinat mentahnya dibuang.
   Yang disimpan hanya nama wilayah.
+- Sejak P40-52 (keputusan pemilik 2026-12-10) janji itu berjalan: browser membulatkan titiknya
+  0,01° (±1 km) sebelum mengirim, hanya pada dua permintaan yang mencatat konsultasi; server memeriksa
+  bahwa izin lokasi pemilik percakapan memang tercatat dan belum dicabut, lalu menyimpan kota/kabupaten
+  dan titik yang dibulatkan 0,1°. Tanpa izin, wilayah tetap dari alamat IP, dengan nama kecamatan
+  dinaikkan ke kota/kabupatennya. Daftar kota/kabupaten: GeoNames, CC BY 4.0.
 - Modul `recommendation` dan `engineering` **tidak punya akses** ke data lokasi. Bukan karena
   disepakati begitu, tetapi karena lokasi tidak ada di dalam `RequirementState`, dan aturan dependensi
   di `ARCHITECTURE.md` §7 melarang keduanya menyentuh `market-intelligence`.

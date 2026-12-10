@@ -24,11 +24,21 @@ export interface MarketEventStore {
   claim(conversationId: string): Promise<boolean>;
   facts(conversationId: string): Promise<ConsultationFacts>;
   insert(event: MarketEvent): Promise<void>;
+  /** Pemilik percakapan sedang mengizinkan lokasi (baris izin terbaru, belum dicabut). */
+  locationGranted(conversationId: string): Promise<boolean>;
   since(fromDay: string): Promise<readonly MarketEvent[]>;
 }
 
 export interface RegionLookup {
   placeOf(ip: string | undefined): Promise<Place>;
+  /** Tempat dari titik perangkat; `null` bila tidak di kota/kabupaten mana pun. */
+  placeAt(lat: number, lng: number): Place | null;
+}
+
+/** Titik perangkat yang ikut dikirim browser, sudah dibulatkan (lihat `parseDevicePoint`). */
+export interface DevicePoint {
+  readonly lat: number;
+  readonly lng: number;
 }
 
 export interface MarketDashboard {
@@ -55,13 +65,24 @@ export class MarketEventService {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  /** Satu event per konsultasi: solusi pertama, atau serah ke tim teknis bila solusi tak pernah ada. */
-  async record(conversationId: string, trigger: ChatEventTrigger, ip: string | undefined) {
+  /**
+   * Satu event per konsultasi: solusi pertama, atau serah ke tim teknis bila solusi tak pernah ada.
+   *
+   * Tempatnya dari titik perangkat bila pemilik percakapan mengizinkan lokasi (P40-52, membalik
+   * butir 3 OQ-77): sekantor berbagi satu alamat IP, jadi IP menumpuk semua orang di satu titik.
+   * Izinnya diperiksa di sini, bukan dipercayakan ke klien. Tanpa izin atau tanpa titik: dari IP.
+   */
+  async record(
+    conversationId: string,
+    trigger: ChatEventTrigger,
+    ip: string | undefined,
+    device: DevicePoint | null = null,
+  ) {
     try {
       if (!(await this.store.claim(conversationId))) return;
       const [facts, place] = await Promise.all([
         this.store.facts(conversationId),
-        this.regions.placeOf(ip),
+        this.placeOf(conversationId, ip, device),
       ]);
       await this.store.insert(
         chatMarketEvent({
@@ -78,6 +99,18 @@ export class MarketEventService {
     } catch (error) {
       this.log?.warn({ err: error, trigger }, 'event pasar tidak tercatat');
     }
+  }
+
+  private async placeOf(
+    conversationId: string,
+    ip: string | undefined,
+    device: DevicePoint | null,
+  ): Promise<Place> {
+    if (device !== null && (await this.store.locationGranted(conversationId))) {
+      const place = this.regions.placeAt(device.lat, device.lng);
+      if (place !== null) return place;
+    }
+    return this.regions.placeOf(ip);
   }
 
   /** Agregat dashboard pasar; ambang k-anonimitas diterapkan di fungsi agregat, bukan di layar. */

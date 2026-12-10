@@ -6663,3 +6663,21 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       diganti daftar provinsi terurut di samping peta (dengan batang dan jumlah); membuka satu
       provinsi menampilkan kotanya di daftar yang sama. Peta tanpa data menulis keadaannya di
       tengah peta, bukan membiarkannya kosong.
+
+- [x] P40-52 Wilayah konsultasi: lokasi browser bila diizinkan, kota/kabupaten alih-alih kecamatan
+
+      Pemilik 2026-12-10: semua konsultasi tampil di "Ciputat", padahal orangnya orang kantor di
+      Tangerang Selatan. Sebabnya dua: wilayah hanya ditebak dari alamat IP (sekantor berbagi
+      satu IP, jadi satu titik), dan basis data IP menamai titik itu dengan nama kecamatan.
+      Keputusan pemilik (AskUserQuestion, membalik butir 3 OQ-77): pakai lokasi browser bila
+      diizinkan, IP sebagai cadangan, data lama diganti namanya saja.
+
+      - Daftar kota/kabupaten `data/places/id-districts.json` (GeoNames, CC BY 4.0; dibangun
+        `apps/api/scripts/build-places.mjs`). Koordinat dicocokkan ke permukiman terdekat; lebih
+        dari 15 km dari mana pun berarti tanpa kota.
+      - IP: titik dari basis data IP dinaikkan ke kota/kabupatennya ("Ciputat" → "Kota Tangerang
+        Selatan"), selama provinsinya sama.
+      - Browser: titik perangkat dibulatkan 0,01° di browser dan ikut pada `/analyze` dan
+        `/handoff` (header `x-snouty-place`) hanya bila lokasi diizinkan; server memeriksa izin
+        pemilik percakapan sebelum memakainya, dan menyimpan kota/kabupaten + titik 0,1°.
+      - Event lama: `deploy/deploy.sh market-places [--apply]` mengganti nama kotanya.

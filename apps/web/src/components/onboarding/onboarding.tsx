@@ -34,6 +34,7 @@ import {
   type OnboardingBenefit,
   type OnboardingOutcome,
 } from './onboarding-api';
+import { forgetDevicePoint, refreshDevicePoint, rememberDevicePoint } from './device-place';
 import { onboardingCopy } from './onboarding-copy';
 import { useLocale } from '../locale';
 import styles from './onboarding.module.css';
@@ -59,6 +60,11 @@ export function Onboarding() {
   const [location, setLocation] = useState<LocationState>('ask');
   const [benefits, setBenefits] = useState<readonly OnboardingBenefit[]>([]);
   const sheetRef = useRef<HTMLDivElement>(null);
+
+  // Kunjungan berikutnya: titik perangkat dibaca ulang tanpa dialog, bila izinnya masih ada.
+  useEffect(() => {
+    void refreshDevicePoint();
+  }, []);
 
   // Rekonsiliasi LS ↔ server: LS mencegah kedipan, server yang memutuskan.
   useEffect(() => {
@@ -134,6 +140,7 @@ export function Onboarding() {
     setLocation(state);
     const granted = state === 'granted';
     safeLocationSet(granted);
+    if (!granted) forgetDevicePoint();
     void recordLocationConsent(granted);
   }, []);
 
@@ -144,7 +151,10 @@ export function Onboarding() {
     }
     setLocation('pending');
     navigator.geolocation.getCurrentPosition(
-      () => resolveLocation('granted'),
+      (position) => {
+        rememberDevicePoint(position.coords.latitude, position.coords.longitude);
+        resolveLocation('granted');
+      },
       (error) => resolveLocation(error.code === error.PERMISSION_DENIED ? 'blocked' : 'denied'),
       { timeout: 6_000, maximumAge: 600_000 },
     );

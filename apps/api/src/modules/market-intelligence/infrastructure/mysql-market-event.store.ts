@@ -9,6 +9,7 @@ import {
   messages,
   requirementSnapshots,
 } from '../../../infrastructure/mysql/schema/conversation.js';
+import { consents } from '../../../infrastructure/mysql/schema/identity.js';
 import { marketEvents, salesRequests } from '../../../infrastructure/mysql/schema/intelligence.js';
 import { recommendations } from '../../../infrastructure/mysql/schema/recommendation.js';
 import { DatabaseService } from '../../../shared/database/database.service.js';
@@ -45,6 +46,27 @@ export class MysqlMarketEventStore {
       .set({ marketRecordedAt: sql`CURRENT_TIMESTAMP(3)` })
       .where(and(eq(conversations.id, conversationId), isNull(conversations.marketRecordedAt)));
     return (result as { affectedRows?: number }).affectedRows === 1;
+  }
+
+  /**
+   * Izin lokasi pemilik percakapan saat ini: baris `LOCATION` TERBARU-nya memberi izin dan belum
+   * dicabut. Subjeknya tidak keluar dari query ini.
+   */
+  async locationGranted(conversationId: string): Promise<boolean> {
+    const [latest] = await this.db
+      .select({ granted: consents.granted, revokedAt: consents.revokedAt })
+      .from(consents)
+      .innerJoin(
+        conversations,
+        and(
+          eq(consents.subjectKind, conversations.ownerKind),
+          eq(consents.subjectId, conversations.ownerId),
+        ),
+      )
+      .where(and(eq(conversations.id, conversationId), eq(consents.kind, 'LOCATION')))
+      .orderBy(desc(consents.grantedAt), desc(consents.id))
+      .limit(1);
+    return latest !== undefined && latest.granted === 1 && latest.revokedAt === null;
   }
 
   async facts(conversationId: string): Promise<ConsultationFacts> {

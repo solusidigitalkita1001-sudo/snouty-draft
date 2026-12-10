@@ -1,6 +1,10 @@
 /**
  * Mencatat event pasar setelah rute ber-`@RecordsMarketEvent` berhasil (P26-07). Tidak menunggu dan
  * tidak pernah menggagalkan permintaan; IP permintaan hanya diteruskan ke pencarian provinsi.
+ *
+ * Browser yang diizinkan memakai lokasi menyertakan titik perangkatnya di header
+ * `x-snouty-place` (P40-52). Titik itu dibulatkan begitu dibaca dan hanya dipakai bila izinnya
+ * memang tercatat — pemeriksaannya di `MarketEventService`.
  */
 import {
   Injectable,
@@ -13,6 +17,9 @@ import type { Request } from 'express';
 import { tap, type Observable } from 'rxjs';
 import { MARKET_SIGNAL, type MarketSignalSpec } from '../../../shared/market/market-signal.js';
 import { MarketEventService } from '../application/market-event.service.js';
+import { parseDevicePoint } from '../domain/region.js';
+
+export const DEVICE_PLACE_HEADER = 'x-snouty-place';
 
 const ULID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 
@@ -34,7 +41,12 @@ export class MarketEventInterceptor implements NestInterceptor {
       tap(() => {
         const id = request.params?.[spec.param];
         if (typeof id === 'string' && ULID.test(id)) {
-          void this.market.record(id, spec.trigger, request.ip);
+          void this.market.record(
+            id,
+            spec.trigger,
+            request.ip,
+            parseDevicePoint(request.headers?.[DEVICE_PLACE_HEADER]),
+          );
         }
       }),
     );

@@ -15,6 +15,7 @@ import type {
 } from '@snouty/shared-types';
 
 import { apiFetch, authHeaders } from '../auth/session';
+import { devicePlaceHeaders } from '../onboarding/device-place';
 import type { Locale } from '@snouty/shared-types';
 
 const BASE = '/api/v1';
@@ -127,7 +128,8 @@ export async function sendToTechnicalTeam(
   const response = await apiFetch(`${BASE}/conversations/${conversationId}/handoff`, {
     method: 'POST',
     credentials: 'include',
-    headers: { 'content-type': 'application/json', ...authHeaders() },
+    // Dua rute ini yang mencatat konsultasi di analisis wilayah (P40-52).
+    headers: { 'content-type': 'application/json', ...authHeaders(), ...devicePlaceHeaders() },
     body: JSON.stringify({ reason }),
   });
   if (!response.ok) return null;
@@ -243,7 +245,7 @@ export async function runAnalysis(
   const response = await apiFetch(`${BASE}/conversations/${conversationId}/analyze`, {
     method: 'POST',
     credentials: 'include',
-    headers: authHeaders(),
+    headers: { ...authHeaders(), ...devicePlaceHeaders() },
   });
   if (!response.ok || !response.body) throw new Error(`analyze ${response.status}`);
 

@@ -6,7 +6,7 @@
 import { existsSync } from 'node:fs';
 import maxmind, { type CityResponse, type Reader } from 'maxmind';
 import type { Logger } from 'pino';
-import { placeOf, type Place } from '../domain/region.js';
+import { placeAt, placeOf, type DistrictIndex, type Place } from '../domain/region.js';
 
 export class GeoIpLookup {
   private reader: Promise<Reader<CityResponse> | null> | null = null;
@@ -14,7 +14,13 @@ export class GeoIpLookup {
   constructor(
     private readonly path: string | undefined,
     private readonly log: Pick<Logger, 'warn'> | null = null,
+    private readonly districts: { index(): DistrictIndex | null } | null = null,
   ) {}
+
+  /** Tempat dari titik perangkat; `null` bila titiknya tidak di kota/kabupaten mana pun. */
+  placeAt(lat: number, lng: number): Place | null {
+    return placeAt(this.districts?.index() ?? null, lat, lng);
+  }
 
   async placeOf(ip: string | undefined): Promise<Place> {
     const none: Place = { province: null, city: null, lat: null, lng: null };
@@ -22,7 +28,7 @@ export class GeoIpLookup {
     const reader = await this.open();
     if (reader === null) return none;
     try {
-      return placeOf(reader.get(ip.replace(/^::ffff:/, '')));
+      return placeOf(reader.get(ip.replace(/^::ffff:/, '')), this.districts?.index() ?? null);
     } catch {
       return none;
     }

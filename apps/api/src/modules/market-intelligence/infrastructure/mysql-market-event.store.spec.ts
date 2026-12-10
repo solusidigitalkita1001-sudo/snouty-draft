@@ -9,6 +9,7 @@ import {
   messages,
   requirementSnapshots,
 } from '../../../infrastructure/mysql/schema/conversation.js';
+import { consents } from '../../../infrastructure/mysql/schema/identity.js';
 import { marketEvents } from '../../../infrastructure/mysql/schema/intelligence.js';
 import { MarketEventService } from '../application/market-event.service.js';
 import { GeoIpLookup } from './geoip.js';
@@ -21,7 +22,24 @@ const regions = {
     ip
       ? { province: 'Jawa Barat', city: 'Bandung', lat: -6.9, lng: 107.6 }
       : { province: null, city: null, lat: null, lng: null },
+  placeAt: (lat: number, lng: number) =>
+    lat < -6.2 && lng < 106.8
+      ? { province: 'Banten', city: 'Kota Tangerang Selatan', lat: -6.3, lng: 106.7 }
+      : null,
 };
+const DEVICE = { lat: -6.29, lng: 106.72 };
+
+async function locationConsent(granted: boolean, at: string, label: string) {
+  await fixture.db.insert(consents).values({
+    id: testId(label),
+    subjectId: testId('GUESTMKT'),
+    subjectKind: 'guest',
+    kind: 'LOCATION',
+    granted: granted ? 1 : 0,
+    policyVersion: 'v0-test',
+    grantedAt: new Date(at),
+  });
+}
 
 beforeAll(async () => {
   fixture = await createTestDatabase('market_events_writer');
@@ -83,6 +101,37 @@ describe('penulis event pasar (P26-07)', () => {
       routedToTechnical: false,
     });
     expect(JSON.stringify(rows[0])).not.toContain(id);
+  });
+
+  it('lokasi diizinkan: tempat dari titik perangkat, bukan dari IP (P40-52)', async () => {
+    await locationConsent(true, '2026-12-01T00:00:00Z', 'CONSENTA');
+    const id = await consultation('MKTDEV1', false);
+    await service.record(id, 'solution', '36.66.0.1', DEVICE);
+
+    const [row] = await fixture.db.select().from(marketEvents);
+    expect(row).toMatchObject({ region: 'Banten', city: 'Kota Tangerang Selatan' });
+  });
+
+  it('tanpa izin, atau izin yang kemudian ditolak: titik perangkat diabaikan, tempat dari IP (P40-52)', async () => {
+    const without = await consultation('MKTDEV2', false);
+    await service.record(without, 'solution', '36.66.0.1', DEVICE);
+
+    await locationConsent(true, '2026-12-01T00:00:00Z', 'CONSENTB');
+    await locationConsent(false, '2026-12-02T00:00:00Z', 'CONSENTC');
+    const withdrawn = await consultation('MKTDEV3', false);
+    await service.record(withdrawn, 'solution', '36.66.0.1', DEVICE);
+
+    const rows = await fixture.db.select().from(marketEvents);
+    expect(rows.map((row) => row.city)).toEqual(['Bandung', 'Bandung']);
+  });
+
+  it('titik perangkat di luar kota/kabupaten mana pun: kembali ke IP (P40-52)', async () => {
+    await locationConsent(true, '2026-12-01T00:00:00Z', 'CONSENTD');
+    const id = await consultation('MKTDEV4', false);
+    await service.record(id, 'solution', '36.66.0.1', { lat: 1.35, lng: 103.82 });
+
+    const [row] = await fixture.db.select().from(marketEvents);
+    expect(row?.city).toBe('Bandung');
   });
 
   it('agregat: kelompok di bawah 5 ditahan, corong dan sinyal cakupan tetap dihitung', async () => {

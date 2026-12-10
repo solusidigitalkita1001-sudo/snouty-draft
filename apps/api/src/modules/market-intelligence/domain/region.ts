@@ -69,15 +69,91 @@ export interface Place {
 }
 
 const COARSE = 10; // satu angka di belakang koma
+const coarse = (v: number | undefined) =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.round(v * COARSE) / COARSE : null;
 
-export function placeOf(record: GeoRecord | null | undefined): Place {
+/**
+ * Daftar kota/kabupaten dan titik permukiman yang menunjuk ke sana (GeoNames, CC BY 4.0;
+ * `data/places/id-districts.json`, dibangun `scripts/build-places.mjs`). `points` deret rata:
+ * lintang×1000, bujur×1000, indeks ke `districts`.
+ */
+export interface DistrictIndex {
+  readonly districts: readonly (readonly [name: string, province: string | null])[];
+  readonly points: readonly number[];
+}
+
+/**
+ * Lebih jauh dari ini dari permukiman mana pun berarti titiknya di laut atau di luar Indonesia
+ * (Singapura ±23 km dari Batam) — lebih baik tanpa kota daripada kota yang salah.
+ */
+const MAX_DISTRICT_KM = 15;
+const KM_PER_DEGREE = 111.2;
+
+/**
+ * Tempat dari sebuah koordinat (P40-52): kota/kabupaten terdekat dan provinsinya, dengan titik
+ * yang dibulatkan 0,1°. Koordinat masuknya tidak pernah keluar dari fungsi ini.
+ */
+export function placeAt(index: DistrictIndex | null, lat: number, lng: number): Place | null {
+  if (index === null || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  const shrink = Math.cos((lat * Math.PI) / 180);
+  let best = -1;
+  let bestSquared = Infinity;
+  const { points } = index;
+  for (let i = 0; i + 2 < points.length; i += 3) {
+    const dy = (points[i] ?? 0) / 1000 - lat;
+    const dx = ((points[i + 1] ?? 0) / 1000 - lng) * shrink;
+    const squared = dx * dx + dy * dy;
+    if (squared < bestSquared) {
+      bestSquared = squared;
+      best = points[i + 2] ?? -1;
+    }
+  }
+  const district = index.districts[best];
+  if (district === undefined || Math.sqrt(bestSquared) * KM_PER_DEGREE > MAX_DISTRICT_KM) {
+    return null;
+  }
+  const [city, province] = district;
+  return {
+    province: province === null ? null : (PROVINCE_ID[province] ?? province),
+    city,
+    lat: coarse(lat),
+    lng: coarse(lng),
+  };
+}
+
+/**
+ * Titik perangkat dari header permintaan: `"lintang,bujur"`. Parser nilai, bukan penebak kalimat.
+ * Dibulatkan 0,01° (±1 km) begitu terbaca, sekalipun klien mengirim lebih rinci.
+ */
+export function parseDevicePoint(raw: unknown): { lat: number; lng: number } | null {
+  if (typeof raw !== 'string' || !/^-?\d{1,2}(\.\d{1,6})?,-?\d{1,3}(\.\d{1,6})?$/.test(raw)) {
+    return null;
+  }
+  const [lat = NaN, lng = NaN] = raw.split(',').map(Number);
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { lat: Math.round(lat * 100) / 100, lng: Math.round(lng * 100) / 100 };
+}
+
+/**
+ * Tempat dari catatan geolokasi IP. Nama kota versi basis data IP sering setingkat kecamatan
+ * ("Ciputat", "Cicurug"); bila daftar kota/kabupaten ada, titiknya dinaikkan ke kota/kabupaten
+ * tempat ia berada (pemilik 2026-12-10: "masa semuanya di Ciputat").
+ */
+export function placeOf(
+  record: GeoRecord | null | undefined,
+  index: DistrictIndex | null = null,
+): Place {
   const province = provinceOf(record);
   if (province === null) return { province: null, city: null, lat: null, lng: null };
-  const city = record?.city?.names?.en ?? null;
   const lat = record?.location?.latitude;
   const lng = record?.location?.longitude;
-  const coarse = (v: number | undefined) =>
-    typeof v === 'number' && Number.isFinite(v) ? Math.round(v * COARSE) / COARSE : null;
+  if (typeof lat === 'number' && typeof lng === 'number') {
+    const district = placeAt(index, lat, lng);
+    // Provinsinya tetap dari basis data IP: titik IP kasar, dan tetangga lintas batas provinsi
+    // tidak boleh memindahkan konsultasi ke provinsi lain.
+    if (district !== null && district.province === province) return district;
+  }
+  const city = record?.city?.names?.en ?? null;
   return { province, city: city === '' ? null : city, lat: coarse(lat), lng: coarse(lng) };
 }
 
