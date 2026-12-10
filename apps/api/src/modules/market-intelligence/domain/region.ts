@@ -80,6 +80,8 @@ const coarse = (v: number | undefined) =>
 export interface DistrictIndex {
   readonly districts: readonly (readonly [name: string, province: string | null])[];
   readonly points: readonly number[];
+  /** Nama kecamatan/kota: [nama, lintang×1000, bujur×1000, indeks ke `districts`]. */
+  readonly named?: readonly (readonly [string, number, number, number])[];
 }
 
 /**
@@ -87,29 +89,64 @@ export interface DistrictIndex {
  * (Singapura ±23 km dari Batam) — lebih baik tanpa kota daripada kota yang salah.
  */
 const MAX_DISTRICT_KM = 15;
+/** Seberapa jauh titik IP boleh meleset dari tempat yang namanya ia sebut. */
+const MAX_NAMED_KM = 25;
 const KM_PER_DEGREE = 111.2;
 
 /**
  * Tempat dari sebuah koordinat (P40-52): kota/kabupaten terdekat dan provinsinya, dengan titik
  * yang dibulatkan 0,1°. Koordinat masuknya tidak pernah keluar dari fungsi ini.
  */
-export function placeAt(index: DistrictIndex | null, lat: number, lng: number): Place | null {
+export function placeAt(
+  index: DistrictIndex | null,
+  lat: number,
+  lng: number,
+  /**
+   * Nama tempat yang disebut sumber titiknya (kota versi basis data IP). Titik IP sering meleset
+   * beberapa kilometer ke kota tetangga — "Ciputat" di [-6,24; 106,70] jatuh di Kota Tangerang —
+   * jadi tempat bernama sama di sekitar titik itu didahulukan daripada permukiman terdekat.
+   */
+  name: string | null = null,
+): Place | null {
   if (index === null || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
   const shrink = Math.cos((lat * Math.PI) / 180);
+  const squaredTo = (pointLat: number, pointLng: number) => {
+    const dy = pointLat / 1000 - lat;
+    const dx = (pointLng / 1000 - lng) * shrink;
+    return dx * dx + dy * dy;
+  };
   let best = -1;
   let bestSquared = Infinity;
-  const { points } = index;
-  for (let i = 0; i + 2 < points.length; i += 3) {
-    const dy = (points[i] ?? 0) / 1000 - lat;
-    const dx = ((points[i + 1] ?? 0) / 1000 - lng) * shrink;
-    const squared = dx * dx + dy * dy;
-    if (squared < bestSquared) {
-      bestSquared = squared;
-      best = points[i + 2] ?? -1;
+  let limitKm = MAX_DISTRICT_KM;
+
+  const wanted = name?.trim().toLowerCase() ?? '';
+  if (wanted !== '') {
+    for (const [candidate, pointLat, pointLng, district] of index.named ?? []) {
+      if (candidate.toLowerCase() !== wanted) continue;
+      const squared = squaredTo(pointLat, pointLng);
+      if (squared < bestSquared) {
+        bestSquared = squared;
+        best = district;
+      }
+    }
+    if (Math.sqrt(bestSquared) * KM_PER_DEGREE <= MAX_NAMED_KM) limitKm = MAX_NAMED_KM;
+    else {
+      best = -1;
+      bestSquared = Infinity;
+    }
+  }
+  if (best < 0) {
+    const { points } = index;
+    for (let i = 0; i + 2 < points.length; i += 3) {
+      const squared = squaredTo(points[i] ?? 0, points[i + 1] ?? 0);
+      if (squared < bestSquared) {
+        bestSquared = squared;
+        best = points[i + 2] ?? -1;
+      }
     }
   }
   const district = index.districts[best];
-  if (district === undefined || Math.sqrt(bestSquared) * KM_PER_DEGREE > MAX_DISTRICT_KM) {
+  if (district === undefined || Math.sqrt(bestSquared) * KM_PER_DEGREE > limitKm) {
     return null;
   }
   const [city, province] = district;
@@ -147,15 +184,15 @@ export function placeOf(
   if (province === null) return { province: null, city: null, lat: null, lng: null };
   const lat = record?.location?.latitude;
   const lng = record?.location?.longitude;
+  const named = record?.city?.names?.en ?? null;
   if (typeof lat === 'number' && typeof lng === 'number') {
-    const district = placeAt(index, lat, lng);
+    const district = placeAt(index, lat, lng, named);
     // Provinsinya ikut dari titik yang sama: basis data IP masih menaruh Ciputat di "Jawa Barat"
     // (Banten berdiri sendiri sejak 2000), dan "Kota Tangerang Selatan, Jawa Barat" adalah dua
     // jawaban yang saling membantah. Kota dan provinsi harus datang dari satu sumber.
     if (district !== null && district.province !== null) return district;
   }
-  const city = record?.city?.names?.en ?? null;
-  return { province, city: city === '' ? null : city, lat: coarse(lat), lng: coarse(lng) };
+  return { province, city: named === '' ? null : named, lat: coarse(lat), lng: coarse(lng) };
 }
 
 export function provinceOf(record: GeoRecord | null | undefined): string | null {

@@ -10,8 +10,15 @@ const INDEX: DistrictIndex = {
     ['Kota Tangerang Selatan', 'Banten'],
     ['Kota Administrasi Jakarta Selatan', 'Jakarta'],
     ['Kota Bandung', 'West Java'],
+    ['Kota Tangerang', 'Banten'],
   ],
-  points: [-6311, 106747, 0, -6343, 106738, 0, -6261, 106810, 1, -6917, 107619, 2],
+  points: [
+    -6311, 106747, 0, -6343, 106738, 0, -6261, 106810, 1, -6917, 107619, 2, -6240, 106700, 3,
+  ],
+  named: [
+    ['Ciputat', -6306, 106718, 0],
+    ['Ciputat', -6990, 107678, 2],
+  ],
 };
 
 describe('placeAt', () => {
@@ -48,6 +55,15 @@ describe('placeOf (IP)', () => {
       lat: -6.3,
       lng: 106.7,
     });
+  });
+
+  it('titik IP yang meleset ke kota tetangga: nama tempatnya yang menentukan kota/kabupaten', () => {
+    // Keadaan nyata di produksi: "Ciputat" di [-6,2; 106,7], permukiman terdekatnya Kota Tangerang.
+    expect(placeAt(INDEX, -6.2, 106.7)?.city).toBe('Kota Tangerang');
+    expect(placeAt(INDEX, -6.2, 106.7, 'Ciputat')?.city).toBe('Kota Tangerang Selatan');
+    // Nama yang sama ratusan kilometer dari titiknya tidak dipakai.
+    expect(placeAt(INDEX, -6.92, 107.61, 'Ciputat')?.city).toBe('Kota Bandung');
+    expect(placeAt(INDEX, -6.2, 106.7, 'Tempat Tak Dikenal')?.city).toBe('Kota Tangerang');
   });
 
   it('tanpa daftar: nama dari IP dipertahankan', () => {

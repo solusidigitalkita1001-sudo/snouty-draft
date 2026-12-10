@@ -47,14 +47,54 @@ for (const line of lines('ID.txt')) {
   points.push(Math.round(lat * 1000), Math.round(lng * 1000), index);
 }
 
+// Nama kecamatan dan kota: basis data IP menyebut tempat dengan nama setingkat ini ("Ciputat"),
+// dan titiknya sering meleset beberapa kilometer ke kota tetangga. Nama + titik bersama-sama
+// menunjuk kota/kabupaten yang benar. Kecamatan tanpa kode kota/kabupaten di GeoNames diberi
+// kota/kabupaten dari permukiman terdekatnya.
+const nearest = (lat, lng) => {
+  const shrink = Math.cos((lat * Math.PI) / 180);
+  let best = -1;
+  let bestSquared = Infinity;
+  for (let i = 0; i < points.length; i += 3) {
+    const dy = points[i] / 1000 - lat;
+    const dx = (points[i + 1] / 1000 - lng) * shrink;
+    const squared = dx * dx + dy * dy;
+    if (squared < bestSquared) {
+      bestSquared = squared;
+      best = points[i + 2];
+    }
+  }
+  return best;
+};
+const named = [];
+for (const line of lines('ID.txt')) {
+  const f = line.split('\t');
+  const lat = Number(f[4]);
+  const lng = Number(f[5]);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+  const known = indexOf.get(f[11]);
+  if (f[6] === 'A' && f[7] === 'ADM3') {
+    const name = f[1].replace(/^(Kecamatan|Distrik)\s+/i, '').trim();
+    const index = known ?? nearest(lat, lng);
+    if (name !== '' && index >= 0)
+      named.push([name, Math.round(lat * 1000), Math.round(lng * 1000), index]);
+  } else if (f[6] === 'P' && known !== undefined && (Number(f[14]) > 0 || f[7] !== 'PPL')) {
+    named.push([f[1], Math.round(lat * 1000), Math.round(lng * 1000), known]);
+  }
+}
+
 writeFileSync(
   out,
   JSON.stringify({
     source: 'GeoNames (geonames.org), CC BY 4.0',
+    // [nama kecamatan/kota, lintang×1000, bujur×1000, indeks ke `districts`]
+    named,
     // [nama kota/kabupaten, nama provinsi GeoNames (Inggris)]
     districts,
     // deret rata: lintang×1000, bujur×1000, indeks ke `districts`
     points,
   }),
 );
-console.log(`${districts.length} kota/kabupaten, ${points.length / 3} titik → ${out}`);
+console.log(
+  `${districts.length} kota/kabupaten, ${points.length / 3} titik, ${named.length} nama → ${out}`,
+);

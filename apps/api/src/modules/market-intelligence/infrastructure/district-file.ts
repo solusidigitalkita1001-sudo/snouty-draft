@@ -48,7 +48,11 @@ export class DistrictFile {
     try {
       const raw = JSON.parse(readFileSync(this.path, 'utf8')) as Partial<DistrictIndex>;
       if (!Array.isArray(raw.districts) || !Array.isArray(raw.points)) return null;
-      return { districts: raw.districts, points: raw.points };
+      return {
+        districts: raw.districts,
+        points: raw.points,
+        named: Array.isArray(raw.named) ? raw.named : [],
+      };
     } catch (error) {
       this.log?.warn({ err: error, path: this.path }, 'daftar kota/kabupaten tidak terbaca');
       return null;

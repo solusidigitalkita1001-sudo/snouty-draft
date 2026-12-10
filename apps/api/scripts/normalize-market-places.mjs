@@ -40,7 +40,7 @@ const [groups] = await connection.query(
 let changed = 0;
 for (const group of groups) {
   const where = `${group.city}, ${group.region} [${group.lat}, ${group.lng}]`;
-  const place = placeAt(index, Number(group.lat), Number(group.lng));
+  const place = placeAt(index, Number(group.lat), Number(group.lng), group.city);
   if (
     place === null ||
     place.province === null ||
