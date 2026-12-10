@@ -72,7 +72,6 @@ export const CHAT_COPY = {
   composerPlaceholder: 'Contoh: Saya bangun rumah 2 lantai, 3 kamar mandi, toren di atap…',
   composerPlaceholderChat: 'Tulis jawaban atau tambahan detail…',
   composerPlaceholderMobile: 'Tulis jawaban…',
-  attachPlan: 'Lampirkan denah',
 
   /** Layar sambutan di dalam ruang konsultasi (prototipe, state `isWelcome`). */
   welcome: {
@@ -80,7 +79,6 @@ export const CHAT_COPY = {
     bubble: 'Halo! Ceritakan rumahmu, biar aku hitung pipanya.',
     sleepBubble: 'Zzz… ketik saja, aku langsung bangun.',
     headline: 'Temukan solusi perpipaan yang tepat untuk kebutuhan Anda.',
-    body: 'Ceritakan kebutuhan bangunan atau instalasi Anda. SNOUTY akan membantu menganalisis kebutuhan dan merekomendasikan solusi produk Pralon.',
   },
 
   headerTitle: 'Konsultasi',
@@ -140,9 +138,6 @@ export const CHAT_COPY = {
     dashboard: 'Dashboard prospek',
     myLeads: 'Prospek saya',
   },
-  /** Belum ada endpoint berkas (`POST /uploads` baru kontrak) — chip tidak berpura-pura. */
-  uploading: 'Mengirim denah…',
-  uploadFailed: 'Denah belum terkirim. Coba lagi sebentar.',
   newMessagesBelow: 'Pesan baru ↓',
   closePanel: 'Tutup panel',
   analyzeCta: 'Susun rekomendasi',
@@ -172,14 +167,6 @@ export const CHAT_COPY = {
   railLabel: 'KEBUTUHAN & SOLUSI',
   railUnit: 'DATA',
   send: 'Kirim',
-  /** Mode jawaban (catatan pemilik 2026-10-09 "mode hemat / high quality"). */
-  answerMode: {
-    label: 'Mode jawaban',
-    hemat: 'Hemat',
-    kualitas: 'Kualitas',
-    hematHint: 'Jawaban cepat langsung dari data katalog dan pengetahuan.',
-    kualitasHint: 'Jawaban dirangkai lebih lengkap untuk pertanyaan Anda, sekitar 20–40 detik.',
-  },
   panelTitle: 'Panel Solusi',
   requirementsLabel: 'KEBUTUHAN ANDA',
   completenessLabel: 'KELENGKAPAN DATA',
@@ -329,13 +316,11 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
     'Example: I am building a 2-storey house, 3 bathrooms, water tank on the roof…',
   composerPlaceholderChat: 'Type your answer or add details…',
   composerPlaceholderMobile: 'Type your answer…',
-  attachPlan: 'Attach floor plan',
 
   welcome: {
     bubble: "Hi! Tell me about your house, and I'll work out the pipes.",
     sleepBubble: "Zzz… just start typing, I'll wake right up.",
     headline: 'Find the right piping solution for your needs.',
-    body: 'Describe your building or installation needs. SNOUTY will help analyze them and recommend Pralon product solutions.',
   },
 
   headerTitle: 'Consultation',
@@ -386,8 +371,6 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
     dashboard: 'Prospect dashboard',
     myLeads: 'My prospects',
   },
-  uploading: 'Sending floor plan…',
-  uploadFailed: 'The floor plan was not sent. Please try again shortly.',
   newMessagesBelow: 'New messages ↓',
   closePanel: 'Close panel',
   analyzeCta: 'Compose recommendation',
@@ -415,13 +398,6 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
   railLabel: 'NEEDS & SOLUTION',
   railUnit: 'DATA',
   send: 'Send',
-  answerMode: {
-    label: 'Answer mode',
-    hemat: 'Fast',
-    kualitas: 'Quality',
-    hematHint: 'Quick answers straight from the catalogue and knowledge data.',
-    kualitasHint: 'Answers composed in more detail for your question, about 20–40 seconds.',
-  },
   panelTitle: 'Solution Panel',
   requirementsLabel: 'YOUR NEEDS',
   completenessLabel: 'DATA COMPLETENESS',

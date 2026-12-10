@@ -52,8 +52,6 @@ export async function createConversation(
  * Mengirim pesan dan memanggil `onEvent` untuk tiap event yang tiba. Mengembalikan
  * saat stream ditutup server (`message.end`).
  */
-export type AnswerMode = 'hemat' | 'kualitas';
-
 /** Batas pesan per jam tercapai; `registeredMax` ada bila pengirimnya tamu. */
 export class RateLimitError extends Error {
   constructor(
@@ -70,14 +68,12 @@ export async function sendMessage(
   text: string,
   onEvent: (event: AssistantStreamEvent) => void,
   signal?: AbortSignal,
-  /** hemat = jawaban langsung dari data; kualitas = dirangkai lebih lengkap (±20 detik). */
-  mode: AnswerMode = 'hemat',
 ): Promise<void> {
   const response = await apiFetch(`${BASE}/conversations/${conversationId}/messages`, {
     method: 'POST',
     credentials: 'include',
     headers: { 'content-type': 'application/json', ...authHeaders() },
-    body: JSON.stringify({ text, mode }),
+    body: JSON.stringify({ text }),
     ...(signal ? { signal } : {}),
   });
   if (response.status === 429) {

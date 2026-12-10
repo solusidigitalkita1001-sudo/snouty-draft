@@ -60,9 +60,7 @@ import {
   RateLimitError,
   sendToTechnicalTeam,
   requestSalesContact,
-  uploadPlan,
   type ConversationSummary,
-  type AnswerMode,
 } from './chat-api';
 import { SolutionView, type SolutionTab } from '../solution/solution-view';
 import {
@@ -184,7 +182,6 @@ export function ChatWorkspace() {
   const [state, setState] = useState<RequirementState | null>(null);
   const [stages, setStages] = useState<Readonly<Partial<Record<AnalysisStage, StageStatus>>>>({});
   const [error, setError] = useState<string | null>(null);
-  const [answerMode, setAnswerMode] = useAnswerMode();
   /** Analisis gagal karena sesi akun berakhir (401 setelah pemulihan otomatis gagal). */
   const [sessionEnded, setSessionEnded] = useState(false);
   // Prototipe: panel tertutup secara bawaan di setiap lebar; rail 44px yang membukanya.
@@ -496,7 +493,7 @@ export function ChatWorkspace() {
       };
 
       try {
-        await sendMessage(activeId, text, apply, undefined, answerMode);
+        await sendMessage(activeId, text, apply);
       } catch (failure) {
         if (failure instanceof RateLimitError) {
           // Lama menunggu disebut; tamu ditawari akun dengan batasnya (pemilik 2026-10-12).
@@ -537,53 +534,6 @@ export function ChatWorkspace() {
   );
 
   const submit = useCallback(() => submitText(draft), [draft, submitText]);
-
-  /**
-   * "Lampirkan denah" (P13-06): percakapan dibuat bila belum ada, berkas dikirim, lalu gelembung
-   * pengguna ("Denah terlampir: …") dan balasannya — keduanya sudah tersimpan di server.
-   */
-  const fileInput = useRef<HTMLInputElement>(null);
-  const [uploading, setUploading] = useState(false);
-  const attachFile = useCallback(
-    async (file: File) => {
-      if (uploading || sending) return;
-      setError(null);
-      let id = conversationId;
-      if (id === null) {
-        try {
-          id = (await createConversation(locale, pendingProject?.id ?? null)).id;
-          setConversationId(id);
-        } catch {
-          setError(COPY.llmUnavailable);
-          return;
-        }
-      }
-      setUploading(true);
-      const result = await uploadPlan(id, file);
-      setUploading(false);
-      if (result.kind === 'rejected') {
-        setError(result.message);
-        return;
-      }
-      if (result.kind === 'error') {
-        setError(COPY.uploadFailed);
-        return;
-      }
-      setTurns((previous) => [
-        ...previous,
-        { id: `u-${previous.length}`, role: 'user', text: result.userText, cards: [] },
-        {
-          id: `a-${Date.now()}`,
-          role: 'assistant',
-          text: result.replyText,
-          cards: [],
-          fresh: true,
-        },
-      ]);
-      refreshHistory();
-    },
-    [conversationId, refreshHistory, sending, uploading, locale, COPY, pendingProject],
-  );
 
   /**
    * Jawaban kartu klarifikasi — SEMUA pertanyaan dijawab dulu, dikirim sekali, tanpa LLM
@@ -1482,7 +1432,6 @@ export function ChatWorkspace() {
 
               <div className={styles.welcomeText}>
                 <h1 className={styles.welcomeHeadline}>{COPY.welcome.headline}</h1>
-                <p className={styles.welcomeBody}>{COPY.welcome.body}</p>
               </div>
 
               {pendingProject !== null && (
@@ -1498,28 +1447,6 @@ export function ChatWorkspace() {
                   ariaLabel={COPY.composerPlaceholder}
                 />
                 <div className={styles.composerCardFoot}>
-                  {/* "Lampirkan denah" (P13-06): PDF, PNG, JPG, WEBP — diperiksa ulang di server. */}
-                  <input
-                    ref={fileInput}
-                    type="file"
-                    accept="application/pdf,image/png,image/jpeg,image/webp"
-                    hidden
-                    onChange={(event) => {
-                      const file = event.target.files?.[0];
-                      event.target.value = '';
-                      if (file) void attachFile(file);
-                    }}
-                  />
-                  <button
-                    type="button"
-                    className={styles.attachButton}
-                    disabled={uploading || sending}
-                    onClick={() => fileInput.current?.click()}
-                  >
-                    <span className={styles.iconSquare} />
-                    {uploading ? COPY.uploading : COPY.attachPlan}
-                  </button>
-                  <AnswerModeSwitch mode={answerMode} onChange={setAnswerMode} />
                   <button
                     type="button"
                     className={styles.sendButton}
@@ -1769,7 +1696,6 @@ export function ChatWorkspace() {
                 {COPY.newMessagesBelow}
               </button>
             )}
-            <AnswerModeSwitch mode={answerMode} onChange={setAnswerMode} />
             {/* Ponsel: bidang berbentuk pil + tombol kirim bulat 40px (board 13a). */}
             <div className={[styles.composerCard, mobile ? styles.composerPill : ''].join(' ')}>
               <ComposerField
@@ -2687,55 +2613,4 @@ function CardView({
 
   // Kartu produk dan ringkasan datang di Fase 6–7.
   return null;
-}
-
-const ANSWER_MODE_KEY = 'snouty-answer-mode';
-
-/** Mode jawaban, diingat per browser (kenyamanan per penampil; tanpa penyimpanan → hemat). */
-function useAnswerMode(): [AnswerMode, (mode: AnswerMode) => void] {
-  const [mode, setMode] = useState<AnswerMode>('hemat');
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(ANSWER_MODE_KEY);
-      if (saved === 'hemat' || saved === 'kualitas') setMode(saved);
-    } catch {
-      // Penyimpanan diblokir: tetap hemat.
-    }
-  }, []);
-  const update = (next: AnswerMode) => {
-    setMode(next);
-    try {
-      window.localStorage.setItem(ANSWER_MODE_KEY, next);
-    } catch {
-      // Penyimpanan diblokir: pilihan berlaku untuk sesi ini saja.
-    }
-  };
-  return [mode, update];
-}
-
-/** Saklar Hemat | Kualitas di kotak ketik. */
-function AnswerModeSwitch({
-  mode,
-  onChange,
-}: {
-  mode: AnswerMode;
-  onChange: (mode: AnswerMode) => void;
-}) {
-  const COPY = useChatCopy();
-  return (
-    <div className={styles.modeSwitch} role="group" aria-label={COPY.answerMode.label}>
-      {(['hemat', 'kualitas'] as const).map((option) => (
-        <button
-          key={option}
-          type="button"
-          className={styles.modeOption}
-          aria-pressed={mode === option}
-          title={option === 'hemat' ? COPY.answerMode.hematHint : COPY.answerMode.kualitasHint}
-          onClick={() => onChange(option)}
-        >
-          {COPY.answerMode[option]}
-        </button>
-      ))}
-    </div>
-  );
 }

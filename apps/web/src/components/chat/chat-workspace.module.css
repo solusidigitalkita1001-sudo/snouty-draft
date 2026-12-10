@@ -883,30 +883,12 @@
   color: var(--snouty-caption);
 }
 
+/* Baris aksi kartu sambutan hanya memuat tombol kirim (P40-34), di kanan seperti di bar chat. */
 .composerCardFoot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
-}
-
-.attachButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--snouty-muted);
-  border: 1px solid var(--snouty-border-soft);
-  border-radius: 5px;
-  padding: 5px 9px;
-}
-
-/* Chip lampiran tanpa layanan berkas: tampak nonaktif, alasannya di `title`. */
-.attachButton {
-  background: var(--snouty-surface);
-  font-family: inherit;
-  cursor: not-allowed;
-  opacity: 0.6;
 }
 
 /* Bar chat: 7px 16px; kartu sambutan: 8px 18px (prototipe). */
@@ -1780,14 +1762,6 @@
   text-wrap: balance;
 }
 
-.welcomeBody {
-  font-size: 15px;
-  line-height: 1.55;
-  color: var(--snouty-muted);
-  max-width: 600px;
-  text-wrap: pretty;
-}
-
 /* ---------- blok merek & ikon sidebar ---------- */
 
 .brandRow {
@@ -1837,15 +1811,6 @@
 .newPlus {
   font-size: 15px;
   line-height: 1;
-}
-
-/* Ikon kotak kecil (tombol lampirkan denah), seperti prototipe. */
-.iconSquare {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  border: 1.5px solid var(--snouty-muted);
-  border-radius: 3px;
 }
 
 /* ---------- nav rail ---------- */
@@ -2262,7 +2227,6 @@
 @media (pointer: coarse) {
   .headerMenuButton,
   .headerNeeds,
-  .attachButton,
   .newBelow,
   .panelClose {
     min-height: 44px;
@@ -2484,42 +2448,6 @@
   cursor: pointer;
   padding: 4px 6px;
   min-height: 32px;
-}
-
-/* Saklar mode jawaban (Hemat | Kualitas) di kotak ketik. */
-.modeSwitch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--snouty-border);
-  border-radius: 8px;
-  background: var(--snouty-surface);
-  align-self: flex-start;
-  margin-left: auto;
-  margin-right: 8px;
-}
-
-.modeOption {
-  border: none;
-  background: none;
-  border-radius: 6px;
-  padding: 5px 10px;
-  font: inherit;
-  font-size: 12px;
-  color: var(--snouty-muted);
-  cursor: pointer;
-}
-
-.modeOption[aria-pressed='true'] {
-  background: var(--snouty-action-soft-bg);
-  color: var(--snouty-action-text);
-  font-weight: 500;
-}
-
-.modeOption:focus-visible {
-  outline: 2px solid var(--snouty-focus-ring);
-  outline-offset: 1px;
 }
 
 /* Isian ukuran bangunan / tanah di kartu klarifikasi (2026-10-12). */

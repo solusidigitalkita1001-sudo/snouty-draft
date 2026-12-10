@@ -25,6 +25,9 @@ const IdParam = z.object({ id: z.string().length(26) }).strict();
 /**
  * `mode` (catatan pemilik 2026-10-09 "mode hemat / high quality"): hemat = jawaban langsung dari
  * DATA, instan; kualitas = model merangkai jawaban pengetahuan untuk pertanyaan itu (±20 detik).
+ *
+ * Saklarnya dicabut dari antarmuka dan kualitas menjadi satu-satunya mode yang dipakai orang
+ * (keputusan pemilik 2026-12-10). Field-nya tetap diterima supaya skrip uji bisa meminta hemat.
  */
 const MessageDto = z
   .object({
@@ -154,7 +157,7 @@ export class MessageController {
     const writer = sseWriter(res);
     let events: readonly AssistantStreamEvent[];
     try {
-      events = await this.messages.handle(id, actor, text, now, writer.emit, mode ?? 'hemat');
+      events = await this.messages.handle(id, actor, text, now, writer.emit, mode ?? 'kualitas');
     } catch (error) {
       if (!writer.started()) throw error;
       // Masukan di luar domain sebuah aturan bukan gangguan layanan: "coba lagi" atas data yang

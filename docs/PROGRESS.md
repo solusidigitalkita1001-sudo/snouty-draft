@@ -6439,3 +6439,26 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       Ikon dibuat `scripts/gen-app-icons.mjs` dari seni maskot yang sama (OQ-18: seninya masih
       placeholder; bila diganti, jalankan ulang skripnya). Warna kanvas diekspor sebagai nilai dari
       `packages/ui` (`APP_CANVAS`) dan dipaku tes terhadap tokens.css.
+
+- [x] P40-34 Layar sambutan dirapikan: tanpa saklar mode, tanpa "Lampirkan denah", tanpa kalimat
+      tentang SNOUTY
+
+      Laporan pemilik 2026-12-10 dari tampilan ponsel: "berantakan, terlalu metatext". Tiga
+      keputusan pemilik di pesan yang sama:
+
+      Saklar Hemat | Kualitas dicabut, kualitas menjadi bawaan. Antarmuka tidak lagi mengirim
+      `mode`; server memakai kualitas untuk pesan yang tidak menyebutnya. Field-nya tetap diterima
+      supaya skrip uji bisa meminta hemat.
+
+      "Lampirkan denah" dicabut dari antarmuka ("kalo belum bisa fiturnya takeout aja"). Denah
+      yang dilampirkan hanya disimpan dan diteruskan ke tim teknis saat penyerahan — isinya tidak
+      dibaca (OQ-56) — dan tombolnya sendiri tampil redup dengan kursor "terlarang" walau
+      berfungsi. Endpoint unggah dan penyimpanannya di API tidak disentuh; yang hilang hanya pintu
+      masuknya, jadi penyerahan ke tim teknis sekarang tanpa lampiran denah.
+
+      Kalimat "SNOUTY akan membantu menganalisis kebutuhan dan merekomendasikan solusi produk
+      Pralon" dihapus: contoh di kotak ketik sudah mengatakan apa yang harus ditulis. Layar
+      sambutan sekarang maskot, satu judul, kotak ketik, dan tombol kirim. Ini menyimpang dari teks
+      prototipe atas permintaan pemilik.
+
+      Dipotret di 320, 390 (terang dan gelap), dan 1280 px.
