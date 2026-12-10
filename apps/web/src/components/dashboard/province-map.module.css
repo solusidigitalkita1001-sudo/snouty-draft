@@ -43,12 +43,35 @@
   color: var(--snouty-action-text);
 }
 
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary {
+  color: var(--snouty-muted);
+  font-size: 12px;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+}
+
+.bodyAlone {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .canvas {
+  --sea: color-mix(in srgb, #6f93a8 13%, var(--snouty-surface));
+  --land: color-mix(in srgb, var(--snouty-ink) 13%, var(--snouty-surface));
   position: relative;
   border: 1px solid var(--snouty-border-soft);
   border-radius: var(--snouty-radius-card);
-  /* Laut: satu nada lebih tenang daripada kartu, supaya daratan yang menonjol. */
-  background: var(--snouty-surface-subtle);
+  /* Laut punya nadanya sendiri supaya garis pantai terbaca tanpa bantuan garis tepi. */
+  background: var(--sea);
   overflow: hidden;
 }
 
@@ -58,68 +81,68 @@
   height: auto;
 }
 
+/* Batas provinsi sewarna laut-terang: pulau terpisah oleh celah, bukan oleh garis gelap. */
 .zone {
-  fill: var(--snouty-surface);
-  stroke: var(--snouty-border);
-  stroke-width: 0.9;
+  fill: var(--land);
+  stroke: var(--snouty-surface);
+  stroke-width: 0.8;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  transition: fill 0.15s ease;
+  transition:
+    fill 0.15s ease,
+    opacity 0.2s ease;
 }
 
 .step0 {
-  fill: var(--snouty-surface);
+  fill: var(--land);
+  background: var(--land);
 }
 
 .step1 {
-  fill: color-mix(in srgb, var(--snouty-action) 12%, var(--snouty-surface));
+  fill: color-mix(in srgb, var(--snouty-action) 30%, var(--snouty-surface));
+  background: color-mix(in srgb, var(--snouty-action) 30%, var(--snouty-surface));
 }
 
 .step2 {
-  fill: color-mix(in srgb, var(--snouty-action) 26%, var(--snouty-surface));
+  fill: color-mix(in srgb, var(--snouty-action) 48%, var(--snouty-surface));
+  background: color-mix(in srgb, var(--snouty-action) 48%, var(--snouty-surface));
 }
 
 .step3 {
-  fill: color-mix(in srgb, var(--snouty-action) 42%, var(--snouty-surface));
+  fill: color-mix(in srgb, var(--snouty-action) 66%, var(--snouty-surface));
+  background: color-mix(in srgb, var(--snouty-action) 66%, var(--snouty-surface));
 }
 
 .step4 {
-  fill: color-mix(in srgb, var(--snouty-action) 60%, var(--snouty-surface));
+  fill: color-mix(in srgb, var(--snouty-action) 84%, var(--snouty-surface));
+  background: color-mix(in srgb, var(--snouty-action) 84%, var(--snouty-surface));
 }
 
 .step5 {
-  fill: color-mix(in srgb, var(--snouty-action) 78%, var(--snouty-surface));
+  fill: color-mix(in srgb, var(--snouty-action) 100%, #5a0f06 28%);
+  background: color-mix(in srgb, var(--snouty-action) 100%, #5a0f06 28%);
 }
 
 .zoneLive {
   cursor: pointer;
 }
 
-.zoneLive:hover {
-  stroke: var(--snouty-action);
+.zoneLive:hover,
+.zoneOn {
+  stroke: var(--snouty-ink);
   stroke-width: 1.6;
 }
 
+/* Provinsi yang dibuka memudar ke nada paling terang: di dalamnya kota yang bicara, dan titik
+   merah di atas zona merah tua tidak terbaca. */
 .zoneOn {
-  stroke: var(--snouty-action);
-  stroke-width: 1.6;
+  fill: color-mix(in srgb, var(--snouty-action) 14%, var(--snouty-surface));
 }
 
 /* Saat satu provinsi difokuskan, tetangganya mundur — bukan hilang. */
 .zoneDim {
   opacity: 0.35;
   pointer-events: none;
-}
-
-.zoneLabel {
-  fill: var(--snouty-ink);
-  font-family: var(--snouty-font-mono);
-  font-variant-numeric: tabular-nums;
-  text-anchor: middle;
-  dominant-baseline: middle;
-  pointer-events: none;
-  paint-order: stroke;
-  stroke: var(--snouty-surface);
 }
 
 .point {
@@ -169,67 +192,194 @@
   opacity: 0.8;
 }
 
-.legend {
+.zoneHover {
+  stroke: var(--snouty-ink);
+  stroke-width: 1.6;
+}
+
+.badge circle {
+  fill: var(--snouty-surface);
+  stroke: var(--snouty-ink);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.badge text {
+  fill: var(--snouty-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.badge {
+  pointer-events: none;
+}
+
+.emptyOver {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px;
+  color: var(--snouty-ink);
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.emptyOver strong,
+.emptyOver span {
+  padding: 4px 12px;
+  border-radius: var(--snouty-radius-pill);
+  background: color-mix(in srgb, var(--snouty-surface) 88%, transparent);
+}
+
+.emptyOver strong {
+  font-weight: 600;
+}
+
+.emptyOver span {
+  color: var(--snouty-muted);
+  font-size: 12px;
+}
+
+.scale {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 6px 14px;
+  padding: 6px 10px;
+  border: 1px solid var(--snouty-border-soft);
+  border-radius: var(--snouty-radius-control);
+  background: color-mix(in srgb, var(--snouty-surface) 92%, transparent);
+  color: var(--snouty-muted);
+  font-size: 11px;
+}
+
+.scaleNone,
+.scaleRamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.scale i {
+  display: inline-block;
+  width: 16px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.scaleRamp i + i {
+  margin-left: -3px;
+}
+
+/* Setinggi peta, tidak lebih: daftar panjang menggulir di dalam kolomnya, bukan mendorong kartu. */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  height: 0;
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+.sideTitle {
+  margin: 0;
+  color: var(--snouty-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rank,
+.cityList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.legend button {
-  display: inline-flex;
+.rankRow {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
-  min-height: 32px;
-  padding: 3px 4px 3px 12px;
-  border: 1px solid var(--snouty-border);
-  border-radius: var(--snouty-radius-pill);
-  background: var(--snouty-surface);
-  color: var(--snouty-ink-2);
+  gap: 4px 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--snouty-radius-control);
+  background: none;
+  color: var(--snouty-ink);
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
+  text-align: left;
   cursor: pointer;
 }
 
-.legend button:hover {
-  border-color: var(--snouty-action);
+.rankRow:hover {
+  background: var(--snouty-surface-subtle);
+  border-color: var(--snouty-border-soft);
 }
 
-.legend button:focus-visible,
-.back:focus-visible {
+.rankRow:focus-visible {
   outline: none;
   border-color: var(--snouty-focus-border);
   box-shadow: var(--snouty-focus-ring);
 }
 
-.legendOn {
-  border-color: var(--snouty-action);
+.rankOn,
+.rankOn:hover {
+  border-color: var(--snouty-action-soft-border);
   background: var(--snouty-action-soft-bg);
-  color: var(--snouty-action-text);
 }
 
-.legendCount {
-  min-width: 24px;
-  padding: 2px 6px;
-  border-radius: var(--snouty-radius-pill);
-  background: var(--snouty-surface-subtle);
-  font-family: var(--snouty-font-mono);
-  font-size: 11px;
+.rankNumber {
+  color: var(--snouty-muted);
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  text-align: center;
 }
 
-.legendOn .legendCount {
-  background: var(--snouty-surface);
-}
-
-.legendName {
-  max-width: 22ch;
+.rankName {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.rankCount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.rankBar {
+  grid-column: 2 / -1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--snouty-border-soft);
+  overflow: hidden;
+}
+
+.rankBar span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--snouty-action);
+}
+
+.cityList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  font-size: 13px;
 }
 
 .note {
@@ -238,8 +388,14 @@
   font-size: 12px;
 }
 
-@media (max-width: 720px) {
-  .legendName {
-    max-width: 14ch;
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
   }
 }

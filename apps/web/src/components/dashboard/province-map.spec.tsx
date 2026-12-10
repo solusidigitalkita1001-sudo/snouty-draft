@@ -25,8 +25,9 @@ describe('peta permintaan (P26-12)', () => {
   it('provinsi dan jumlahnya terbaca sebagai teks, bukan hanya warna', () => {
     render(<ProvinceMap map={MAP} />);
     // Chip legenda: nama + jumlahnya sebagai teks, bukan hanya warna zona.
-    expect(screen.getByRole('button', { name: /Jawa Barats*12/ })).toBeDefined();
-    expect(screen.getByRole('button', { name: /Balis*5/ })).toBeDefined();
+    expect(screen.getByRole('button', { name: /Jawa Barat\s*12/ })).toBeDefined();
+    expect(screen.getByRole('button', { name: /Bali\s*5/ })).toBeDefined();
+    expect(screen.getByText('17 konsultasi dari 2 provinsi')).toBeDefined();
     expect(screen.getByRole('img').getAttribute('aria-label')).toContain(
       'Jawa Barat: 12 konsultasi',
     );
@@ -42,9 +43,21 @@ describe('peta permintaan (P26-12)', () => {
     expect(screen.getByText(/Jawa Barat — sebaran kota/)).toBeDefined();
   });
 
+  it('daftar di samping peta terurut dari yang terbanyak, dan kota provinsi terpilih ikut terdaftar', () => {
+    render(<ProvinceMap map={{ ...MAP, provinces: [...MAP.provinces].reverse() }} />);
+    const rows = screen.getAllByRole('button').map((row) => row.textContent);
+    expect(rows[0]).toContain('Jawa Barat');
+    expect(rows[1]).toContain('Bali');
+
+    fireEvent.click(screen.getByRole('button', { name: /Jawa Barat/ }));
+    const cities = screen.getByText('Kota').nextElementSibling;
+    expect(cities?.textContent).toContain('Bandung7');
+    expect(cities?.textContent).toContain('Bekasi5');
+  });
+
   it('bisa kembali ke seluruh Indonesia', () => {
     render(<ProvinceMap map={MAP} />);
-    fireEvent.click(screen.getByRole('button', { name: /Balis*5/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Bali\s*5/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Lihat seluruh Indonesia' }));
     expect(screen.getByText('Peta permintaan')).toBeDefined();
   });

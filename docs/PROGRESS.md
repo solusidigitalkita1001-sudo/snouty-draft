@@ -6653,3 +6653,13 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       `note`, dan `RESOLVED` tanpa catatan ditolak (`note_required`). Jawabannya disimpan di
       kolom baru `technical_handoffs.resolution_note` (migration 0037), tampil di kasus yang
       selesai bersama nama yang menjawab, dan tetap terbaca bila kasusnya dibuka lagi.
+
+- [x] P40-51 Peta permintaan di halaman Pasar digambar ulang
+
+      Pemilik 2026-12-10: peta di halaman Pasar "masih jelek". Daratan dulu putih di atas laut
+      yang nyaris putih, jadi Indonesia tampil sebagai garis-garis pucat. Sekarang laut dan
+      daratan punya nadanya sendiri, provinsi yang ada konsultasinya diwarnai lima tingkat dan
+      diberi lencana angka, dan skala warnanya ada di dalam peta. Deretan keping di bawah peta
+      diganti daftar provinsi terurut di samping peta (dengan batang dan jumlah); membuka satu
+      provinsi menampilkan kotanya di daftar yang sama. Peta tanpa data menulis keadaannya di
+      tengah peta, bukan membiarkannya kosong.

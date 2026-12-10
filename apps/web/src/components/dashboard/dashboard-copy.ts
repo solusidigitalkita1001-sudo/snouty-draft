@@ -142,6 +142,13 @@ export const DASHBOARD_COPY = {
     zoomOut: 'Lihat seluruh Indonesia',
     count: (n: number) => `${n} konsultasi`,
     empty: 'Belum ada wilayah yang bisa ditampilkan.',
+    emptyHint: 'Peta terisi begitu ada konsultasi yang wilayahnya terbaca.',
+    summary: (total: number, provinces: number) => `${total} konsultasi dari ${provinces} provinsi`,
+    ranking: 'Provinsi teratas',
+    cities: 'Kota',
+    legendLow: 'Sedikit',
+    legendHigh: 'Banyak',
+    legendNone: 'Belum ada konsultasi',
     noPoints: 'Kotanya belum bisa ditampilkan: tiap kota masih kurang dari 5 konsultasi.',
     hidden: (unknown: number, suppressed: number) =>
       [
@@ -484,6 +491,14 @@ export const DASHBOARD_COPY_EN: CopyShape<typeof DASHBOARD_COPY> = {
     zoomOut: 'Show all of Indonesia',
     count: (n: number) => `${n} consultation${n === 1 ? '' : 's'}`,
     empty: 'No region can be shown yet.',
+    emptyHint: 'The map fills in once a consultation comes from a region we can read.',
+    summary: (total: number, provinces: number) =>
+      `${total} consultation${total === 1 ? '' : 's'} from ${provinces} province${provinces === 1 ? '' : 's'}`,
+    ranking: 'Top provinces',
+    cities: 'Cities',
+    legendLow: 'Few',
+    legendHigh: 'Many',
+    legendNone: 'No consultations yet',
     noPoints: 'Cities cannot be shown yet: each has fewer than 5 consultations.',
     hidden: (unknown: number, suppressed: number) =>
       [
