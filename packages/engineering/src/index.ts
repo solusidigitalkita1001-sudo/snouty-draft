@@ -35,7 +35,12 @@ export {
 export type { FixtureCounts, LoadResult, PressureClass } from './rules/group-a-load-sizing.js';
 
 export { ENG_004, ENG_008, GROUP_B } from './rules/group-b-geometry.js';
-export type { FloorNode, FloorPlanInput, FloorPlanResult } from './rules/group-b-geometry.js';
+export type {
+  FloorNode,
+  FloorPlacement,
+  FloorPlanInput,
+  FloorPlanResult,
+} from './rules/group-b-geometry.js';
 
 export { ENG_012, ENG_015, GROUP_C, pipeJointsPerRun } from './rules/group-c-material.js';
 export type { PipeJointInput, PipeJointResult, PipeRunGroup } from './rules/group-c-material.js';

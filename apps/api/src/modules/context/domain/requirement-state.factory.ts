@@ -37,6 +37,7 @@ export function emptyRequirementState(now: string): RequirementState {
       washingMachines: empty(now),
       waterHeaters: empty(now),
       balconyFloorDrains: empty(now),
+      floorPlacement: empty(now),
     },
     water: {
       source: empty(now),

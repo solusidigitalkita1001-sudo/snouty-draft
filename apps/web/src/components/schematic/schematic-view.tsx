@@ -21,7 +21,9 @@ import {
   type Schematic,
   type SchematicNode,
 } from '@snouty/shared-types';
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { fittedWidth, useContainerWidth } from './fit-width';
+import type { FixtureMove } from './move-fixture';
 import { FlowSchematicView, FlowSidePanel } from './flow-schematic-view';
 import { mandatoryNotes, schematicCopy } from './schematic-copy';
 import { useLocale } from '../locale';
@@ -45,14 +47,58 @@ const MIN_WIDTH = 500;
 /** Jarak antar-titik paling lebar saat gambar diregangkan mengisi kotaknya. */
 const MAX_SLOT = FIXTURE_WIDTH * 3.4;
 
-/** Satu prop: skema bangunan (lantai per lantai) atau skema aliran kasus teknis. */
-export function SchematicView({ schematic }: { schematic: AnySchematic }) {
-  if (isFlowSchematic(schematic)) return <FlowSchematicView schematic={schematic} />;
-  return <BuildingSchematicView schematic={schematic} />;
+/** Geser sejauh ini (px gambar) baru dianggap menyeret; di bawahnya ia ketukan. */
+const DRAG_THRESHOLD = 6;
+
+interface MoveProps {
+  /**
+   * Titik air dipindah ke lantai lain. Tanpa ini gambarnya diam (halaman penuh, tautan bagikan,
+   * laporan) — yang bisa mengubah kebutuhan hanya pemilik konsultasinya.
+   */
+  readonly onMove?: (move: FixtureMove) => void;
+  /** Hitungan sedang diulang: titik air tidak bisa dipindah lagi sampai gambarnya baru. */
+  readonly moving?: boolean;
 }
 
-function BuildingSchematicView({ schematic }: { schematic: Schematic }) {
+/** Satu prop: skema bangunan (lantai per lantai) atau skema aliran kasus teknis. */
+export function SchematicView({
+  schematic,
+  onMove,
+  moving,
+}: { schematic: AnySchematic } & MoveProps) {
+  if (isFlowSchematic(schematic)) return <FlowSchematicView schematic={schematic} />;
+  return (
+    <BuildingSchematicView
+      schematic={schematic}
+      {...(onMove ? { onMove } : {})}
+      {...(moving !== undefined ? { moving } : {})}
+    />
+  );
+}
+
+function BuildingSchematicView({
+  schematic,
+  onMove,
+  moving = false,
+}: { schematic: Schematic } & MoveProps) {
   const COPY = useSchematicCopy();
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const pressRef = useRef<{ id: string; x: number; y: number } | null>(null);
+  // Peramban mengirim `click` setelah seretan dilepas; ketukan itu bukan pilihan pengguna.
+  const justDraggedRef = useRef(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [drag, setDrag] = useState<{
+    readonly id: string;
+    readonly dx: number;
+    readonly dy: number;
+    readonly targetLevel: number;
+  } | null>(null);
+  // Hanya bangunan bertingkat yang punya lantai lain untuk dituju.
+  const movable = onMove !== undefined && !moving && schematic.floors.length > 1;
+  const selected =
+    movable && selectedId !== null
+      ? (schematic.nodes.find((node) => node.id === selectedId && node.kind !== undefined) ?? null)
+      : null;
   const NOTES = mandatoryNotes(useLocale().locale);
   const floors = schematic.floors;
   const maxFixturesPerFloor = Math.max(
@@ -82,13 +128,87 @@ function BuildingSchematicView({ schematic }: { schematic: Schematic }) {
 
   const floorTop = (index: number): number => PADDING + index * FLOOR_HEIGHT;
 
+  /** Titik layar → koordinat gambar; gambarnya diskalakan mengikuti lebar kotaknya. */
+  const toCanvas = (event: ReactPointerEvent): { x: number; y: number } | null => {
+    const matrix = svgRef.current?.getScreenCTM?.();
+    if (!matrix) return null;
+    const inverse = matrix.inverse();
+    return {
+      x: inverse.a * event.clientX + inverse.c * event.clientY + inverse.e,
+      y: inverse.b * event.clientX + inverse.d * event.clientY + inverse.f,
+    };
+  };
+  const levelAt = (y: number): number => {
+    const index = Math.min(
+      floors.length - 1,
+      Math.max(0, Math.floor((y - PADDING) / FLOOR_HEIGHT)),
+    );
+    return floors[index]!.level;
+  };
+  const move = (node: SchematicNode, to: number) => {
+    setSelectedId(null);
+    if (node.kind === undefined || typeof node.floorLevel !== 'number' || to === node.floorLevel)
+      return;
+    onMove?.({ kind: node.kind, from: node.floorLevel, to });
+  };
+  const handlers = (node: SchematicNode) => ({
+    onPointerDown: (event: ReactPointerEvent<SVGGElement>) => {
+      const point = toCanvas(event);
+      if (!point) return;
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+      pressRef.current = { id: node.id, ...point };
+    },
+    onPointerMove: (event: ReactPointerEvent<SVGGElement>) => {
+      const press = pressRef.current;
+      const point = toCanvas(event);
+      if (!press || press.id !== node.id || !point) return;
+      const dx = point.x - press.x;
+      const dy = point.y - press.y;
+      if (drag === null && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+      setDrag({ id: node.id, dx, dy, targetLevel: levelAt(point.y) });
+    },
+    onPointerUp: () => {
+      const dropped = drag;
+      pressRef.current = null;
+      setDrag(null);
+      justDraggedRef.current = dropped !== null;
+      if (dropped !== null && dropped.id === node.id) move(node, dropped.targetLevel);
+    },
+    onPointerCancel: () => {
+      pressRef.current = null;
+      setDrag(null);
+    },
+    // Ketukan dan papan ketik: pilih titiknya, lalu lantainya dipilih dari tombol di bawah gambar.
+    onClick: () => {
+      if (justDraggedRef.current) {
+        justDraggedRef.current = false;
+        return;
+      }
+      setSelectedId((current) => (current === node.id ? null : node.id));
+    },
+    onKeyDown: (event: { key: string; preventDefault: () => void }) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      setSelectedId((current) => (current === node.id ? null : node.id));
+    },
+  });
+  const dragged = drag !== null ? schematic.nodes.find((node) => node.id === drag.id) : undefined;
+  const dropLevel =
+    drag !== null && dragged !== undefined && drag.targetLevel !== dragged.floorLevel
+      ? drag.targetLevel
+      : null;
+
   return (
     <figure className={styles.wrapper}>
       {/* Invarian S-1 — dirender tanpa syarat. */}
       <div className={styles.banner}>{NOTES.banner}</div>
+      {onMove !== undefined && floors.length > 1 && (
+        <p className={styles.moveHint}>{moving ? COPY.move.recalculating : COPY.move.hint}</p>
+      )}
 
       <div className={styles.canvasScroll} ref={scrollRef}>
         <svg
+          ref={svgRef}
           className={styles.canvas}
           width="100%"
           style={{ height: 'auto' }}
@@ -123,6 +243,15 @@ function BuildingSchematicView({ schematic }: { schematic: Schematic }) {
 
             return (
               <g key={floor.level}>
+                {dropLevel === floor.level && (
+                  <rect
+                    x={0}
+                    y={top}
+                    width={width}
+                    height={FLOOR_HEIGHT}
+                    className={styles.dropBand}
+                  />
+                )}
                 {/* Garis lantai */}
                 <line
                   x1={0}
@@ -175,8 +304,27 @@ function BuildingSchematicView({ schematic }: { schematic: Schematic }) {
                 {fixtures.map((node, position) => {
                   const x = fixtureX(position);
                   const boxTop = top + 58 + 22;
+                  const canMove = movable && node.kind !== undefined;
+                  const isDragged = drag !== null && drag.id === node.id;
                   return (
-                    <g key={node.id}>
+                    <g
+                      key={node.id}
+                      {...(canMove
+                        ? {
+                            ...handlers(node),
+                            role: 'button',
+                            tabIndex: 0,
+                            'aria-pressed': selected?.id === node.id,
+                            'aria-label': COPY.move.pick(`${node.label ?? ''} ${node.code ?? ''}`),
+                          }
+                        : {})}
+                      className={[
+                        canMove ? styles.movable : '',
+                        isDragged ? styles.dragging : '',
+                        selected?.id === node.id ? styles.selectedFixture : '',
+                      ].join(' ')}
+                      {...(isDragged ? { transform: `translate(${drag.dx} ${drag.dy})` } : {})}
+                    >
                       <line
                         x1={x + FIXTURE_WIDTH / 2}
                         y1={top + 58}
@@ -222,6 +370,28 @@ function BuildingSchematicView({ schematic }: { schematic: Schematic }) {
           </text>
         </svg>
       </div>
+
+      {selected !== null && typeof selected.floorLevel === 'number' && (
+        <div className={styles.moveBar} role="group" aria-label={COPY.move.to(selected.kind!)}>
+          <span className={styles.moveBarLabel}>
+            <span className={styles.moveBarCode}>{selected.code}</span>{' '}
+            {COPY.move.to(selected.kind!)}
+          </span>
+          {[...floors]
+            .reverse()
+            .filter((floor) => floor.level !== selected.floorLevel)
+            .map((floor) => (
+              <button
+                key={floor.level}
+                type="button"
+                className={styles.moveBarButton}
+                onClick={() => move(selected, floor.level)}
+              >
+                {COPY.move.floor(floor.level)}
+              </button>
+            ))}
+        </div>
+      )}
 
       <div className={styles.legend}>
         {COPY.legend.map((item) => (

@@ -349,3 +349,78 @@
   letter-spacing: 0.07em;
   fill: var(--snouty-muted);
 }
+
+/* ── Titik air yang bisa dipindah ke lantai lain (pemilik 2026-12-10). ── */
+
+.moveHint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--snouty-muted);
+}
+
+/* Tanpa `touch-action: none` jari yang menyeret kotaknya ikut menggulir halaman. */
+.movable {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.movable:hover .fixtureBox,
+.movable:focus-visible .fixtureBox,
+.selectedFixture .fixtureBox {
+  stroke: var(--snouty-action);
+  stroke-width: 2;
+}
+
+.dragging {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+.dropBand {
+  fill: var(--snouty-action);
+  opacity: 0.08;
+}
+
+.moveBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--snouty-border);
+  border-radius: 8px;
+  background: var(--snouty-surface);
+}
+
+.moveBarLabel {
+  font-size: 13px;
+  color: var(--snouty-ink);
+}
+
+.moveBarCode {
+  font-family: var(--snouty-font-mono);
+  font-size: 11.5px;
+  color: var(--snouty-muted);
+}
+
+.moveBarButton {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--snouty-border);
+  border-radius: 8px;
+  background: var(--snouty-surface);
+  color: var(--snouty-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.moveBarButton:hover {
+  border-color: var(--snouty-action);
+}
+
+.moveBarButton:focus-visible {
+  outline: none;
+  box-shadow: var(--snouty-focus-ring);
+}

@@ -18,6 +18,7 @@ import type {
   AssistantCard,
   AssistantStreamEvent,
   ClarificationQuestion,
+  FloorPlacementKind,
   ProductCardDto,
   ProjectDetail,
   ProjectSummary,
@@ -1627,6 +1628,31 @@ export function ChatWorkspace() {
               recommendation={solution}
               tab={solutionTab}
               onRecompute={() => startAnalysis(true)}
+              // Titik air dipindah di skema: letaknya disimpan di kebutuhan, lalu ukuran pipa dan
+              // daftar produk dihitung ulang di tab yang sama. Kasus teknis tidak punya lantai.
+              {...(useCase === null
+                ? {
+                    onPlaceFixtures: async (
+                      kind: FloorPlacementKind,
+                      perFloor: readonly number[],
+                    ) => {
+                      if (!conversationId) return false;
+                      const next = await patchRequirement(conversationId, [
+                        {
+                          path: 'fixtures.floorPlacement',
+                          value: {
+                            ...(state?.fixtures.floorPlacement?.value ?? {}),
+                            [kind]: perFloor,
+                          },
+                        },
+                      ]);
+                      if (!next) return false;
+                      setState(next);
+                      startAnalysis(true);
+                      return true;
+                    },
+                  }
+                : {})}
               // Asumsi angka kasus teknis diganti di tempat, lalu langsung dihitung ulang di tab yang
               // sama (pemilik 2026-10-09: "kalau gw perbaiki asumsi ini SNOUTY ngitung kembali?").
               onChangeAssumption={async (assumptionId, value) => {

@@ -5,8 +5,9 @@
  * menautkannya. Gambarnya renderer yang sama dengan halaman /schematic (`SchematicView`),
  * dibentuk ulang deterministik dari rekomendasi; halaman penuh tetap tersedia lewat tautan.
  */
-import type { AnySchematic } from '@snouty/shared-types';
+import { isFlowSchematic, type AnySchematic, type FloorPlacementKind } from '@snouty/shared-types';
 import { useEffect, useState } from 'react';
+import { countsAfterMove } from '../schematic/move-fixture';
 import { SchematicSidePanel, SchematicView } from '../schematic/schematic-view';
 import { solutionCopy } from './solution-copy';
 import { useLocale } from '../locale';
@@ -22,16 +23,27 @@ export function SchematicTab({
   recommendationId,
   available = true,
   preloaded,
+  onPlaceFixtures,
 }: {
   readonly recommendationId: string;
   /** `false` = jenis solusi ini tidak punya skema (teknis/irigasi): tanpa permintaan ke API. */
   readonly available?: boolean;
   /** Tautan bagikan (P24-03): skema sudah ada di payload — tanpa permintaan, tanpa tautan halaman penuh. */
   readonly preloaded?: AnySchematic | null;
+  /**
+   * Letak baru satu jenis titik air (jumlah per lantai, urut dari lantai 1) setelah pengguna
+   * memindahkannya di gambar. `false` = belum tersimpan. Tanpa ini gambarnya diam.
+   */
+  readonly onPlaceFixtures?: (
+    kind: FloorPlacementKind,
+    perFloor: readonly number[],
+  ) => Promise<boolean>;
 }) {
   const COPY = useSolutionCopy();
   const [schematic, setSchematic] = useState<AnySchematic | null>(preloaded ?? null);
   const [failed, setFailed] = useState(!available || preloaded === null);
+  // Dari saat titik air dilepas sampai gambar hasil hitungan barunya tiba.
+  const [moving, setMoving] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -57,7 +69,9 @@ export function SchematicTab({
         return body;
       })
       .then((result) => {
-        if (!cancelled) setSchematic(result);
+        if (cancelled) return;
+        setSchematic(result);
+        setMoving(false);
       })
       .catch(() => {
         if (!cancelled) setFailed(true);
@@ -82,7 +96,23 @@ export function SchematicTab({
       {!failed && schematic === null && <p className={styles.body}>{COPY.schematicLoading}</p>}
       {schematic !== null && (
         <div className={styles.schematicLayout}>
-          <SchematicView schematic={schematic} />
+          <SchematicView
+            schematic={schematic}
+            moving={moving}
+            {...(onPlaceFixtures && !isFlowSchematic(schematic)
+              ? {
+                  onMove: (move) => {
+                    const perFloor = countsAfterMove(schematic, move);
+                    if (perFloor === null) return;
+                    setMoving(true);
+                    void onPlaceFixtures(move.kind, perFloor).then((saved) => {
+                      // Tersimpan: gambar barunya datang bersama rekomendasi berikutnya.
+                      if (!saved) setMoving(false);
+                    });
+                  },
+                }
+              : {})}
+          />
           <SchematicSidePanel schematic={schematic} />
         </div>
       )}

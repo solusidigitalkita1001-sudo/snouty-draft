@@ -60,6 +60,8 @@ export function solutionInputFrom(state: RequirementState): SolutionInput {
     washingMachines: state.fixtures.washingMachines?.value ?? null,
     waterHeaters: state.fixtures.waterHeaters?.value ?? null,
     balconyFloorDrains: state.fixtures.balconyFloorDrains?.value ?? null,
+    // Letak yang diatur pengguna di skema; mesin hitung mengabaikan yang tidak lagi cocok totalnya.
+    floorPlacement: state.fixtures.floorPlacement?.value ?? null,
     waterSource: (state.water.source.value ?? 'rooftop_tank') as SolutionInput['waterSource'],
     installationType: (state.water.installationType.value ??
       'clean_water') as SolutionInput['installationType'],

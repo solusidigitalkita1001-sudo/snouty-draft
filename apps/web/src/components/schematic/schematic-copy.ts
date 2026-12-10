@@ -27,6 +27,23 @@ export const SCHEMATIC_COPY = {
     { label: 'Tee + reducer', role: 'fitting' as const },
   ],
   groundLabel: '±0.00 MUKA TANAH',
+  /** Memindahkan titik air ke lantai lain (pemilik 2026-12-10). */
+  move: {
+    hint: 'Seret titik air ke lantai lain, atau ketuk titiknya lalu pilih lantainya.',
+    recalculating: 'Menghitung ulang ukuran pipa…',
+    pick: (name: string) => `Pindahkan ${name.trim()}`,
+    to: (kind: 'bathrooms' | 'basins' | 'kitchens' | 'taps' | 'washingMachines') =>
+      `Pindahkan 1 ${
+        {
+          bathrooms: 'kamar mandi',
+          basins: 'wastafel',
+          kitchens: 'dapur',
+          taps: 'keran',
+          washingMachines: 'mesin cuci',
+        }[kind]
+      } ke`,
+    floor: (level: number) => `Lantai ${level}`,
+  },
   /** Alternatif teks untuk pembaca layar (§8) — ringkasan terstruktur, bukan "gambar". */
   ariaIntro: 'Skema instalasi air bersih, disajikan sebagai daftar jalur per lantai.',
   flowAriaIntro: 'Skema aliran instalasi, dari sumber sampai titik ujung.',
@@ -62,6 +79,22 @@ export const SCHEMATIC_COPY_EN: CopyShape<typeof SCHEMATIC_COPY> = {
     { label: 'Tee + reducer', role: 'fitting' },
   ],
   groundLabel: '±0.00 GROUND LEVEL',
+  move: {
+    hint: 'Drag a fixture to another floor, or tap it and pick the floor.',
+    recalculating: 'Recalculating the pipe sizes…',
+    pick: (name: string) => `Move ${name.trim()}`,
+    to: (kind: 'bathrooms' | 'basins' | 'kitchens' | 'taps' | 'washingMachines') =>
+      `Move 1 ${
+        {
+          bathrooms: 'bathroom',
+          basins: 'basin',
+          kitchens: 'kitchen',
+          taps: 'tap',
+          washingMachines: 'washing machine',
+        }[kind]
+      } to`,
+    floor: (level: number) => `Floor ${level}`,
+  },
   ariaIntro: 'Clean water installation schematic, presented as a list of routes per floor.',
   flowAriaIntro: 'Installation flow schematic, from the source to the end points.',
   textAlternative: 'Schematic described in text',

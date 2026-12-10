@@ -9,6 +9,7 @@ import { z } from 'zod';
  * daftar ini ditolak, bukan diteruskan ke merger.
  */
 const count = (max: number) => z.number().int().min(0).max(max);
+const perFloor = z.array(count(200)).min(1).max(50);
 export const RequirementEditSchema = z.union([
   z
     .object({
@@ -46,6 +47,22 @@ export const RequirementEditSchema = z.union([
         'fixtures.balconyFloorDrains',
       ]),
       value: count(100),
+    })
+    .strict(),
+  // Letak titik air per lantai, diatur dengan menyeretnya di skema (pemilik 2026-12-10). Daftar
+  // urut dari lantai 1; kecocokannya dengan jumlah lantai dan total alat diperiksa mesin hitung.
+  z
+    .object({
+      path: z.literal('fixtures.floorPlacement'),
+      value: z
+        .object({
+          bathrooms: perFloor.optional(),
+          basins: perFloor.optional(),
+          kitchens: perFloor.optional(),
+          taps: perFloor.optional(),
+          washingMachines: perFloor.optional(),
+        })
+        .strict(),
     })
     .strict(),
   z

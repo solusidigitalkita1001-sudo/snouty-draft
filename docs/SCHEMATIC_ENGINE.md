@@ -169,6 +169,31 @@ Perubahan skenario juga bisa memicu mood mascot `surprised` bila hasilnya beruba
 
 ---
 
+## 6a. Memindahkan titik air ke lantai lain (P40-36, 2026-12-10)
+
+Di tab Denah, pemilik konsultasi bisa menyeret kotak titik air (kamar mandi, wastafel, dapur,
+keran, mesin cuci) ke lantai lain, atau mengetuknya lalu memilih lantai dari tombol di bawah
+gambar. Jalurnya sama dengan skenario — mutasi kebutuhan, bukan gambar terpisah:
+
+```
+lepas di lantai tujuan → PATCH requirement (fixtures.floorPlacement) → /analyze → topologi baru
+```
+
+- `fixtures.floorPlacement` menyimpan jumlah per lantai (urut dari lantai 1) untuk tiap jenis alat
+  yang letaknya diatur pengguna. ENG-008 v5 memakainya apa adanya; jenis yang tidak diatur tetap
+  sebaran perkiraan.
+- Daftar yang panjangnya bukan jumlah lantai, atau jumlahnya bukan total alatnya, diabaikan —
+  total di kebutuhan bisa berubah setelah letaknya diatur, dan total itulah yang benar.
+- Node fixture membawa `kind` dan `count`; hanya node ber-`kind` yang bisa dipindah. Urinoir dan
+  deret wudhu tidak: letaknya bagian dari aturannya.
+- Keran tambahan (`KR-<lantai>`) dan mesin cuci (`MC-<lantai>`) sekarang ikut digambar.
+- Posisi kiri-kanan tetap diatur renderer dan tidak punya arti; yang dipindah hanya lantainya.
+- Halaman skema penuh, tautan bagikan, dan laporan tetap diam.
+- Kotak gabungan ("Wastafel ×2") pindah satu per satu.
+
+Yang belum: skema aliran kasus teknis tidak punya lantai untuk dituju; dan permintaan pindah lewat
+chat ("pindahkan dapur ke lantai 2") belum dibaca.
+
 ## 7. Ekspor
 
 Board layar 09 menampilkan tombol **"Unduh PNG"** yang tidak disebut di SPEC (OQ-29). Usulan:

@@ -28,7 +28,7 @@ import {
   ENG_013,
   type PressureClass,
 } from './rules/group-a-load-sizing.js';
-import { ENG_004, ENG_008, type FloorNode } from './rules/group-b-geometry.js';
+import { ENG_004, ENG_008, type FloorNode, type FloorPlacement } from './rules/group-b-geometry.js';
 import { ENG_012, pipeJointsPerRun } from './rules/group-c-material.js';
 import { ENG_102 } from './rules/group-e-irrigation.js';
 import { ENG_801, ENG_802 } from './rules/group-l-worship.js';
@@ -110,6 +110,8 @@ export interface SolutionInput {
   readonly waterHeaters?: number | null;
   /** Floor drain balkon — hanya beban pembuangan, di lantai teratas. */
   readonly balconyFloorDrains?: number | null;
+  /** Letak titik air per lantai yang diatur pengguna di skema (ENG-008 v5). */
+  readonly floorPlacement?: FloorPlacement | null;
   /**
    * PDAM → tandon bawah → pompa transfer → toren atap (smoke test 13 Nov 2026, temuan 9).
    * Pembagian airnya tetap gravitasi dari toren atap (`waterSource: 'rooftop_tank'`); yang baru
@@ -379,6 +381,7 @@ export function computeSolution(
       : {}),
     ...(washingMachines > 0 ? { washingMachines } : {}),
     ...(balconyFloorDrains > 0 ? { balconyFloorDrains } : {}),
+    ...(input.floorPlacement ? { placement: input.floorPlacement } : {}),
   });
   // Beban per alat (UPC Tabel A 103.1) — sekali dibaca, dipakai debit total dan isi tiap
   // cabang. Rumah memakai kolom pemakaian pribadi; sekolah, klinik, dan ruko kolom umum;

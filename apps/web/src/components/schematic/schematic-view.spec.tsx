@@ -5,11 +5,12 @@
  * Diuji dengan merender komponennya, bukan dengan membaca string: yang ingin dicegah
  * bukan hilangnya konstanta, melainkan munculnya cabang render yang melewatinya.
  */
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { Schematic } from '@snouty/shared-types';
 import { buildSchematic } from '@snouty/engineering';
 import { computeSolution } from '@snouty/engineering';
 import { describe, expect, it } from 'vitest';
+import type { FixtureMove } from './move-fixture';
 import { MANDATORY_NOTES } from './schematic-copy';
 import { SchematicSidePanel, SchematicView } from './schematic-view';
 
@@ -110,5 +111,35 @@ describe('blok judul', () => {
     expect(screen.getByText('SK-01 AIR BERSIH')).toBeDefined();
     expect(screen.getByText('NTS')).toBeDefined();
     expect(screen.queryByText('KATALOG dev-0.2')).toBeNull();
+  });
+});
+
+describe('memindahkan titik air ke lantai lain', () => {
+  it('tanpa `onMove` gambarnya diam: tidak ada titik yang bisa dipilih', () => {
+    render(<SchematicView schematic={schematicFor(2)} />);
+    expect(screen.queryByRole('button', { name: /Pindahkan/ })).toBeNull();
+  });
+
+  it('titik yang diketuk menawarkan lantai lain, dan pilihannya dilaporkan sebagai satu perpindahan', () => {
+    const moves: FixtureMove[] = [];
+    render(<SchematicView schematic={schematicFor(2)} onMove={(move) => moves.push(move)} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Pindahkan Dapur DP-1/ }));
+    // Lantai asalnya sendiri tidak ditawarkan.
+    expect(screen.queryByRole('button', { name: 'Lantai 1' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Lantai 2' }));
+
+    expect(moves).toEqual([{ kind: 'kitchens', from: 1, to: 2 }]);
+  });
+
+  it('selama hitungan diulang titiknya tidak bisa dipindah lagi', () => {
+    render(<SchematicView schematic={schematicFor(2)} onMove={() => undefined} moving />);
+    expect(screen.queryByRole('button', { name: /Pindahkan/ })).toBeNull();
+    expect(screen.getByText('Menghitung ulang ukuran pipa…')).toBeDefined();
+  });
+
+  it('rumah satu lantai tidak punya lantai tujuan', () => {
+    render(<SchematicView schematic={schematicFor(1)} onMove={() => undefined} />);
+    expect(screen.queryByRole('button', { name: /Pindahkan/ })).toBeNull();
   });
 });

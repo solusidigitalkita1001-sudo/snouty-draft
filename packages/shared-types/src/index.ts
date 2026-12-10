@@ -63,6 +63,8 @@ export type {
   BuildingType,
   Dimensions,
   FixtureState,
+  FloorPlacement,
+  FloorPlacementKind,
   InstallationType,
   AnswerDepth,
   ConversationSubject,

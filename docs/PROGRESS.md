@@ -6476,3 +6476,27 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       Di ponsel isi layar sambutan tidak lagi di tengah layar: ruang kosong di atas maskot lebar
       dan kotak ketiknya tertutup papan ketik. Isinya sekarang mulai di sepertiga atas. Desktop
       tidak berubah. Dipotret di 320, 390 (terang dan gelap), dan 1280 px.
+
+- [x] P40-36 Titik air di skema bisa dipindah ke lantai lain dengan menyeretnya
+
+      Permintaan pemilik 2026-12-10 (pilihan 1 dari dua): seret untuk memindahkan titik air antar
+      lantai, lalu ukuran pipa dan daftar produk dihitung ulang. Berangkat dari chat Ican yang
+      meminta "pindahkan dapur ke lantai 2" dan tidak pernah mendapatkannya.
+
+      Kebutuhan mendapat satu catatan baru, `fixtures.floorPlacement`: jumlah per lantai untuk
+      kamar mandi, wastafel, dapur, keran, dan mesin cuci. ENG-008 naik ke v5 dan memakainya apa
+      adanya; letak yang tidak lagi cocok dengan total alat diabaikan, bukan menggagalkan
+      hitungan. Catatan itu sengaja tidak masuk daftar "sudah saya catat", kartu asumsi, atau data
+      penyerahan — tempatnya di gambar.
+
+      Di tab Denah kotaknya bisa diseret ke lantai lain; di ponsel atau papan ketik kotaknya
+      diketuk lalu lantainya dipilih dari tombol di bawah gambar. Keran tambahan dan mesin cuci
+      sekarang ikut digambar (KR-, MC-), karena yang tidak tampak tidak bisa dipindah. Halaman
+      skema penuh, tautan bagikan, dan laporan tetap diam.
+
+      Belum: permintaan pindah lewat chat, dan skenario "tambah 1 kamar mandi" mengembalikan
+      letak kamar mandi ke sebaran perkiraan karena totalnya berubah. ENG-008 tetap menunggu
+      validasi Pralon.
+
+      Diuji di lokal dengan seret sungguhan (1366 px) dan ketuk (390 px): dapur pindah ke lantai
+      2 dan gambar barunya keluar dari hitungan ulang.

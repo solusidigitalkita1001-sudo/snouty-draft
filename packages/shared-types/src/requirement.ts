@@ -150,7 +150,18 @@ export interface FixtureState {
   readonly waterHeaters?: TrackedValue<number>;
   /** Floor drain di luar kamar mandi — balkon, ruang cuci. Beban air bekas. Opsional. */
   readonly balconyFloorDrains?: TrackedValue<number>;
+  /**
+   * Letak titik air per lantai yang diatur pengguna dengan menyeretnya di skema (pemilik
+   * 2026-12-10). Tanpa ini letaknya sebaran perkiraan (ENG-008). Opsional seperti di atas.
+   */
+  readonly floorPlacement?: TrackedValue<FloorPlacement>;
 }
+
+/** Jenis titik air yang letaknya bisa diatur per lantai. */
+export type FloorPlacementKind = 'bathrooms' | 'basins' | 'kitchens' | 'taps' | 'washingMachines';
+
+/** Jumlah per lantai, urut dari lantai 1, untuk tiap jenis yang letaknya diatur pengguna. */
+export type FloorPlacement = { readonly [kind in FloorPlacementKind]?: readonly number[] };
 
 export interface WaterState {
   readonly source: TrackedValue<WaterSource>;
@@ -245,6 +256,7 @@ export type RequirementFieldPath =
   | 'fixtures.washingMachines'
   | 'fixtures.waterHeaters'
   | 'fixtures.balconyFloorDrains'
+  | 'fixtures.floorPlacement'
   | 'water.source'
   | 'water.installationType'
   | 'water.boosterPump'

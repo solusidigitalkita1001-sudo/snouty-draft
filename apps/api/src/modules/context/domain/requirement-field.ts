@@ -48,6 +48,10 @@ export function writeField(
   return { ...state, [group]: groupValue };
 }
 
+/**
+ * `fixtures.floorPlacement` sengaja tidak ada di sini: letak per lantai tampil di skema, bukan
+ * sebagai baris "sudah saya catat", kartu asumsi, atau data penyerahan.
+ */
 export const ALL_FIELD_PATHS: readonly RequirementFieldPath[] = [
   'building.type',
   'building.floors',

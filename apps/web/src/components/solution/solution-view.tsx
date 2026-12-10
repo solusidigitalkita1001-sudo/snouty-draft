@@ -1,6 +1,6 @@
 'use client';
 
-import type { AnySchematic } from '@snouty/shared-types';
+import type { AnySchematic, FloorPlacementKind } from '@snouty/shared-types';
 import { citedSources } from '@snouty/shared-types';
 
 /**
@@ -51,6 +51,7 @@ export function SolutionView({
   onFixAssumption,
   onChangeAssumption,
   onRecompute,
+  onPlaceFixtures,
   tab,
   shared,
 }: {
@@ -68,6 +69,8 @@ export function SolutionView({
   onChangeAssumption?: (assumptionId: string, value: number | null) => Promise<string | null>;
   /** Susun ulang rekomendasi dengan aturan terbaru — ditawarkan bila hasil ini dari aturan lama. */
   onRecompute?: () => void;
+  /** Titik air dipindah ke lantai lain di skema: simpan letaknya lalu hitung ulang. */
+  onPlaceFixtures?: (kind: FloorPlacementKind, perFloor: readonly number[]) => Promise<boolean>;
   tab?: SolutionTab;
 }) {
   const COPY = useSolutionCopy();
@@ -99,6 +102,7 @@ export function SolutionView({
         <SchematicTab
           recommendationId={recommendation.id}
           {...(shared ? { preloaded: shared.schematic } : {})}
+          {...(onPlaceFixtures && !shared ? { onPlaceFixtures } : {})}
           // Skema hanya ada untuk solusi bangunan; kasus teknis/irigasi tidak punya (API 404) —
           // jangan memintanya, tampilkan "belum tersedia" langsung tanpa galat di konsol.
           available={hasSchematic}

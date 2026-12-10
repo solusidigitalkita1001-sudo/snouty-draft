@@ -42,6 +42,12 @@ export interface SchematicNodeShape {
   readonly code?: string;
   readonly label?: string;
   readonly size?: string;
+  /**
+   * Jenis alat dan jumlahnya di kotak ini — hanya pada titik air yang letaknya bisa dipindah ke
+   * lantai lain. Urinoir dan deret wudhu tidak membawanya: letaknya bagian dari aturannya.
+   */
+  readonly kind?: 'bathrooms' | 'basins' | 'kitchens' | 'taps' | 'washingMachines';
+  readonly count?: number;
   readonly provenance: Provenance;
 }
 
@@ -216,25 +222,58 @@ export function buildSchematic(input: BuildSchematicInput): SchematicShape {
     });
 
     // Penamaan kode mengikuti desain: KM-<lantai><huruf>, WF-<lantai>, DP-<lantai>.
+    const many = (label: string, count: number) => (count > 1 ? `${label} ×${count}` : label);
     for (let i = 0; i < plan.bathrooms; i += 1) {
-      addFixture(`KM-${level}${ALPHABET[i] ?? String(i + 1)}`, 'Kamar mandi');
+      addFixture(`KM-${level}${ALPHABET[i] ?? String(i + 1)}`, 'Kamar mandi', {
+        kind: 'bathrooms',
+        count: 1,
+      });
     }
     if (plan.basins > 0) {
-      addFixture(`WF-${level}`, plan.basins > 1 ? `Wastafel ×${plan.basins}` : 'Wastafel');
+      addFixture(`WF-${level}`, many('Wastafel', plan.basins), {
+        kind: 'basins',
+        count: plan.basins,
+      });
     }
     if (plan.kitchens > 0) {
-      addFixture(`DP-${level}`, plan.kitchens > 1 ? `Dapur ×${plan.kitchens}` : 'Dapur');
+      addFixture(`DP-${level}`, many('Dapur', plan.kitchens), {
+        kind: 'kitchens',
+        count: plan.kitchens,
+      });
+    }
+    // Keran tambahan dan mesin cuci ikut digambar: titik air yang dihitung tetapi tidak tampak di
+    // gambar tidak bisa dipindahkan pengguna ke lantai yang benar.
+    if (plan.taps > 0) {
+      addFixture(`KR-${level}`, many('Keran', plan.taps), { kind: 'taps', count: plan.taps });
+    }
+    const washers = plan.washingMachines ?? 0;
+    if (washers > 0) {
+      addFixture(`MC-${level}`, many('Mesin cuci', washers), {
+        kind: 'washingMachines',
+        count: washers,
+      });
     }
     if (level === 1 && (input.urinals ?? 0) > 0) {
       addFixture(`UR-${level}`, (input.urinals ?? 0) > 1 ? `Urinoir ×${input.urinals}` : 'Urinoir');
     }
     if (level === 1) {
       (input.wudhuRows ?? []).forEach((row, i) => {
-        addFixture(`WD-${ALPHABET[i] ?? String(i + 1)}`, `Wudhu ${row.taps} keran`, row.size);
+        addFixture(`WD-${ALPHABET[i] ?? String(i + 1)}`, `Wudhu ${row.taps} keran`, {
+          size: row.size,
+        });
       });
     }
 
-    function addFixture(code: string, label: string, size = input.fixtureSize): void {
+    function addFixture(
+      code: string,
+      label: string,
+      extra: {
+        readonly size?: string;
+        readonly kind?: SchematicNodeShape['kind'];
+        readonly count?: number;
+      } = {},
+    ): void {
+      const size = extra.size ?? input.fixtureSize;
       const id = `fx-${code}`;
       nodes.push({
         id,
@@ -243,6 +282,7 @@ export function buildSchematic(input: BuildSchematicInput): SchematicShape {
         code,
         label,
         size,
+        ...(extra.kind !== undefined ? { kind: extra.kind, count: extra.count ?? 1 } : {}),
         provenance,
       });
       segments.push({

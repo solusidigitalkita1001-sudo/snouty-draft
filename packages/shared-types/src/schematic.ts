@@ -12,6 +12,7 @@
  */
 
 import type { Provenance, TrackedValue } from './provenance.js';
+import type { FloorPlacementKind } from './requirement.js';
 
 export interface SchematicFloor {
   /** 1 = lantai dasar. */
@@ -33,6 +34,9 @@ export interface SchematicNode {
   readonly code?: string;
   readonly label?: string;
   readonly size?: string;
+  /** Jenis alat dan jumlahnya — hanya pada titik air yang letaknya bisa dipindah ke lantai lain. */
+  readonly kind?: FloorPlacementKind;
+  readonly count?: number;
   readonly provenance: Provenance;
 }
 
