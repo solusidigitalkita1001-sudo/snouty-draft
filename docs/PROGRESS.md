@@ -6570,3 +6570,6 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       debit pengisian yang sudah dihitung; pertanyaan ukuran toren menyebut volume dan debit
       kolamnya lalu menyerahkan ukurannya ke tim teknis. Topik baru `ukuran toren` dan contoh
       pertanyaan pompa masuk ke data pemahaman; empat kasus evaluasi, intent 240/241.
+
+      Bila hitungannya belum disusun atau sudah usang (datanya berubah sesudahnya), jawabannya
+      sama tetapi tanpa mengutip angka: debit dan volumenya keluar begitu hitungannya disusun.

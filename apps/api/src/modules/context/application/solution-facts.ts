@@ -443,14 +443,25 @@ export type PondSupplyQuestion = 'pump' | 'tank';
  * pipa, dan "toren yang berapa ribu liter?" dijawab daftar data yang sudah tercatat.
  */
 export function pondSupplyReply(
-  solution: ActiveSolution,
+  solution: ActiveSolution | null | undefined,
   asks: PondSupplyQuestion,
   locale: Locale,
-): string | null {
-  // Dua sorotan pertama solusi kolam: volume air, lalu debit pengisian (`pondHighlights`).
-  const [volume, flow] = solution.recommendation.highlights ?? [];
-  if (volume === undefined || flow === undefined) return null;
+): string {
   const en = locale === 'en';
+  // Dua sorotan pertama solusi kolam: volume air, lalu debit pengisian (`pondHighlights`).
+  // Hitungan yang belum ada atau sudah usang (datanya berubah sesudahnya) tidak dikutip angkanya.
+  const [volume, flow] =
+    solution && !solution.stale ? (solution.recommendation.highlights ?? []) : [];
+  if (volume === undefined || flow === undefined) {
+    if (asks === 'pump') {
+      return en
+        ? 'Whether a pump is needed depends on where the water source sits relative to the pond. Mains water or a tank higher than the pond fills it without a pump; a source lower than the pond, such as a well or a ground tank, needs one. The flow the pump has to deliver comes out once the calculation is run.'
+        : 'Perlu atau tidaknya pompa ditentukan letak sumber airnya terhadap kolam. PDAM atau toren yang lebih tinggi dari kolam mengisinya tanpa pompa; sumber yang lebih rendah dari kolam, seperti sumur atau bak di tanah, butuh pompa. Debit yang harus dialirkan pompanya keluar begitu hitungannya disusun.';
+    }
+    return en
+      ? "The tank size for filling a pond does not come out of this calculation; Pralon's technical team sets it from how the pond is filled and how often the water is changed. The pond volume and filling flow come out once the calculation is run."
+      : 'Ukuran toren untuk mengisi kolam tidak keluar dari hitungan ini; tim teknis Pralon yang menetapkannya dari cara kolamnya diisi dan seberapa sering airnya diganti. Volume kolam dan debit pengisiannya keluar begitu hitungannya disusun.';
+  }
   if (asks === 'pump') {
     return en
       ? `Whether a pump is needed depends on where the water source sits relative to the pond. Mains water or a tank higher than the pond fills it without a pump; a source lower than the pond, such as a well or a ground tank, needs one. If a pump is used, it has to deliver ${flow.value}, the filling flow worked out for this ${volume.value} pond.`

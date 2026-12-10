@@ -351,16 +351,14 @@ export class MessageService {
       floorsOnRecord > 1 &&
       (fixturesOnNamedFloor(text, floorsOnRecord).length > 0 ||
         (u.mutationOp === 'add' && floorNamedAsPlace(text, floorsOnRecord) !== undefined));
-    // Pompa dan toren di kasus kolam yang sudah dihitung dijawab dari hitungannya (OQ-105) —
+    // Pompa dan toren di kasus kolam dijawab dari hitungannya (OQ-105), juga ketika hitungannya
+    // belum disusun ulang setelah datanya berubah —
     // bukan penjelasan pompa yang umum, dan bukan daftar data yang sudah tercatat.
     const aboutPondSupply =
-      solution !== null &&
-      !solution.stale &&
       pondSupplyQuestion(
         state.useCase?.kind === 'technical' ? state.useCase.caseId : undefined,
         u.knowledgeTopics,
-      ) !== null &&
-      extractionToUpdates({}, text).length === 0;
+      ) !== null && extractionToUpdates({}, text).length === 0;
     const continuation = placesFixture
       ? ({
           intent: 'REQUIREMENT_STATEMENT',

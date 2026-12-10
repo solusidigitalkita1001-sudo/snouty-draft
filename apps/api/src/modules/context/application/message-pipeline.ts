@@ -260,70 +260,73 @@ export async function runUnderstanding(
       input.state.useCase?.kind === 'technical' ? input.state.useCase.caseId : undefined,
       input.understanding?.knowledgeTopics ?? [],
     );
+    const pondAnswer =
+      pondAsks !== null && input.decision.intent === 'EXPLANATION_REQUEST'
+        ? pondSupplyReply(input.solution, pondAsks, input.locale ?? DEFAULT_LOCALE)
+        : null;
     const fromSolution =
+      pondAnswer !== null ||
       reasoned !== null ||
       (drawing !== null && !!input.solution) ||
       (input.decision.intent === 'EXPLANATION_REQUEST' &&
         !!input.solution &&
         !input.solution.stale);
     const fallback =
-      reasoned !== null
-        ? reasoned
-        : drawing !== null && input.solution
-          ? // "Butuh berapa batang" dijawab baris pipanya saja; daftar belanja penuh milik layar solusi.
-            // Tekanan yang ditanya sebagai besaran ("tekanannya cukup ga buat shower di atas?")
-            // dijawab baris tekanannya, bukan seluruh jalur dibacakan tanpa menyebut angka barnya
-            // (produksi 2026-11-02).
-            ((asksRods ? rodsReply(input.solution, input.locale ?? DEFAULT_LOCALE) : null) ??
-            (mentionsPressureQuantity(input.message)
-              ? pressureReply(input.solution, input.locale ?? DEFAULT_LOCALE)
-              : null) ??
-            layoutReply(input.solution, input.locale ?? DEFAULT_LOCALE))
-          : // Penjelasan atas solusi yang sudah dihitung (P22-04): teks tetap dari solusinya sendiri.
-            input.decision.intent === 'EXPLANATION_REQUEST' &&
-              input.solution &&
-              !input.solution.stale
-            ? ((pondAsks !== null
-                ? pondSupplyReply(input.solution, pondAsks, input.locale ?? DEFAULT_LOCALE)
-                : null) ??
+      pondAnswer !== null
+        ? pondAnswer
+        : reasoned !== null
+          ? reasoned
+          : drawing !== null && input.solution
+            ? // "Butuh berapa batang" dijawab baris pipanya saja; daftar belanja penuh milik layar solusi.
+              // Tekanan yang ditanya sebagai besaran ("tekanannya cukup ga buat shower di atas?")
+              // dijawab baris tekanannya, bukan seluruh jalur dibacakan tanpa menyebut angka barnya
+              // (produksi 2026-11-02).
+              ((asksRods ? rodsReply(input.solution, input.locale ?? DEFAULT_LOCALE) : null) ??
               (mentionsPressureQuantity(input.message)
                 ? pressureReply(input.solution, input.locale ?? DEFAULT_LOCALE)
                 : null) ??
-              solutionReply(input.solution, input.locale ?? DEFAULT_LOCALE))
-            : label === 'capability_question'
-              ? capabilityReply(input.locale)
-              : label === 'commercial_question'
-                ? commercialReply(input.locale)
-                : label === 'out_of_scope'
-                  ? outOfTopicReply(input.locale)
-                  : input.decision.intent === 'EXPLANATION_REQUEST' && handedOff
-                    ? // "Mana perhitungannya?" atas kasus yang diserahkan ke tim teknis: tidak ada solusi untuk
-                      // dibuka — katakan alasannya (laporan pemilik 2026-10-09).
-                      explanationHandedOff(caseCard.reasons, input.locale)
-                    : input.decision.intent === 'EXPLANATION_REQUEST' &&
-                        (!input.solution || input.solution.stale)
-                      ? // Belum ada solusi yang bisa dibuka detailnya — baik karena kebutuhannya belum
-                        // lengkap, maupun karena tombol hitungnya belum ditekan. Lewat model giliran ini
-                        // 27 detik dan jawabannya mengaku mencatat hal yang tidak punya tempat di
-                        // kebutuhan ("sudah saya catat bahwa air kotor dan air bekas dipisahkan",
-                        // produksi 2026-10-26).
-                        // Kebutuhannya yang belum lengkap: yang ditunggu disebut namanya. Menyuruh
-                        // menekan Susun rekomendasi saat tombolnya belum ada adalah jalan buntu —
-                        // di produksi 2026-11-02 "jadi pipa utamanya berapa?" di kasus masjid
-                        // dijawab begitu, dan yang kurang hanya satu hal (jenis instalasinya).
-                        beforeSolution
-                      : input.decision.intent === 'OUT_OF_SCOPE' &&
-                          (input.recentTurns ?? []).some((turn) => turn.role === 'assistant')
-                        ? // Perkenalan hanya untuk giliran pertama. Sapaan ulang dijawab ajakan bertanya;
-                          // pesan lain yang di luar topik ("enaknya makan apa?") dijawab di luar topik —
-                          // dulu keduanya mendapat ajakan bertanya (laporan pemilik 2026-10-09).
-                          label === 'greeting'
-                          ? greetingAgain(input.recentTurns ?? [], input.locale)
-                          : outOfTopicReply(input.locale)
-                        : input.decision.modelUnavailable === true
-                          ? // Giliran yang kehabisan waktu, bukan pertanyaan yang tidak terbaca (P28-02).
-                            modelBusyReply(input.locale)
-                          : replyFor(input.decision.intent, input.locale);
+              layoutReply(input.solution, input.locale ?? DEFAULT_LOCALE))
+            : // Penjelasan atas solusi yang sudah dihitung (P22-04): teks tetap dari solusinya sendiri.
+              input.decision.intent === 'EXPLANATION_REQUEST' &&
+                input.solution &&
+                !input.solution.stale
+              ? ((mentionsPressureQuantity(input.message)
+                  ? pressureReply(input.solution, input.locale ?? DEFAULT_LOCALE)
+                  : null) ?? solutionReply(input.solution, input.locale ?? DEFAULT_LOCALE))
+              : label === 'capability_question'
+                ? capabilityReply(input.locale)
+                : label === 'commercial_question'
+                  ? commercialReply(input.locale)
+                  : label === 'out_of_scope'
+                    ? outOfTopicReply(input.locale)
+                    : input.decision.intent === 'EXPLANATION_REQUEST' && handedOff
+                      ? // "Mana perhitungannya?" atas kasus yang diserahkan ke tim teknis: tidak ada solusi untuk
+                        // dibuka — katakan alasannya (laporan pemilik 2026-10-09).
+                        explanationHandedOff(caseCard.reasons, input.locale)
+                      : input.decision.intent === 'EXPLANATION_REQUEST' &&
+                          (!input.solution || input.solution.stale)
+                        ? // Belum ada solusi yang bisa dibuka detailnya — baik karena kebutuhannya belum
+                          // lengkap, maupun karena tombol hitungnya belum ditekan. Lewat model giliran ini
+                          // 27 detik dan jawabannya mengaku mencatat hal yang tidak punya tempat di
+                          // kebutuhan ("sudah saya catat bahwa air kotor dan air bekas dipisahkan",
+                          // produksi 2026-10-26).
+                          // Kebutuhannya yang belum lengkap: yang ditunggu disebut namanya. Menyuruh
+                          // menekan Susun rekomendasi saat tombolnya belum ada adalah jalan buntu —
+                          // di produksi 2026-11-02 "jadi pipa utamanya berapa?" di kasus masjid
+                          // dijawab begitu, dan yang kurang hanya satu hal (jenis instalasinya).
+                          beforeSolution
+                        : input.decision.intent === 'OUT_OF_SCOPE' &&
+                            (input.recentTurns ?? []).some((turn) => turn.role === 'assistant')
+                          ? // Perkenalan hanya untuk giliran pertama. Sapaan ulang dijawab ajakan bertanya;
+                            // pesan lain yang di luar topik ("enaknya makan apa?") dijawab di luar topik —
+                            // dulu keduanya mendapat ajakan bertanya (laporan pemilik 2026-10-09).
+                            label === 'greeting'
+                            ? greetingAgain(input.recentTurns ?? [], input.locale)
+                            : outOfTopicReply(input.locale)
+                          : input.decision.modelUnavailable === true
+                            ? // Giliran yang kehabisan waktu, bukan pertanyaan yang tidak terbaca (P28-02).
+                              modelBusyReply(input.locale)
+                            : replyFor(input.decision.intent, input.locale);
     if (fallback !== null) {
       // Model merangkai balasan di atas DATA kasus (P16-28): yang sudah dicatat, status kasus, dan
       // cara SNOUTY menghitung — semuanya dari kode. Angka di luar DATA ditolak `ReplyWriter`, jadi

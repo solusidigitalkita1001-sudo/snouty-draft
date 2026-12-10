@@ -41,7 +41,12 @@ describe('pertanyaan pasokan di kasus kolam', () => {
     expect(text).not.toMatch(/\d[\d.]*\s*liter/);
   });
 
-  it('tanpa angka hitungan tidak ada jawaban yang disusun', () => {
-    expect(pondSupplyReply(pond(undefined), 'pump', 'id')).toBeNull();
+  it('hitungan yang belum ada atau sudah usang tidak dikutip angkanya', () => {
+    for (const solution of [null, pond(undefined), { ...computed, stale: true }]) {
+      const pump = pondSupplyReply(solution, 'pump', 'id');
+      expect(pump).toContain('letak sumber airnya terhadap kolam');
+      expect(pump).not.toMatch(/\d/);
+      expect(pondSupplyReply(solution, 'tank', 'id')).not.toMatch(/\d/);
+    }
   });
 });
