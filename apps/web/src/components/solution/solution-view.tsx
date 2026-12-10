@@ -95,7 +95,10 @@ export function SolutionView({
       )}
 
       {on('skema') && tab !== undefined && needs.length > 0 && (
-        <InstallationDrawingCard needs={needs} />
+        <InstallationDrawingCard
+          needs={needs}
+          {...(onPlaceFixtures && !shared ? { onPlaceFixtures } : {})}
+        />
       )}
 
       {on('skema') && tab !== undefined && (

@@ -535,6 +535,34 @@
   height: auto;
 }
 
+/* Alat yang bisa dipindah ke lantai lain. Tanpa `touch-action: none` jari yang menyeretnya ikut
+   menggulir halaman. */
+.drawingMovable [data-fixture='shower'],
+.drawingMovable [data-fixture='wc'],
+.drawingMovable [data-fixture='basin'],
+.drawingMovable [data-fixture='kitchen'] {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.drawingMovable [data-fixture]:not([data-fixture='urinal']):hover > rect,
+.drawingMovable [data-fixture]:not([data-fixture='urinal']):focus-visible > rect {
+  stroke: var(--snouty-action);
+  stroke-width: 1.5;
+  rx: 4px;
+}
+
+.drawingMovable [data-dragging] {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+.drawingMovable [data-floor][data-over] {
+  fill: var(--snouty-action);
+  opacity: 0.08;
+}
+
 .drawingLegend {
   display: flex;
   flex-wrap: wrap;

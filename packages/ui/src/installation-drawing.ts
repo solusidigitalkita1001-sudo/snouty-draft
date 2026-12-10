@@ -186,6 +186,13 @@ export function sectionSvg(input: DrawingInput, copy: DrawingCopy): string {
   out.push(
     `<rect x="${X0 - 12}" y="${roofY - 9}" width="${X1 - X0 + 24}" height="9" fill="var(--snouty-border)"/>`,
   );
+  // Pita tak terlihat per lantai: sasaran saat sebuah alat diseret ke lantai lain di layar solusi.
+  for (let level = 1; level <= n; level += 1) {
+    const top = level === n ? roofY : slabY(level + 1);
+    out.push(
+      `<rect data-floor="${level}" x="${X0}" y="${top}" width="${X1 - X0}" height="${slabY(level) - top}" fill="transparent"/>`,
+    );
+  }
   const elevation = (level: number) => copy.decimal((level - 1) * input.floorHeightM);
   for (let level = 2; level <= n; level += 1) {
     out.push(
@@ -300,6 +307,12 @@ export function sectionSvg(input: DrawingInput, copy: DrawingCopy): string {
       out.push(`<circle cx="${RX}" cy="${y}" r="4" fill="${MAIN}"/>`);
       fixtures.forEach((kind, k) => {
         const x = xs[k]!;
+        // Satu kelompok per alat, dengan jenis dan lantainya: layar solusi memakainya untuk
+        // memindahkan alat ke lantai lain. Di laporan atributnya diam.
+        out.push(`<g data-fixture="${kind}" data-level="${level}" tabindex="0">`);
+        out.push(
+          `<rect x="${x - step / 2}" y="${y - 4}" width="${step}" height="${slabY(level) + 18 - y}" fill="transparent"/>`,
+        );
         out.push(pathEl(`M${x} ${y} V${slabY(level) - size * 0.83 - 2}`, DROP, 2));
         out.push(icon(FIXTURE_IMAGE[kind], x, slabY(level) - 2, size));
         // Nama alat hanya bila ada ruang; yang berdempetan cukup dikenali dari gambarnya.
@@ -311,6 +324,7 @@ export function sectionSvg(input: DrawingInput, copy: DrawingCopy): string {
               color: 'var(--snouty-caption)',
             }),
           );
+        out.push('</g>');
         const slot = (firstOf[level] ??= {});
         if (kind === 'wc') slot.wc ??= x;
         else slot.other ??= x;

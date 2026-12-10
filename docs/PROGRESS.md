@@ -6588,3 +6588,12 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       tercatat, hidroponik tanpa data raknya sendiri tetap satu titik air di rumah itu (P40-38).
 
       Belum: pompa, bak nutrisi, netpot, dan pipa pembagi di ujung rak; sistem tetes.
+
+- [x] P40-45 Alat di gambar potongan bisa dipindah ke lantai lain
+
+      Laporan pemilik 2026-12-10: seret-lepas hanya ada di skema di bawahnya, bukan di gambar
+      potongan yang tampil paling atas di tab Denah. Gambar potongan kini menandai tiap alat
+      (jenis, lantai) dan tiap pita lantai; di layar solusi alatnya bisa diseret ke lantai lain,
+      atau diketuk lalu lantainya dipilih dari tombol. Jalur simpannya sama dengan skema
+      (`fixtures.floorPlacement`), jadi ukuran pipa dihitung ulang. Kartu di chat, tautan bagikan,
+      dan laporan tetap diam. Shower dan kloset pindah sebagai satu kamar mandi.
