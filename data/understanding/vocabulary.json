@@ -216,7 +216,10 @@
     "gutter",
     "gutters",
     "downpipe",
-    "roof"
+    "roof",
+    "hidroponik",
+    "hydroponic",
+    "hydroponics"
   ],
   "knowledgeOnlyFamilies": ["galvanis"],
   "representativeFamilies": {

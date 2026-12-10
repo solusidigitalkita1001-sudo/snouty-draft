@@ -244,7 +244,7 @@ export function extractTechnicalContext(
     );
     take(
       new RegExp(
-        `(?:jarak\\s+)?(?:antar\\s+)?(?:lubang|lobang|holes?)(?:\\s+tanam(?:nya)?)?\\s*(?:tiap|setiap|every|[:=])?\\s*${NUM}\\s*(?:cm|sentimeter|centimeters?)`,
+        `(?:jarak\\s+)?(?:antar\\s+)?(?:lubang|lobang|holes?)(?:nya)?(?:\\s+tanam(?:nya)?)?\\s*(?:tiap|setiap|every|[:=])?\\s*${NUM}\\s*(?:cm|sentimeter|centimeters?)`,
       ),
       (m) => add('hole_spacing_cm', num(m[1]!), m[0], 'cm'),
     );

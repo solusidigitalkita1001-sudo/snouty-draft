@@ -2460,6 +2460,23 @@
       "text": "irigasi tetes buat kebun cabai setengah hektar",
       "useCase": "irrigation",
       "source": "kontrol 2026-12-10"
+    },
+    {
+      "text": "gw mau bikin hidroponik di teras",
+      "intent": "requirement_technical",
+      "useCase": "hydroponic",
+      "source": "produksi 2026-12-10"
+    },
+    {
+      "text": "gw mau bikin hidroponik pakai paralon di teras",
+      "intent": "requirement_technical",
+      "useCase": "hydroponic",
+      "source": "produksi 2026-12-10"
+    },
+    {
+      "text": "mau bikin hidroponik pakai pipa pvc, hitungin dong",
+      "useCase": "hydroponic",
+      "source": "produksi 2026-12-10"
     }
   ]
 }

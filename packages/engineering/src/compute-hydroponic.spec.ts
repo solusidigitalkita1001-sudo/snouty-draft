@@ -106,6 +106,10 @@ describe('fakta hidroponik dari kalimat', () => {
     });
   });
 
+  it('jarak lubang yang disebut belakangan', () => {
+    expect(read('lubangnya tiap 15 cm aja')).toEqual({ hole_spacing_cm: 15 });
+  });
+
   it('tanpa angka tidak mengarang apa pun', () => {
     expect(read('mau bikin hidroponik di teras')).toEqual({});
   });
