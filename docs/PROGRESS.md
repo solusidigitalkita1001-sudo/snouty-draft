@@ -6410,3 +6410,16 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       diubah. Dengan gerak dimatikan di perangkat, aturan global tetap menjadikannya frame diam.
 
       Dipotret di lokal pada 150–1350 ms: lompat, mendarat, diam; layar hilang pada ±1,6 detik.
+
+- [x] P40-32 Nama dan "Akun" di kaki sidebar tidak membuka apa pun di layar sambutan
+
+      Laporan pemilik 2026-12-10: pelanggan yang sudah masuk tidak bisa mengklik nama atau akunnya.
+      Tombolnya ada dan bekerja, tetapi jendela akunnya dirender di dalam alur percakapan — hanya
+      ada saat sebuah percakapan terbuka. Di layar sambutan (tempat pelanggan mendarat sesudah
+      masuk), di layar solusi, dan di tampilan proyek, kliknya tidak memunculkan apa pun. Jendela
+      akun dipindah ke tingkat halaman. Di rail (sidebar diciutkan) avatarnya dulu bukan tombol
+      sama sekali; sekarang ia membuka akun untuk pengguna yang masuk.
+
+      Diperiksa di stack lokal dengan akun pelanggan baru: nama, "Akun", dan avatar di rail
+      ketiganya membuka jendela akun dari layar sambutan. `ChatWorkspace` belum punya tes render,
+      jadi belum ada tes otomatis yang memaku perilaku ini.

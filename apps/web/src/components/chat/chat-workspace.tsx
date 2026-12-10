@@ -1115,6 +1115,16 @@ export function ChatWorkspace() {
 
   return (
     <div className={styles.shell}>
+      {/* Di tingkat halaman, bukan di dalam alur percakapan: dulu ia hanya dirender saat ada
+          percakapan terbuka, jadi di layar sambutan — tempat pelanggan mendarat sesudah masuk —
+          nama dan "Akun" bisa diklik tetapi tidak membuka apa pun (laporan pemilik 2026-12-10).
+          Layar solusi dan tampilan proyek sama. */}
+      {accountOpen && (
+        <AccountModal
+          onClose={() => setAccountOpen(false)}
+          onProfileChange={(p) => setUser({ name: p.name, tier: p.tier })}
+        />
+      )}
       {removed !== null && (
         <div className={styles.undoToast} role="status">
           <span>{COPY.deleted}</span>
@@ -1318,7 +1328,20 @@ export function ChatWorkspace() {
           <span className={styles.railBottom}>
             <ThemeToggle compact />
             <LocaleToggle compact className={styles['railToggle'] ?? ''} />
-            {footerAvatar}
+            {/* Rail hanya memperlihatkan avatarnya, jadi avatar itulah pintu ke akun. */}
+            {user ? (
+              <button
+                type="button"
+                className={styles.footerLink}
+                onClick={() => setAccountOpen(true)}
+                title={COPY.footer.account}
+                aria-label={COPY.footer.account}
+              >
+                {footerAvatar}
+              </button>
+            ) : (
+              footerAvatar
+            )}
           </span>
         </nav>
       )}
@@ -1568,13 +1591,6 @@ export function ChatWorkspace() {
 
             {openProduct && (
               <ProductDrawer selection={openProduct} onClose={() => setOpenProduct(null)} />
-            )}
-
-            {accountOpen && (
-              <AccountModal
-                onClose={() => setAccountOpen(false)}
-                onProfileChange={(p) => setUser({ name: p.name, tier: p.tier })}
-              />
             )}
 
             {toastOn && (
