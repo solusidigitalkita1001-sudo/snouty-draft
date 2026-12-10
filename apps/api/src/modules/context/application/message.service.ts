@@ -40,7 +40,7 @@ import {
   productSubject,
 } from '../domain/subject.js';
 import { familiesInMessage, previousRange } from './product-range.js';
-import { extractionToUpdates } from './extraction-to-updates.js';
+import { extractionToUpdates, fixturesOnNamedFloor } from './extraction-to-updates.js';
 import { conversationTitle } from '../domain/conversation-title.js';
 import { socialKind, socialReply } from '../domain/social.js';
 import { replyLanguageOf } from '../domain/reply-language.js';
@@ -336,8 +336,23 @@ export class MessageService {
       !asksGeneralKnowledge(u) &&
       u.families.length === 0 &&
       extractionToUpdates({}, text).length === 0;
-    const continuation =
-      aboutSolution || aboutRequirement
+    // Alat yang disebut bersama satu lantai di bangunan yang sudah tercatat adalah NILAI — letak
+    // alat itu — walau tidak ada satu jumlah pun yang berubah. Di produksi 2026-12-09 "pindahkan
+    // dapur ke lantai 2" dijawab ringkasan sistem, lalu "itu yang saya jelaskan sebelumnya".
+    const floorsOnRecord = state.building.floors.value;
+    const placesFixture =
+      state.useCase === undefined &&
+      typeof floorsOnRecord === 'number' &&
+      floorsOnRecord > 1 &&
+      fixturesOnNamedFloor(text, floorsOnRecord).length > 0;
+    const continuation = placesFixture
+      ? ({
+          intent: 'REQUIREMENT_STATEMENT',
+          confidence: 1,
+          shouldExtract: true,
+          mutatesState: true,
+        } satisfies RoutingDecision)
+      : aboutSolution || aboutRequirement
         ? ({
             intent: 'EXPLANATION_REQUEST',
             confidence: 1,

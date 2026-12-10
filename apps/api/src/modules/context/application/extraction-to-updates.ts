@@ -17,11 +17,14 @@ import type { FieldUpdate } from '../domain/context-merger.js';
 import {
   PipeSize,
   type Dimensions,
+  type FloorPlacementKind,
   type RequirementFieldPath,
   type RequirementState,
   type WorkType,
 } from '@snouty/shared-types';
 import { readField } from '../domain/requirement-field.js';
+import { floorBreakdown, locatedFixtures } from './floor-breakdown.js';
+import type { NamedFloorMention } from '../domain/floor-placement.js';
 import { extractTechnicalContext, WORK_TYPE_MODE, workTypeOf } from '@snouty/engineering';
 
 /** Kosakata renovasi yang tersurat (satu parser dengan kasus teknis) → field rumah. */
@@ -256,7 +259,7 @@ const OBVIOUS = {
     const value = Number(match[1]!.replace(',', '.'));
     return value >= 0 && value <= 60 ? value : undefined;
   },
-  kitchens: (m: string) => countOf('dapur|kitchens?|pantry', m),
+  kitchens: (m: string) => countOf(KITCHEN, m),
   /**
    * Tinggi tiap lantai ("tinggi lantai 4 m", "tinggi tiap lantai 3,8 meter", "floor height 4 m")
    * — parser nilai bersatuan seperti lantai dan ukuran: yang dibaca hanya angka bermeter yang
@@ -548,6 +551,8 @@ const UPPER_TAP =
  * cuci menarik air bersih dan membuang lewat standpipe, water heater menarik air bersih.
  */
 const WASHER = 'mesin cuci|washing machines?|clothes washers?';
+/** Dapur, termasuk yang disebut lewat bak cucinya ("1 tempat cuci piring", produksi 2026-12-09). */
+const KITCHEN = 'dapur|kitchens?|pantry|tempat cuci piring';
 const WATER_HEATER = 'water heaters?|pemanas air';
 /**
  * Floor drain yang disebut LETAKNYA di luar kamar mandi. Floor drain kamar mandi sudah terhitung
@@ -575,7 +580,7 @@ export const COUNT_NOUNS: Readonly<Record<string, string>> = {
   'fixtures.washingMachines': WASHER,
   'fixtures.waterHeaters': WATER_HEATER,
   'fixtures.balconyFloorDrains': BALCONY_DRAIN,
-  'fixtures.kitchens': 'dapur|kitchens?|pantry',
+  'fixtures.kitchens': KITCHEN,
   'fixtures.outletCount': 'titik|outlet|keran|kran|outlets?|taps?|faucets?|points?',
   'water.existingOutlets': 'titik|outlet|keran|kran|outlets?|taps?|faucets?|points?',
 };
@@ -862,6 +867,110 @@ function repeatedTotal(nouns: string, message: string): number | undefined {
   return total > 0 && total <= PLAUSIBLE_COUNT_MAX ? total : undefined;
 }
 
+/** Kosakata tiap alat yang letaknya bisa dirinci per lantai (`floorBreakdown`). */
+const BREAKDOWN_NOUNS: Readonly<Record<FloorPlacementKind, string>> = {
+  bathrooms: COUNT_NOUNS['fixtures.bathrooms']!,
+  basins: COUNT_NOUNS['fixtures.basins']!,
+  kitchens: KITCHEN,
+  taps: 'keran|kran|taps?|faucets?',
+  washingMachines: WASHER,
+};
+const BREAKDOWN_KINDS = Object.keys(BREAKDOWN_NOUNS) as FloorPlacementKind[];
+/** Kata benda yang hanya menjadi patokan letak ("di samping kamar mandi") bukan alat yang disebut. */
+const LANDMARK =
+  'samping|sebelah|dekat|depan|belakang|luar|dalam|next to|beside|near|behind|outside|inside';
+
+/**
+ * Jumlah satu jenis alat di dalam satu potong kalimat: semua angka yang menempel dijumlahkan;
+ * tanpa angka, alat yang disebut berarti satu — kecuali ia ditiadakan atau hanya patokan letak.
+ */
+function countInSegment(segment: string, kind: FloorPlacementKind): number {
+  const nouns = BREAKDOWN_NOUNS[kind];
+  if (kind === 'taps' && mentionsWudhu(segment)) return 0;
+  if (mentionsCount(segment, 0, nouns)) return 0;
+  const numbered = [
+    ...segment.matchAll(
+      new RegExp(`(?<![\\d.,/])(\\d{1,2})\\s*(?:buah\\s+)?(?:${nouns})\\b`, 'gi'),
+    ),
+  ].map((match) => Number(match[1]));
+  if (numbered.length > 0) return numbered.reduce((sum, n) => sum + n, 0);
+  const counted = countOf(nouns, segment);
+  if (counted !== undefined) return counted;
+  const mentions = segment.match(new RegExp(`\\b(?:${nouns})(?:nya)?\\b`, 'gi'))?.length ?? 0;
+  const landmarks =
+    segment.match(new RegExp(`\\b(?:${LANDMARK})\\s+(?:${nouns})\\b`, 'gi'))?.length ?? 0;
+  return mentions > landmarks ? 1 : 0;
+}
+
+/**
+ * Rincian per lantai mengganti total yang dibaca dari kalimat utuh, dan menambahkan letaknya.
+ * Jenis yang totalnya di rincian lebih KECIL daripada bacaan kalimat utuh dilewati: di "lantai 1
+ * ada 1 kamar mandi, lantai 2 ada 2" angka kedua tidak membawa kata bendanya, dan bacaan kalimat
+ * utuh (3) yang benar.
+ */
+function withFloorBreakdown(
+  updates: FieldUpdate[],
+  message: string,
+  floorsStated: number | undefined,
+): FieldUpdate[] {
+  if (message === '') return updates;
+  const breakdown = floorBreakdown(message, floorsStated, BREAKDOWN_KINDS, countInSegment);
+  if (breakdown === undefined) return updates;
+  const total = (list: readonly number[]) => list.reduce((sum, n) => sum + n, 0);
+  const current = (path: FieldUpdate['path']) => updates.find((u) => u.path === path)?.value;
+  const totals: Partial<Record<FieldUpdate['path'], number>> = {};
+  const placement: Partial<Record<FloorPlacementKind, readonly number[]>> = {};
+  const TOTAL_PATH = {
+    bathrooms: 'fixtures.bathrooms',
+    basins: 'fixtures.basins',
+    kitchens: 'fixtures.kitchens',
+    washingMachines: 'fixtures.washingMachines',
+  } as const;
+  for (const kind of BREAKDOWN_KINDS) {
+    const perFloor = breakdown.placement[kind];
+    if (perFloor === undefined) continue;
+    if (kind === 'taps') {
+      totals['fixtures.outdoorTaps'] = perFloor[0]!;
+      totals['fixtures.upperFloorTaps'] = total(perFloor) - perFloor[0]!;
+    } else {
+      const whole = current(TOTAL_PATH[kind]);
+      if (typeof whole === 'number' && whole > total(perFloor)) continue;
+      totals[TOTAL_PATH[kind]] = total(perFloor);
+    }
+    placement[kind] = perFloor;
+  }
+  if (Object.keys(placement).length === 0) return updates;
+  const replaced = new Set<string>(Object.keys(totals));
+  // Keran yang disebut per lantai sudah tercatat dengan letaknya, bukan "jumlah titik air rumah".
+  if (placement.taps !== undefined) replaced.add('fixtures.outletCount');
+  const out = updates.filter((u) => !replaced.has(u.path));
+  for (const [path, value] of Object.entries(totals)) {
+    out.push({ path: path as FieldUpdate['path'], value, source: 'user_stated' });
+  }
+  if (!out.some((u) => u.path === 'building.floors')) {
+    out.push({ path: 'building.floors', value: breakdown.floors, source: 'user_stated' });
+  }
+  out.push({ path: 'fixtures.floorPlacement', value: placement, source: 'user_stated' });
+  return out;
+}
+
+/**
+ * Alat yang disebut menempel pada satu lantai ("pindahkan dapur ke lantai 2", "yang lantai 2 ada 2
+ * kamar mandi"). Keran tidak ikut: keran luar dan keran lantai atas membawa letaknya di namanya.
+ */
+export function fixturesOnNamedFloor(
+  message: string,
+  floors: number | undefined,
+): readonly NamedFloorMention[] {
+  const nouns = {
+    bathrooms: BREAKDOWN_NOUNS.bathrooms,
+    basins: BREAKDOWN_NOUNS.basins,
+    kitchens: BREAKDOWN_NOUNS.kitchens,
+    washingMachines: BREAKDOWN_NOUNS.washingMachines,
+  };
+  return locatedFixtures(message, floors, nouns);
+}
+
 /** Keran berletak: angkanya bila ditulis, satu bila hanya disebut. */
 /** Tangki bawah dan toren atas — dua tangki yang volumenya punya artinya masing-masing. */
 const GROUND_TANK = 'tandon bawah|tangki bawah|toren bawah|tandon tanam|ground tanks?';
@@ -984,8 +1093,11 @@ export function drainageJoinsCleanWater(
 ): readonly FieldUpdate[] {
   const stated = updates.find((u) => u.path === 'water.installationType');
   if (stated?.value !== 'drainage') return updates;
+  // Air bersih yang masih anggapan bawaan juga dipertahankan: rumah yang sudah dihitung air
+  // bersihnya lalu diminta "tambahkan pipa pembuangan" kehilangan seluruh hitungan air bersihnya
+  // (produksi 2026-12-09). Pesan pembuka yang hanya menyebut buangan belum punya anggapan itu.
   const recorded = state.water.installationType;
-  if (recorded.value !== 'clean_water' || recorded.source === 'default_applied') return updates;
+  if (recorded.value !== 'clean_water') return updates;
   return updates.map((u) => (u === stated ? { ...u, value: 'both' } : u));
 }
 
@@ -1260,5 +1372,5 @@ export function extractionToUpdates(extraction: Extraction, message = ''): Field
   );
   add('water.replacedLine', extraction.water?.replacedLine);
 
-  return updates;
+  return withFloorBreakdown(updates, message, floorsStated);
 }

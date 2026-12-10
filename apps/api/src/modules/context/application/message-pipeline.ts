@@ -23,6 +23,7 @@ import type {
   RequirementFieldPath,
   RequirementState,
   SnapshotTrigger,
+  FloorPlacementKind,
 } from '@snouty/shared-types';
 import { AiOutputInvalidError, LlmUnavailableError } from '../../ai/domain/ai.errors.js';
 import type { AiService } from '../../ai/domain/ai.port.js';
@@ -96,11 +97,18 @@ import {
 } from '../domain/requirement-labels.js';
 import type { MessageUnderstanding } from '../../understanding/application/message-understanding.js';
 import { applyRelativeCounts } from '../domain/relative-counts.js';
+import {
+  joinPlacement,
+  movedKinds,
+  placementFromNamedFloor,
+  placementPhrases,
+} from '../domain/floor-placement.js';
 import { parseTemperature } from '../domain/temperature-parser.js';
 import {
   drainageJoinsCleanWater,
   extractionToUpdates,
   mentionsTankWithoutLocation,
+  fixturesOnNamedFloor,
   perFloorKeepsTotal,
   type KeptTotal,
 } from './extraction-to-updates.js';
@@ -715,7 +723,20 @@ export async function runUnderstanding(
       input.message,
     );
     keptTotals = perFloor.kept;
-    const updates = perFloor.updates;
+    // Letak per lantai: rincian dari pesan ini digabung dengan letak yang sudah diatur, dan alat
+    // yang disebut bersama satu lantai dipindah ke sana (produksi 2026-12-09: "pindahkan dapur ke
+    // lantai 2" diabaikan dua kali).
+    const statedFloors = perFloor.updates.find((u) => u.path === 'building.floors')?.value;
+    const updates = placementFromNamedFloor(
+      input.state,
+      joinPlacement(input.state, perFloor.updates),
+      fixturesOnNamedFloor(
+        input.message,
+        typeof statedFloors === 'number'
+          ? statedFloors
+          : (input.state.building.floors.value ?? undefined),
+      ),
+    );
     if (extractionFailed && updates.length === 0) {
       // Model gagal dan teksnya tidak memuat fakta yang bisa dibaca kode: tanya yang kurang.
       events.push({ type: 'stage', stage: 'UNDERSTANDING', status: 'failed' });
@@ -892,11 +913,29 @@ export async function runUnderstanding(
     // 2026-11-04 "rumah lama mau ganti pipa yang lama 1/2 inch, sekarang 2 kamar mandi tambah 1"
     // dijawab hanya "saya masih perlu sumber air, jenis instalasi dan jumlah lantai" — pipa lama
     // dan kamar mandinya seolah tidak terbaca, dan pengguna menyebutnya lagi.
-    const notedBefore = waiting !== null && changed ? notedSummary(merged, locale, only) : null;
+    const notedBefore =
+      waiting !== null && changed
+        ? notedSummary(
+            merged,
+            locale,
+            only,
+            false,
+            only ? movedKinds(input.state, merged) : undefined,
+          )
+        : null;
     const stillWaiting =
       waiting === null ? null : notedBefore === null ? waiting : `${notedBefore.opener} ${waiting}`;
     const text =
-      stillWaiting ?? understoodReply(merged, card?.kind ?? null, locale, only, auto, pumpAsked);
+      stillWaiting ??
+      understoodReply(
+        merged,
+        card?.kind ?? null,
+        locale,
+        only,
+        auto,
+        pumpAsked,
+        only ? movedKinds(input.state, merged) : undefined,
+      );
     // Ringkasan yang sama persis dua giliran berturut-turut: pesannya tidak mengubah kebutuhan,
     // jadi yang dikatakan adalah itu — bukan daftar yang sama diulang kata demi kata.
     const said = [...(input.recentTurns ?? [])].reverse().find((t) => t.role === 'assistant')?.text;
@@ -1011,6 +1050,8 @@ export function notedSummary(
    * yang baru saja diajukan. Perlu-tidaknya pompa adalah keluaran hitungan, bukan anggapan.
    */
   pumpAsked = false,
+  /** Alat yang letaknya berubah di giliran ini; tanpa ini semua letak yang diatur diucapkan. */
+  moved?: readonly FloorPlacementKind[],
 ): { readonly opener: string; readonly assumed: readonly string[] } | null {
   // Kalimat, bukan tabel: jumlah fixture membawa NAMA field-nya ("3 kamar mandi", bukan "3 titik"
   // seperti di panel yang sudah berlabel); lantai dan nilai bernama memakai label nilainya.
@@ -1166,6 +1207,11 @@ export function notedSummary(
   // tidak pernah diberi tahu angka itu dipakai. Angkanya dibaca dari registry, bukan ditulis
   // ulang di sini.
   assumed.push(...ruleFixtureAssumptions(state, locale));
+  // Letak yang diatur pengguna ikut diucapkan: giliran yang hanya memindah satu alat tidak boleh
+  // dijawab dengan daftar yang sama persis seperti sebelumnya.
+  if (!only || only.includes('fixtures.floorPlacement')) {
+    captured.push(...placementPhrases(state, locale, moved));
+  }
   if (captured.length === 0) return null;
   const summary = joinList(captured, locale);
   const opener = only
@@ -1190,9 +1236,10 @@ export function understoodReply(
   only?: readonly RequirementFieldPath[],
   auto = false,
   pumpAsked = false,
+  moved?: readonly FloorPlacementKind[],
 ): string | null {
   const en = locale === 'en';
-  const noted = notedSummary(state, locale, only, pumpAsked);
+  const noted = notedSummary(state, locale, only, pumpAsked, moved);
   if (noted === null) return null;
   const { opener, assumed } = noted;
   // Kasus yang ditangani tim teknis: tidak ada hitungan yang ditunggu di sini, jadi data baru

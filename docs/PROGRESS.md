@@ -6500,3 +6500,24 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
 
       Diuji di lokal dengan seret sungguhan (1366 px) dan ketuk (390 px): dapur pindah ke lantai
       2 dan gambar barunya keluar dari hitungan ulang.
+
+- [x] P40-37 Rincian per lantai terbaca, dan alat bisa dipindah lewat chat
+
+      Dari chat Ican 2026-12-09. Rumah 2 lantai yang dirinci lantai demi lantai ("lantai pertama
+      … 1 kamar mandi, 1 tempat cuci piring, keran air di teras, lantai kedua … 1 kamar mandi
+      sama keran air di terasnya") tercatat 1 kamar mandi tanpa dapur dan tanpa keran. Sekarang
+      tiap alat dijumlah dari semua lantai yang dinamai dan letaknya langsung masuk
+      `fixtures.floorPlacement`, jadi denahnya mengikuti cerita pengguna. "Tempat cuci piring"
+      terbaca sebagai dapur.
+
+      "Tambahkan pipa pembuangan dari lantai 2" dulu mengganti air bersih yang masih anggapan
+      dengan pembuangan saja; sekarang keduanya dihitung.
+
+      "Pindahkan dapur ke lantai 2" dan "buat ulang dengan dapur di lantai 3" dulu dijawab
+      ringkasan sistem. Alat yang disebut menempel pada satu lantai sekarang giliran kebutuhan:
+      letaknya diubah, jawabannya menyebut letak barunya, dan hitungan diulang. Alat yang
+      ditambah di lantai tertentu duduk di lantai itu, sehingga letak yang sudah diatur tidak
+      kembali ke sebaran perkiraan.
+
+      Semua lewat parser nilai (kata benda alat + nama lantai), tanpa model. Belum: kasus kolam,
+      "rumah bebek", dan tambahan pipa hidroponik dari chat yang sama.
