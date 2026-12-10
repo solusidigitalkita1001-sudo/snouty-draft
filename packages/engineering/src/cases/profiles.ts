@@ -25,6 +25,8 @@ export type CaseId =
   | 'culvert'
   | 'well_distribution'
   | 'fish_pond'
+  // Hidroponik talang pipa PVC berlubang (keputusan pemilik 2026-12-10).
+  | 'hydroponic'
   // P32-11: kolam renang — sirkulasi dan filter, bukan isi-kuras seperti kolam ikan.
   | 'swimming_pool'
   // P22-05: proyek jaringan air minum (SPAM) dan jaringan air limbah (sewerage).
@@ -361,6 +363,41 @@ export const CASE_PROFILES: readonly CaseProfile[] = [
         requires: ['pond_length', 'pond_width'],
         calculations: [],
         improves: ['material'],
+      },
+    ],
+    calculatorStatus: 'available',
+  },
+  {
+    id: 'hydroponic',
+    label: 'Hidroponik talang pipa',
+    labelEn: 'Pipe-channel hydroponics',
+    description:
+      'Rak hidroponik dari pipa PVC berlubang: pipa talang, lubang tanam, pipa pasok dan pipa balik ke bak nutrisi.',
+    descriptionEn:
+      'Hydroponic racks made of drilled PVC pipe: channel pipes, planting holes, supply and return pipes to the nutrient reservoir.',
+    critical: ['gully_count', 'gully_length', 'reservoir_distance'],
+    important: ['gully_size_inch', 'hole_spacing_cm'],
+    optional: ['gully_flow_lpm'],
+    outputs: ['pipe_sizing', 'bom', 'product_matching'],
+    calculations: ['design_flow_calc', 'pipe_diameter', 'material_quantity'],
+    outputRequirements: [
+      {
+        output: 'pipe_sizing',
+        requires: ['gully_count'],
+        calculations: [],
+        improves: ['gully_flow_lpm'],
+      },
+      {
+        output: 'bom',
+        requires: ['gully_count', 'gully_length', 'reservoir_distance'],
+        calculations: [],
+        improves: ['gully_size_inch', 'hole_spacing_cm'],
+      },
+      {
+        output: 'product_matching',
+        requires: ['gully_count', 'gully_length', 'reservoir_distance'],
+        calculations: [],
+        improves: ['gully_size_inch'],
       },
     ],
     calculatorStatus: 'available',

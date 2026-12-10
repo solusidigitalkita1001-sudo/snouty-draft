@@ -13,6 +13,7 @@ import { GROUP_D } from './rules/group-d-conversation.js';
 import { GROUP_E } from './rules/group-e-irrigation.js';
 import { GROUP_F } from './rules/group-f-pressurized.js';
 import { GROUP_G } from './rules/group-g-pond.js';
+import { GROUP_N } from './rules/group-n-hydroponic.js';
 import { GROUP_H } from './rules/group-h-gravity.js';
 import { GROUP_I } from './rules/group-i-building.js';
 import { GROUP_J } from './rules/group-j-waste.js';
@@ -32,6 +33,7 @@ export const ALL_RULES: readonly AnyRule[] = [
   ...GROUP_E,
   ...GROUP_F,
   ...GROUP_G,
+  ...GROUP_N,
   ...GROUP_H,
   ...GROUP_I,
   ...GROUP_J,

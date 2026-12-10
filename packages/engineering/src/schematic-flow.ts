@@ -13,6 +13,7 @@ import type { BuildingWaterResult } from './compute-building.js';
 import type { GravityResult } from './compute-gravity.js';
 import type { IrrigationInput, IrrigationResult } from './compute-irrigation.js';
 import type { NetworkResult } from './compute-network.js';
+import type { HydroponicInput, HydroponicResult } from './compute-hydroponic.js';
 import type { PondInput, PondResult } from './compute-pond.js';
 import type { PressurizedResult } from './compute-pressurized.js';
 import type { EngineeringLocale } from './parameters/locale.js';
@@ -158,6 +159,49 @@ export function pondSchematic(
     null,
     t('SK-02 KOLAM', 'SK-02 POND'),
     t('ISI & KURAS', 'FILL & DRAIN'),
+    catalogVersionLabel,
+  );
+}
+
+// ── Hidroponik talang pipa ──────────────────────────────────────────────────
+
+export function hydroponicSchematic(
+  input: HydroponicInput,
+  result: HydroponicResult,
+  catalogVersionLabel: string,
+  locale: EngineeringLocale,
+): FlowSchematicShape {
+  const t = (id: string, en: string) => T(locale, id, en);
+  const b = builder(result.overallProvenance)
+    .node('tank', t('BAK NUTRISI', 'NUTRIENT RESERVOIR'))
+    .link('main', '')
+    .node(
+      'pump',
+      t('POMPA', 'PUMP'),
+      `${n(result.totalFlowLpm, locale)} ${t('liter/menit', 'l/min')}`,
+    )
+    .link('main', pipe(result.supplySize, result.pipeFamily))
+    .node(
+      'pipe',
+      t('PIPA PASOK', 'SUPPLY PIPE'),
+      `${n(input.routeLengthM, locale)} m · ${flowOf(result.designFlowLs, locale)}`,
+      true,
+    )
+    .link('main', '')
+    .node(
+      'zone',
+      t(`${result.gullies} TALANG`, `${result.gullies} CHANNELS`),
+      `${result.gullySize} · ${n(result.gullyLengthM, locale)} m · ${result.totalHoles} ${t('lubang', 'holes')}`,
+    )
+    .link('drain', pipe(result.returnSize, result.pipeFamily))
+    .node('pipe', t('PIPA BALIK', 'RETURN PIPE'), `${n(input.routeLengthM, locale)} m`, true)
+    .link('drain', '')
+    .node('outlet', t('KEMBALI KE BAK', 'BACK TO RESERVOIR'));
+  return finish(
+    b,
+    null,
+    t('SK-02 HIDROPONIK', 'SK-02 HYDROPONICS'),
+    t('SIRKULASI', 'CIRCULATION'),
     catalogVersionLabel,
   );
 }

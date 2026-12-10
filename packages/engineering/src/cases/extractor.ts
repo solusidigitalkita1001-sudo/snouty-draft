@@ -232,6 +232,43 @@ export function extractTechnicalContext(
     );
   }
 
+  // ── Hidroponik talang pipa: jumlah talang, panjangnya, ukuran pipa, jarak lubang, jarak bak ──
+  if (caseId === 'hydroponic') {
+    const GULLY = String.raw`(?:pipa\s+)?(?:talang|gully|gullies|paralon|channels?|pipa(?:\s+tanam)?|pipes?)`;
+    take(
+      new RegExp(`(?:${GULLY})(?:nya)?\\s*(?:ukuran\\s*)?${NUM}\\s*(?:inci|inch|in\\b|")`),
+      (m) => add('gully_size_inch', num(m[1]!), m[0], 'inci'),
+    );
+    take(new RegExp(`${NUM}\\s*(?:inci|inch|")`), (m) =>
+      add('gully_size_inch', num(m[1]!), m[0], 'inci'),
+    );
+    take(
+      new RegExp(
+        `(?:jarak\\s+)?(?:antar\\s+)?(?:lubang|lobang|holes?)(?:\\s+tanam(?:nya)?)?\\s*(?:tiap|setiap|every|[:=])?\\s*${NUM}\\s*(?:cm|sentimeter|centimeters?)`,
+      ),
+      (m) => add('hole_spacing_cm', num(m[1]!), m[0], 'cm'),
+    );
+    take(
+      new RegExp(
+        `(?:bak|tandon|tangki|reservoir|tank)(?:\\s+nutrisi)?(?:nya)?\\s*(?:[a-z]+\\s+){0,3}?${NUM}\\s*${M}\\b`,
+      ),
+      (m) => add('reservoir_distance', num(m[1]!), m[0], 'm'),
+    );
+    take(new RegExp(`(\\d+)\\s*(?:buah\\s+|batang\\s+)?(?:${GULLY})\\b`), (m) =>
+      add('gully_count', Number(m[1]), m[0], 'talang'),
+    );
+    take(
+      new RegExp(
+        `(?:panjang(?:nya)?|length)\\s*(?:(?:${GULLY})(?:nya)?)?\\s*(?:masing-masing\\s*)?[:=]?\\s*${NUM}\\s*${M}\\b`,
+      ),
+      (m) => add('gully_length', num(m[1]!), m[0], 'm'),
+    );
+    take(
+      new RegExp(`${NUM}\\s*(?:liter|litres?|liters?|l)\\s*(?:/|per)\\s*(?:menit|min(?:ute)?)`),
+      (m) => add('gully_flow_lpm', num(m[1]!), m[0], 'liter/menit'),
+    );
+  }
+
   // ── Kedalaman sumur (bukan untuk kolam: "dari sumur 15 m" di sana adalah jarak) ──
   if (!isPondLike(caseId)) {
     take(

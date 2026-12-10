@@ -38,12 +38,14 @@ import {
   computeBuildingWater,
   computeNetwork,
   computeRenovation,
+  computeHydroponic,
   computePond,
   computePressurized,
   computeSolution,
   type BuildingWaterInput,
   type CalculationTrace,
   type FlowSchematicShape,
+  type HydroponicInput,
   type GravityInput,
   type HouseDrainageResult,
   type NetworkInput,
@@ -128,6 +130,15 @@ import {
   pressurizedSystemLinesFrom,
   type PressurizedPlan,
 } from '../domain/pressurized-view.js';
+import {
+  hydroponicAssumptionsFrom,
+  hydroponicBomItemsFrom,
+  hydroponicHighlights,
+  hydroponicInputFrom,
+  hydroponicLegacyStats,
+  hydroponicProse,
+  hydroponicSystemLinesFrom,
+} from '../domain/hydroponic-view.js';
 import {
   pondAssumptionsFrom,
   pondBomItemsFrom,
@@ -411,6 +422,9 @@ export class AnalysisService {
     }
     // Kasus teknis umum (Fase 14) yang kalkulatornya ada: kolam/tambak (Kelompok G).
     if (state.useCase?.kind === 'technical') {
+      const hydroponic = hydroponicInputFrom(state);
+      if (hydroponic !== null)
+        return this.runHydroponic(conversationId, snapshotId, state, hydroponic, now, emit, locale);
       const pondInput = pondInputFrom(state);
       if (pondInput !== null)
         return this.runPond(conversationId, snapshotId, state, pondInput, now, emit, locale);
@@ -1785,6 +1799,95 @@ export class AnalysisService {
       newMainSize: result.inletSize,
       routeLengthM: input.routeLengthM ?? null,
       family: result.inletFamily,
+    });
+    recommendation = renovated.recommendation;
+    traces = renovated.traces;
+    await this.repository.save(saveReady(state, recommendation, traces, locale), traces, {
+      proseSource: 'template',
+    });
+    await this.conversations.markSolutionReady(conversationId);
+    events.push({ type: 'stage', stage: 'COMPOSING', status: 'done' });
+    events.push({
+      type: 'stage',
+      stage: 'PREPARING_SCHEMATIC',
+      status: 'done',
+      detail: 'SKEMA ALIRAN SIAP',
+    });
+    events.push({ type: 'solution.ready', recommendationId: recommendation.id });
+    return events;
+  }
+
+  private async runHydroponic(
+    conversationId: string,
+    snapshotId: string,
+    state: RequirementState,
+    input: HydroponicInput,
+    now: string,
+    emit?: EventSink,
+    locale: Locale = DEFAULT_LOCALE,
+  ): Promise<readonly AssistantStreamEvent[]> {
+    const events = streamedEvents(emit);
+
+    events.push({ type: 'stage', stage: 'ANALYZING_INSTALLATION', status: 'active' });
+    const result = computeHydroponic(input, locale, overridesOf(state));
+    let traces: readonly IdentifiedTrace[] = await this.identify(result.traces);
+    events.push({
+      type: 'stage',
+      stage: 'ANALYZING_INSTALLATION',
+      status: 'done',
+      detail: `${result.totalHoles} LUBANG TANAM`,
+    });
+
+    events.push({ type: 'stage', stage: 'MATCHING_PRODUCTS', status: 'active' });
+    let version;
+    try {
+      version = await this.catalogQuery.activeVersion();
+    } catch (error) {
+      events.push({ type: 'stage', stage: 'MATCHING_PRODUCTS', status: 'failed' });
+      if (error instanceof CatalogReadUnavailableError) throw new CatalogUnavailableError();
+      throw error;
+    }
+    const match = await this.matchRoles([
+      pipeRequirement('main', result.supplySize, result.pipeFamily),
+      pipeRequirement('branch', result.gullySize, result.gullyFamily),
+      fittingRequirement(result.supplySize, result.pipeFamily),
+    ]);
+    events.push({
+      type: 'stage',
+      stage: 'MATCHING_PRODUCTS',
+      status: 'done',
+      detail: `${match.products.length} PRODUK`,
+    });
+
+    events.push({ type: 'stage', stage: 'COMPOSING', status: 'active' });
+    const prose = hydroponicProse(result, locale);
+    let recommendation: Recommendation = {
+      id: ulid(),
+      conversationId,
+      snapshotId,
+      catalogVersionId: version.id,
+      kind: 'technical',
+      headline: prose.headline,
+      body: prose.body,
+      stats: hydroponicLegacyStats(result, match.products.length),
+      highlights: hydroponicHighlights(result, match.products.length, locale),
+      composition: composeResponse({
+        state,
+        traces,
+        appliedAssumptionIds: result.appliedAssumptionIds,
+        locale,
+      }),
+      systemLines: hydroponicSystemLinesFrom(result, traces, locale),
+      products: match.products,
+      bom: hydroponicBomItemsFrom(result, traces, locale),
+      assumptions: hydroponicAssumptionsFrom(result, locale),
+      overallProvenance: result.overallProvenance,
+      createdAt: now,
+    };
+    const renovated = await this.renovate(state, recommendation, traces, locale, {
+      newMainSize: result.supplySize,
+      routeLengthM: input.routeLengthM,
+      family: result.pipeFamily,
     });
     recommendation = renovated.recommendation;
     traces = renovated.traces;

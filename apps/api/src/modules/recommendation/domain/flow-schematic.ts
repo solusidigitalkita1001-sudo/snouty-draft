@@ -16,6 +16,8 @@ import {
   irrigationSchematic,
   networkSchematic,
   type NetworkInput,
+  computeHydroponic,
+  hydroponicSchematic,
   pondSchematic,
   pressurizedSchematic,
   type FlowSchematicShape,
@@ -26,6 +28,7 @@ import { NO_SIGNATURES, withSignedOverall, type SignedStatusLookup } from './sig
 import { buildingWaterInputFrom } from './building-water-view.js';
 import { gravityPlanFrom, networkInputFrom } from './gravity-view.js';
 import { irrigationInputFrom } from './irrigation-input.js';
+import { hydroponicInputFrom } from './hydroponic-view.js';
 import { pondInputFrom } from './pond-view.js';
 import { pressurizedPlanFrom } from './pressurized-view.js';
 
@@ -69,6 +72,15 @@ export function flowSchematicFor(
   }
   if (state.useCase?.kind !== 'technical') return null;
 
+  const hydroponic = hydroponicInputFrom(state);
+  if (hydroponic !== null) {
+    return hydroponicSchematic(
+      hydroponic,
+      withSignedOverall(computeHydroponic(hydroponic, locale, overridesOf(state)), signedStatus),
+      catalogVersionLabel,
+      locale,
+    );
+  }
   const pond = pondInputFrom(state);
   if (pond !== null) {
     return pondSchematic(

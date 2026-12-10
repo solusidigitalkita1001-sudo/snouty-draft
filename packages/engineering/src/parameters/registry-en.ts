@@ -82,6 +82,36 @@ export const PARAMETER_ENGLISH: Readonly<Record<ParameterKey, ParameterEnglish>>
     questionEn: 'In how many hours should the pond be full?',
     reasonEn: 'Filling flow rate, which sets the inlet pipe diameter.',
   },
+  gully_count: {
+    labelEn: 'Number of channels',
+    questionEn: 'How many growing channels are there?',
+    reasonEn: 'Channel pipe count, planting holes, and circulation flow.',
+  },
+  gully_length: {
+    labelEn: 'Channel length',
+    questionEn: 'How many meters long is one channel?',
+    reasonEn: 'Channel pipe lengths and planting holes.',
+  },
+  reservoir_distance: {
+    labelEn: 'Reservoir to rack distance',
+    questionEn: 'Roughly how many meters is the nutrient reservoir from the rack?',
+    reasonEn: 'Supply and return pipe length.',
+  },
+  gully_size_inch: {
+    labelEn: 'Channel pipe size',
+    questionEn: 'What size is the channel pipe, in inches?',
+    reasonEn: 'Channel pipe and its end caps.',
+  },
+  hole_spacing_cm: {
+    labelEn: 'Planting hole spacing',
+    questionEn: 'How many centimeters between planting holes?',
+    reasonEn: 'Number of planting holes.',
+  },
+  gully_flow_lpm: {
+    labelEn: 'Flow per channel',
+    questionEn: 'How many litres per minute run through each channel?',
+    reasonEn: 'Circulation flow and supply pipe size.',
+  },
   route_length: {
     labelEn: 'Route length',
     questionEn: 'Roughly how many meters is it from the water source to the destination?',

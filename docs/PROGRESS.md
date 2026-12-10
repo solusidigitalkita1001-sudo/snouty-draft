@@ -6573,3 +6573,18 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
 
       Bila hitungannya belum disusun atau sudah usang (datanya berubah sesudahnya), jawabannya
       sama tetapi tanpa mengutip angka: debit dan volumenya keluar begitu hitungannya disusun.
+
+- [x] P40-44 Hidroponik talang pipa dihitung sebagai kasus sendiri (OQ-107)
+
+      Permintaan pemilik 2026-12-10. Kasus teknis baru `hydroponic`: tiga aturan (ENG-311 lubang
+      tanam dan kemiringan, ENG-312 debit sirkulasi, ENG-313 daftar material) plus ENG-102 untuk
+      pipa pasok dan pipa balik. Wajib dari pengguna: jumlah talang, panjang talang, jarak bak
+      nutrisi ke rak. Ukuran talang, jarak lubang, debit per talang, dan kemiringan memakai
+      anggapan yang disetujui pemilik dan tampil sebagai asumsi.
+
+      Layar solusinya: sorotan (lubang tanam, debit sirkulasi, tiga pipa), jalur dengan dasar
+      hitungannya, daftar material, dan skema aliran bak → pompa → talang → balik. Dikenali dari
+      contoh kalimat di data pemahaman; nilainya dibaca parser nilai. Di rumah yang sudah
+      tercatat, hidroponik tanpa data raknya sendiri tetap satu titik air di rumah itu (P40-38).
+
+      Belum: pompa, bak nutrisi, netpot, dan pipa pembagi di ujung rak; sistem tetes.

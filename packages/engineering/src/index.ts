@@ -197,6 +197,10 @@ export type {
 } from './rules/group-f-pressurized.js';
 export { ENG_301, ENG_302, ENG_303, ENG_304, GROUP_G } from './rules/group-g-pond.js';
 export type { PondBomLine } from './rules/group-g-pond.js';
+export { ENG_311, ENG_312, ENG_313, GROUP_N } from './rules/group-n-hydroponic.js';
+export type { HydroponicBomLine } from './rules/group-n-hydroponic.js';
+export { computeHydroponic, isGullySizeInch } from './compute-hydroponic.js';
+export type { HydroponicInput, HydroponicResult } from './compute-hydroponic.js';
 export { computePond } from './compute-pond.js';
 export type { PondInput, PondResult } from './compute-pond.js';
 export { computePressurized } from './compute-pressurized.js';
@@ -277,6 +281,7 @@ export {
   gravitySchematic,
   irrigationSchematic,
   networkSchematic,
+  hydroponicSchematic,
   pondSchematic,
   pressurizedSchematic,
 } from './schematic-flow.js';

@@ -427,6 +427,24 @@ ENG-304  BOM: pipa masuk = jalur (10 m bila tak disebut) + 2 m/kolam ; pipa kura
 
 Contoh: 4 × 4 m, air 1 m → 16 m³, 1,48 l/s, pipa masuk 1½" AW, pipa kuras 3" D.
 
+### Kelompok N — Hidroponik talang pipa PVC berlubang (keputusan pemilik 2026-12-10)
+
+Asal: geometri dan kontinuitas; tanpa pompa, bak nutrisi, netpot, dan pipa pembagi di ujung rak.
+Orkestrator `computeHydroponic()` memakai ENG-102 untuk pipa pasok dan pipa balik. Yang wajib dari
+pengguna: jumlah talang, panjang talang, jarak bak ke rak. Empat anggapan disetujui pemilik dan
+menunggu validasi Pralon (OQ-107). Semua `REQUIRES_DOMAIN_VALIDATION`.
+
+```
+ENG-311  lubang per talang = ⌊panjang ÷ jarak lubang⌋ ; turun = panjang × kemiringan
+         jarak lubang 20 cm, kemiringan 2 % bila tak disebut
+ENG-312  Q = jumlah talang × debit per talang                  2 liter/menit bila tak disebut
+ENG-102  D_pasok dari Q pada 1,5 m/s ; D_balik dari Q pada 1 m/s (gravitasi) → PVC AW
+ENG-313  BOM: pipa talang PVC D (3" bila tak disebut) ⌈panjang ÷ 4⌉ batang per talang, 2 tutup
+         ujung per talang ; pipa pasok dan pipa balik masing-masing sepanjang jarak bak ke rak
+```
+
+Contoh: 8 talang 4 m, bak 5 m dari rak → 160 lubang, 16 liter/menit (0,27 l/s), 8 batang talang 3".
+
 ### Kelompok H — Gravitasi, air hujan, gorong-gorong, jaringan cluster (Fase 14)
 
 Asal: Manning, metode rasional, dan kebutuhan domestik baku. **Intensitas hujan tidak pernah

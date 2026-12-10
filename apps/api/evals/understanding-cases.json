@@ -2440,6 +2440,26 @@
       "text": "should the water tank be 1000 or 2000 litres?",
       "topics": ["ukuran toren"],
       "source": "chat pelanggan 2026-12-09"
+    },
+    {
+      "text": "gw mau bikin hidroponik di lantai 2, pakai paralon 6 batang",
+      "useCase": "hydroponic",
+      "source": "keputusan pemilik 2026-12-10"
+    },
+    {
+      "text": "hidroponik nft 12 talang masing-masing 3 meter, pipanya apa aja",
+      "useCase": "hydroponic",
+      "source": "keputusan pemilik 2026-12-10"
+    },
+    {
+      "text": "i want to set up hydroponics with drilled pvc pipes",
+      "useCase": "hydroponic",
+      "source": "keputusan pemilik 2026-12-10"
+    },
+    {
+      "text": "irigasi tetes buat kebun cabai setengah hektar",
+      "useCase": "irrigation",
+      "source": "kontrol 2026-12-10"
     }
   ]
 }

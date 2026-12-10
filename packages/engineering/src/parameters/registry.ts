@@ -80,6 +80,13 @@ export type ParameterKey =
   | 'pond_depth'
   | 'number_of_ponds'
   | 'fill_time_hours'
+  // hidroponik talang pipa
+  | 'gully_count'
+  | 'gully_length'
+  | 'gully_size_inch'
+  | 'hole_spacing_cm'
+  | 'gully_flow_lpm'
+  | 'reservoir_distance'
   // site / geometry
   | 'route_length'
   | 'field_length'
@@ -298,6 +305,68 @@ const BASE_PARAMETERS: readonly ParameterBase[] = [
     'Kolam mau terisi penuh dalam berapa jam?',
     'Debit pengisian → diameter pipa masuk.',
     { unit: 'jam' },
+  ),
+
+  // ── hidroponik talang pipa (keputusan pemilik 2026-12-10) ──
+  P(
+    'gully_count',
+    'project',
+    'number',
+    'Jumlah talang',
+    'critical',
+    'Ada berapa pipa talang tanamnya?',
+    'Jumlah pipa talang, lubang tanam, dan debit sirkulasi.',
+    { unit: 'talang' },
+  ),
+  P(
+    'gully_length',
+    'project',
+    'number',
+    'Panjang talang',
+    'critical',
+    'Satu pipa talang panjangnya berapa meter?',
+    'Jumlah batang pipa talang dan lubang tanam.',
+    { unit: 'm' },
+  ),
+  P(
+    'reservoir_distance',
+    'site',
+    'number',
+    'Jarak bak nutrisi ke rak',
+    'critical',
+    'Bak nutrisinya kira-kira berapa meter dari rak talang?',
+    'Panjang pipa pasok dan pipa balik.',
+    { unit: 'm' },
+  ),
+  P(
+    'gully_size_inch',
+    'project',
+    'number',
+    'Ukuran pipa talang',
+    'important',
+    'Pipa talangnya ukuran berapa inci?',
+    'Pipa talang dan tutup ujungnya.',
+    { unit: 'inci', suggestions: ['2,5 inci', '3 inci', '4 inci'] },
+  ),
+  P(
+    'hole_spacing_cm',
+    'project',
+    'number',
+    'Jarak antar lubang tanam',
+    'important',
+    'Jarak antar lubang tanamnya berapa sentimeter?',
+    'Jumlah lubang tanam.',
+    { unit: 'cm', suggestions: ['15 cm', '20 cm', '25 cm'] },
+  ),
+  P(
+    'gully_flow_lpm',
+    'operation',
+    'number',
+    'Debit per talang',
+    'optional',
+    'Tiap talang dialiri berapa liter per menit?',
+    'Debit sirkulasi dan ukuran pipa pasok.',
+    { unit: 'liter/menit' },
   ),
 
   // ── site / geometry ──

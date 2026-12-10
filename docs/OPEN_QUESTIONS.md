@@ -1937,3 +1937,18 @@ irigasi/distribusi lahan dengan data yang sama seperti kasus lahan.
 
 **Keputusan pemilik 2026-12-10: seperti kasus lahan.** Kandang dan peternakan masuk jalur lahan yang
 sudah ada: ditanya sumber air, luas, dan jarak, lalu dihitung dengan jalur itu.
+
+### OQ-107 — Angka dasar hidroponik talang pipa (P40, 2026-12-10)
+
+**Status:** decided 2026-12-10 untuk dipakai sebagai anggapan; **validasi Pralon masih terbuka**
+
+Hidroponik dihitung sebagai kasus sendiri (talang pipa PVC berlubang). Data Pralon tidak memuat
+angka dasarnya, jadi yang tidak disebut pengguna memakai anggapan praktik umum.
+
+**Keputusan pemilik 2026-12-10:** jumlah talang, panjang talang, dan jarak bak ke rak wajib dari
+pengguna. Sisanya anggapan yang ditandai asumsi dan bisa diganti pengguna: pipa talang 3 inci,
+jarak lubang tanam 20 cm, debit 2 liter/menit per talang, kemiringan talang 2 %. Hasilnya tidak
+pernah tampil terverifikasi sampai ENG-311..313 dan keempat angka itu ditandatangani Pralon.
+
+Yang belum dihitung: pompa (hanya debitnya yang disebut), bak nutrisi, netpot, dan pipa pembagi
+di ujung rak (butuh lebar rak, yang belum ditanyakan).
