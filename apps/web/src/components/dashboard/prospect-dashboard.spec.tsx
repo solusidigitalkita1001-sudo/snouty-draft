@@ -62,7 +62,15 @@ describe('dashboard prospek (P26-05)', () => {
   it('corong 5A dan baris prospek dari API', async () => {
     api.fetchProspects.mockResolvedValue({
       kind: 'ok',
-      value: { funnel: FUNNEL, items: [prospect({})] },
+      value: {
+        funnel: FUNNEL,
+        priorities: { hot: 1, warm: 0, cold: 0 },
+        matched: 1,
+        contactable: 1,
+        page: 1,
+        pageSize: 10,
+        items: [prospect({})],
+      },
     });
     render(<ProspectBoard />);
     expect(await screen.findByText('Budi')).toBeDefined();
@@ -71,7 +79,7 @@ describe('dashboard prospek (P26-05)', () => {
     expect(table.getByText('Kawasan')).toBeDefined();
     expect(table.getByText('Minta dihubungi')).toBeDefined();
     // Kartu tahap 5A: angka, nama, dan artinya ada di satu tombol filter.
-    expect(screen.getByRole('button', { name: /3\s*Aware\s*Kenal/ })).toBeDefined();
+    expect(screen.getByRole('button', { name: /Aware\s*Kenal\s*3/ })).toBeDefined();
   });
 
   it('prospek tanpa izin maupun permintaan kontak tidak bisa ditugaskan', async () => {
@@ -79,6 +87,11 @@ describe('dashboard prospek (P26-05)', () => {
       kind: 'ok',
       value: {
         funnel: FUNNEL,
+        priorities: { hot: 1, warm: 0, cold: 0 },
+        matched: 1,
+        contactable: 0,
+        page: 1,
+        pageSize: 10,
         items: [prospect({ contactable: false, salesRequestedAt: null })],
       },
     });
@@ -92,6 +105,11 @@ describe('dashboard prospek (P26-05)', () => {
       kind: 'ok',
       value: {
         funnel: FUNNEL,
+        priorities: { hot: 1, warm: 0, cold: 0 },
+        matched: 1,
+        contactable: 0,
+        page: 1,
+        pageSize: 10,
         items: [
           prospect({ contactable: false, salesRequestedAt: null, salesContactConsent: false }),
         ],
@@ -106,7 +124,15 @@ describe('dashboard prospek (P26-05)', () => {
   it('menugaskan ke sales lalu memuat ulang papan', async () => {
     api.fetchProspects.mockResolvedValue({
       kind: 'ok',
-      value: { funnel: FUNNEL, items: [prospect({})] },
+      value: {
+        funnel: FUNNEL,
+        priorities: { hot: 1, warm: 0, cold: 0 },
+        matched: 1,
+        contactable: 1,
+        page: 1,
+        pageSize: 10,
+        items: [prospect({})],
+      },
     });
     api.assignProspect.mockResolvedValue(null);
     render(<ProspectBoard />);
@@ -116,6 +142,45 @@ describe('dashboard prospek (P26-05)', () => {
       expect(api.assignProspect).toHaveBeenCalledWith(
         '01JPROSPECT000000000000001',
         '01JSALES0000000000000000001',
+      ),
+    );
+  });
+
+  it('urutan dan halaman diminta ke server, bukan dihitung di layar', async () => {
+    api.fetchProspects.mockResolvedValue({
+      kind: 'ok',
+      value: {
+        funnel: FUNNEL,
+        priorities: { hot: 1, warm: 0, cold: 24 },
+        matched: 25,
+        contactable: 1,
+        page: 1,
+        pageSize: 10,
+        items: [prospect({})],
+      },
+    });
+    render(<ProspectBoard />);
+    expect(await screen.findByText('1–10 dari 25 pelanggan')).toBeDefined();
+    expect(api.fetchProspects).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 1, pageSize: 10, sort: 'priority', order: 'desc' }),
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Halaman 2' }));
+    await waitFor(() =>
+      expect(api.fetchProspects).toHaveBeenLastCalledWith(expect.objectContaining({ page: 2 })),
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /^Pelanggan/ }));
+    await waitFor(() =>
+      expect(api.fetchProspects).toHaveBeenLastCalledWith(
+        expect.objectContaining({ sort: 'name', order: 'asc', page: 1 }),
+      ),
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Aware\s*Kenal/ }));
+    await waitFor(() =>
+      expect(api.fetchProspects).toHaveBeenLastCalledWith(
+        expect.objectContaining({ stage: 'aware', page: 1 }),
       ),
     );
   });

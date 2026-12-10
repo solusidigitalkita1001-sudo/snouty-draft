@@ -92,15 +92,33 @@ async function send(
   }
 }
 
-export function fetchProspects(filter: ProspectFilter): Promise<
-  Loaded<{
-    readonly funnel: Readonly<Record<Stage, number>>;
-    readonly items: readonly ProspectItem[];
-  }>
-> {
+export type ProspectSort = 'priority' | 'name' | 'stage' | 'activity' | 'registered';
+
+/** Satu halaman daftar pelanggan: saringan, urutan, dan halamannya dikerjakan server. */
+export interface ProspectQuery extends ProspectFilter {
+  readonly page: number;
+  readonly pageSize: number;
+  readonly sort: ProspectSort;
+  readonly order: 'asc' | 'desc';
+}
+
+export interface ProspectPage {
+  /** Jumlah per tahap dan per prioritas dari SEMUA pelanggan, sebelum saringan. */
+  readonly funnel: Readonly<Record<Stage, number>>;
+  readonly priorities: Readonly<Record<Priority, number>>;
+  /** Yang lolos saringan, di semua halaman. */
+  readonly matched: number;
+  readonly contactable: number;
+  readonly page: number;
+  readonly pageSize: number;
+  readonly items: readonly ProspectItem[];
+}
+
+export function fetchProspects(request: ProspectQuery): Promise<Loaded<ProspectPage>> {
   const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(filter)) {
-    if (typeof value === 'string' && value !== '') params.set(key, value);
+  for (const [key, value] of Object.entries(request)) {
+    if (typeof value === 'number') params.set(key, String(value));
+    else if (typeof value === 'string' && value !== '') params.set(key, value);
   }
   const query = params.toString();
   return get(`${BASE}/prospects${query ? `?${query}` : ''}`);

@@ -6610,3 +6610,17 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       Diperiksa dengan browser: sesudah satu kamar mandi pindah lantai, gambar potongan, denah
       jalur per lantai, skema, Ringkasan, Produk Pralon, dan Estimasi Material semuanya memakai
       hitungan yang baru.
+
+- [x] P40-47 Papan prospek: perjalanan 5A dan daftar pelanggan berhalaman dari server
+
+      Permintaan pemilik 2026-12-10 (tahap 5A "jelek banget", daftar pelanggan minta tabel yang
+      dikerjakan server). Lima kotak yang diwarnai menurut jumlahnya diganti jalur dari Aware
+      sampai Advocate: tiap tahap punya warnanya sendiri, jumlah, porsinya dari semua pelanggan,
+      dan satu kalimat tentang apa yang dilakukan pelanggan di tahap itu; pita di bawahnya
+      menunjukkan di mana pelanggan menumpuk. Menekan satu tahap tetap menyaring daftarnya.
+
+      Daftar pelanggan: `GET /internal/prospects` menerima `page`, `pageSize`, `sort`, `order` dan
+      mengembalikan jumlah yang cocok, jumlah per prioritas, dan satu halaman baris. Di layar:
+      cari (nama, email, nomor telepon), saringan prioritas sebagai tombol berjumlah, kolom yang
+      bisa diurutkan, 10/25/50 baris per halaman, dan nomor halaman. Aktivitas terakhir ditulis
+      sebagai "2 minggu yang lalu" dengan tanggalnya di bawah. Di ponsel tiap baris menjadi kartu.

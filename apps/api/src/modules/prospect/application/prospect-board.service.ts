@@ -6,16 +6,58 @@ import {
   NotSalesError,
   ProspectNotFoundError,
   type ProspectFilter,
+  type ProspectPaging,
   type ProspectRow,
   type ProspectStore,
   type SalesMember,
 } from '../domain/prospect-board.js';
-import { assessProspect, STAGES, type Stage } from '../domain/prospect-stage.js';
+import { assessProspect, STAGES, type Priority, type Stage } from '../domain/prospect-stage.js';
 
 export interface ProspectBoard {
   /** Jumlah prospek per tahap 5A, sebelum filter — corong di atas papan. */
   readonly funnel: Readonly<Record<Stage, number>>;
+  /** Jumlah per prioritas, juga sebelum filter. */
+  readonly priorities: Readonly<Record<Priority, number>>;
+  /** Yang lolos filter, di semua halaman. */
+  readonly matched: number;
+  /** Dari yang lolos filter, berapa yang boleh dihubungi — dasar petunjuk "belum ada yang bisa ditugaskan". */
+  readonly contactable: number;
+  readonly page: number;
+  readonly pageSize: number;
+  /** Baris halaman ini; seluruh yang lolos filter bila halaman tidak diminta. */
   readonly items: readonly ProspectRow[];
+}
+
+const STAGE_ORDER: Readonly<Record<Stage, number>> = Object.fromEntries(
+  STAGES.map((stage, index) => [stage, index]),
+) as Record<Stage, number>;
+
+/** Urutan dasar: prioritas tertinggi dulu, lalu yang paling baru aktif. */
+function byPriority(a: ProspectRow, b: ProspectRow): number {
+  return b.score - a.score || b.lastActivityAt.getTime() - a.lastActivityAt.getTime();
+}
+
+function sorted(rows: readonly ProspectRow[], paging: ProspectPaging | null): ProspectRow[] {
+  const base = [...rows].sort(byPriority);
+  if (paging === null || paging.sort === 'priority')
+    return paging?.order === 'asc' ? base.reverse() : base;
+  const key: Record<
+    Exclude<ProspectPaging['sort'], 'priority'>,
+    (row: ProspectRow) => number | string
+  > = {
+    name: (row) => row.user.name.toLowerCase(),
+    stage: (row) => STAGE_ORDER[row.stage],
+    activity: (row) => row.lastActivityAt.getTime(),
+    registered: (row) => row.user.createdAt.getTime(),
+  };
+  const read = key[paging.sort];
+  const direction = paging.order === 'asc' ? 1 : -1;
+  // Urutan dasar tetap menjadi pemecah seri: pengurutannya stabil, jadi yang setara tidak teracak.
+  return base.sort((a, b) => {
+    const x = read(a);
+    const y = read(b);
+    return (x < y ? -1 : x > y ? 1 : 0) * direction;
+  });
 }
 
 /**
@@ -31,7 +73,10 @@ export class ProspectBoardService {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
-  async board(filter: ProspectFilter): Promise<ProspectBoard> {
+  async board(
+    filter: ProspectFilter,
+    paging: ProspectPaging | null = null,
+  ): Promise<ProspectBoard> {
     const now = this.clock();
     const rows: ProspectRow[] = [];
     for (const record of await this.store.readAll()) {
@@ -48,9 +93,13 @@ export class ProspectBoardService {
       });
     }
     const funnel = Object.fromEntries(STAGES.map((s) => [s, 0])) as Record<Stage, number>;
-    for (const row of rows) funnel[row.stage] += 1;
+    const priorities: Record<Priority, number> = { hot: 0, warm: 0, cold: 0 };
+    for (const row of rows) {
+      funnel[row.stage] += 1;
+      priorities[row.priority] += 1;
+    }
     const q = filter.q?.trim().toLowerCase();
-    const items = rows
+    const matching = rows
       .filter((row) => !filter.stage || row.stage === filter.stage)
       .filter((row) => !filter.priority || row.priority === filter.priority)
       .filter((row) => !filter.scale || row.scale === filter.scale)
@@ -59,10 +108,25 @@ export class ProspectBoardService {
       )
       .filter(
         (row) =>
-          !q || row.user.name.toLowerCase().includes(q) || row.user.email.toLowerCase().includes(q),
-      )
-      .sort((a, b) => b.score - a.score || b.lastActivityAt.getTime() - a.lastActivityAt.getTime());
-    return { funnel, items };
+          !q ||
+          row.user.name.toLowerCase().includes(q) ||
+          row.user.email.toLowerCase().includes(q) ||
+          (row.user.phone ?? '').includes(q),
+      );
+    const ordered = sorted(matching, paging);
+    // Halaman di luar jangkauan (filter baru menyusutkan daftar) jatuh ke halaman terakhir.
+    const pageSize = paging?.pageSize ?? Math.max(1, ordered.length);
+    const lastPage = Math.max(1, Math.ceil(ordered.length / pageSize));
+    const page = Math.min(paging?.page ?? 1, lastPage);
+    return {
+      funnel,
+      priorities,
+      matched: ordered.length,
+      contactable: ordered.filter((row) => row.contactable).length,
+      page,
+      pageSize,
+      items: paging === null ? ordered : ordered.slice((page - 1) * pageSize, page * pageSize),
+    };
   }
 
   /** Menugaskan prospek ke sales — hanya bila ada dasar sah untuk menghubunginya (OQ-76). */

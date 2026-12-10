@@ -26,6 +26,7 @@ import {
 import { LeadService } from '../application/lead.service.js';
 import { ProspectBoardService } from '../application/prospect-board.service.js';
 import { prospectDto } from './prospect.dto.js';
+import { PROSPECT_SORTS } from '../domain/prospect-board.js';
 import { STAGES } from '../domain/prospect-stage.js';
 
 const IdParam = z.object({ id: z.string().length(26) }).strict();
@@ -36,6 +37,10 @@ const BoardQuery = z
     scale: z.enum(['house', 'building', 'district']).optional(),
     assignment: z.enum(['assigned', 'unassigned']).optional(),
     q: z.string().max(120).optional(),
+    page: z.coerce.number().int().min(1).max(10_000).default(1),
+    pageSize: z.coerce.number().int().min(5).max(100).default(10),
+    sort: z.enum(PROSPECT_SORTS).default('priority'),
+    order: z.enum(['asc', 'desc']).default('desc'),
   })
   .strict();
 const AssignDto = z.object({ salesUserId: z.string().length(26) }).strict();
@@ -54,9 +59,17 @@ export class InternalProspectController {
   @Get('prospects')
   @RequiresRole(...BOARD_ROLES)
   async list(@Query() query: unknown) {
-    const filter = parse(BoardQuery, query);
-    const result = await this.board.board(filter);
-    return { funnel: result.funnel, items: result.items.map(prospectDto) };
+    const { page, pageSize, sort, order, ...filter } = parse(BoardQuery, query);
+    const result = await this.board.board(filter, { page, pageSize, sort, order });
+    return {
+      funnel: result.funnel,
+      priorities: result.priorities,
+      matched: result.matched,
+      contactable: result.contactable,
+      page: result.page,
+      pageSize: result.pageSize,
+      items: result.items.map(prospectDto),
+    };
   }
 
   @Audited(USER_AUDIT.prospectAssign)

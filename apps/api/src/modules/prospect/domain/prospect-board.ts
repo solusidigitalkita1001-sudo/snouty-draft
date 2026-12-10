@@ -55,6 +55,17 @@ export interface ProspectFilter {
   readonly q?: string | undefined;
 }
 
+export const PROSPECT_SORTS = ['priority', 'name', 'stage', 'activity', 'registered'] as const;
+export type ProspectSort = (typeof PROSPECT_SORTS)[number];
+
+/** Satu halaman daftar pelanggan. Tanpa ini seluruh daftar dikembalikan, urut prioritas. */
+export interface ProspectPaging {
+  readonly page: number;
+  readonly pageSize: number;
+  readonly sort: ProspectSort;
+  readonly order: 'asc' | 'desc';
+}
+
 /**
  * Dasar sah sales menghubungi (OQ-76): opt-in "boleh dihubungi tim Pralon", atau pengguna sendiri
  * menekan "minta dihubungi". Tanpa salah satunya prospek hanya dipantau, tidak ditugaskan.
