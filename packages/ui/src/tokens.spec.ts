@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { TOKEN_GROUPS } from './tokens.js';
+import { APP_CANVAS, TOKEN_GROUPS } from './tokens.js';
 
 const css = readFileSync(fileURLToPath(new URL('./tokens.css', import.meta.url)), 'utf8');
 
@@ -67,6 +67,12 @@ describe('manifest token', () => {
     for (const name of ['snouty-canvas', 'snouty-surface', 'snouty-ink', 'snouty-border']) {
       expect(darkBlock).toContain(`--${name}:`);
     }
+  });
+
+  it('warna kanvas yang diekspor sebagai nilai sama dengan tokens.css', () => {
+    const darkAt = css.indexOf("[data-theme='dark']");
+    expect(css.slice(0, darkAt)).toContain(`--snouty-canvas: ${APP_CANVAS.light};`);
+    expect(css.slice(darkAt)).toContain(`--snouty-canvas: ${APP_CANVAS.dark};`);
   });
 
   it('menghormati prefers-reduced-motion — prototipe tidak, SPEC §33c mewajibkannya', () => {

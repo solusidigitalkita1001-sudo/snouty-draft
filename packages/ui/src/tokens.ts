@@ -182,3 +182,11 @@ export const TOKEN_GROUPS: readonly TokenGroup[] = [
     ],
   },
 ];
+
+/**
+ * Warna kanvas sebagai NILAI, untuk tempat yang tidak bisa membaca custom property: manifest
+ * aplikasi dan `theme-color` dibaca browser sebelum CSS ada, dan mewarnai bilah status ponsel
+ * serta layar pembuka saat SNOUTY dibuka dari layar utama. Nilainya milik tokens.css; tes
+ * `tokens.spec.ts` menggagalkan build bila keduanya berbeda.
+ */
+export const APP_CANVAS = { light: '#f7f8f7', dark: '#0f1213' } as const;

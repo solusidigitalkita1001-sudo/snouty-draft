@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { APP_CANVAS } from '@snouty/ui/tokens';
 import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { THEME_INIT_SCRIPT } from '../components/theme-toggle';
 import { LOCALE_INIT_SCRIPT, LocaleProvider } from '../components/locale';
@@ -27,6 +28,21 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: 'SNOUTY — Pralon Pipe Solution Assistant',
   description: 'Asisten solusi perpipaan Pralon.',
+  // Nama di bawah ikon layar utama iPhone, dan dibuka tanpa bilah Safari. iOS tidak membaca
+  // manifest untuk dua hal ini.
+  appleWebApp: { capable: true, title: 'SNOUTY', statusBarStyle: 'default' },
+};
+
+/**
+ * Bilah status ponsel mengikuti warna kanvas, terang dan gelap, supaya aplikasi yang dipasang
+ * tidak bertepi warna browser. `viewport-fit=cover` tidak dipakai: tata letaknya belum
+ * memperhitungkan poni layar.
+ */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: APP_CANVAS.light },
+    { media: '(prefers-color-scheme: dark)', color: APP_CANVAS.dark },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

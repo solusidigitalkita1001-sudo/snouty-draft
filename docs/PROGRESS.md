@@ -6423,3 +6423,19 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       Diperiksa di stack lokal dengan akun pelanggan baru: nama, "Akun", dan avatar di rail
       ketiganya membuka jendela akun dari layar sambutan. `ChatWorkspace` belum punya tes render,
       jadi belum ada tes otomatis yang memaku perilaku ini.
+
+- [x] P40-33 SNOUTY bisa dipasang di layar utama (PWA, tingkat pemasangan saja)
+
+      Keputusan pemilik 2026-12-10: "bikin PWA yang bisa dipasang dulu", dan tampilannya rapi serta
+      tidak terlihat teknis. Yang ditambahkan: manifest aplikasi (`app/manifest.ts`), ikon 192 dan
+      512 ditambah ikon maskable supaya Android tidak memotong helm maskotnya, ikon layar utama
+      iPhone, warna bilah status yang mengikuti kanvas (terang dan gelap), dan penanda iOS supaya
+      dibuka tanpa bilah Safari. Nama di bawah ikon dan di dialog pemasangan hanya "SNOUTY".
+
+      Tidak ada service worker: tanpa sinyal SNOUTY tetap tidak tampil. Itu tingkat berikutnya dan
+      belum diminta. Tidak ada tombol "Pasang" buatan sendiri di antarmuka — belum ada desainnya;
+      pemasangan lewat menu browser.
+
+      Ikon dibuat `scripts/gen-app-icons.mjs` dari seni maskot yang sama (OQ-18: seninya masih
+      placeholder; bila diganti, jalankan ulang skripnya). Warna kanvas diekspor sebagai nilai dari
+      `packages/ui` (`APP_CANVAS`) dan dipaku tes terhadap tokens.css.
