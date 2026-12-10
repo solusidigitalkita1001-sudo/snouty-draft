@@ -2014,6 +2014,15 @@
     padding: 20px 16px;
   }
 
+  /*
+   * Di ponsel isi yang di tengah layar menyisakan ruang kosong lebar di atas maskot dan
+   * tertutup papan ketik begitu kotak ketik disentuh; isinya naik ke sepertiga atas.
+   */
+  .welcomeInner {
+    margin-block: clamp(8px, 7vh, 56px) auto;
+    gap: 20px;
+  }
+
   .welcomeHeadline {
     font-size: 26px;
   }

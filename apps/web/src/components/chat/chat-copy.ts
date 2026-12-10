@@ -80,7 +80,7 @@ export const CHAT_COPY = {
     /* Teks gelembung dari prototipe (`welcomeBubble`), bukan dari board. */
     bubble: 'Halo! Ceritakan rumahmu, biar aku hitung pipanya.',
     sleepBubble: 'Zzz… ketik saja, aku langsung bangun.',
-    headline: 'Temukan solusi perpipaan yang tepat untuk kebutuhan Anda.',
+    headline: 'Ceritakan bangunan Anda, kami hitungkan pipanya.',
   },
 
   headerTitle: 'Konsultasi',
@@ -323,7 +323,7 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
   welcome: {
     bubble: "Hi! Tell me about your house, and I'll work out the pipes.",
     sleepBubble: "Zzz… just start typing, I'll wake right up.",
-    headline: 'Find the right piping solution for your needs.',
+    headline: 'Tell us about your building, we work out the pipes.',
   },
 
   headerTitle: 'Consultation',

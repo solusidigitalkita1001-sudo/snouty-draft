@@ -6465,3 +6465,14 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
 
       Potret produksi di 320 px memperlihatkan contoh di kotak ketik melipat tiga baris dengan
       baris terakhir terpotong; di ponsel contohnya dipendekkan.
+
+- [x] P40-35 Judul layar sambutan diganti dan isinya naik di ponsel
+
+      Keputusan pemilik 2026-12-10 (pilihan): judul "Temukan solusi perpipaan yang tepat untuk
+      kebutuhan Anda." diganti "Ceritakan bangunan Anda, kami hitungkan pipanya." — mengatakan
+      apa yang ditulis dan apa yang didapat. Ini menyimpang dari teks desain atas permintaan
+      pemilik.
+
+      Di ponsel isi layar sambutan tidak lagi di tengah layar: ruang kosong di atas maskot lebar
+      dan kotak ketiknya tertutup papan ketik. Isinya sekarang mulai di sepertiga atas. Desktop
+      tidak berubah. Dipotret di 320, 390 (terang dan gelap), dan 1280 px.
