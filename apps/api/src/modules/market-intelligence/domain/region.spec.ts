@@ -50,10 +50,22 @@ describe('placeOf (IP)', () => {
     });
   });
 
-  it('tanpa daftar, atau bila kota terdekat ada di provinsi lain: nama dari IP dipertahankan', () => {
+  it('tanpa daftar: nama dari IP dipertahankan', () => {
     expect(placeOf(ciputat, null).city).toBe('Ciputat');
-    const acrossBorder = { ...ciputat, subdivisions: [{ names: { en: 'West Java' } }] };
-    expect(placeOf(acrossBorder, INDEX)).toMatchObject({ province: 'Jawa Barat', city: 'Ciputat' });
+  });
+
+  it('provinsi yang salah di basis data IP ikut dibetulkan dari titiknya', () => {
+    // Keadaan nyata di produksi 2026-12-10: 852 konsultasi "Ciputat, Jawa Barat".
+    const stale = { ...ciputat, subdivisions: [{ names: { en: 'West Java' } }] };
+    expect(placeOf(stale, INDEX)).toMatchObject({
+      province: 'Banten',
+      city: 'Kota Tangerang Selatan',
+    });
+  });
+
+  it('titik IP yang jauh dari kota mana pun: provinsi dan nama dari IP dipertahankan', () => {
+    const remote = { ...ciputat, location: { latitude: -9.5, longitude: 100 } };
+    expect(placeOf(remote, INDEX)).toMatchObject({ province: 'Banten', city: 'Ciputat' });
   });
 
   it('IP di luar Indonesia tetap tanpa wilayah', () => {

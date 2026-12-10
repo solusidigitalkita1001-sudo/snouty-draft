@@ -6676,7 +6676,8 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
         `apps/api/scripts/build-places.mjs`). Koordinat dicocokkan ke permukiman terdekat; lebih
         dari 15 km dari mana pun berarti tanpa kota.
       - IP: titik dari basis data IP dinaikkan ke kota/kabupatennya ("Ciputat" → "Kota Tangerang
-        Selatan"), selama provinsinya sama.
+        Selatan"), dan provinsinya ikut dari titik yang sama — basis data IP masih menaruh Ciputat di
+        Jawa Barat.
       - Browser: titik perangkat dibulatkan 0,01° di browser dan ikut pada `/analyze` dan
         `/handoff` (header `x-snouty-place`) hanya bila lokasi diizinkan; server memeriksa izin
         pemilik percakapan sebelum memakainya, dan menyimpan kota/kabupaten + titik 0,1°.

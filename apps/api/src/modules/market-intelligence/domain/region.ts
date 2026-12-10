@@ -149,9 +149,10 @@ export function placeOf(
   const lng = record?.location?.longitude;
   if (typeof lat === 'number' && typeof lng === 'number') {
     const district = placeAt(index, lat, lng);
-    // Provinsinya tetap dari basis data IP: titik IP kasar, dan tetangga lintas batas provinsi
-    // tidak boleh memindahkan konsultasi ke provinsi lain.
-    if (district !== null && district.province === province) return district;
+    // Provinsinya ikut dari titik yang sama: basis data IP masih menaruh Ciputat di "Jawa Barat"
+    // (Banten berdiri sendiri sejak 2000), dan "Kota Tangerang Selatan, Jawa Barat" adalah dua
+    // jawaban yang saling membantah. Kota dan provinsi harus datang dari satu sumber.
+    if (district !== null && district.province !== null) return district;
   }
   const city = record?.city?.names?.en ?? null;
   return { province, city: city === '' ? null : city, lat: coarse(lat), lng: coarse(lng) };

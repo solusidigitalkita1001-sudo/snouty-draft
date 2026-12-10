@@ -4,8 +4,8 @@
  *
  * Event sebelum P40-52 menyimpan nama kota versi basis data IP, yang sering setingkat kecamatan
  * ("Ciputat"). Skrip ini mencocokkan titik tiap baris ke daftar kota/kabupaten yang sama dengan
- * yang dipakai API, dan hanya mengganti NAMA kotanya — provinsi, titik, dan isi lain tidak disentuh.
- * Baris yang kota terdekatnya ada di provinsi lain dibiarkan.
+ * yang dipakai API dan mengganti nama kotanya — serta provinsinya bila titik itu ternyata di provinsi
+ * lain (basis data IP masih menaruh Ciputat di Jawa Barat). Titik dan isi lain tidak disentuh.
  *
  *   node scripts/normalize-market-places.mjs            # hanya melaporkan
  *   node scripts/normalize-market-places.mjs --apply    # menulis
@@ -39,19 +39,25 @@ const [groups] = await connection.query(
 );
 let changed = 0;
 for (const group of groups) {
+  const where = `${group.city}, ${group.region} [${group.lat}, ${group.lng}]`;
   const place = placeAt(index, Number(group.lat), Number(group.lng));
-  if (place === null || place.province !== group.region || place.city === group.city) {
-    console.log(`  tetap   ${group.n}× ${group.city} (${group.region})`);
+  if (
+    place === null ||
+    place.province === null ||
+    (place.province === group.region && place.city === group.city)
+  ) {
+    console.log(`  tetap   ${group.n}× ${where}`);
     continue;
   }
   console.log(
-    `  ${apply ? 'diganti' : 'akan   '} ${group.n}× ${group.city} → ${place.city} (${group.region})`,
+    `  ${apply ? 'diganti' : 'akan   '} ${group.n}× ${where} → ${place.city}, ${place.province}`,
   );
   changed += Number(group.n);
   if (apply) {
+    // Provinsi ikut diganti bila titiknya ada di provinsi lain: kota dan provinsi dari satu sumber.
     await connection.query(
-      'UPDATE market_events SET city = ? WHERE region = ? AND city = ? AND lat = ? AND lng = ?',
-      [place.city, group.region, group.city, group.lat, group.lng],
+      'UPDATE market_events SET city = ?, region = ? WHERE region <=> ? AND city = ? AND lat = ? AND lng = ?',
+      [place.city, place.province, group.region, group.city, group.lat, group.lng],
     );
   }
 }
