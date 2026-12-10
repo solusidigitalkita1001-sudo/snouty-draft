@@ -1900,3 +1900,35 @@ rute validasi teknis — seperti kasus industri yang tidak pernah menghasilkan d
 Pilihan lain yang masuk akal: daftarnya tetap ditampilkan untuk **satu** jalur dengan catatan
 jelas "untuk satu jalur; jumlah jalurnya belum ditentukan", supaya pembacanya tetap punya harga
 satuan. Yang tidak boleh: daftar tanpa catatan apa pun, seperti sekarang.
+
+### OQ-105 — Pertanyaan pompa dan toren di kasus kolam (P40, 2026-12-10)
+
+**Status:** open · **Blocks:** jawaban atas "apakah harus ada penambahan pompa air?" dan "toren
+yang berapa ribu liter?" di kasus kolam · **Usulan default di bawah**
+
+Dari chat pelanggan 2026-12-09 (kolam lele terpal 5 × 5 × 1 m). Hitungan kolam menentukan pipa
+masuk dari debit pengisian dan pipa kuras; ia tidak menghitung perlu-tidaknya pompa dan tidak
+punya aturan ukuran toren untuk mengisi kolam. Karena itu pertanyaan pompa dijawab ringkasan
+ukuran pipa atau penjelasan pompa yang umum, dan pertanyaan toren dijawab daftar data yang
+sudah tercatat, setelah ±15 detik.
+
+**Usulan default (menunggu keputusan pemilik):** jawab dari apa yang sudah dihitung, tanpa aturan
+baru. Pompa: disebut bahwa perlu-tidaknya ditentukan oleh letak sumber terhadap kolam — sumber
+bertekanan atau toren di atas kolam mengisi tanpa pompa, sumber di bawah kolam butuh pompa — lalu
+debit pengisian yang sudah dihitung sebagai angka untuk memilih pompanya. Toren: volume kolam
+yang sudah dihitung disebut sebagai pembanding, dan ukuran torennya diserahkan ke tim teknis.
+
+Pilihan lain: aturan teknik baru (pompa dan volume toren untuk kolam) yang divalidasi Pralon
+lebih dulu; atau keduanya langsung dirutekan ke validasi teknis.
+
+### OQ-106 — Kandang ternak yang disebut "rumah" (P40, 2026-12-10)
+
+**Status:** open · **Blocks:** "rumah bebek luasnya sekitar 3 hektar" · **Usulan default di bawah**
+
+Pesan itu tercatat sebagai rumah tinggal dan ditanyai jumlah kamar mandi. Kandang ternak tidak
+punya jalur hitung sendiri: kebutuhannya air minum ternak, pembersihan, dan pembuangan kotoran.
+
+**Usulan default (menunggu keputusan pemilik):** kandang dan peternakan dikenali sebagai kasus
+tersendiri dari contoh, tidak dihitung sebagai rumah, dan dirutekan ke tim teknis dengan
+pertanyaan yang relevan (jumlah ternak, sumber air, luas). Pilihan lain: diperlakukan sebagai
+irigasi/distribusi lahan dengan data yang sama seperti kasus lahan.
