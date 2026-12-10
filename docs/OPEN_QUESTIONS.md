@@ -1923,7 +1923,7 @@ lebih dulu; atau keduanya langsung dirutekan ke validasi teknis.
 
 ### OQ-106 — Kandang ternak yang disebut "rumah" (P40, 2026-12-10)
 
-**Status:** open · **Blocks:** "rumah bebek luasnya sekitar 3 hektar" · **Usulan default di bawah**
+**Status:** decided 2026-12-10 — diperlakukan seperti kasus lahan (P40-42)
 
 Pesan itu tercatat sebagai rumah tinggal dan ditanyai jumlah kamar mandi. Kandang ternak tidak
 punya jalur hitung sendiri: kebutuhannya air minum ternak, pembersihan, dan pembuangan kotoran.
@@ -1932,3 +1932,6 @@ punya jalur hitung sendiri: kebutuhannya air minum ternak, pembersihan, dan pemb
 tersendiri dari contoh, tidak dihitung sebagai rumah, dan dirutekan ke tim teknis dengan
 pertanyaan yang relevan (jumlah ternak, sumber air, luas). Pilihan lain: diperlakukan sebagai
 irigasi/distribusi lahan dengan data yang sama seperti kasus lahan.
+
+**Keputusan pemilik 2026-12-10: seperti kasus lahan.** Kandang dan peternakan masuk jalur lahan yang
+sudah ada: ditanya sumber air, luas, dan jarak, lalu dihitung dengan jalur itu.

@@ -6556,3 +6556,9 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       Dari chat kolam Ican 2026-12-09: "saya mao bikin saluran air bersih nya di atas kolam dan
       semua kolam terhubung" dijawab "Angka itu tidak punya tempat di hitungan kasus ini" padahal
       pesannya tidak memuat satu angka pun.
+
+- [x] P40-42 Kandang dan peternakan diperlakukan seperti kasus lahan (OQ-106)
+
+      Keputusan pemilik 2026-12-10. "Rumah bebek luasnya sekitar 3 hektar" dulu tercatat rumah
+      tinggal dan ditanyai jumlah kamar mandi. Tujuh contoh kandang/peternakan masuk ke data
+      pemahaman (jenis kasus dan intent), empat kasus evaluasi; akurasi intent 240/241.

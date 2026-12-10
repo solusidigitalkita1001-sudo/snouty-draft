@@ -2399,6 +2399,27 @@
       "text": "tambahkan pipa untuk pembuangan dari lantai 2",
       "mutationOp": "add",
       "source": "kontrol 2026-12-10"
+    },
+    {
+      "text": "oit gw pengen bikin rumah bebek luasnya sekitar 3 hektar",
+      "intent": "requirement_irrigation",
+      "useCase": "irrigation",
+      "source": "chat pelanggan 2026-12-09"
+    },
+    {
+      "text": "mau bangun kandang ayam di tanah 1 hektar, pipanya gimana",
+      "useCase": "irrigation",
+      "source": "chat pelanggan 2026-12-09"
+    },
+    {
+      "text": "pipes for a cattle farm on 4 hectares",
+      "useCase": "irrigation",
+      "source": "chat pelanggan 2026-12-09"
+    },
+    {
+      "text": "mau bangun rumah tinggal di tanah 200 meter",
+      "useCase": "residential_clean_water",
+      "source": "kontrol 2026-12-10"
     }
   ]
 }
