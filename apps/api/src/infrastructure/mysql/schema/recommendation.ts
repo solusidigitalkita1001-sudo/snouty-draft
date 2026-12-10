@@ -207,6 +207,8 @@ export const technicalHandoffs = mysqlTable(
     status: varchar('status', { length: 12 }).notNull().default('QUEUED'),
     /** Peran internal yang mengambil kasus; `NULL` selama belum diambil. */
     assignedTo: char('assigned_to', { length: 26 }),
+    /** Jawaban tim teknis saat kasusnya ditutup (0037); `NULL` selama belum dijawab. */
+    resolutionNote: text('resolution_note'),
     createdAt: createdAt(),
     resolvedAt: datetime('resolved_at', { fsp: 3 }),
   },

@@ -135,11 +135,17 @@ export class MysqlHandoffRepository implements HandoffRepository {
     id: string,
     status: HandoffStatus,
     assignedTo: string | null,
+    resolutionNote?: string,
   ): Promise<HandoffRow> {
     const closed = !OPEN_HANDOFF_STATUSES.includes(status);
     await this.database.db
       .update(technicalHandoffs)
-      .set({ status, assignedTo, resolvedAt: closed ? new Date() : null })
+      .set({
+        status,
+        assignedTo,
+        resolvedAt: closed ? new Date() : null,
+        ...(resolutionNote !== undefined ? { resolutionNote } : {}),
+      })
       .where(eq(technicalHandoffs.id, id));
     const row = await this.findById(id);
     if (!row) throw new Error('handoff hilang saat statusnya diubah');
@@ -164,6 +170,7 @@ function toRow(row: typeof technicalHandoffs.$inferSelect): HandoffRow {
     captured: row.capturedJson as readonly KeyValue[],
     status: row.status as HandoffRow['status'],
     assignedTo: row.assignedTo,
+    resolutionNote: row.resolutionNote,
     createdAt: row.createdAt,
     resolvedAt: row.resolvedAt,
   };

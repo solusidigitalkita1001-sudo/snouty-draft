@@ -164,11 +164,29 @@ describe('antrean teknis di back-office', () => {
       reason: 'dibuka lagi',
       captured: [],
     });
-    await repository.setStatus(row.id, 'RESOLVED', null);
+    await repository.setStatus(row.id, 'RESOLVED', null, 'Sudah dijawab lewat telepon.');
     const reopened = await repository.setStatus(row.id, 'QUEUED', null);
 
     expect(reopened.resolvedAt).toBeNull();
+    // Jawaban sebelumnya tidak ikut terhapus: yang melanjutkan harus bisa membacanya (P40-50).
+    expect(reopened.resolutionNote).toBe('Sudah dijawab lewat telepon.');
     expect(await repository.listClosed()).toHaveLength(0);
+  });
+
+  it('jawaban tim teknis tersimpan bersama kasus yang ditutup (P40-50)', async () => {
+    const row = await repository.enqueue({
+      id: ulid(),
+      conversationId: await newConversation(),
+      reason: 'dijawab',
+      captured: [],
+    });
+    expect(row.resolutionNote).toBeNull();
+
+    await repository.setStatus(row.id, 'RESOLVED', null, 'Pakai CPVC untuk jalur 80 °C.');
+
+    expect((await repository.listClosed())[0]?.resolutionNote).toBe(
+      'Pakai CPVC untuk jalur 80 °C.',
+    );
   });
 
   it('kontak pengguna terdaftar ikut, supaya kasusnya bisa dijawab', async () => {

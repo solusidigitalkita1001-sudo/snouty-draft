@@ -4,7 +4,11 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 import { QUEUES } from '@snouty/jobs';
-import { HandoffNotFoundError, HandoffService } from './handoff.service.js';
+import {
+  HandoffNotFoundError,
+  HandoffService,
+  ResolutionNoteRequiredError,
+} from './handoff.service.js';
 import {
   OPEN_HANDOFF_STATUSES,
   type HandoffQueueRow,
@@ -22,6 +26,7 @@ function repo(): HandoffRepository {
         ...input,
         status: 'QUEUED',
         assignedTo: null,
+        resolutionNote: null,
         createdAt: new Date('2026-10-08T10:00:00Z'),
         resolvedAt: null,
       };
@@ -42,13 +47,14 @@ function repo(): HandoffRepository {
           .filter((row) => !OPEN_HANDOFF_STATUSES.includes(row.status))
           .map(withSubmitter),
       ),
-    setStatus: (id, status, assignedTo) => {
+    setStatus: (id, status, assignedTo, resolutionNote) => {
       const row = rows.get(id);
       if (!row) throw new Error('tidak ada');
       const next: HandoffRow = {
         ...row,
         status,
         assignedTo,
+        resolutionNote: resolutionNote ?? row.resolutionNote,
         resolvedAt: OPEN_HANDOFF_STATUSES.includes(status)
           ? null
           : new Date('2026-10-09T10:00:00Z'),
@@ -137,7 +143,7 @@ describe('antrean teknis untuk back-office (P29-01)', () => {
   it('kasus yang sudah ditutup dinilai pada waktu penutupannya, bukan hari ini', async () => {
     const service = new HandoffService(repo(), conversations, snapshots);
     const row = await service.enqueue(CONV, guest, 'Air panas');
-    await service.changeStatus(row.id, 'RESOLVED', 'aktor');
+    await service.changeStatus(row.id, 'RESOLVED', 'aktor', 'Sudah dijawab lewat telepon.');
 
     // Jauh di kemudian hari: kasusnya tetap tidak terlambat, karena ditutup tepat waktu.
     const board = await service.board(new Date('2026-11-30T10:00:00Z'));
@@ -153,6 +159,32 @@ describe('antrean teknis untuk back-office (P29-01)', () => {
       'teknisi-1',
     );
     expect((await service.changeStatus(row.id, 'CLOSED', 'teknisi-1')).assignedTo).toBeNull();
+  });
+
+  it('kasus tidak bisa ditandai selesai tanpa jawabannya; yang menjawab ikut tercatat', async () => {
+    const service = new HandoffService(repo(), conversations, snapshots);
+    const row = await service.enqueue(CONV, guest, 'Air panas');
+
+    await expect(service.changeStatus(row.id, 'RESOLVED', 'teknisi-1')).rejects.toBeInstanceOf(
+      ResolutionNoteRequiredError,
+    );
+    await expect(
+      service.changeStatus(row.id, 'RESOLVED', 'teknisi-1', '   '),
+    ).rejects.toBeInstanceOf(ResolutionNoteRequiredError);
+
+    const closed = await service.changeStatus(
+      row.id,
+      'RESOLVED',
+      'teknisi-1',
+      ' Pakai CPVC untuk jalur 80 °C. ',
+    );
+    expect(closed.resolutionNote).toBe('Pakai CPVC untuk jalur 80 °C.');
+    expect(closed.assignedTo).toBe('teknisi-1');
+
+    // Dibuka lagi: jawabannya tetap terbaca oleh yang melanjutkan.
+    const reopened = await service.changeStatus(row.id, 'QUEUED', 'teknisi-2');
+    expect(reopened.resolutionNote).toBe('Pakai CPVC untuk jalur 80 °C.');
+    expect(reopened.assignedTo).toBeNull();
   });
 
   it('status kasus yang tidak ada ditolak, bukan diam-diam dibuat', async () => {

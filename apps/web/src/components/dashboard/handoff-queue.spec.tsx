@@ -27,6 +27,8 @@ function kasus(over: Partial<HandoffCase> = {}): HandoffCase {
     status: 'QUEUED',
     submitter: { name: 'Budi Santoso', email: 'budi@example.test', phone: '+628123' },
     assignee: null,
+    mine: false,
+    resolutionNote: null,
     said: [],
     createdAt: '2026-10-20T02:00:00Z',
     dueAt: '2026-10-21T02:00:00Z',
@@ -133,13 +135,12 @@ describe('antrean teknis', () => {
     });
     render(<HandoffQueuePanel />);
 
-    // "Sudah ditutup" juga menjadi judul kelompok di daftar; ringkasannya yang pertama di DOM.
-    const summary = (label: string) =>
-      screen.getAllByText(label)[0]?.parentElement?.textContent ?? '';
-    expect(await screen.findByText('Belum selesai')).toBeTruthy();
-    expect(summary('Belum selesai')).toContain('2');
-    expect(summary('Lewat janji')).toContain('1');
-    expect(summary('Sudah ditutup')).toContain('1');
+    // Empat tab sekaligus ringkasannya: jumlah, nama, dan berapa yang lewat janji.
+    const todo = await screen.findByRole('tab', { name: /Perlu diambil/ });
+    expect(todo.textContent).toContain('2');
+    expect(todo.textContent).toContain('1 lewat janji');
+    expect(screen.getByRole('tab', { name: /Selesai/ }).textContent).toContain('1');
+    expect(screen.getByRole('tab', { name: /Saya kerjakan/ }).textContent).toContain('0');
   });
 
   it('antrean kosong: satu kalimat, tanpa panel yang menunggu dipilih (P31-80)', async () => {
@@ -157,7 +158,7 @@ describe('antrean teknis', () => {
     api.fetchHandoffQueue.mockResolvedValue(ok());
     render(<HandoffQueuePanel />);
 
-    expect(await screen.findByText('Budi Santoso')).toBeTruthy();
+    expect(await screen.findAllByText('Budi Santoso')).toHaveLength(2);
     expect(screen.queryByText(/API/)).toBeNull();
   });
 
@@ -168,7 +169,7 @@ describe('antrean teknis', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Budi Santoso/ }));
 
     expect(await screen.findByText('Jumlah lantai')).toBeTruthy();
-    expect(screen.getByText('2')).toBeTruthy();
+    expect(screen.getByText('Jumlah lantai').nextElementSibling?.textContent).toBe('2');
     // Asumsi dipisahkan dari yang dinyatakan pengguna: tim teknis harus tahu mana yang ditebak.
     expect(screen.getByText('Dianggap 1 kamar mandi per lantai.')).toBeTruthy();
     expect(screen.getByText('denah.pdf (2,1 MB)')).toBeTruthy();
@@ -179,8 +180,13 @@ describe('antrean teknis', () => {
     render(<HandoffQueuePanel />);
     fireEvent.click(await screen.findByRole('button', { name: /Budi Santoso/ }));
 
-    const link = await screen.findByRole('link', { name: 'budi@example.test' });
+    const link = await screen.findByRole('link', { name: /budi@example\.test/ });
     expect(link.getAttribute('href')).toBe('mailto:budi@example.test');
+    // Nomornya menjadi tombol WhatsApp dan telepon, bukan teks yang harus disalin.
+    expect(screen.getByRole('link', { name: /WhatsApp/ }).getAttribute('href')).toBe(
+      'https://wa.me/628123',
+    );
+    expect(screen.getByRole('link', { name: /Telepon/ }).getAttribute('href')).toBe('tel:+628123');
   });
 
   it('kasus dari tamu mengatakan apa adanya, bukan kontak kosong', async () => {
@@ -195,7 +201,72 @@ describe('antrean teknis', () => {
     api.fetchHandoffQueue.mockResolvedValue(ok({ overdue: true }));
     render(<HandoffQueuePanel />);
 
-    expect(await screen.findByText(/1×24 jam kerja/)).toBeTruthy();
+    expect(await screen.findAllByText(/1×24 jam kerja/)).toHaveLength(2);
+  });
+
+  it('kasus hanya bisa ditutup dengan jawabannya, dan jawabannya ikut terkirim (P40-50)', async () => {
+    api.fetchHandoffQueue.mockResolvedValue(ok({ status: 'IN_REVIEW', mine: true }));
+    render(<HandoffQueuePanel />);
+
+    const close = await screen.findByRole('button', { name: 'Simpan jawaban dan tutup kasus' });
+    fireEvent.click(close);
+    expect(await screen.findByText('Tulis jawabannya dulu sebelum menutup kasus.')).toBeTruthy();
+    expect(api.setHandoffStatus).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText(/Jawaban untuk pelanggan/), {
+      target: { value: ' Sudah ditelepon, disarankan CPVC. ' },
+    });
+    fireEvent.click(close);
+    await waitFor(() =>
+      expect(api.setHandoffStatus).toHaveBeenCalledWith(
+        '01JHANDOFF00000000000000AB',
+        'RESOLVED',
+        'Sudah ditelepon, disarankan CPVC.',
+      ),
+    );
+  });
+
+  it('kasus yang sudah dijawab menampilkan jawabannya dan siapa yang menjawab (P40-50)', async () => {
+    api.fetchHandoffQueue.mockResolvedValue({
+      kind: 'ok',
+      value: {
+        open: [],
+        closed: [
+          kasus({
+            status: 'RESOLVED',
+            resolvedAt: '2026-10-20T05:00:00Z',
+            resolutionNote: 'Disarankan CPVC untuk jalur 80 °C.',
+            assignee: { name: 'Sari Dewi' },
+          }),
+        ],
+        slaHours: 24,
+      },
+    });
+    render(<HandoffQueuePanel />);
+
+    expect(await screen.findByText('Disarankan CPVC untuk jalur 80 °C.')).toBeTruthy();
+    expect(screen.getByText('Dijawab Sari Dewi')).toBeTruthy();
+  });
+
+  it('layar terbuka di kasus milik sendiri bila ada, bukan di antrean umum (P40-50)', async () => {
+    api.fetchHandoffQueue.mockResolvedValue({
+      kind: 'ok',
+      value: {
+        open: [
+          kasus({ submitter: { name: 'Rina', email: 'r@x.test', phone: null } }),
+          kasus({ id: '01JHANDOFF00000000000000CD', status: 'IN_REVIEW', mine: true }),
+        ],
+        closed: [],
+        slaHours: 24,
+      },
+    });
+    render(<HandoffQueuePanel />);
+
+    const mine = await screen.findByRole('tab', { name: /Saya kerjakan/ });
+    expect(mine.getAttribute('aria-selected')).toBe('true');
+    expect(screen.queryByRole('button', { name: /Rina/ })).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: /Perlu diambil/ }));
+    expect(await screen.findByRole('button', { name: /Rina/ })).toBeTruthy();
   });
 
   it('mengambil kasus mengirim status baru lalu memuat ulang antreannya', async () => {

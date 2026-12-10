@@ -1,17 +1,17 @@
 'use client';
 
 /**
- * Antrean teknis (P29-01). Kasus dari "Kirim ke tim teknis Pralon".
+ * Antrean teknis (P29-01, dirombak P40-50 atas laporan pemilik 2026-12-10: orang internal belum
+ * bisa memakainya untuk bekerja).
  *
- * Barisnya sudah tersimpan sejak Fase 8, tetapi sampai sekarang tidak ada layar yang
- * membacanya — layar ini dulu hanya memuat satu paragraf tentang API. Selama tujuan email
- * belum diisi, inilah satu-satunya jalan kasus itu sampai ke orang Pralon, jadi ia harus
- * menjawab tiga hal sekali pandang: siapa yang menunggu, sudah berapa lama, dan apa yang
- * sudah diceritakannya.
+ * Layar lama menjawab "ada kasus apa" tetapi tidak "apa yang harus saya lakukan": semua kasus
+ * berjajar dalam satu daftar, tombolnya "saya kerjakan" dan "tandai selesai", dan tidak ada tempat
+ * menulis apa yang dijawab. Sekarang kasus dipilah menurut siapa yang memegangnya, tiap kasus
+ * menunjukkan langkahnya (ambil → hubungi → catat jawaban), kontak pelanggan berupa tombol, dan
+ * kasus hanya bisa ditutup dengan jawabannya — yang lalu terbaca oleh siapa pun yang membukanya.
  *
- * Yang dibaca pengguna di kartu "yang sudah saya catat" dan yang dibaca tim teknis di sini
- * adalah salinan yang sama — itulah yang membuat janji "tidak perlu menjelaskan ulang"
- * benar-benar ditepati.
+ * Yang dibaca pengguna di kartu "yang sudah saya catat" dan yang dibaca tim teknis di sini adalah
+ * salinan yang sama — itulah yang membuat janji "tidak perlu menjelaskan ulang" ditepati.
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale } from '../locale';
@@ -24,18 +24,34 @@ import {
   type Loaded,
 } from './dashboard-api';
 import { dashboardCopy } from './dashboard-copy';
+import { MailIcon, PhoneIcon, WhatsAppIcon } from './dashboard-icons';
 import { EmptyState } from './empty-state';
+import { initialsOf } from './prospect-dashboard';
+import { whatsappNumber } from './sales-dashboard';
+import css from './crm.module.css';
 import styles from './dashboard.module.css';
 
 /** Label asumsi dan lampiran dibedakan di `captured` lewat awalan ini (HandoffService). */
 const ASSUMPTION = 'asumsi:';
 const ATTACHMENT = 'lampiran:';
 
+type Tab = 'todo' | 'mine' | 'others' | 'done';
+const TABS: readonly Tab[] = ['todo', 'mine', 'others', 'done'];
+type LocaleCode = ReturnType<typeof useLocale>['locale'];
+
+/** Di tab mana sebuah kasus berada — satu kasus, satu tempat. */
+function tabOf(item: HandoffCase): Tab {
+  if (item.status === 'QUEUED') return 'todo';
+  if (item.status === 'IN_REVIEW') return item.mine ? 'mine' : 'others';
+  return 'done';
+}
+
 export function HandoffQueuePanel() {
   const { locale } = useLocale();
   const BOARD = dashboardCopy(locale);
   const COPY = BOARD.queue;
   const [queue, setQueue] = useState<Loaded<HandoffQueue> | null>(null);
+  const [tab, setTab] = useState<Tab | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,25 +64,36 @@ export function HandoffQueuePanel() {
     void load();
   }, [load]);
 
-  // Layar ini dulu terbuka sebagai dua kotak: daftar di kiri, dan di kanan satu kalimat
-  // "pilih satu kasus". Orang teknis yang membukanya hampir selalu mau kasus terlama,
-  // dan itu kasus pertama di daftar — jadi ia yang terbuka sendiri (P31-80).
-  useEffect(() => {
-    if (queue === null || queue.kind !== 'ok' || selected !== null) return;
-    const first = queue.value.open[0] ?? queue.value.closed[0];
-    if (first !== undefined) setSelected(first.id);
-  }, [queue, selected]);
+  const all = queue?.kind === 'ok' ? [...queue.value.open, ...queue.value.closed] : [];
 
-  const move = async (id: string, status: HandoffStatus) => {
+  // Layar terbuka di pekerjaan yang paling mendesak bagi pembukanya: kasus miliknya sendiri,
+  // lalu yang belum diambil siapa pun. Tab kosong sebagai layar pertama hanya menambah satu klik.
+  useEffect(() => {
+    if (tab !== null || queue?.kind !== 'ok') return;
+    const cases = [...queue.value.open, ...queue.value.closed];
+    const order: readonly Tab[] = ['mine', 'todo', 'others', 'done'];
+    setTab(order.find((key) => cases.some((item) => tabOf(item) === key)) ?? 'todo');
+  }, [queue, tab]);
+
+  const inTab = tab === null ? [] : all.filter((item) => tabOf(item) === tab);
+  const current = inTab.find((item) => item.id === selected) ?? inTab[0] ?? null;
+
+  const move = async (item: HandoffCase, status: HandoffStatus, note?: string) => {
     if (busy) return;
     setBusy(true);
     setError(null);
-    const problem = await setHandoffStatus(id, status);
+    const problem =
+      note === undefined
+        ? await setHandoffStatus(item.id, status)
+        : await setHandoffStatus(item.id, status, note);
     setBusy(false);
     if (problem !== null) {
-      setError(BOARD.errors['generic'] ?? '');
+      setError(problem === 'note_required' ? COPY.answerRequired : (BOARD.errors['generic'] ?? ''));
       return;
     }
+    // Kasusnya ikut pindah tab; layar mengikutinya supaya orangnya tidak kehilangan jejak.
+    setSelected(item.id);
+    setTab(status === 'QUEUED' ? 'todo' : status === 'IN_REVIEW' ? 'mine' : 'done');
     await load();
   };
 
@@ -92,14 +119,8 @@ export function HandoffQueuePanel() {
     );
   }
 
-  const all = [...queue.value.open, ...queue.value.closed];
-  const open = queue.value.open;
-  const closed = queue.value.closed;
-  const overdue = open.filter((item) => item.overdue);
-  const current = all.find((item) => item.id === selected) ?? null;
-
   return (
-    <>
+    <div className={css.board}>
       <div className={styles.titleRow}>
         <h1 className={styles.title}>{COPY.title}</h1>
         <p className={styles.subtitle}>{COPY.subtitle}</p>
@@ -111,78 +132,78 @@ export function HandoffQueuePanel() {
         </p>
       )}
 
-      {/* Tiga angka yang ditanyakan lebih dulu: berapa yang menunggu, berapa yang sudah
-          lewat janji 1×24 jam kerja, dan berapa yang sudah ditutup. Antrean yang belum
-          pernah terisi tidak perlu tiga nol di atas kalimat kosongnya. */}
-      {all.length > 0 && (
-        <div className={[styles.statRow, styles.queueSummary].join(' ')}>
-          <div className={styles.stat}>
-            <span className={styles.statValue}>{open.length}</span>
-            <span className={styles.statLabel}>{COPY.openTitle}</span>
-          </div>
-          <div className={styles.stat}>
-            <span
-              className={[styles.statValue, overdue.length > 0 ? styles.statLate : ''].join(' ')}
-            >
-              {overdue.length}
-            </span>
-            <span className={styles.statLabel}>{COPY.lateTitle}</span>
-          </div>
-          <div className={styles.stat}>
-            <span className={styles.statValue}>{closed.length}</span>
-            <span className={styles.statLabel}>{COPY.closedTitle}</span>
-          </div>
-        </div>
-      )}
-
       {all.length === 0 && <EmptyState mood="confused" text={COPY.empty} />}
 
-      {all.length > 0 && (
-        <div className={styles.leadLayout}>
-          <ul className={styles.leadList} aria-label={COPY.title}>
-            {open.map((item) => (
-              <li key={item.id}>
-                <CaseButton
-                  item={item}
-                  locale={locale}
-                  selected={selected === item.id}
-                  onPick={() => setSelected(item.id)}
-                />
-              </li>
-            ))}
+      {all.length > 0 && tab !== null && (
+        <>
+          {/* Empat kotak ini sekaligus ringkasan dan tab: angka yang dibaca adalah daftar yang dibuka. */}
+          <div className={css.queueTabs} role="tablist" aria-label={COPY.title}>
+            {TABS.map((key) => {
+              const cases = all.filter((item) => tabOf(item) === key);
+              const late = key === 'done' ? 0 : cases.filter((item) => item.overdue).length;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === key}
+                  className={[
+                    css.queueTab,
+                    css[`queueTab_${key}`],
+                    tab === key ? css.queueTabOn : '',
+                  ].join(' ')}
+                  onClick={() => {
+                    setTab(key);
+                    setSelected(null);
+                  }}
+                >
+                  <span className={css.queueTabCount}>{cases.length}</span>
+                  <span className={css.queueTabName}>{COPY.tabs[key]}</span>
+                  <span className={css.queueTabHint}>
+                    {late > 0 ? (
+                      <span className={css.queueLate}>{COPY.late(late)}</span>
+                    ) : (
+                      COPY.tabHint[key]
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-            {closed.length > 0 && (
-              <>
-                <li className={styles.navGroup}>{COPY.closedTitle}</li>
-                {closed.map((item) => (
+          {inTab.length === 0 ? (
+            <p className={css.queueEmpty}>{COPY.emptyTab[tab]}</p>
+          ) : (
+            <div className={styles.leadLayout}>
+              <ul className={styles.leadList} aria-label={COPY.tabs[tab]}>
+                {inTab.map((item) => (
                   <li key={item.id}>
                     <CaseButton
                       item={item}
                       locale={locale}
-                      selected={selected === item.id}
+                      selected={current?.id === item.id}
                       onPick={() => setSelected(item.id)}
                     />
                   </li>
                 ))}
-              </>
-            )}
-          </ul>
+              </ul>
 
-          <section className={styles.leadDetail} aria-live="polite">
-            {current === null ? (
-              <p className={styles.muted}>{COPY.pick}</p>
-            ) : (
-              <CaseDetail
-                item={current}
-                locale={locale}
-                busy={busy}
-                onMove={(status) => void move(current.id, status)}
-              />
-            )}
-          </section>
-        </div>
+              <section className={styles.leadDetail} aria-live="polite">
+                {current !== null && (
+                  <CaseDetail
+                    key={current.id}
+                    item={current}
+                    locale={locale}
+                    busy={busy}
+                    onMove={(status, note) => void move(current, status, note)}
+                  />
+                )}
+              </section>
+            </div>
+          )}
+        </>
       )}
-    </>
+    </div>
   );
 }
 
@@ -193,11 +214,12 @@ function CaseButton({
   onPick,
 }: {
   item: HandoffCase;
-  locale: ReturnType<typeof useLocale>['locale'];
+  locale: LocaleCode;
   selected: boolean;
   onPick: () => void;
 }) {
   const COPY = dashboardCopy(locale).queue;
+  const name = item.submitter?.name ?? COPY.anonymous;
   return (
     <button
       type="button"
@@ -205,15 +227,22 @@ function CaseButton({
       aria-pressed={selected}
       onClick={onPick}
     >
-      <span className={styles.name}>{item.submitter?.name ?? COPY.anonymous}</span>
+      <span className={css.leadRow}>
+        <span className={[css.avatar, css.avatarPlain].join(' ')} aria-hidden="true">
+          {initialsOf(name)}
+        </span>
+        <span className={css.leadRowText}>
+          <span className={css.personName}>{name}</span>
+          {/* Status saja tidak cukup: "sedang dikerjakan" tanpa nama membuat orang kedua tidak
+              tahu apakah kasus ini sudah ada yang pegang (P39-03). */}
+          <span className={css.personMeta}>{statusLabel(item, locale)}</span>
+        </span>
+      </span>
       {/* Perkaranya, dalam kalimat pengguna sendiri: tanpa ini daftarnya hanya deretan
           nama, dan tidak ada cara memilih mana yang dikerjakan lebih dulu. */}
       <span className={styles.caseReason}>{item.reason}</span>
-      <span className={styles.leadTags}>
-        {/* Status saja tidak cukup: "sedang dikerjakan" tanpa nama membuat orang kedua tidak
-            tahu apakah kasus ini sudah ada yang pegang (P39-03). */}
-        <span className={styles.stageTag}>{statusLabel(item, locale)}</span>
-        <span className={[styles.priority, overdueClass(item)].join(' ')}>{age(item, locale)}</span>
+      <span className={[css.agePill, item.overdue ? css.ageLate : ''].join(' ')}>
+        {age(item, locale)}
       </span>
     </button>
   );
@@ -226,42 +255,128 @@ function CaseDetail({
   onMove,
 }: {
   item: HandoffCase;
-  locale: ReturnType<typeof useLocale>['locale'];
+  locale: LocaleCode;
   busy: boolean;
-  onMove: (status: HandoffStatus) => void;
+  onMove: (status: HandoffStatus, note?: string) => void;
 }) {
   const COPY = dashboardCopy(locale).queue;
+  const [answer, setAnswer] = useState('');
+  const [missing, setMissing] = useState(false);
+  const where = tabOf(item);
   const stated = item.captured.filter(
     (kv) => !kv.label.startsWith(ASSUMPTION) && !kv.label.startsWith(ATTACHMENT),
   );
   const assumptions = item.captured.filter((kv) => kv.label.startsWith(ASSUMPTION));
   const attachments = item.captured.filter((kv) => kv.label.startsWith(ATTACHMENT));
+  const wa = item.submitter?.phone ? whatsappNumber(item.submitter.phone) : null;
+  // Langkah yang sudah dilewati: 0 = belum diambil, 1 = sedang dikerjakan, 3 = sudah dijawab.
+  // Kasus yang ditutup sebelum jawaban wajib dicatat (atau ditutup tanpa dijawab) tidak mengaku
+  // sudah menjawab: langkah ketiganya tetap terbuka.
+  const answered = where === 'done' && item.resolutionNote !== null;
+  const done = where === 'todo' ? 0 : answered ? 3 : where === 'done' ? 2 : 1;
+  const steps = [COPY.steps.take, COPY.steps.contact, COPY.steps.answer];
+
+  const close = () => {
+    if (answer.trim() === '') {
+      setMissing(true);
+      return;
+    }
+    onMove('RESOLVED', answer.trim());
+  };
 
   return (
     <div className={styles.leadBody}>
       <div className={styles.leadHead}>
         <span className={styles.leadName}>{item.submitter?.name ?? COPY.guest}</span>
-        {item.assignee !== null && (
-          <span className={styles.stageTag}>{COPY.workedBy(item.assignee.name)}</span>
-        )}
-        {/* Dibungkus baris sendiri: di kolom flex, tag yang berdiri sendiri melar selebar panel. */}
         <span className={styles.leadTags}>
-          <span className={[styles.priority, overdueClass(item)].join(' ')}>
+          <span className={css.caseStatus}>{statusLabel(item, locale)}</span>
+          <span className={[css.agePill, item.overdue ? css.ageLate : ''].join(' ')}>
             {age(item, locale)}
           </span>
         </span>
       </div>
 
-      {item.submitter !== null ? (
-        <p className={styles.contactRow}>
-          <a href={`mailto:${item.submitter.email}`}>{item.submitter.email}</a>
-          {item.submitter.phone !== null && <span>{item.submitter.phone}</span>}
-        </p>
-      ) : (
-        <p className={styles.muted}>{COPY.guest}</p>
+      {/* Tiga langkah yang sama untuk setiap kasus: orang baru tidak perlu diajari alurnya. */}
+      <ol className={css.workSteps}>
+        {steps.map((label, index) => (
+          <li
+            key={label}
+            className={[
+              css.workStep,
+              index < done ? css.workStepDone : '',
+              index === done ? css.workStepNow : '',
+            ].join(' ')}
+            aria-current={index === done ? 'step' : undefined}
+          >
+            <span className={css.workStepNumber}>{index < done ? '✓' : index + 1}</span>
+            {label}
+          </li>
+        ))}
+      </ol>
+      <p className={css.workGuide}>
+        {where === 'others'
+          ? COPY.guide.others(item.assignee?.name ?? '')
+          : where === 'done'
+            ? answered
+              ? COPY.guide.done
+              : COPY.guide.closedUnanswered
+            : COPY.guide[where]}
+      </p>
+
+      {where === 'done' && item.resolutionNote !== null && (
+        <section className={css.answerBox}>
+          <h2 className={css.answerTitle}>{COPY.answered}</h2>
+          <p className={css.answerText}>{item.resolutionNote}</p>
+          {item.assignee !== null && (
+            <p className={css.hint}>{COPY.answeredBy(item.assignee.name)}</p>
+          )}
+        </section>
       )}
 
-      <p className={styles.contextText}>{item.reason}</p>
+      <section className={styles.block}>
+        <h2 className={styles.blockTitle}>{COPY.contactTitle}</h2>
+        {item.submitter !== null ? (
+          <div className={css.contactActions}>
+            {wa !== null && (
+              <a
+                className={[css.contactAction, css.contactWhatsApp].join(' ')}
+                href={`https://wa.me/${wa}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon />
+                <span className={css.contactActionText}>
+                  <span className={css.contactActionLabel}>{COPY.whatsapp}</span>
+                  <span>{item.submitter.phone}</span>
+                </span>
+              </a>
+            )}
+            {item.submitter.phone !== null && (
+              <a className={css.contactAction} href={`tel:${item.submitter.phone}`}>
+                <PhoneIcon />
+                <span className={css.contactActionText}>
+                  <span className={css.contactActionLabel}>{COPY.phone}</span>
+                  <span>{item.submitter.phone}</span>
+                </span>
+              </a>
+            )}
+            <a className={css.contactAction} href={`mailto:${item.submitter.email}`}>
+              <MailIcon />
+              <span className={css.contactActionText}>
+                <span className={css.contactActionLabel}>{COPY.email}</span>
+                <span>{item.submitter.email}</span>
+              </span>
+            </a>
+          </div>
+        ) : (
+          <p className={styles.muted}>{COPY.guest}</p>
+        )}
+      </section>
+
+      <section className={styles.block}>
+        <h2 className={styles.blockTitle}>{COPY.asked}</h2>
+        <p className={css.askedText}>{item.reason}</p>
+      </section>
 
       {/* Kalimat pelanggan sendiri, sebelum apa pun yang dibaca sistem: kasus yang tidak
           menghasilkan satu pun fakta terstruktur dulu mengaku "belum menceritakan apa pun",
@@ -269,7 +384,7 @@ function CaseDetail({
       {item.said.length > 0 && (
         <section className={styles.block}>
           <h2 className={styles.blockTitle}>{COPY.said}</h2>
-          <ul className={styles.quoteList}>
+          <ul className={css.saidList}>
             {item.said.map((line, index) => (
               <li key={index}>“{line}”</li>
             ))}
@@ -282,7 +397,7 @@ function CaseDetail({
         {stated.length === 0 ? (
           <p className={styles.muted}>{item.said.length > 0 ? COPY.noValues : COPY.noCaptured}</p>
         ) : (
-          <dl className={styles.factGrid}>
+          <dl className={css.factTiles}>
             {stated.map((kv) => (
               <div key={kv.label}>
                 <dt>{kv.label}</dt>
@@ -315,28 +430,78 @@ function CaseDetail({
         </section>
       )}
 
-      <p className={styles.actionRow}>
-        {item.status === 'QUEUED' && (
-          <button
-            type="button"
-            className={styles.primary}
-            disabled={busy}
-            onClick={() => onMove('IN_REVIEW')}
-          >
-            {COPY.take}
-          </button>
-        )}
-        {(item.status === 'QUEUED' || item.status === 'IN_REVIEW') && (
-          <button
-            type="button"
-            className={styles.secondary}
-            disabled={busy}
-            onClick={() => onMove('RESOLVED')}
-          >
-            {COPY.resolve}
-          </button>
-        )}
-        {(item.status === 'RESOLVED' || item.status === 'CLOSED') && (
+      {where !== 'done' && (
+        <section className={css.answerForm}>
+          {item.resolutionNote !== null && (
+            <div className={css.answerBox}>
+              <h2 className={css.answerTitle}>{COPY.earlierAnswer}</h2>
+              <p className={css.answerText}>{item.resolutionNote}</p>
+            </div>
+          )}
+          {where === 'todo' ? (
+            <p className={styles.actionRow}>
+              <button
+                type="button"
+                className={styles.primary}
+                disabled={busy}
+                onClick={() => onMove('IN_REVIEW')}
+              >
+                {COPY.take}
+              </button>
+            </p>
+          ) : (
+            <>
+              <label className={css.answerField}>
+                <span className={css.answerTitle}>{COPY.answerTitle}</span>
+                <span className={css.hint}>{COPY.answerHint}</span>
+                <textarea
+                  className={[styles.control, css.ruleNote].join(' ')}
+                  rows={4}
+                  maxLength={2000}
+                  placeholder={COPY.answerPlaceholder}
+                  value={answer}
+                  onChange={(event) => {
+                    setAnswer(event.target.value);
+                    setMissing(false);
+                  }}
+                />
+              </label>
+              {missing && (
+                <p className={styles.rowError} role="alert">
+                  {COPY.answerRequired}
+                </p>
+              )}
+              <p className={styles.actionRow}>
+                <button type="button" className={css.approve} disabled={busy} onClick={close}>
+                  {COPY.resolve}
+                </button>
+                {where === 'others' ? (
+                  <button
+                    type="button"
+                    className={styles.secondary}
+                    disabled={busy}
+                    onClick={() => onMove('IN_REVIEW')}
+                  >
+                    {COPY.takeOver}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.secondary}
+                    disabled={busy}
+                    onClick={() => onMove('QUEUED')}
+                  >
+                    {COPY.release}
+                  </button>
+                )}
+              </p>
+            </>
+          )}
+        </section>
+      )}
+
+      {where === 'done' && (
+        <p className={styles.actionRow}>
           <button
             type="button"
             className={styles.secondary}
@@ -345,23 +510,18 @@ function CaseDetail({
           >
             {COPY.reopen}
           </button>
-        )}
-      </p>
+        </p>
+      )}
     </div>
   );
 }
 
 /** Status kasus, dengan nama pengerjanya bila sudah ada yang mengambilnya. */
-function statusLabel(item: HandoffCase, locale: ReturnType<typeof useLocale>['locale']): string {
+function statusLabel(item: HandoffCase, locale: LocaleCode): string {
   const COPY = dashboardCopy(locale).queue;
   if (item.status === 'IN_REVIEW' && item.assignee !== null)
     return COPY.workedBy(item.assignee.name);
   return COPY.status[item.status] ?? item.status;
-}
-
-/** Merah hanya untuk yang benar-benar lewat janji; selebihnya netral. */
-function overdueClass(item: HandoffCase): string {
-  return item.overdue ? (styles['priority_hot'] ?? '') : (styles['priority_cold'] ?? '');
 }
 
 /**
@@ -369,7 +529,7 @@ function overdueClass(item: HandoffCase): string {
  * sampai saat ditutup — "menunggu 40 hari" untuk kasus yang selesai minggu lalu adalah
  * angka yang benar secara aritmetika dan salah secara makna.
  */
-function age(item: HandoffCase, locale: ReturnType<typeof useLocale>['locale']): string {
+function age(item: HandoffCase, locale: LocaleCode): string {
   const COPY = dashboardCopy(locale).queue;
   const from = new Date(item.createdAt).getTime();
   const until = item.resolvedAt !== null ? new Date(item.resolvedAt).getTime() : Date.now();

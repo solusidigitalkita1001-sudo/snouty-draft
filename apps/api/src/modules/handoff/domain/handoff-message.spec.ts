@@ -14,6 +14,7 @@ const row: HandoffRow = {
   ],
   status: 'QUEUED',
   assignedTo: null,
+  resolutionNote: null,
   createdAt: new Date('2026-10-08T10:00:00.000Z'),
   resolvedAt: null,
 };

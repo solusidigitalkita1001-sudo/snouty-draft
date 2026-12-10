@@ -1,15 +1,15 @@
 'use client';
 
 /**
- * Validasi aturan teknik (P31-82, keputusan pemilik 2026-10-28).
+ * Validasi aturan teknik (P31-82, dirombak P40-49 atas laporan pemilik 2026-12-10: "susah dibaca").
  *
- * Layar ini dulu satu paragraf yang mengatakan ia menunggu seseorang. Yang ditunggu memang
- * orang — ahli pipa Pralon — tetapi tanpa aturannya tampil, orang itu tidak punya apa pun
- * untuk ditandatangani, dan setiap angka SNOUTY tetap berdiri sebagai asumsi.
+ * Yang membaca layar ini ahli pipa Pralon, bukan pengembang. Sebelumnya tiap aturan tampil dengan
+ * kodenya ("ENG-701") sebagai judul, jadi tidak ada cara mengetahui isinya tanpa membukanya satu
+ * per satu. Sekarang judulnya nama aturan dalam bahasa biasa — judul langkah yang sama dengan
+ * yang dibaca pengguna di layar solusi — dan kodenya hanya rujukan kecil di sampingnya.
  *
  * Delapan aturan diminta dibaca lebih dulu; sisanya ada di bawah, tidak disembunyikan. Tiap
- * aturan membawa sumbernya dan satu contoh kerja yang diambil dari test case aturan itu
- * sendiri — kalimat yang sama persis dengan yang dibaca pengguna di layar solusi.
+ * aturan membawa sumbernya dan contoh kerja yang diambil dari test case aturan itu sendiri.
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale } from '../locale';
@@ -20,9 +20,20 @@ import {
   type Loaded,
   type RuleBoard,
   type RuleCard,
+  type RuleStatus,
 } from './dashboard-api';
 import { dashboardCopy } from './dashboard-copy';
+import { SearchIcon } from './dashboard-icons';
+import css from './crm.module.css';
 import styles from './dashboard.module.css';
+
+type StatusFilter = RuleStatus | 'all';
+
+const STATUS_CLASS: Readonly<Record<RuleStatus, string>> = {
+  REQUIRES_DOMAIN_VALIDATION: 'ruleWaiting',
+  VALIDATED: 'ruleApproved',
+  REJECTED: 'ruleRejected',
+};
 
 export function RuleBoardPanel() {
   const { locale } = useLocale();
@@ -32,6 +43,9 @@ export function RuleBoardPanel() {
   const [open, setOpen] = useState<string | null>(null);
   const [showRest, setShowRest] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
+  const [status, setStatus] = useState<StatusFilter>('all');
+  const [category, setCategory] = useState('');
 
   const load = useCallback(async () => {
     setBoard(await fetchRuleBoard(locale));
@@ -88,15 +102,77 @@ export function RuleBoardPanel() {
   }
 
   const { priority, rest, signedOff, total } = board.value;
+  const all = [...priority, ...rest];
+  const rejected = all.filter((card) => card.status === 'REJECTED').length;
+  const waiting = total - signedOff - rejected;
+  const categories = [...new Set(all.map((card) => card.category))];
+  const q = search.trim().toLowerCase();
+  const narrowed = q !== '' || status !== 'all' || category !== '';
+  const matches = (card: RuleCard) =>
+    (status === 'all' || card.status === status) &&
+    (category === '' || card.category === category) &&
+    (q === '' ||
+      [card.title, card.ruleId, card.why, card.standard]
+        .filter(Boolean)
+        .some((text) => text!.toLowerCase().includes(q)));
+
+  const row = (card: RuleCard) => (
+    <li key={card.ruleId}>
+      <RuleRow
+        card={card}
+        locale={locale}
+        expanded={open === card.ruleId}
+        onToggle={() => setOpen(open === card.ruleId ? null : card.ruleId)}
+        onDecide={(decision, note) => void decide(card, decision, note)}
+        onWithdraw={() => void withdraw(card)}
+      />
+    </li>
+  );
+
+  const statusFilters: readonly (readonly [StatusFilter, string, number])[] = [
+    ['all', COPY.allStatuses, total],
+    ['REQUIRES_DOMAIN_VALIDATION', COPY.counts.waiting, waiting],
+    ['VALIDATED', COPY.counts.approved, signedOff],
+    ['REJECTED', COPY.counts.rejected, rejected],
+  ];
 
   return (
-    <>
+    <div className={css.board}>
       <div className={styles.titleRow}>
         <h1 className={styles.title}>{COPY.title}</h1>
         <p className={styles.subtitle}>{COPY.subtitle}</p>
       </div>
 
-      <p className={styles.contextText}>{COPY.progress(signedOff, total)}</p>
+      {/* Seberapa jauh pekerjaannya, dalam satu pandang: tiga angka dan satu pita. */}
+      <section className={css.ruleProgress}>
+        <div className={css.ruleCounts}>
+          <div className={[css.ruleCount, css.ruleApproved].join(' ')}>
+            <span className={css.ruleCountValue}>{signedOff}</span>
+            <span className={css.ruleCountLabel}>{COPY.counts.approved}</span>
+          </div>
+          <div className={[css.ruleCount, css.ruleRejected].join(' ')}>
+            <span className={css.ruleCountValue}>{rejected}</span>
+            <span className={css.ruleCountLabel}>{COPY.counts.rejected}</span>
+          </div>
+          <div className={[css.ruleCount, css.ruleWaiting].join(' ')}>
+            <span className={css.ruleCountValue}>{waiting}</span>
+            <span className={css.ruleCountLabel}>{COPY.counts.waiting}</span>
+          </div>
+          <span className={css.ruleTotal}>{COPY.of(total)}</span>
+        </div>
+        {total > 0 && (
+          <div className={css.ruleBar} aria-hidden="true">
+            {signedOff > 0 && (
+              <span className={css.ruleBarApproved} style={{ flexGrow: signedOff }} />
+            )}
+            {rejected > 0 && (
+              <span className={css.ruleBarRejected} style={{ flexGrow: rejected }} />
+            )}
+            {waiting > 0 && <span className={css.ruleBarWaiting} style={{ flexGrow: waiting }} />}
+          </div>
+        )}
+        <p className={css.ruleProgressText}>{COPY.progress(signedOff, total)}</p>
+      </section>
 
       {error !== null && (
         <p className={styles.rowError} role="alert">
@@ -104,52 +180,78 @@ export function RuleBoardPanel() {
         </p>
       )}
 
-      <section className={styles.block}>
-        <h2 className={styles.blockTitle}>{COPY.priorityTitle}</h2>
-        <p className={styles.muted}>{COPY.priorityHint}</p>
-        <ul className={styles.ruleList}>
-          {priority.map((card) => (
-            <li key={card.ruleId}>
-              <RuleRow
-                card={card}
-                locale={locale}
-                expanded={open === card.ruleId}
-                onToggle={() => setOpen(open === card.ruleId ? null : card.ruleId)}
-                onDecide={(decision, note) => void decide(card, decision, note)}
-                onWithdraw={() => void withdraw(card)}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className={styles.block}>
-        <button
-          type="button"
-          className={styles.secondary}
-          aria-expanded={showRest}
-          onClick={() => setShowRest(!showRest)}
+      <div className={css.ruleTools}>
+        <span className={css.search}>
+          <SearchIcon />
+          <input
+            type="search"
+            placeholder={COPY.search}
+            aria-label={COPY.search}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </span>
+        <select
+          className={styles.control}
+          aria-label={COPY.allCategories}
+          value={category}
+          onChange={(event) => setCategory(event.target.value)}
         >
-          {showRest ? COPY.hideRest : COPY.showRest(rest.length)}
-        </button>
-        {showRest && (
-          <ul className={styles.ruleList}>
-            {rest.map((card) => (
-              <li key={card.ruleId}>
-                <RuleRow
-                  card={card}
-                  locale={locale}
-                  expanded={open === card.ruleId}
-                  onToggle={() => setOpen(open === card.ruleId ? null : card.ruleId)}
-                  onDecide={(decision, note) => void decide(card, decision, note)}
-                  onWithdraw={() => void withdraw(card)}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </>
+          <option value="">{COPY.allCategories}</option>
+          {categories.map((key) => (
+            <option key={key} value={key}>
+              {COPY.categories[key] ?? key}
+            </option>
+          ))}
+        </select>
+        <div className={css.segmented} role="group" aria-label={COPY.title}>
+          {statusFilters.map(([key, label, count]) => (
+            <button
+              key={key}
+              type="button"
+              className={css.segment}
+              aria-pressed={status === key}
+              onClick={() => setStatus(key)}
+            >
+              {label}
+              <span className={css.segmentCount}>{count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {narrowed ? (
+        // Saat mencari, pembagian "dibaca dulu / lainnya" hanya menghalangi: satu daftar hasil.
+        <section className={css.ruleSection}>
+          <h2 className={css.sectionTitle}>{COPY.matches(all.filter(matches).length)}</h2>
+          {all.filter(matches).length === 0 ? (
+            <p className={styles.muted}>{COPY.noMatch}</p>
+          ) : (
+            <ul className={css.ruleList}>{all.filter(matches).map(row)}</ul>
+          )}
+        </section>
+      ) : (
+        <>
+          <section className={css.ruleSection}>
+            <h2 className={css.sectionTitle}>{COPY.priorityTitle}</h2>
+            <p className={css.hint}>{COPY.priorityHint}</p>
+            <ul className={css.ruleList}>{priority.map(row)}</ul>
+          </section>
+
+          <section className={css.ruleSection}>
+            <button
+              type="button"
+              className={styles.secondary}
+              aria-expanded={showRest}
+              onClick={() => setShowRest(!showRest)}
+            >
+              {showRest ? COPY.hideRest : COPY.showRest(rest.length)}
+            </button>
+            {showRest && <ul className={css.ruleList}>{rest.map(row)}</ul>}
+          </section>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -170,84 +272,102 @@ function RuleRow({
 }) {
   const COPY = dashboardCopy(locale).rules;
   const [note, setNote] = useState('');
+  const tone = css[STATUS_CLASS[card.status]] ?? '';
 
   return (
-    <article className={[styles.ruleCard, expanded ? styles.ruleCardOn : ''].join(' ')}>
-      <button type="button" className={styles.ruleHead} aria-expanded={expanded} onClick={onToggle}>
-        <span className={styles.ruleName}>{card.ruleId}</span>
-        <span className={styles.leadTags}>
-          <span className={[styles.priority, statusClass(card.status)].join(' ')}>
-            {COPY.status[card.status]}
+    <article className={[css.ruleCard, tone, expanded ? css.ruleCardOpen : ''].join(' ')}>
+      <button type="button" className={css.ruleHead} aria-expanded={expanded} onClick={onToggle}>
+        <span className={css.ruleHeadText}>
+          <span className={css.ruleTitle}>{card.title ?? card.ruleId}</span>
+          <span className={css.ruleRef}>
+            {card.title !== null && <span className={css.ruleCode}>{card.ruleId}</span>}
+            <span>{COPY.categories[card.category] ?? card.category}</span>
           </span>
-          {card.standard !== null && <span className={styles.meta}>{card.standard}</span>}
+        </span>
+        <span className={[css.ruleStatus, tone].join(' ')}>{COPY.status[card.status]}</span>
+        <span className={css.ruleChevron} aria-hidden="true">
+          {expanded ? '−' : '+'}
         </span>
       </button>
 
-      {card.why !== null && <p className={styles.contextText}>{card.why}</p>}
+      {card.why !== null && <p className={css.ruleWhy}>{card.why}</p>}
+
+      <p className={css.ruleSource}>
+        <span className={css.ruleSourceLabel}>{COPY.source}</span>
+        {card.standard ?? COPY.ownMethod}
+      </p>
+
+      {!expanded && (
+        <button type="button" className={css.ruleOpen} onClick={onToggle}>
+          {COPY.open}
+        </button>
+      )}
 
       {expanded && (
-        <div className={styles.ruleBody}>
-          {card.examples.map((example) => (
-            <div key={example.name} className={styles.ruleExample}>
-              <p className={styles.ruleExampleName}>{example.name}</p>
-              <p className={styles.ruleExampleText}>{example.explanation}</p>
+        <div className={css.ruleBody}>
+          {card.examples.map((example, index) => (
+            <div key={example.name} className={css.ruleExample}>
+              <span className={css.ruleExampleTag}>{COPY.example(index + 1)}</span>
+              <p className={css.ruleExampleName}>{example.name}</p>
+              <p className={css.ruleExampleText}>{example.explanation}</p>
             </div>
           ))}
 
-          {card.decision === null ? (
-            <>
-              <label className={styles.field}>
-                <span className={styles.label}>{COPY.note}</span>
-                <textarea
-                  className={styles.control}
-                  rows={2}
-                  maxLength={500}
-                  value={note}
-                  onChange={(event) => setNote(event.target.value)}
-                />
-              </label>
-              <p className={styles.actionRow}>
-                <button
-                  type="button"
-                  className={styles.primary}
-                  onClick={() => onDecide('approved', note.trim())}
-                >
-                  {COPY.approve}
-                </button>
-                <button
-                  type="button"
-                  className={styles.secondary}
-                  onClick={() => onDecide('rejected', note.trim())}
-                >
-                  {COPY.reject}
-                </button>
-              </p>
-            </>
-          ) : (
-            <>
-              <p className={styles.meta}>
-                {COPY.decidedBy(card.decision.by, day(card.decision.at, locale))}
-              </p>
-              {card.decision.note !== null && (
-                <p className={styles.contextText}>{card.decision.note}</p>
-              )}
-              <p className={styles.actionRow}>
-                <button type="button" className={styles.secondary} onClick={onWithdraw}>
-                  {COPY.withdraw}
-                </button>
-              </p>
-            </>
-          )}
+          <div className={css.ruleDecision}>
+            <h3 className={css.ruleDecisionTitle}>{COPY.decisionTitle}</h3>
+            {card.decision === null ? (
+              <>
+                <p className={css.hint}>{COPY.decisionHint}</p>
+                <label className={styles.field}>
+                  <span className={styles.label}>{COPY.note}</span>
+                  <textarea
+                    className={[styles.control, css.ruleNote].join(' ')}
+                    rows={2}
+                    maxLength={500}
+                    value={note}
+                    onChange={(event) => setNote(event.target.value)}
+                  />
+                </label>
+                <p className={styles.actionRow}>
+                  <button
+                    type="button"
+                    className={css.approve}
+                    onClick={() => onDecide('approved', note.trim())}
+                  >
+                    {COPY.approve}
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.secondary}
+                    onClick={() => onDecide('rejected', note.trim())}
+                  >
+                    {COPY.reject}
+                  </button>
+                </p>
+              </>
+            ) : (
+              <>
+                <p className={css.ruleDecided}>
+                  <span className={[css.ruleStatus, tone].join(' ')}>
+                    {COPY.status[card.status]}
+                  </span>
+                  {COPY.decidedBy(card.decision.by, day(card.decision.at, locale))}
+                </p>
+                {card.decision.note !== null && (
+                  <p className={css.ruleExampleText}>{card.decision.note}</p>
+                )}
+                <p className={styles.actionRow}>
+                  <button type="button" className={styles.secondary} onClick={onWithdraw}>
+                    {COPY.withdraw}
+                  </button>
+                </p>
+              </>
+            )}
+          </div>
         </div>
       )}
     </article>
   );
-}
-
-function statusClass(status: RuleCard['status']): string {
-  if (status === 'VALIDATED') return styles['priority_cold'] ?? '';
-  if (status === 'REJECTED') return styles['priority_hot'] ?? '';
-  return styles['priority_warm'] ?? '';
 }
 
 function day(iso: string, locale: ReturnType<typeof useLocale>['locale']): string {

@@ -21,6 +21,8 @@ export interface HandoffRow {
   readonly captured: readonly KeyValue[];
   readonly status: HandoffStatus;
   readonly assignedTo: string | null;
+  /** Apa yang dijawab tim teknis ke pelanggan; `null` selama kasusnya belum dijawab. */
+  readonly resolutionNote: string | null;
   readonly createdAt: Date;
   readonly resolvedAt: Date | null;
 }
@@ -78,5 +80,11 @@ export interface HandoffRepository {
    * kasusnya dibuka kembali — stempel waktu penutupan yang tidak cocok dengan statusnya
    * adalah data yang berbohong.
    */
-  setStatus(id: string, status: HandoffStatus, assignedTo: string | null): Promise<HandoffRow>;
+  setStatus(
+    id: string,
+    status: HandoffStatus,
+    assignedTo: string | null,
+    /** Jawaban yang dicatat; tanpa argumen ini catatan yang ada dibiarkan. */
+    resolutionNote?: string,
+  ): Promise<HandoffRow>;
 }

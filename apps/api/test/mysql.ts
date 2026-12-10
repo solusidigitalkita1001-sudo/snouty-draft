@@ -95,8 +95,10 @@ const UP = [
   '0034_rule_sign_offs.sql',
   '0035_market_event_building_type.sql',
   '0036_recommendation_existing_pipe.sql',
+  '0037_handoff_resolution_note.sql',
 ];
 const DOWN = [
+  '0037_handoff_resolution_note.down.sql',
   '0036_recommendation_existing_pipe.down.sql',
   '0035_market_event_building_type.down.sql',
   '0034_rule_sign_offs.down.sql',

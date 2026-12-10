@@ -19,6 +19,7 @@ const BOARD: RuleBoard = {
   priority: [
     {
       ruleId: 'ENG-601',
+      title: 'Beban alat pembuangan',
       version: 2,
       category: 'load_sizing',
       standard: 'UPC Table 702.1',
@@ -38,6 +39,7 @@ const BOARD: RuleBoard = {
   rest: [
     {
       ruleId: 'ENG-404',
+      title: null,
       version: 1,
       category: 'geometry',
       standard: null,

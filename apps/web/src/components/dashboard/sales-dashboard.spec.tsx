@@ -102,8 +102,7 @@ describe('dashboard sales (P26-06)', () => {
   it('kalah tanpa alasan tidak dikirim', async () => {
     render(<SalesDashboard />);
     fireEvent.click(await screen.findByRole('button', { name: /Budi/ }));
-    const status = await screen.findByLabelText('Status');
-    fireEvent.change(status, { target: { value: 'lost' } });
+    fireEvent.click(await screen.findByRole('button', { name: 'Kalah' }));
     fireEvent.click(screen.getByRole('button', { name: 'Simpan status' }));
     expect(await screen.findByText('Tulis alasan kalahnya.')).toBeDefined();
     expect(api.setLeadStatus).not.toHaveBeenCalled();

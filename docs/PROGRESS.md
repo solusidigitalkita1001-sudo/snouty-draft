@@ -6624,3 +6624,32 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       cari (nama, email, nomor telepon), saringan prioritas sebagai tombol berjumlah, kolom yang
       bisa diurutkan, 10/25/50 baris per halaman, dan nomor halaman. Aktivitas terakhir ditulis
       sebagai "2 minggu yang lalu" dengan tanggalnya di bawah. Di ponsel tiap baris menjadi kartu.
+
+- [x] P40-48 Kartu prospek sales: kontak sebagai tombol, status sebagai langkah
+
+      Permintaan pemilik 2026-12-10 (isi kartu harus menarik dan mudah dibaca). Daftar prospek
+      kini berinisial, berumur ("3 hari yang lalu"), dan berlencana status. Di kartunya: WhatsApp,
+      telepon, dan email menjadi tombol; jejak percakapan menjadi keping-keping sinyal; status
+      prospek dipilih dari deretan langkah, dan tombol simpan baru muncul bila ada yang berubah;
+      produk yang diminati dikelompokkan sebagai keping.
+
+- [x] P40-49 Validasi aturan: judul dalam bahasa biasa, cari dan saring
+
+      Permintaan pemilik 2026-12-10 (validasi aturan sulit dibaca). Tiap aturan kini berjudul
+      apa yang dihitungnya ("Debit puncak air bersih"), dengan kodenya kecil di bawah; API
+      mengirim `title` dari daftar langkah yang sama dengan layar hitungan. Di atas: berapa yang
+      disetujui, ditolak, dan menunggu, dengan pita kemajuannya. Aturan bisa dicari, disaring
+      menurut jenis dan status; sumber dan contoh hitungan dibuka per aturan.
+
+- [x] P40-50 Antrean teknis: alur kerja, tombol kontak, dan jawaban yang tercatat
+
+      Permintaan pemilik 2026-12-10 (orang internal belum bisa bekerja dari antrean ini). Kasus
+      dipilah menjadi empat tab berjumlah — perlu diambil, saya kerjakan, dikerjakan rekan,
+      selesai — dan layar terbuka di kasus milik pembukanya. Tiap kasus menunjukkan tiga langkah
+      yang sama (ambil, hubungi, catat jawaban) dengan satu kalimat tentang langkah berikutnya;
+      kontak pelanggan berupa tombol WhatsApp, telepon, dan email.
+
+      Kasus hanya bisa ditutup dengan jawabannya: `POST /internal/handoff/:id/status` menerima
+      `note`, dan `RESOLVED` tanpa catatan ditolak (`note_required`). Jawabannya disimpan di
+      kolom baru `technical_handoffs.resolution_note` (migration 0037), tampil di kasus yang
+      selesai bersama nama yang menjawab, dan tetap terbaca bila kasusnya dibuka lagi.

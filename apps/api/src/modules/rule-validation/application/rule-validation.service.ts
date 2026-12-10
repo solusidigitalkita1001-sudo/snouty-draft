@@ -16,6 +16,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import {
   ALL_RULES,
+  hasStepTitle,
+  ruleStepTitle,
   type AnyRule,
   type EngineeringLocale,
   type RuleValidationStatus,
@@ -38,6 +40,11 @@ export interface RuleExample {
 
 export interface RuleCard {
   readonly ruleId: string;
+  /**
+   * Nama aturan dalam bahasa biasa — judul langkah yang sama dengan yang dibaca pengguna di
+   * panel detail teknis. `null` bila aturannya belum punya judul; layar lalu memakai kodenya.
+   */
+  readonly title: string | null;
   readonly version: number;
   readonly category: string;
   /** Kode plambing atau metode yang memberi angkanya; null untuk aritmetika biasa. */
@@ -159,6 +166,7 @@ function toCard(
   const priority = PRIORITY_RULES.find((item) => item.ruleId === rule.ruleId) ?? null;
   return {
     ruleId: rule.ruleId,
+    title: hasStepTitle(rule.ruleId) ? ruleStepTitle(rule.ruleId, locale) : null,
     version: rule.version,
     category: rule.category,
     standard: rule.standard ?? null,

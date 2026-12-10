@@ -62,6 +62,17 @@ export class HandoffNotFoundError extends Error {
   }
 }
 
+/** Kasus tidak bisa ditandai selesai tanpa mencatat apa jawabannya. */
+export class ResolutionNoteRequiredError extends Error {
+  readonly code = 'VALIDATION_FAILED' as const;
+  readonly details = { reason: 'note_required' };
+
+  constructor() {
+    super('Tulis jawaban untuk pelanggan sebelum menutup kasusnya.');
+    this.name = 'ResolutionNoteRequiredError';
+  }
+}
+
 @Injectable()
 export class HandoffService {
   constructor(
@@ -156,12 +167,26 @@ export class HandoffService {
   }
 
   /**
-   * Memindahkan status kasus. `IN_REVIEW` mencatat siapa yang mengambilnya; menutup kasus
-   * melepas penugasan supaya daftar tidak menyimpan nama yang tidak lagi berarti apa-apa.
+   * Memindahkan status kasus. `IN_REVIEW` mencatat siapa yang mengambilnya.
+   *
+   * `RESOLVED` menuntut jawabannya ditulis (P40-50): kasus yang "selesai" tanpa satu kalimat
+   * pun tentang apa yang dijawab tidak bisa dibedakan dari kasus yang ditutup supaya hilang dari
+   * antrean. Yang menjawab ikut tercatat, karena namanya kini berarti: dialah yang ditanya bila
+   * pelanggannya kembali. Status penutup lain dan pembukaan ulang melepas penugasan.
    */
-  async changeStatus(id: string, status: HandoffStatus, actorId: string): Promise<HandoffRow> {
+  async changeStatus(
+    id: string,
+    status: HandoffStatus,
+    actorId: string,
+    note?: string,
+  ): Promise<HandoffRow> {
     const row = await this.handoffs.findById(id);
     if (!row) throw new HandoffNotFoundError();
+    const answer = note?.trim() ?? '';
+    if (status === 'RESOLVED') {
+      if (answer === '') throw new ResolutionNoteRequiredError();
+      return this.handoffs.setStatus(id, status, actorId, answer);
+    }
     return this.handoffs.setStatus(id, status, status === 'IN_REVIEW' ? actorId : null);
   }
 }

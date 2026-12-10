@@ -22,7 +22,11 @@ import {
   type TranscriptLine,
 } from './dashboard-api';
 import { dashboardCopy } from './dashboard-copy';
+import { MailIcon, PhoneIcon, ScaleIcon, StageIcon, WhatsAppIcon } from './dashboard-icons';
+import css from './crm.module.css';
 import styles from './dashboard.module.css';
+import { initialsOf } from './prospect-dashboard';
+import { relativeTime } from './relative-time';
 import { LeadFollowUp } from './lead-followup';
 import { salesCopy } from './sales-copy';
 import { EmptyState } from './empty-state';
@@ -155,21 +159,41 @@ export function SalesDashboard() {
                         aria-pressed={selected === item.userId}
                         onClick={() => setSelected(item.userId)}
                       >
-                        <span className={styles.name}>{item.name}</span>
-                        <span className={styles.leadTags}>
+                        <span className={css.leadRow}>
                           <span
-                            className={[styles.priority, styles[`priority_${item.priority}`]].join(
-                              ' ',
-                            )}
+                            className={[css.avatar, css[`stage_${item.stage}`]].join(' ')}
+                            aria-hidden="true"
                           >
-                            {BOARD.priority[item.priority]}
+                            {initialsOf(item.name)}
                           </span>
-                          <span className={styles.stageTag}>{BOARD.stages[item.stage].name}</span>
+                          <span className={css.leadRowText}>
+                            <span className={css.personName}>{item.name}</span>
+                            <span className={css.personMeta}>
+                              {relativeTime(item.lastActivityAt, new Date(), locale)}
+                            </span>
+                          </span>
                           {item.lead && (
-                            <span className={styles.meta}>
+                            <span
+                              className={[css.leadState, css[`leadState_${item.lead.status}`]].join(
+                                ' ',
+                              )}
+                            >
                               {BOARD.leadStatus[item.lead.status]}
                             </span>
                           )}
+                        </span>
+                        <span className={styles.leadTags}>
+                          <span className={[css.stagePill, css[`stage_${item.stage}`]].join(' ')}>
+                            <StageIcon stage={item.stage} />
+                            {BOARD.stages[item.stage].name}
+                          </span>
+                          <span className={css.priorityPill}>
+                            <i
+                              className={[css.dot, css[`dot_${item.priority}`]].join(' ')}
+                              aria-hidden="true"
+                            />
+                            {BOARD.priority[item.priority]}
+                          </span>
                         </span>
                       </button>
                     </li>
@@ -254,57 +278,107 @@ function LeadView({
   return (
     <div className={styles.leadBody}>
       {person && (
-        <div className={styles.leadHead}>
-          <h2 className={styles.leadName}>{person.name}</h2>
-          <div className={styles.leadTags}>
-            <span className={[styles.priority, styles[`priority_${person.priority}`]].join(' ')}>
-              {BOARD.priority[person.priority]}
+        <div className={[css.hero, css[`stage_${person.stage}`]].join(' ')}>
+          <div className={css.heroTop}>
+            <span className={[css.avatar, css.avatarLarge].join(' ')} aria-hidden="true">
+              {initialsOf(person.name)}
             </span>
-            <span className={styles.stageTag}>
-              {BOARD.stages[person.stage].name} · {BOARD.stages[person.stage].meaning}
-            </span>
-            <span className={styles.meta}>{BOARD.scale[person.scale]}</span>
+            <div className={css.heroText}>
+              <h2 className={styles.leadName}>{person.name}</h2>
+              <div className={styles.leadTags}>
+                <span className={css.stagePill}>
+                  <StageIcon stage={person.stage} />
+                  {BOARD.stages[person.stage].name} · {BOARD.stages[person.stage].meaning}
+                </span>
+                <span className={css.priorityPill}>
+                  <i
+                    className={[css.dot, css[`dot_${person.priority}`]].join(' ')}
+                    aria-hidden="true"
+                  />
+                  {BOARD.priority[person.priority]}
+                </span>
+                <span className={css.iconText}>
+                  <ScaleIcon scale={person.scale} />
+                  {BOARD.scale[person.scale]}
+                </span>
+              </div>
+            </div>
           </div>
-          <div className={styles.contactRow}>
-            <a className={styles.secondary} href={`mailto:${person.email}`}>
-              {COPY.contact.email}: {person.email}
-            </a>
+          {/* Cara menghubunginya adalah hal pertama yang dicari sales: tombol, bukan baris teks. */}
+          <div className={css.contactActions}>
             {wa && (
               <a
-                className={styles.secondary}
+                className={[css.contactAction, css.contactWhatsApp].join(' ')}
                 href={`https://wa.me/${wa}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {COPY.contact.whatsapp}: {person.phone}
+                <WhatsAppIcon />
+                <span className={css.contactActionText}>
+                  <span className={css.contactActionLabel}>{COPY.contact.whatsapp}</span>
+                  <span>{person.phone}</span>
+                </span>
               </a>
             )}
-            {person.phone && !wa && (
-              <a className={styles.secondary} href={`tel:${person.phone}`}>
-                {COPY.contact.phone}: {person.phone}
+            {person.phone && (
+              <a className={css.contactAction} href={`tel:${person.phone}`}>
+                <PhoneIcon />
+                <span className={css.contactActionText}>
+                  <span className={css.contactActionLabel}>{COPY.contact.phone}</span>
+                  <span>{person.phone}</span>
+                </span>
               </a>
             )}
+            <a className={css.contactAction} href={`mailto:${person.email}`}>
+              <MailIcon />
+              <span className={css.contactActionText}>
+                <span className={css.contactActionLabel}>{COPY.contact.email}</span>
+                <span>{person.email}</span>
+              </span>
+            </a>
           </div>
+          {(detail.facts.salesRequest !== null ||
+            detail.facts.reports > 0 ||
+            detail.facts.shares > 0) && (
+            <ul className={css.signals} aria-label={COPY.activity}>
+              {detail.facts.salesRequest && (
+                <li className={css.signalStrong}>
+                  {COPY.requested(detail.facts.salesRequest.source)}
+                </li>
+              )}
+              {detail.facts.reports > 0 && <li>{COPY.reports(detail.facts.reports)}</li>}
+              {detail.facts.shares > 0 && <li>{COPY.shares(detail.facts.shares)}</li>}
+            </ul>
+          )}
         </div>
       )}
 
       <div className={styles.block}>
-        <label className={styles.blockTitle} htmlFor="lead-status">
-          {COPY.status}
-        </label>
+        <span className={styles.blockTitle}>{COPY.status}</span>
+        {/* Status sebagai jalur yang ditekan: di mana prospek ini sekarang terlihat tanpa membuka
+            daftar pilihan, dan langkah berikutnya ada di sebelahnya. */}
+        <div className={css.pipeline} role="group" aria-label={COPY.status}>
+          {STATUSES.map((s, index) => (
+            <button
+              key={s}
+              type="button"
+              className={[
+                css.pipeStep,
+                css[`pipe_${s}`],
+                s === status ? css.pipeOn : '',
+                s !== 'lost' && status !== 'lost' && index < STATUSES.indexOf(status)
+                  ? css.pipeDone
+                  : '',
+              ].join(' ')}
+              aria-pressed={s === status}
+              onClick={() => setStatus(s)}
+            >
+              <span className={css.pipeDot} aria-hidden="true" />
+              {BOARD.leadStatus[s]}
+            </button>
+          ))}
+        </div>
         <div className={styles.addForm}>
-          <select
-            id="lead-status"
-            className={styles.control}
-            value={status}
-            onChange={(e) => setStatus(e.target.value as LeadStatus)}
-          >
-            {STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {BOARD.leadStatus[s]}
-              </option>
-            ))}
-          </select>
           {status === 'lost' && (
             <input
               className={[styles.control, styles.search].join(' ')}
@@ -315,14 +389,19 @@ function LeadView({
               onChange={(e) => setLostReason(e.target.value)}
             />
           )}
-          <button
-            type="button"
-            className={styles.primary}
-            disabled={busy}
-            onClick={() => void saveStatus()}
-          >
-            {busy ? COPY.saving : COPY.saveStatus}
-          </button>
+          {/* Tombol simpan hanya ada bila ada yang berubah: tombol merah yang selalu menyala
+              di bawah status yang sudah benar mengundang klik yang tidak perlu. */}
+          {(status !== detail.status ||
+            (status === 'lost' && lostReason.trim() !== (detail.lostReason ?? ''))) && (
+            <button
+              type="button"
+              className={styles.primary}
+              disabled={busy}
+              onClick={() => void saveStatus()}
+            >
+              {busy ? COPY.saving : COPY.saveStatus}
+            </button>
+          )}
         </div>
         {notice && (
           <p className={notice.ok ? styles.muted : styles.rowError} role="status">
@@ -346,15 +425,6 @@ function LeadView({
         <p className={context ? styles.contextText : styles.muted}>
           {context ? context.text : COPY.context.none}
         </p>
-      </div>
-
-      <div className={styles.block}>
-        <span className={styles.blockTitle}>{COPY.activity}</span>
-        <ul className={styles.factList}>
-          {detail.facts.salesRequest && <li>{COPY.requested(detail.facts.salesRequest.source)}</li>}
-          {detail.facts.reports > 0 && <li>{COPY.reports(detail.facts.reports)}</li>}
-          {detail.facts.shares > 0 && <li>{COPY.shares(detail.facts.shares)}</li>}
-        </ul>
       </div>
 
       {/* Tindak lanjut: jadwal menengok, catatan, dan jejaknya (P27-09). */}
@@ -384,6 +454,18 @@ function LeadView({
       )}
     </div>
   );
+}
+
+/**
+ * Produk yang sama dipakai di beberapa jalur muncul sekali dengan jumlahnya: daftar yang mengulang
+ * "Pipa AW 1/2 inci" dua kali terbaca sebagai salah ketik, bukan sebagai dua jalur.
+ */
+export function groupedProducts(
+  products: readonly { readonly name: string }[],
+): readonly { readonly name: string; readonly count: number }[] {
+  const counts = new Map<string, number>();
+  for (const product of products) counts.set(product.name, (counts.get(product.name) ?? 0) + 1);
+  return [...counts].map(([name, count]) => ({ name, count }));
 }
 
 /**
@@ -468,9 +550,14 @@ function ProjectCard({
           {project.products.length > 0 && (
             <div>
               <span className={styles.meta}>{COPY.fields.products}</span>
-              <ul className={styles.factList}>
-                {project.products.map((product, index) => (
-                  <li key={index}>{product.name}</li>
+              <ul className={css.productChips}>
+                {groupedProducts(project.products).map((product) => (
+                  <li key={product.name}>
+                    {product.name}
+                    {product.count > 1 && (
+                      <span className={css.productCount}>×{product.count}</span>
+                    )}
+                  </li>
                 ))}
               </ul>
             </div>

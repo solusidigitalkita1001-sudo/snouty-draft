@@ -249,6 +249,44 @@ export function ScaleIcon({ scale }: { scale: string }) {
   );
 }
 
+export function PhoneIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z" />
+    </svg>
+  );
+}
+
+/** Gelembung percakapan dengan gagang telepon — bentuk umum, bukan logo merek. */
+export function WhatsAppIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19L4 20z" />
+      <path d="M9.5 9.5c0 2.5 2.5 5 5 5l1-1.2-1.6-.9-.7.6c-.8-.3-1.5-1-1.8-1.8l.6-.7-.9-1.6-1.6.6z" />
+    </svg>
+  );
+}
+
 export function SearchIcon() {
   return (
     <Icon>

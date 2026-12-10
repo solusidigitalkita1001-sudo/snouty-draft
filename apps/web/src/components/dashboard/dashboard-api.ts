@@ -293,8 +293,12 @@ export interface HandoffCase {
     readonly email: string;
     readonly phone: string | null;
   } | null;
-  /** Orang teknis yang sedang mengerjakannya (P39-03). */
+  /** Orang teknis yang sedang mengerjakannya (P39-03), atau yang menjawabnya bila sudah selesai. */
   readonly assignee: { readonly name: string } | null;
+  /** Kasus ini dipegang akun yang sedang masuk. */
+  readonly mine: boolean;
+  /** Jawaban tim teknis; `null` selama belum dijawab (P40-50). */
+  readonly resolutionNote: string | null;
   /** Kalimat pelanggan sendiri, urut waktu (P39-04). */
   readonly said: readonly string[];
   readonly createdAt: string;
@@ -311,8 +315,12 @@ export interface HandoffQueue {
 
 export const fetchHandoffQueue = () => get<HandoffQueue>(`${BASE}/handoff`);
 
-export const setHandoffStatus = (id: string, status: HandoffStatus) =>
-  send('POST', `${BASE}/handoff/${id}/status`, { status });
+/** Menutup kasus (`RESOLVED`) wajib membawa jawabannya; API menolak tanpa itu. */
+export const setHandoffStatus = (id: string, status: HandoffStatus, note?: string) =>
+  send('POST', `${BASE}/handoff/${id}/status`, {
+    status,
+    ...(note !== undefined ? { note } : {}),
+  });
 
 // ── Katalog produk (P29-02) ─────────────────────────────────────────────────
 
@@ -345,6 +353,8 @@ export interface RuleExample {
 
 export interface RuleCard {
   readonly ruleId: string;
+  /** Nama aturan dalam bahasa biasa; `null` bila belum bernama. */
+  readonly title: string | null;
   readonly version: number;
   readonly category: string;
   readonly standard: string | null;

@@ -23,7 +23,9 @@ import { HandoffService, type HandoffBoardItem } from '../application/handoff.se
 import { HANDOFF_STATUSES } from '../domain/handoff.repository.js';
 
 const IdParam = z.object({ id: z.string().length(26) }).strict();
-const StatusDto = z.object({ status: z.enum(HANDOFF_STATUSES) }).strict();
+const StatusDto = z
+  .object({ status: z.enum(HANDOFF_STATUSES), note: z.string().max(2000).optional() })
+  .strict();
 
 /** Tim teknis mengerjakannya; admin melihatnya karena ialah yang ditanya saat kasus menumpuk. */
 const QUEUE_ROLES = [INTERNAL_ROLES.technicalTeam, INTERNAL_ROLES.admin] as const;
@@ -35,11 +37,12 @@ export class HandoffQueueController {
 
   @Get()
   @RequiresRole(...QUEUE_ROLES)
-  async board() {
+  async board(@Req() req: WithInternalActor) {
     const board = await this.handoffs.board();
+    const me = actorOf(req).id;
     return {
-      open: board.open.map(itemDto),
-      closed: board.closed.map(itemDto),
+      open: board.open.map((item) => itemDto(item, me)),
+      closed: board.closed.map((item) => itemDto(item, me)),
       slaHours: board.slaHours,
     };
   }
@@ -54,13 +57,17 @@ export class HandoffQueueController {
     @Req() req: WithInternalActor,
   ): Promise<void> {
     const { id } = parse(IdParam, params);
-    const { status } = parse(StatusDto, body);
-    await this.handoffs.changeStatus(id, status, actorOf(req).id);
+    const { status, note } = parse(StatusDto, body);
+    await this.handoffs.changeStatus(id, status, actorOf(req).id, note);
   }
 }
 
-function itemDto(item: HandoffBoardItem) {
+function itemDto(item: HandoffBoardItem, me: string) {
   return {
+    // Layar memisahkan "yang saya kerjakan" dari "yang dikerjakan rekan"; id orangnya sendiri
+    // tidak perlu sampai ke klien.
+    mine: item.assignedTo === me,
+    resolutionNote: item.resolutionNote,
     id: item.id,
     reason: item.reason,
     captured: item.captured,
