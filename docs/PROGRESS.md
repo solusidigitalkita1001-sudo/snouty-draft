@@ -6562,3 +6562,11 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       Keputusan pemilik 2026-12-10. "Rumah bebek luasnya sekitar 3 hektar" dulu tercatat rumah
       tinggal dan ditanyai jumlah kamar mandi. Tujuh contoh kandang/peternakan masuk ke data
       pemahaman (jenis kasus dan intent), empat kasus evaluasi; akurasi intent 240/241.
+
+- [x] P40-43 Pompa dan toren di kasus kolam dijawab dari hitungannya (OQ-105)
+
+      Keputusan pemilik 2026-12-10: tanpa aturan teknik baru. Di kolam yang sudah dihitung,
+      pertanyaan pompa dijawab dengan apa yang menentukannya (letak sumber terhadap kolam) dan
+      debit pengisian yang sudah dihitung; pertanyaan ukuran toren menyebut volume dan debit
+      kolamnya lalu menyerahkan ukurannya ke tim teknis. Topik baru `ukuran toren` dan contoh
+      pertanyaan pompa masuk ke data pemahaman; empat kasus evaluasi, intent 240/241.

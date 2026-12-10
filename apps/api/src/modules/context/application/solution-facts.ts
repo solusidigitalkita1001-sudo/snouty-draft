@@ -429,3 +429,44 @@ export function pressureReply(solution: ActiveSolution, locale: Locale): string 
   const head = en ? `In your solution: ${said}.` : `Di solusi Anda: ${said}.`;
   return detail === '' ? head : `${head} ${detail}`;
 }
+
+/** Yang ditanyakan tentang pasokan air sebuah kolam. */
+export type PondSupplyQuestion = 'pump' | 'tank';
+
+/**
+ * Pertanyaan pasokan di kasus kolam yang sudah dihitung (OQ-105, keputusan pemilik 2026-12-10):
+ * dijawab dari volume dan debit pengisian yang sudah ada, tanpa aturan teknik baru. Hitungan kolam
+ * tidak menentukan pompa maupun ukuran toren, jadi yang dikatakan adalah apa yang menentukannya
+ * dan angka mana dari hitungan yang dipakai memilihnya.
+ *
+ * Di chat pelanggan 2026-12-09 "apakah harus ada penambahan pompa air?" dijawab ringkasan ukuran
+ * pipa, dan "toren yang berapa ribu liter?" dijawab daftar data yang sudah tercatat.
+ */
+export function pondSupplyReply(
+  solution: ActiveSolution,
+  asks: PondSupplyQuestion,
+  locale: Locale,
+): string | null {
+  // Dua sorotan pertama solusi kolam: volume air, lalu debit pengisian (`pondHighlights`).
+  const [volume, flow] = solution.recommendation.highlights ?? [];
+  if (volume === undefined || flow === undefined) return null;
+  const en = locale === 'en';
+  if (asks === 'pump') {
+    return en
+      ? `Whether a pump is needed depends on where the water source sits relative to the pond. Mains water or a tank higher than the pond fills it without a pump; a source lower than the pond, such as a well or a ground tank, needs one. If a pump is used, it has to deliver ${flow.value}, the filling flow worked out for this ${volume.value} pond.`
+      : `Perlu atau tidaknya pompa ditentukan letak sumber airnya terhadap kolam. PDAM atau toren yang lebih tinggi dari kolam mengisinya tanpa pompa; sumber yang lebih rendah dari kolam, seperti sumur atau bak di tanah, butuh pompa. Kalau pompanya dipakai, ia harus sanggup mengalirkan ${flow.value}, yaitu debit pengisian yang dihitung untuk kolam ${volume.value} ini.`;
+  }
+  return en
+    ? `The pond holds ${volume.value} and is filled at ${flow.value}. The tank size for filling it does not come out of this calculation; Pralon's technical team sets it from how the pond is filled and how often the water is changed.`
+    : `Kolamnya menampung ${volume.value} dan diisi dengan debit ${flow.value}. Ukuran toren untuk mengisinya tidak keluar dari hitungan ini; tim teknis Pralon yang menetapkannya dari cara kolamnya diisi dan seberapa sering airnya diganti.`;
+}
+
+/** Pertanyaan pasokan yang dikenali dari topiknya; `null` bila pesannya bukan tentang itu. */
+export function pondSupplyQuestion(
+  caseId: string | undefined,
+  topics: readonly string[],
+): PondSupplyQuestion | null {
+  if (caseId !== 'fish_pond') return null;
+  if (topics.includes('ukuran toren')) return 'tank';
+  return topics.includes('pompa') ? 'pump' : null;
+}

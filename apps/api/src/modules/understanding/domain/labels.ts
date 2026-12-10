@@ -137,6 +137,7 @@ export const KNOWLEDGE_TOPICS = [
   // Pompa bukan produk Pralon, tetapi pertanyaannya datang terus di kasus sumur, transfer, dan
   // gedung — dijawab dari fakta bersumber: yang keluar dari hitungan adalah debit dan head (P31-14).
   'pompa',
+  'ukuran toren',
   'jenis pipa baru',
   'sambungan hdpe',
   'sambungan transisi',
@@ -186,7 +187,11 @@ export type KnowledgeTopicLabel = (typeof KNOWLEDGE_TOPICS)[number];
  * terpasang diperiksa hitungan renovasi (ENG-901), jadi fakta umum untuknya menjawab pertanyaan
  * yang lain — umur pakai pipa, bukan 'pipa saya muat atau tidak' (P32-52).
  */
-export const OWN_CASE_TOPICS: readonly KnowledgeTopicLabel[] = ['pipa lama cukup'];
+export const OWN_CASE_TOPICS: readonly KnowledgeTopicLabel[] = [
+  'pipa lama cukup',
+  // Ukuran toren dijawab dari kasusnya (kolam: OQ-105); tidak ada fakta umum untuknya.
+  'ukuran toren',
+];
 
 /**
  * Label CONTOH NEGATIF yang boleh ada di katalog mana pun: kalimat yang TIDAK membawa keputusan

@@ -145,6 +145,8 @@ import { parseSize } from '../domain/size-parser.js';
 import {
   alreadyComputedReply,
   layoutReply,
+  pondSupplyQuestion,
+  pondSupplyReply,
   rodsReply,
   pressureReply,
   solutionReasonReply,
@@ -253,6 +255,11 @@ export async function runUnderstanding(
             askableMissing(withCompleteness(input.state).missingInformation),
             input.locale ?? DEFAULT_LOCALE,
           )) ?? explanationBeforeSolution(input.locale);
+    // Pompa dan toren di kasus kolam dijawab dari hitungan kolamnya (OQ-105).
+    const pondAsks = pondSupplyQuestion(
+      input.state.useCase?.kind === 'technical' ? input.state.useCase.caseId : undefined,
+      input.understanding?.knowledgeTopics ?? [],
+    );
     const fromSolution =
       reasoned !== null ||
       (drawing !== null && !!input.solution) ||
@@ -276,9 +283,13 @@ export async function runUnderstanding(
             input.decision.intent === 'EXPLANATION_REQUEST' &&
               input.solution &&
               !input.solution.stale
-            ? ((mentionsPressureQuantity(input.message)
+            ? ((pondAsks !== null
+                ? pondSupplyReply(input.solution, pondAsks, input.locale ?? DEFAULT_LOCALE)
+                : null) ??
+              (mentionsPressureQuantity(input.message)
                 ? pressureReply(input.solution, input.locale ?? DEFAULT_LOCALE)
-                : null) ?? solutionReply(input.solution, input.locale ?? DEFAULT_LOCALE))
+                : null) ??
+              solutionReply(input.solution, input.locale ?? DEFAULT_LOCALE))
             : label === 'capability_question'
               ? capabilityReply(input.locale)
               : label === 'commercial_question'

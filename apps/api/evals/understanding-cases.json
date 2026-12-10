@@ -2420,6 +2420,26 @@
       "text": "mau bangun rumah tinggal di tanah 200 meter",
       "useCase": "residential_clean_water",
       "source": "kontrol 2026-12-10"
+    },
+    {
+      "text": "apakah harus ada penambahan pompa air?",
+      "topics": ["pompa"],
+      "source": "chat pelanggan 2026-12-09"
+    },
+    {
+      "text": "apakah perlu penambahan pompa air ketika menggunakan toren?",
+      "topics": ["pompa"],
+      "source": "chat pelanggan 2026-12-09"
+    },
+    {
+      "text": "bisa rekomendasiin untuk toren yang berapa ribu liter?",
+      "topics": ["ukuran toren"],
+      "source": "chat pelanggan 2026-12-09"
+    },
+    {
+      "text": "should the water tank be 1000 or 2000 litres?",
+      "topics": ["ukuran toren"],
+      "source": "chat pelanggan 2026-12-09"
     }
   ]
 }

@@ -1903,8 +1903,7 @@ satuan. Yang tidak boleh: daftar tanpa catatan apa pun, seperti sekarang.
 
 ### OQ-105 — Pertanyaan pompa dan toren di kasus kolam (P40, 2026-12-10)
 
-**Status:** open · **Blocks:** jawaban atas "apakah harus ada penambahan pompa air?" dan "toren
-yang berapa ribu liter?" di kasus kolam · **Usulan default di bawah**
+**Status:** decided 2026-12-10 — dijawab dari hitungan (P40-43)
 
 Dari chat pelanggan 2026-12-09 (kolam lele terpal 5 × 5 × 1 m). Hitungan kolam menentukan pipa
 masuk dari debit pengisian dan pipa kuras; ia tidak menghitung perlu-tidaknya pompa dan tidak
@@ -1920,6 +1919,9 @@ yang sudah dihitung disebut sebagai pembanding, dan ukuran torennya diserahkan k
 
 Pilihan lain: aturan teknik baru (pompa dan volume toren untuk kolam) yang divalidasi Pralon
 lebih dulu; atau keduanya langsung dirutekan ke validasi teknis.
+
+**Keputusan pemilik 2026-12-10: dari hitungan.** Tidak ada aturan teknik baru; jawabannya memakai
+volume dan debit pengisian yang sudah dihitung, dan ukuran toren tetap ditetapkan tim teknis.
 
 ### OQ-106 — Kandang ternak yang disebut "rumah" (P40, 2026-12-10)
 

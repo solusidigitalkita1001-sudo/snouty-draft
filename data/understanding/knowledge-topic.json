@@ -1106,7 +1106,11 @@
       "pipa hisap pompa ukurannya sama dengan pipa keluarnya?",
       "pipa isap pompa harus lebih besar ya?",
       "beda pipa hisap dan pipa dorong pompa apa?",
-      "is the pump suction pipe the same size as the discharge?"
+      "is the pump suction pipe the same size as the discharge?",
+      "apakah perlu tambah pompa air?",
+      "harus pakai pompa ngga?",
+      "kalau dari toren masih perlu pompa lagi?",
+      "do i need to add a pump?"
     ],
     "bahan di luar katalog": [
       "selain pvc dan hdpe ada bahan pipa apa lagi?",
@@ -1231,6 +1235,15 @@
       "drain ac pakai pipa ukuran berapa?",
       "what pipe for an air conditioner drain?",
       "ac condensate drain, which pipe?"
+    ],
+    "ukuran toren": [
+      "toren yang berapa liter?",
+      "torennya ukuran berapa liter yang cocok",
+      "rekomendasi kapasitas toren berapa",
+      "butuh toren berapa ribu liter",
+      "tandon airnya sebaiknya berapa kubik",
+      "what size water tank do i need?",
+      "how many litres should the tank be"
     ]
   },
   "window": 0.015
