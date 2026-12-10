@@ -218,4 +218,10 @@ describe('tambahan yang diletakkan di satu lantai tanpa alat yang dikenal', () =
     ]);
     expect(added(twoFloors, 'tambah satu lantai')).toEqual([['building.floors', 3]]);
   });
+
+  it('lantai yang disebut dengan namanya tidak menambah jumlah lantai', () => {
+    expect(added(twoFloors, 'tambahkan pipa untuk pembuangan dari lantai 2')).toEqual([
+      ['water.installationType', 'drainage'],
+    ]);
+  });
 });

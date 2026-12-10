@@ -6530,3 +6530,12 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       membawa satu data irigasi pun. Tambahan yang diletakkan di satu lantai tanpa menyebut alat
       yang dikenal dicatat sebagai satu titik air (keran) di lantai itu, dan lantai yang disebut
       sebagai letak tidak lagi ikut menambah jumlah lantai.
+
+- [x] P40-39 "Tambahkan pipa untuk …" dikenali sebagai penambahan
+
+      Lanjutan P40-38, dari putar ulang di produksi: kalimat hidroponik tidak lagi menjadi kasus
+      irigasi tetapi arah tambahnya belum dikenali, sehingga dijawab ringkasan solusi. Enam contoh
+      baru di `data/understanding/mutation-op.json` dan lima kasus evaluasi; akurasi intent tetap
+      239/240. Karena "tambahkan pipa pembuangan dari lantai 2" kini ikut terbaca sebagai
+      penambahan, lantai yang disebut dengan namanya ("lantai 2", "lantai atas") tidak pernah
+      dihitung sebagai jumlah lantai yang ditambah.

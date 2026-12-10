@@ -179,3 +179,11 @@ export function locatedFloor(
   const rest = text.replace(match[0], ' ').match(/\b\d{1,2}\b/g) ?? [];
   return { level, count: rest.length === 1 ? Number(rest[0]) : 1 };
 }
+
+/**
+ * Pesannya menyebut sebuah lantai dengan NAMANYA ("lantai 2", "lantai atas") — itu letak, bukan
+ * jumlah lantai. "2 lantai" dan "satu lantai lagi" tidak ikut.
+ */
+export function namesAFloor(message: string): boolean {
+  return new RegExp(FLOOR_NAME.source, 'i').test(message);
+}

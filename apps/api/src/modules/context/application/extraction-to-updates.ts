@@ -24,6 +24,7 @@ import {
 } from '@snouty/shared-types';
 import { readField } from '../domain/requirement-field.js';
 import { floorBreakdown, locatedFixtures, locatedFloor } from './floor-breakdown.js';
+export { namesAFloor } from './floor-breakdown.js';
 import type { NamedFloorMention } from '../domain/floor-placement.js';
 import { extractTechnicalContext, WORK_TYPE_MODE, workTypeOf } from '@snouty/engineering';
 

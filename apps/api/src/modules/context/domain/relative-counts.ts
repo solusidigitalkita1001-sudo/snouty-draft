@@ -7,11 +7,7 @@
  */
 import type { RequirementFieldPath, RequirementState } from '@snouty/shared-types';
 import type { MutationOpLabel } from '../../understanding/domain/labels.js';
-import {
-  COUNT_NOUNS,
-  floorNamedAsPlace,
-  mentionsCount,
-} from '../application/extraction-to-updates.js';
+import { COUNT_NOUNS, mentionsCount, namesAFloor } from '../application/extraction-to-updates.js';
 import type { FieldUpdate } from './context-merger.js';
 import { readField } from './requirement-field.js';
 
@@ -41,13 +37,12 @@ export function applyRelativeCounts(
       .map((u) => u.path as RequirementFieldPath),
   );
 
-  const floors = state.building.floors.value ?? undefined;
-  const placedOnFloor = floorNamedAsPlace(message, floors) !== undefined;
+  const placedOnFloor = namesAFloor(message);
 
   for (const [path, noun] of Object.entries(COUNT_NOUNS) as [RequirementFieldPath, string][]) {
     if (!mentionsNoun(message, noun)) continue;
     if (stated.size > 0 && !stated.has(path)) continue;
-    // Lantai yang disebut sebagai LETAK bukan yang ditambah, juga ketika pesannya tidak memuat
+    // Lantai yang disebut dengan namanya ("lantai 2", "dari lantai 2") adalah LETAK, bukan yang ditambah, juga ketika pesannya tidak memuat
     // jumlah alat yang dikenal: "tambahkan 1 pipa untuk tanaman hidroponik di teras lantai 2"
     // menjadikan rumah 2 lantai 3 lantai.
     if (path === 'building.floors' && placedOnFloor) continue;

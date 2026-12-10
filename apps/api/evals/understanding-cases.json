@@ -2374,6 +2374,31 @@
       "text": "jaringan air limbah kawasan 250 sambungan rumah ke ipal komunal",
       "useCase": "sewerage",
       "source": "kontrol 2026-11-27"
+    },
+    {
+      "text": "tambahkan 1 pipa untuk tanaman hidroponik di teras lantai 2",
+      "mutationOp": "add",
+      "source": "chat pelanggan 2026-12-09"
+    },
+    {
+      "text": "tambahin satu jalur air buat nyiram tanaman di balkon lantai 2",
+      "mutationOp": "add",
+      "source": "chat pelanggan 2026-12-09"
+    },
+    {
+      "text": "add one pipe for the plants on the second floor terrace",
+      "mutationOp": "add",
+      "source": "chat pelanggan 2026-12-09"
+    },
+    {
+      "text": "pindahkan dapur ke lantai 2",
+      "mutationOp": null,
+      "source": "kontrol 2026-12-10"
+    },
+    {
+      "text": "tambahkan pipa untuk pembuangan dari lantai 2",
+      "mutationOp": "add",
+      "source": "kontrol 2026-12-10"
     }
   ]
 }
