@@ -30,6 +30,36 @@ export function perFloorOnDrawing(
   return counts;
 }
 
+/**
+ * Cabang seperti akan tergambar setelah satu alat pindah — dipakai untuk langsung menggambar
+ * hasilnya saat alat dilepas, sebelum hitungan ulangnya tiba. Ukuran cabang belum dihitung ulang:
+ * cabang baru meminjam ukuran cabang asalnya sampai angka yang benar datang.
+ */
+export function branchesAfterMove(
+  branches: readonly NeedBranch[],
+  kind: FloorPlacementKind,
+  from: number,
+  to: number,
+): readonly NeedBranch[] {
+  if (kind !== 'bathrooms' && kind !== 'basins' && kind !== 'kitchens') return branches;
+  const source = branches.findIndex((b) => b.floor === from && b[kind] > 0);
+  if (source < 0 || from === to) return branches;
+  const next = branches.map((b, i) => (i === source ? { ...b, [kind]: b[kind] - 1 } : b));
+  const target = next.findIndex((b) => b.floor === to);
+  if (target >= 0) next[target] = { ...next[target]!, [kind]: next[target]![kind] + 1 };
+  else
+    next.push({
+      floor: to,
+      size: branches[source]!.size,
+      bathrooms: 0,
+      basins: 0,
+      kitchens: 0,
+      urinals: 0,
+      [kind]: 1,
+    });
+  return next.filter((b) => b.bathrooms + b.basins + b.kitchens + b.urinals > 0);
+}
+
 /** Jumlah per lantai setelah satu alat pindah; `null` bila tidak ada yang bisa dipindah. */
 export function afterDrawingMove(
   branches: readonly NeedBranch[],

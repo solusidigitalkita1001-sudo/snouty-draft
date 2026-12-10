@@ -7,13 +7,13 @@
  * disisipkan.
  */
 
-import type { FloorPlacementKind, SolutionNeed } from '@snouty/shared-types';
+import type { FloorPlacementKind, NeedBranch, SolutionNeed } from '@snouty/shared-types';
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { drawingInputFrom, floorPlanSvg, sectionSvg } from '@snouty/ui/installation-drawing';
 import { useLocale } from '../locale';
 import { schematicCopy } from '../schematic/schematic-copy';
 import moveStyles from '../schematic/schematic.module.css';
-import { afterDrawingMove, movableKind } from './move-on-drawing';
+import { afterDrawingMove, branchesAfterMove, movableKind } from './move-on-drawing';
 import { solutionCopy } from './solution-copy';
 import styles from './solution.module.css';
 
@@ -25,11 +25,39 @@ interface Picked {
   readonly level: number;
 }
 
+interface Band {
+  readonly level: number;
+  readonly element: Element;
+  readonly box: DOMRect;
+}
+
 interface Drag extends Picked {
-  readonly element: SVGGElement;
+  /** Yang ikut bergerak: alatnya, dan pasangannya bila ia bagian dari kamar mandi. */
+  readonly elements: readonly SVGGElement[];
   readonly startX: number;
   readonly startY: number;
+  /** Satuan gambar per piksel layar, dan letak pita lantai — diukur sekali saat ditekan. */
+  readonly scale: number;
+  readonly bands: readonly Band[];
   moved: boolean;
+  x: number;
+  y: number;
+  frame: number;
+}
+
+/** Shower dan kloset satu kamar mandi digambar bersebelahan; keduanya pindah bersama. */
+function withPartner(element: SVGGElement): readonly SVGGElement[] {
+  const kind = element.getAttribute('data-fixture');
+  const partner =
+    kind === 'shower'
+      ? element.nextElementSibling
+      : kind === 'wc'
+        ? element.previousElementSibling
+        : null;
+  const expected = kind === 'shower' ? 'wc' : 'shower';
+  return partner?.getAttribute('data-fixture') === expected
+    ? [element, partner as SVGGElement]
+    : [element];
 }
 
 export function InstallationDrawingCard({
@@ -50,18 +78,22 @@ export function InstallationDrawingCard({
   const dragRef = useRef<Drag | null>(null);
   const [selected, setSelected] = useState<Picked | null>(null);
   const [moving, setMoving] = useState(false);
+  // Letak sesudah alat dilepas, digambar seketika; hitungan ulang menggantinya dengan ukuran baru.
+  const [preview, setPreview] = useState<readonly NeedBranch[] | null>(null);
   // Gambar baru (hitungan ulang selesai) → pilihan lama tidak lagi menunjuk alat yang sama.
   useEffect(() => {
     setSelected(null);
     setMoving(false);
+    setPreview(null);
   }, [needs]);
   const copy = {
     ...COPY.drawing,
     decimal: (value: number) =>
       value.toLocaleString(locale === 'en' ? 'en-US' : 'id-ID', { maximumFractionDigits: 2 }),
   };
-  const input = drawingInputFrom(needs);
-  if (input === null) return null;
+  const computed = drawingInputFrom(needs);
+  if (computed === null) return null;
+  const input = preview === null ? computed : { ...computed, branches: preview };
   const levels = Array.from({ length: input.floors }, (_, i) => input.floors - i);
   const movable = onPlaceFixtures !== undefined && input.floors > 1;
 
@@ -73,25 +105,16 @@ export function InstallationDrawingCard({
   };
 
   /** Lantai yang pitanya memuat titik layar itu. */
-  const floorAt = (clientX: number, clientY: number): number | null => {
-    for (const band of sectionRef.current?.querySelectorAll('[data-floor]') ?? []) {
-      const box = band.getBoundingClientRect();
-      if (
-        clientX >= box.left &&
-        clientX <= box.right &&
-        clientY >= box.top &&
-        clientY <= box.bottom
-      )
-        return Number(band.getAttribute('data-floor'));
-    }
-    return null;
-  };
+  const floorAt = (bands: readonly Band[], clientX: number, clientY: number): number | null =>
+    bands.find(
+      ({ box }) =>
+        clientX >= box.left && clientX <= box.right && clientY >= box.top && clientY <= box.bottom,
+    )?.level ?? null;
 
-  const highlight = (level: number | null) => {
-    for (const band of sectionRef.current?.querySelectorAll('[data-floor]') ?? []) {
-      if (level !== null && Number(band.getAttribute('data-floor')) === level)
-        band.setAttribute('data-over', '');
-      else band.removeAttribute('data-over');
+  const highlight = (bands: readonly Band[], level: number | null) => {
+    for (const band of bands) {
+      if (band.level === level) band.element.setAttribute('data-over', '');
+      else band.element.removeAttribute('data-over');
     }
   };
 
@@ -100,49 +123,93 @@ export function InstallationDrawingCard({
     if (perFloor === null || onPlaceFixtures === undefined) return;
     setSelected(null);
     setMoving(true);
+    // Alatnya langsung tampil di lantai tujuan; tanpa ini ia melompat balik lalu menunggu.
+    setPreview(branchesAfterMove(input.branches, from.kind, from.level, to));
     void onPlaceFixtures(from.kind, perFloor).then((saved) => {
-      if (!saved) setMoving(false);
+      if (saved) return;
+      setMoving(false);
+      setPreview(null);
     });
   };
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (!movable || moving) return;
+    if (!movable || moving || event.button > 0) return;
     const picked = pick(event.target);
     if (picked === null) return;
-    dragRef.current = { ...picked, startX: event.clientX, startY: event.clientY, moved: false };
+    // Semua ukuran diambil sekali di sini: mengukur di tiap gerakan memaksa tata letak dihitung
+    // ulang puluhan kali per detik dan seretannya tersendat.
+    const svg = picked.element.ownerSVGElement;
+    const bands = [...(sectionRef.current?.querySelectorAll('[data-floor]') ?? [])].map(
+      (element) => ({
+        element,
+        level: Number(element.getAttribute('data-floor')),
+        box: element.getBoundingClientRect(),
+      }),
+    );
+    dragRef.current = {
+      kind: picked.kind,
+      level: picked.level,
+      elements: withPartner(picked.element),
+      startX: event.clientX,
+      startY: event.clientY,
+      scale: svg ? svg.viewBox.baseVal.width / svg.getBoundingClientRect().width : 1,
+      bands,
+      moved: false,
+      x: event.clientX,
+      y: event.clientY,
+      frame: 0,
+    };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (drag === null) return;
-    const dx = event.clientX - drag.startX;
-    const dy = event.clientY - drag.startY;
-    if (!drag.moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
-    drag.moved = true;
-    // Gambar diskalakan ke lebar wadahnya: geseran layar dikembalikan ke satuan gambar.
-    const svg = drag.element.ownerSVGElement;
-    const scale = svg ? svg.viewBox.baseVal.width / svg.getBoundingClientRect().width : 1;
-    drag.element.setAttribute('transform', `translate(${dx * scale} ${dy * scale})`);
-    drag.element.setAttribute('data-dragging', '');
-    const over = floorAt(event.clientX, event.clientY);
-    highlight(over !== drag.level ? over : null);
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    if (!drag.moved) {
+      if (Math.hypot(drag.x - drag.startX, drag.y - drag.startY) < DRAG_THRESHOLD) return;
+      drag.moved = true;
+      for (const element of drag.elements) element.setAttribute('data-dragging', '');
+      sectionRef.current?.setAttribute('data-dragging-any', '');
+    }
+    // Satu gambar ulang per bingkai layar, berapa pun banyaknya gerakan penunjuk di antaranya.
+    if (drag.frame !== 0) return;
+    drag.frame = requestAnimationFrame(() => {
+      drag.frame = 0;
+      if (dragRef.current !== drag) return;
+      const dx = (drag.x - drag.startX) * drag.scale;
+      const dy = (drag.y - drag.startY) * drag.scale;
+      for (const element of drag.elements)
+        element.setAttribute('transform', `translate(${dx} ${dy})`);
+      const over = floorAt(drag.bands, drag.x, drag.y);
+      highlight(drag.bands, over !== drag.level ? over : null);
+    });
   };
 
   const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     dragRef.current = null;
     if (drag === null) return;
-    drag.element.removeAttribute('transform');
-    drag.element.removeAttribute('data-dragging');
-    highlight(null);
+    if (drag.frame !== 0) cancelAnimationFrame(drag.frame);
+    highlight(drag.bands, null);
+    sectionRef.current?.removeAttribute('data-dragging-any');
+    const to = drag.moved ? floorAt(drag.bands, event.clientX, event.clientY) : null;
+    const lands = to !== null && to !== drag.level;
+    for (const element of drag.elements) {
+      element.removeAttribute('data-dragging');
+      if (lands) continue;
+      // Tidak jadi pindah: alatnya meluncur pulang, bukan melompat.
+      element.setAttribute('data-returning', '');
+      element.removeAttribute('transform');
+      setTimeout(() => element.removeAttribute('data-returning'), 220);
+    }
     if (!drag.moved) {
       // Ketukan: alatnya dipilih, lantainya dipilih dari tombol di bawah gambar.
       setSelected({ kind: drag.kind, level: drag.level });
       return;
     }
-    const to = floorAt(event.clientX, event.clientY);
-    if (to !== null) place(drag, to);
+    if (lands) place(drag, to);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

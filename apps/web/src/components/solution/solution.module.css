@@ -553,9 +553,36 @@
   rx: 4px;
 }
 
+.drawingMovable {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .drawingMovable [data-dragging] {
   cursor: grabbing;
   opacity: 0.85;
+  will-change: transform;
+}
+
+/* Selama menyeret, kursor tetap "menggenggam" di mana pun penunjuknya berada. */
+.drawingMovable[data-dragging-any],
+.drawingMovable[data-dragging-any] [data-fixture] {
+  cursor: grabbing;
+}
+
+.drawingMovable [data-returning] {
+  transition: transform 0.2s ease-out;
+}
+
+.drawingMovable [data-floor] {
+  transition: opacity 0.12s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawingMovable [data-returning],
+  .drawingMovable [data-floor] {
+    transition: none;
+  }
 }
 
 .drawingMovable [data-floor][data-over] {

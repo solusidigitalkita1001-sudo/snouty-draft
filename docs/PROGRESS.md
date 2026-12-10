@@ -6597,3 +6597,16 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       atau diketuk lalu lantainya dipilih dari tombol. Jalur simpannya sama dengan skema
       (`fixtures.floorPlacement`), jadi ukuran pipa dihitung ulang. Kartu di chat, tautan bagikan,
       dan laporan tetap diam. Shower dan kloset pindah sebagai satu kamar mandi.
+
+- [x] P40-46 Seret-lepas di gambar potongan mulus, hitungan ulangnya diam-diam
+
+      Laporan pemilik 2026-12-10 ("ngga smooth"). Tiga sebab: tata letak diukur ulang di tiap
+      gerakan penunjuk, alat melompat balik ke tempat asal saat dilepas, dan layar tunggu
+      "menyusun solusi" menutup gambarnya. Kini ukuran diambil sekali saat ditekan dan gambarnya
+      diperbarui sekali per bingkai layar; alat langsung tampil di lantai tujuan sambil hitungan
+      ulang berjalan tanpa layar tunggu; shower dan kloset satu kamar mandi bergerak bersama;
+      seretan yang batal meluncur pulang. Berlaku juga untuk pemindahan di skema.
+
+      Diperiksa dengan browser: sesudah satu kamar mandi pindah lantai, gambar potongan, denah
+      jalur per lantai, skema, Ringkasan, Produk Pralon, dan Estimasi Material semuanya memakai
+      hitungan yang baru.

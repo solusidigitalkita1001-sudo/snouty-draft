@@ -1648,7 +1648,9 @@ export function ChatWorkspace() {
                       ]);
                       if (!next) return false;
                       setState(next);
-                      startAnalysis(true);
+                      // Hitung ulang diam-diam: tanpa layar tunggu yang menutup gambar yang
+                      // sedang dipegang pengguna (pemilik 2026-12-10: "ngga smooth").
+                      startAnalysis(true, true);
                       return true;
                     },
                   }
