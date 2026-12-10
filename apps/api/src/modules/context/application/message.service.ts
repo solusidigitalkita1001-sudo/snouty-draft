@@ -40,7 +40,11 @@ import {
   productSubject,
 } from '../domain/subject.js';
 import { familiesInMessage, previousRange } from './product-range.js';
-import { extractionToUpdates, fixturesOnNamedFloor } from './extraction-to-updates.js';
+import {
+  extractionToUpdates,
+  fixturesOnNamedFloor,
+  floorNamedAsPlace,
+} from './extraction-to-updates.js';
 import { conversationTitle } from '../domain/conversation-title.js';
 import { socialKind, socialReply } from '../domain/social.js';
 import { replyLanguageOf } from '../domain/reply-language.js';
@@ -344,7 +348,8 @@ export class MessageService {
       state.useCase === undefined &&
       typeof floorsOnRecord === 'number' &&
       floorsOnRecord > 1 &&
-      fixturesOnNamedFloor(text, floorsOnRecord).length > 0;
+      (fixturesOnNamedFloor(text, floorsOnRecord).length > 0 ||
+        (u.mutationOp === 'add' && floorNamedAsPlace(text, floorsOnRecord) !== undefined));
     const continuation = placesFixture
       ? ({
           intent: 'REQUIREMENT_STATEMENT',

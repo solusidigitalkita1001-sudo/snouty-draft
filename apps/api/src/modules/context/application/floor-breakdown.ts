@@ -155,3 +155,27 @@ export function locatedFixtures<K extends string>(
   }
   return found;
 }
+
+/**
+ * Letak yang boleh diselingi satu kata tempat — "di teras lantai 2", "ke balkon lantai atas".
+ */
+const LOCATED_LOOSE =
+  String.raw`(?:\b(?:di|ke|pada|untuk|buat)\s+(?:[a-z]+\s+)?(?:lantai|lt\.?)\s*(?:ke-?\s*)?(?<a>${NAMES})\b` +
+  String.raw`|\b(?:on|to|at)\s+(?:the\s+)?(?<c>${ENGLISH_NAMES})\s+floor\b` +
+  String.raw`|\b(?:on|to|at)\s+(?:the\s+)?(?:[a-z]+\s+)?(?:on\s+)?floor\s+(?<d>\d)\b)`;
+
+/** Satu lantai yang disebut sebagai LETAK, dan angka lain yang ikut disebut di pesannya. */
+export function locatedFloor(
+  message: string,
+  floors: number | undefined,
+): { readonly level: number; readonly count: number } | undefined {
+  const text = message.toLowerCase();
+  const match = new RegExp(LOCATED_LOOSE).exec(text);
+  const groups = match?.groups ?? {};
+  const name = groups['a'] ?? groups['c'] ?? groups['d'];
+  const level = name === undefined ? undefined : levelOf(name, floors);
+  if (match === null || level === undefined) return undefined;
+  // Satu-satunya angka lain di pesan adalah jumlahnya ("tambahkan 2 titik di lantai 2").
+  const rest = text.replace(match[0], ' ').match(/\b\d{1,2}\b/g) ?? [];
+  return { level, count: rest.length === 1 ? Number(rest[0]) : 1 };
+}

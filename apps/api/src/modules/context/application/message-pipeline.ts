@@ -98,6 +98,7 @@ import {
 import type { MessageUnderstanding } from '../../understanding/application/message-understanding.js';
 import { applyRelativeCounts } from '../domain/relative-counts.js';
 import {
+  addedWaterPoint,
   joinPlacement,
   movedKinds,
   placementFromNamedFloor,
@@ -109,6 +110,7 @@ import {
   extractionToUpdates,
   mentionsTankWithoutLocation,
   fixturesOnNamedFloor,
+  floorNamedAsPlace,
   perFloorKeepsTotal,
   type KeptTotal,
 } from './extraction-to-updates.js';
@@ -417,8 +419,17 @@ export async function runUnderstanding(
 
   const statesIrrigation = input.understanding?.intent?.label === 'requirement_irrigation';
   const running = input.state.useCase?.kind;
+  // Bangunan yang sudah tercatat dengan lantainya juga tidak berganti menjadi kasus lahan oleh
+  // pesan yang tidak membawa satu data irigasi pun: "tambahkan 1 pipa untuk tanaman hidroponik di
+  // teras lantai 2" adalah satu titik air di rumah itu (produksi 2026-12-09).
+  const buildingOnRecord =
+    running === undefined &&
+    input.state.building.type.value !== null &&
+    input.state.building.floors.value !== null;
   const irrigation =
-    statesIrrigation || (input.understanding?.useCase === 'irrigation' && running !== 'technical');
+    (statesIrrigation ||
+      (input.understanding?.useCase === 'irrigation' && running !== 'technical')) &&
+    !(buildingOnRecord && Object.keys(irrigationFactsFrom(input.message)).length === 0);
   if (irrigation || running === 'irrigation') {
     const applied = applyIrrigationAnswers(input.state, irrigationFactsFrom(input.message));
     events.push({ type: 'requirement.updated', state: applied.state });
@@ -727,7 +738,7 @@ export async function runUnderstanding(
     // yang disebut bersama satu lantai dipindah ke sana (produksi 2026-12-09: "pindahkan dapur ke
     // lantai 2" diabaikan dua kali).
     const statedFloors = perFloor.updates.find((u) => u.path === 'building.floors')?.value;
-    const updates = placementFromNamedFloor(
+    const placed = placementFromNamedFloor(
       input.state,
       joinPlacement(input.state, perFloor.updates),
       fixturesOnNamedFloor(
@@ -737,6 +748,14 @@ export async function runUnderstanding(
           : (input.state.building.floors.value ?? undefined),
       ),
     );
+    const updates =
+      mutationOp === 'add'
+        ? addedWaterPoint(
+            input.state,
+            placed,
+            floorNamedAsPlace(input.message, input.state.building.floors.value ?? undefined),
+          )
+        : placed;
     if (extractionFailed && updates.length === 0) {
       // Model gagal dan teksnya tidak memuat fakta yang bisa dibaca kode: tanya yang kurang.
       events.push({ type: 'stage', stage: 'UNDERSTANDING', status: 'failed' });

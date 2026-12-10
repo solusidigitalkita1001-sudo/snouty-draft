@@ -6521,3 +6521,12 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
 
       Semua lewat parser nilai (kata benda alat + nama lantai), tanpa model. Belum: kasus kolam,
       "rumah bebek", dan tambahan pipa hidroponik dari chat yang sama.
+
+- [x] P40-38 Tambahan di satu lantai tidak mengubah rumah menjadi kasus irigasi
+
+      Dari chat Ican 2026-12-09: "tambahkan 1 pipa untuk tanaman hidroponik di teras lantai 2" di
+      rumah 2 lantai dijawab arahan irigasi lahan dan formulir luas lahan. Bangunan yang sudah
+      tercatat dengan lantainya sekarang tidak berganti ke kasus irigasi oleh pesan yang tidak
+      membawa satu data irigasi pun. Tambahan yang diletakkan di satu lantai tanpa menyebut alat
+      yang dikenal dicatat sebagai satu titik air (keran) di lantai itu, dan lantai yang disebut
+      sebagai letak tidak lagi ikut menambah jumlah lantai.

@@ -206,6 +206,53 @@ export function placementFromNamedFloor(
   ];
 }
 
+/**
+ * Tambahan yang diletakkan di satu lantai tanpa menyebut alat yang dikenal ("tambahkan 1 pipa
+ * untuk tanaman hidroponik di teras lantai 2") adalah satu titik air lagi di lantai itu. Di
+ * produksi 2026-12-09 permintaan itu mengubah rumah 2 lantai menjadi kasus irigasi lahan.
+ *
+ * Hanya berlaku bila pesannya tidak membawa satu nilai pun yang dikenal: alat, pompa, dan sumber
+ * air sudah punya jalurnya sendiri.
+ */
+export function addedWaterPoint(
+  state: RequirementState,
+  updates: readonly FieldUpdate[],
+  place: { readonly level: number; readonly count: number } | undefined,
+): readonly FieldUpdate[] {
+  if (place === undefined || updates.length > 0) return updates;
+  const floors = number(state.building.floors.value);
+  if (floors === null || place.level < 1 || place.level > floors) return updates;
+  const ground = place.level === 1;
+  const path: RequirementFieldPath = ground ? 'fixtures.outdoorTaps' : 'fixtures.upperFloorTaps';
+  const recorded = number(
+    (ground ? state.fixtures.outdoorTaps : state.fixtures.upperFloorTaps)?.value,
+  );
+  const out: FieldUpdate[] = [
+    ...updates,
+    { path, value: (recorded ?? 0) + place.count, source: 'user_stated' },
+  ];
+  // Di bangunan dua lantai nama field-nya sudah menentukan lantainya; di atas itu letaknya dicatat.
+  if (floors > 2) {
+    const taps = [
+      ...spread(
+        floors,
+        {
+          outdoorTaps: number(state.fixtures.outdoorTaps?.value) ?? 0,
+          upperFloorTaps: number(state.fixtures.upperFloorTaps?.value) ?? 0,
+        },
+        state.fixtures.floorPlacement?.value,
+      ).taps,
+    ];
+    taps[place.level - 1]! += place.count;
+    out.push({
+      path: 'fixtures.floorPlacement',
+      value: { ...(state.fixtures.floorPlacement?.value ?? {}), taps },
+      source: 'user_stated',
+    });
+  }
+  return out;
+}
+
 /** Lantai lain yang isinya paling banyak; `-1` bila semuanya kosong. */
 function fullestOther(perFloor: readonly number[], target: number): number {
   let best = -1;

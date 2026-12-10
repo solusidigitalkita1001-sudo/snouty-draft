@@ -8,7 +8,9 @@
 import { describe, expect, it } from 'vitest';
 import type { FloorPlacement, RequirementState } from '@snouty/shared-types';
 import { mergeRequirement, type FieldUpdate } from '../domain/context-merger.js';
+import { applyRelativeCounts } from '../domain/relative-counts.js';
 import {
+  addedWaterPoint,
   joinPlacement,
   movedKinds,
   placementFromNamedFloor,
@@ -19,6 +21,7 @@ import {
   drainageJoinsCleanWater,
   extractionToUpdates,
   fixturesOnNamedFloor,
+  floorNamedAsPlace,
 } from './extraction-to-updates.js';
 
 const T0 = '2026-12-10T00:00:00.000Z';
@@ -178,5 +181,41 @@ describe('alat yang disebut bersama satu lantai', () => {
     const moved = turn(twoFloors, 'pindahkan dapur ke lantai 2');
     const more = stateOf([{ path: 'fixtures.kitchens', value: 2, source: 'user_stated' }], moved);
     expect(placementPhrases(more, 'id')).toEqual([]);
+  });
+});
+
+describe('tambahan yang diletakkan di satu lantai tanpa alat yang dikenal', () => {
+  const twoFloors = house('rumah 2 lantai, 2 kamar mandi, 1 dapur');
+  const added = (state: RequirementState, message: string) => {
+    const floors = state.building.floors.value ?? undefined;
+    return addedWaterPoint(
+      state,
+      applyRelativeCounts(extractionToUpdates({}, message), message, state, 'add'),
+      floorNamedAsPlace(message, floors),
+    ).map((u) => [u.path, u.value]);
+  };
+
+  it('menjadi satu titik air di lantai itu, dan jumlah lantainya tidak ikut naik', () => {
+    expect(added(twoFloors, 'tambahkan 1 pipa untuk tanaman hidroponik di teras lantai 2')).toEqual(
+      [['fixtures.upperFloorTaps', 1]],
+    );
+    expect(added(twoFloors, 'add 2 pipes for plants on the ground floor')).toEqual([
+      ['fixtures.outdoorTaps', 2],
+    ]);
+  });
+
+  it('di atas dua lantai letaknya ikut dicatat', () => {
+    const three = house('rumah 3 lantai, 3 kamar mandi, 1 dapur');
+    expect(added(three, 'tambahkan 1 pipa untuk tanaman di teras lantai 3')).toEqual([
+      ['fixtures.upperFloorTaps', 1],
+      ['fixtures.floorPlacement', { taps: [0, 0, 1] }],
+    ]);
+  });
+
+  it('alat yang dikenal dan lantai yang ditambah tetap lewat jalurnya sendiri', () => {
+    expect(added(twoFloors, 'tambah 1 kamar mandi di lantai 2')).toEqual([
+      ['fixtures.bathrooms', 3],
+    ]);
+    expect(added(twoFloors, 'tambah satu lantai')).toEqual([['building.floors', 3]]);
   });
 });

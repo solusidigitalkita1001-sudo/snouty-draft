@@ -23,7 +23,7 @@ import {
   type WorkType,
 } from '@snouty/shared-types';
 import { readField } from '../domain/requirement-field.js';
-import { floorBreakdown, locatedFixtures } from './floor-breakdown.js';
+import { floorBreakdown, locatedFixtures, locatedFloor } from './floor-breakdown.js';
 import type { NamedFloorMention } from '../domain/floor-placement.js';
 import { extractTechnicalContext, WORK_TYPE_MODE, workTypeOf } from '@snouty/engineering';
 
@@ -969,6 +969,14 @@ export function fixturesOnNamedFloor(
     washingMachines: BREAKDOWN_NOUNS.washingMachines,
   };
   return locatedFixtures(message, floors, nouns);
+}
+
+/** Lantai yang disebut sebagai letak, apa pun yang diletakkan di sana. */
+export function floorNamedAsPlace(
+  message: string,
+  floors: number | undefined,
+): { readonly level: number; readonly count: number } | undefined {
+  return locatedFloor(message, floors);
 }
 
 /** Keran berletak: angkanya bila ditulis, satu bila hanya disebut. */
