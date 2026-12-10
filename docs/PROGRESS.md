@@ -6539,3 +6539,14 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       239/240. Karena "tambahkan pipa pembuangan dari lantai 2" kini ikut terbaca sebagai
       penambahan, lantai yang disebut dengan namanya ("lantai 2", "lantai atas") tidak pernah
       dihitung sebagai jumlah lantai yang ditambah.
+
+- [x] P40-40 Keran yang ditambah di tiap lantai dicatat sebagai keran
+
+      Dari putar ulang produksi 2026-12-10: "tambahkan keran air di masing teras lantai"
+      menjadikan rumah 2 lantai 3 lantai, dengan "1 titik air" dan "1 titik air yang sudah ada".
+      Keran yang ditambah dengan letaknya (tiap lantai, atau satu lantai yang disebut) sekarang
+      menambah keran luar / keran lantai atas. Lantai tidak ikut bertambah bila ada alat lain yang
+      disebut, dan data renovasi hanya dicatat dari angka yang tersurat.
+
+      Belum: "tambah keran air" tanpa letak masih tercatat sebagai jumlah titik air, "tambah
+      lantainya satu" terbaca 1 lantai, dan "naik jadi tiga lantai" dihitung sebagai tambah tiga.

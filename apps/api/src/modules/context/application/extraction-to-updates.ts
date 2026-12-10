@@ -640,6 +640,24 @@ export function mentionsCount(message: string, n: number, noun: string): boolean
  */
 const PER_FLOOR =
   'per\\s*lantai|/\\s*lantai|tiap\\s*lantai|setiap\\s*lantai|masing-masing\\s*lantai|per\\s*floor|each\\s*floor|every\\s*floor';
+
+/**
+ * Pesannya berlaku untuk TIAP lantai. Satu kata tempat boleh menyela — "di masing teras lantai",
+ * "tiap balkon lantai" (chat pelanggan 2026-12-09).
+ */
+export function saysPerFloor(message: string): boolean {
+  return new RegExp(
+    `${PER_FLOOR}|\\b(?:tiap|setiap|masing-masing|masing|each|every)\\s+(?:[a-z]+\\s+)?(?:lantai|floor)\\b`,
+    'i',
+  ).test(message);
+}
+
+/** Keran yang disebut dengan angkanya: "tambah 2 keran" → 2; tanpa angka, `undefined`. */
+export function tapsMentioned(message: string): number | undefined {
+  if (!new RegExp(`\\b(?:${TAP})\\b`, 'i').test(message)) return undefined;
+  const counted = new RegExp(`(\\d{1,2})\\s*(?:buah\\s+)?(?:${TAP})\\b`, 'i').exec(message);
+  return counted ? Number(counted[1]) : 1;
+}
 // Penanda per-lantai boleh berdiri SEBELUM kata bendanya dengan angkanya di antara ("tiap lantai
 // ada 2 kamar mandi"), jadi celahnya juga menerima angka.
 const GAP_WITH_NUMBERS = '[\\s:=-]*(?:[a-z0-9]+[\\s:=-]+){0,3}';

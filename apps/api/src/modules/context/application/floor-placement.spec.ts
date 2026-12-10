@@ -225,3 +225,47 @@ describe('tambahan yang diletakkan di satu lantai tanpa alat yang dikenal', () =
     ]);
   });
 });
+
+describe('keran yang ditambah dengan letaknya', () => {
+  const twoFloors = house('rumah 2 lantai, 2 kamar mandi, 1 dapur');
+  const add = (state: RequirementState, message: string) =>
+    applyRelativeCounts(extractionToUpdates({}, message), message, state, 'add').map((u) => [
+      u.path,
+      u.value,
+    ]);
+
+  it('di tiap lantai: satu keran di tiap lantai, jumlah lantainya tetap', () => {
+    const each = [
+      ['fixtures.outdoorTaps', 1],
+      ['fixtures.upperFloorTaps', 1],
+    ];
+    expect(add(twoFloors, 'tambahkan keran air di masing teras lantai')).toEqual(each);
+    expect(add(twoFloors, 'tambah keran di tiap lantai')).toEqual(each);
+    const three = house('rumah 3 lantai, 3 kamar mandi');
+    expect(add(three, 'add 2 taps on every floor')).toEqual([
+      ['fixtures.outdoorTaps', 2],
+      ['fixtures.upperFloorTaps', 4],
+    ]);
+  });
+
+  it('di satu lantai yang disebut: menambah keran yang sudah tercatat di sana', () => {
+    const withTap = stateOf(
+      [{ path: 'fixtures.upperFloorTaps', value: 1, source: 'user_stated' }],
+      twoFloors,
+    );
+    expect(add(withTap, 'tambah 2 keran di lantai 2')).toEqual([['fixtures.upperFloorTaps', 3]]);
+    expect(add(withTap, 'tambah keran di lantai 1')).toEqual([['fixtures.outdoorTaps', 1]]);
+  });
+
+  it('alat yang ditambah di lantai tertentu tidak menambah lantainya', () => {
+    expect(add(twoFloors, 'tambah kamar mandi di lantai atas')).toEqual([
+      ['fixtures.bathrooms', 3],
+    ]);
+  });
+
+  it('keran tanpa angka tidak mencatat titik air lama sebuah renovasi', () => {
+    expect(add(twoFloors, 'tambah keran air').map(([path]) => path)).not.toContain(
+      'water.existingOutlets',
+    );
+  });
+});

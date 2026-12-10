@@ -7,13 +7,51 @@
  */
 import type { RequirementFieldPath, RequirementState } from '@snouty/shared-types';
 import type { MutationOpLabel } from '../../understanding/domain/labels.js';
-import { COUNT_NOUNS, mentionsCount, namesAFloor } from '../application/extraction-to-updates.js';
+import {
+  COUNT_NOUNS,
+  floorNamedAsPlace,
+  mentionsCount,
+  namesAFloor,
+  saysPerFloor,
+  tapsMentioned,
+} from '../application/extraction-to-updates.js';
 import type { FieldUpdate } from './context-merger.js';
 import { readField } from './requirement-field.js';
 
 /** Kata benda jumlah disebut di pesan (dengan atau tanpa angka). */
 function mentionsNoun(message: string, noun: string): boolean {
   return new RegExp(`\\b(?:${noun})\\b`, 'i').test(message);
+}
+
+/**
+ * Keran yang ditambah dengan letaknya: di tiap lantai, atau di satu lantai yang disebut. Di
+ * produksi 2026-12-10 "tambahkan keran air di masing teras lantai" menjadikan rumah 2 lantai
+ * 3 lantai dengan "1 titik air yang sudah ada".
+ */
+function addedTaps(message: string, state: RequirementState, perFloor: boolean): FieldUpdate[] {
+  const count = tapsMentioned(message);
+  const floors = state.building.floors.value;
+  if (count === undefined || typeof floors !== 'number') return [];
+  // Jumlah titik air yang ditetapkan pengguna sendiri tetap jalurnya sendiri.
+  if (state.fixtures.outletCount.value !== null) return [];
+  const place = perFloor ? undefined : floorNamedAsPlace(message, floors);
+  if (!perFloor && place === undefined) return [];
+  const outdoor = state.fixtures.outdoorTaps?.value ?? 0;
+  const upper = state.fixtures.upperFloorTaps?.value ?? 0;
+  const onGround = perFloor || place?.level === 1 ? count : 0;
+  const above = perFloor
+    ? count * (floors - 1)
+    : place !== undefined && place.level > 1
+      ? count
+      : 0;
+  const out: FieldUpdate[] = [];
+  if (onGround > 0) {
+    out.push({ path: 'fixtures.outdoorTaps', value: outdoor + onGround, source: 'user_stated' });
+  }
+  if (above > 0) {
+    out.push({ path: 'fixtures.upperFloorTaps', value: upper + above, source: 'user_stated' });
+  }
+  return out;
 }
 
 export function applyRelativeCounts(
@@ -37,7 +75,21 @@ export function applyRelativeCounts(
       .map((u) => u.path as RequirementFieldPath),
   );
 
-  const placedOnFloor = namesAFloor(message);
+  const perFloor = saysPerFloor(message);
+  const placedOnFloor = namesAFloor(message) || perFloor;
+  const taps = op === 'add' ? addedTaps(message, state, perFloor) : [];
+  if (taps.length > 0) {
+    // Keran yang letaknya tersurat sudah tercatat sebagai keran luar / keran lantai atas; ia bukan
+    // "jumlah titik air rumah", dan bukan titik air lama sebuah renovasi.
+    return [
+      ...updates.filter((u) => u.path !== 'fixtures.outletCount' && !u.path.startsWith('water.')),
+      ...taps,
+    ];
+  }
+  // Alat lain yang ikut disebut: lantainya letak ("tambah kamar mandi di lantai atas").
+  const otherNoun = (Object.entries(COUNT_NOUNS) as [RequirementFieldPath, string][]).some(
+    ([path, noun]) => path !== 'building.floors' && mentionsNoun(message, noun),
+  );
 
   for (const [path, noun] of Object.entries(COUNT_NOUNS) as [RequirementFieldPath, string][]) {
     if (!mentionsNoun(message, noun)) continue;
@@ -45,7 +97,10 @@ export function applyRelativeCounts(
     // Lantai yang disebut dengan namanya ("lantai 2", "dari lantai 2") adalah LETAK, bukan yang ditambah, juga ketika pesannya tidak memuat
     // jumlah alat yang dikenal: "tambahkan 1 pipa untuk tanaman hidroponik di teras lantai 2"
     // menjadikan rumah 2 lantai 3 lantai.
-    if (path === 'building.floors' && placedOnFloor) continue;
+    if (path === 'building.floors' && (placedOnFloor || otherNoun)) continue;
+    // Data renovasi (titik air lama, tambahan) hanya dari angka yang tersurat: "tambah keran air"
+    // dulu mencatat "1 titik air yang sudah ada".
+    if (path.startsWith('water.') && !stated.has(path)) continue;
     const absolute = updates.find((u) => u.path === path);
     const literal =
       absolute !== undefined &&
