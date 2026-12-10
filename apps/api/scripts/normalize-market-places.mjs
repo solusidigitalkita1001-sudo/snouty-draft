@@ -37,11 +37,16 @@ const [groups] = await connection.query(
    WHERE city IS NOT NULL AND lat IS NOT NULL AND lng IS NOT NULL
    GROUP BY region, city, lat, lng ORDER BY n DESC`,
 );
+// Baris yang kotanya sudah berupa nama kota/kabupaten tidak dicocokkan ulang: tanpa nama
+// kecamatan sebagai petunjuk, titik yang dibulatkan bisa jatuh ke kota tetangga, dan menjalankan
+// skrip ini dua kali akan merusak hasil yang pertama.
+const districtNames = new Set(index.districts.map(([name]) => name));
 let changed = 0;
 for (const group of groups) {
   const where = `${group.city}, ${group.region} [${group.lat}, ${group.lng}]`;
   const place = placeAt(index, Number(group.lat), Number(group.lng), group.city);
   if (
+    districtNames.has(group.city) ||
     place === null ||
     place.province === null ||
     (place.province === group.region && place.city === group.city)
