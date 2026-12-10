@@ -6462,3 +6462,6 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       prototipe atas permintaan pemilik.
 
       Dipotret di 320, 390 (terang dan gelap), dan 1280 px.
+
+      Potret produksi di 320 px memperlihatkan contoh di kotak ketik melipat tiga baris dengan
+      baris terakhir terpotong; di ponsel contohnya dipendekkan.

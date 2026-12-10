@@ -70,6 +70,8 @@ export const CHAT_COPY = {
   },
   /** Placeholder berbeda antara layar sambutan dan lanjutan percakapan — dari prototipe. */
   composerPlaceholder: 'Contoh: Saya bangun rumah 2 lantai, 3 kamar mandi, toren di atap…',
+  /** Di ponsel contoh yang panjang melipat jadi tiga baris dan baris terakhirnya terpotong. */
+  composerPlaceholderWelcomeMobile: 'Contoh: rumah 2 lantai, 3 kamar mandi, toren atap',
   composerPlaceholderChat: 'Tulis jawaban atau tambahan detail…',
   composerPlaceholderMobile: 'Tulis jawaban…',
 
@@ -314,6 +316,7 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
   },
   composerPlaceholder:
     'Example: I am building a 2-storey house, 3 bathrooms, water tank on the roof…',
+  composerPlaceholderWelcomeMobile: 'Example: 2-storey house, 3 bathrooms, roof tank',
   composerPlaceholderChat: 'Type your answer or add details…',
   composerPlaceholderMobile: 'Type your answer…',
 

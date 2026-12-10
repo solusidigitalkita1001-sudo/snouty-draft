@@ -1443,7 +1443,9 @@ export function ChatWorkspace() {
                   value={draft}
                   onChange={changeDraft}
                   onSubmit={() => void submit()}
-                  placeholder={COPY.composerPlaceholder}
+                  placeholder={
+                    mobile ? COPY.composerPlaceholderWelcomeMobile : COPY.composerPlaceholder
+                  }
                   ariaLabel={COPY.composerPlaceholder}
                 />
                 <div className={styles.composerCardFoot}>
