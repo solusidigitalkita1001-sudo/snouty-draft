@@ -600,7 +600,11 @@ export async function runUnderstanding(
     const ignoredValue =
       lastSaid?.trim() === text.trim() &&
       !facts.captured.some((key) => caseParameters.includes(key)) &&
-      extractionToUpdates({}, input.message).length > 0;
+      extractionToUpdates({}, input.message).length > 0 &&
+      // Kalimatnya bicara tentang ANGKA: pesan tanpa satu digit pun tidak boleh dijawab "angka itu
+      // tidak punya tempat" (chat pelanggan 2026-12-09: "saluran air bersihnya di atas kolam dan
+      // semua kolam terhubung").
+      /\d/.test(input.message);
     events.push({
       type: 'token',
       text: ignoredValue ? `${valueWithoutPlaceReply(locale)} ${text}` : text,

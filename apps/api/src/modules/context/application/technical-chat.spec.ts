@@ -448,6 +448,28 @@ describe('angka yang tidak punya parameter di kasus teknis (P31-43)', () => {
     expect(text).not.toBe(said);
     expect(text).toContain('tidak punya tempat di hitungan kasus ini');
   });
+
+  it('pesan tanpa angka tidak dijawab "angka itu tidak punya tempat"', async () => {
+    const well = applyTechnicalFacts(
+      emptyRequirementState(T0),
+      'well_distribution',
+      'airnya dari sumur bor, kedalaman 30 meter',
+    ).state;
+    const message = 'saluran air bersihnya mau di atas dan semuanya terhubung';
+    const first = await runUnderstanding(null, { ...input(message), state: well }, writer().reply);
+    const said = (first.events.find((e) => e.type === 'token') as { text: string }).text;
+    const again = await runUnderstanding(
+      null,
+      {
+        ...input(message),
+        state: first.nextState,
+        recentTurns: [{ role: 'assistant', text: said }],
+      },
+      writer().reply,
+    );
+    const text = (again.events.find((e) => e.type === 'token') as { text: string }).text;
+    expect(text).not.toContain('tidak punya tempat di hitungan kasus ini');
+  });
 });
 
 /**

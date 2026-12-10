@@ -6550,3 +6550,9 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
 
       Belum: "tambah keran air" tanpa letak masih tercatat sebagai jumlah titik air, "tambah
       lantainya satu" terbaca 1 lantai, dan "naik jadi tiga lantai" dihitung sebagai tambah tiga.
+
+- [x] P40-41 "Angka itu tidak punya tempat" hanya untuk pesan yang memuat angka
+
+      Dari chat kolam Ican 2026-12-09: "saya mao bikin saluran air bersih nya di atas kolam dan
+      semua kolam terhubung" dijawab "Angka itu tidak punya tempat di hitungan kasus ini" padahal
+      pesannya tidak memuat satu angka pun.
