@@ -6,3 +6,4 @@ export * from './intelligence.js';
 export * from './ops.js';
 export * from './recommendation.js';
 export * from './unanswered.js';
+export * from './social-video.js';

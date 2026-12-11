@@ -302,6 +302,57 @@ export const DASHBOARD_COPY = {
     uploadBody:
       'Berkas katalog masih dimuat lewat tim pengembang. Begitu bentuk berkasnya dipastikan, unggahannya pindah ke layar ini.',
   },
+  videos: {
+    title: 'Video',
+    subtitle:
+      'Video dari Instagram Pralon. Yang disetujui di sini boleh disarankan SNOUTY kepada pengguna.',
+    status: {
+      pending: 'Menunggu diperiksa',
+      approved: 'Disetujui',
+      hidden: 'Disembunyikan',
+    },
+    notConnected:
+      'Akun Instagram Pralon belum tersambung. Begitu tim media sosial menyambungkannya, video dari akun itu masuk ke sini untuk diperiksa.',
+    empty: {
+      pending: 'Tidak ada video yang menunggu diperiksa.',
+      approved: 'Belum ada video yang disetujui.',
+      hidden: 'Tidak ada video yang disembunyikan.',
+    },
+    syncNow: 'Tarik sekarang',
+    syncing: 'Menarik…',
+    lastSync: (when: string) => `Terakhir ditarik ${when}`,
+    syncAdded: (added: number) =>
+      added === 0 ? 'Tidak ada video baru.' : `${added} video baru masuk antrean.`,
+    syncBusy: 'Penarikan lain masih berjalan.',
+    syncFailed: 'Penarikan belum berhasil. Coba lagi sebentar.',
+    failure: {
+      auth: 'Sambungan ke Instagram perlu diperbarui. Minta tim media sosial menyambungkan ulang akunnya.',
+      rate_limited: 'Instagram sedang membatasi permintaan. Penarikan dicoba lagi nanti.',
+      unavailable: 'Instagram belum bisa dihubungi. Penarikan dicoba lagi nanti.',
+      invalid_response: 'Jawaban Instagram tidak terbaca. Penarikan dicoba lagi nanti.',
+    },
+    kind: { reel: 'Reel', video: 'Video' },
+    noCaption: 'Tanpa keterangan',
+    open: 'Buka di Instagram',
+    gone: 'Sudah tidak ada di Instagram',
+    topicsLabel: 'Topik',
+    familiesLabel: 'Keluarga produk',
+    topics: { product: 'Produk', installation: 'Pemasangan', usage: 'Pemakaian' },
+    suggestedHint:
+      'Tag yang terpilih diambil dari keterangan videonya. Periksa dulu sebelum menyetujui.',
+    noFamilies: 'Katalog belum dimuat, jadi keluarga produk belum bisa dipilih.',
+    approve: 'Setujui',
+    save: 'Simpan tag',
+    hide: 'Sembunyikan',
+    restore: 'Kembalikan ke antrean',
+    saving: 'Menyimpan…',
+    more: (n: number) => `Lihat ${n} video lainnya`,
+    errors: {
+      untagged: 'Pilih paling sedikit satu topik atau keluarga produk sebelum menyetujui.',
+      unknown_family:
+        'Ada keluarga produk yang sudah tidak ada di katalog. Lepaskan pilihannya, lalu simpan lagi.',
+    } as Record<string, string>,
+  },
   unanswered: {
     title: 'Pertanyaan tak terjawab',
     subtitle:
@@ -701,6 +752,55 @@ export const DASHBOARD_COPY_EN: CopyShape<typeof DASHBOARD_COPY> = {
     uploadTitle: 'Loading a new catalog',
     uploadBody:
       'Catalog files are still loaded by the development team. Once the file format is settled, uploading moves to this screen.',
+  },
+  videos: {
+    title: 'Videos',
+    subtitle:
+      'Videos from Pralon’s Instagram. The ones approved here may be suggested to users by SNOUTY.',
+    status: {
+      pending: 'Waiting for review',
+      approved: 'Approved',
+      hidden: 'Hidden',
+    },
+    notConnected:
+      'Pralon’s Instagram account is not connected yet. Once the social media team connects it, videos from that account arrive here for review.',
+    empty: {
+      pending: 'No videos are waiting for review.',
+      approved: 'No videos have been approved yet.',
+      hidden: 'No videos are hidden.',
+    },
+    syncNow: 'Pull now',
+    syncing: 'Pulling…',
+    lastSync: (when: string) => `Last pulled ${when}`,
+    syncAdded: (added: number) =>
+      added === 0 ? 'No new videos.' : `${added} new videos joined the queue.`,
+    syncBusy: 'Another pull is still running.',
+    syncFailed: 'The pull did not succeed. Please try again shortly.',
+    failure: {
+      auth: 'The Instagram connection needs renewing. Ask the social media team to reconnect the account.',
+      rate_limited: 'Instagram is limiting requests. The pull will be tried again later.',
+      unavailable: 'Instagram cannot be reached. The pull will be tried again later.',
+      invalid_response: 'Instagram’s answer could not be read. The pull will be tried again later.',
+    },
+    kind: { reel: 'Reel', video: 'Video' },
+    noCaption: 'No caption',
+    open: 'Open on Instagram',
+    gone: 'No longer on Instagram',
+    topicsLabel: 'Topic',
+    familiesLabel: 'Product family',
+    topics: { product: 'Product', installation: 'Installation', usage: 'Usage' },
+    suggestedHint: 'The selected tags come from the video’s caption. Check them before approving.',
+    noFamilies: 'No catalog is loaded, so product families cannot be picked yet.',
+    approve: 'Approve',
+    save: 'Save tags',
+    hide: 'Hide',
+    restore: 'Return to queue',
+    saving: 'Saving…',
+    more: (n: number) => `Show ${n} more videos`,
+    errors: {
+      untagged: 'Pick at least one topic or product family before approving.',
+      unknown_family: 'A product family is no longer in the catalog. Unselect it, then save again.',
+    },
   },
   unanswered: {
     title: 'Unanswered questions',

@@ -44,7 +44,7 @@ import {
 } from '../unanswered/domain/unanswered-sentence.js';
 import { VideoRecommendationService } from '../social-video/application/video-recommendation.service.js';
 import { videoRecommendationProvider } from '../social-video/application/video-recommendation.provider.js';
-import { emptyVideoLibraryProvider } from '../social-video/infrastructure/in-memory-video-library.js';
+import { SocialVideoModule } from '../social-video/social-video.module.js';
 
 const rateLimiterProvider = {
   provide: RateLimiter,
@@ -151,6 +151,8 @@ const messageServiceProvider = {
   // Pemahaman pertanyaan (P16-11): contoh sebagai data + penyandi teks, sebelum model generatif.
   // Kalimat tak terjawab (P41-01): hanya pencatatnya, satu arah.
   imports: [
+    // Pustaka video yang disetujui (VIDEO_LIBRARY) datang dari sini; arah: context → social-video.
+    SocialVideoModule,
     AiModule,
     ConversationModule,
     ProductCatalogModule,
@@ -171,7 +173,6 @@ const messageServiceProvider = {
     ActiveSolutionRegistry,
     // Video Pralon di samping jawaban produk (P41-03). Pustakanya kosong sampai SocialVideoModule
     // terpasang: saat itu kedua provider ini pindah ke sana dan modulnya diimpor di atas.
-    emptyVideoLibraryProvider,
     videoRecommendationProvider,
     messageServiceProvider,
   ],

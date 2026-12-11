@@ -143,6 +143,7 @@ Aturannya: **empat lapis hanya untuk modul yang punya aturan domain sendiri** �
 | `feedback`            | ops            | thumbs up/down per jawaban                                                        | 13   |
 | `email-intelligence`  | email          | parsing, analisis, klasifikasi lead                                               | 11   |
 | `market-intelligence` | market         | event, agregasi, anonimisasi                                                      | 12   |
+| `social-video`        | catalog        | video Instagram Pralon: penarikan, saran tag, pemeriksaan; port `VideoLibrary`    | 41   |
 | `admin`               | ops            | agregasi back-office                                                              | 1+   |
 
 ---
@@ -169,6 +170,8 @@ recommendation    → context, engineering, product-catalog, material-estimator,
 material-estimator→ engineering, product-catalog
 schematic         → engineering
 report            → recommendation, product-catalog
+social-video      → ai (hanya port penyandi teks), product-catalog (kosakata keluarga)
+                    TIDAK BOLEH ke context/recommendation: merekalah yang membaca `VideoLibrary`
 modul             → shared → infrastructure   (tidak pernah sebaliknya)
 ```
 

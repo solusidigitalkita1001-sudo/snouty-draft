@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "id": "17895695668004550",
+      "caption": "Cara menyambung pipa PVC AW dengan lem yang benar #pralon",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/CxAbCdEfGhI/",
+      "thumbnail_url": "https://scontent.cdninstagram.com/v/t51.2885-15/thumb-1.jpg?oe=6789ABCD",
+      "timestamp": "2026-11-20T03:15:27+0000"
+    },
+    {
+      "id": "17899305451014820",
+      "caption": "Katalog baru sudah terbit",
+      "media_type": "IMAGE",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/CxPhOtO1234/",
+      "timestamp": "2026-11-18T09:00:00+0000"
+    },
+    {
+      "id": "17896450804038745",
+      "caption": "Lima foto dari pameran",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/CxAlBuM5678/",
+      "timestamp": "2026-11-15T09:00:00+0000"
+    },
+    {
+      "id": "17881770991003328",
+      "media_type": "VIDEO",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/CxViDeO9012/",
+      "thumbnail_url": "https://scontent.cdninstagram.com/v/t51.2885-15/thumb-2.jpg?oe=6789ABCD",
+      "timestamp": "2026-11-10T12:30:00+0000"
+    },
+    {
+      "id": "17868955450202020",
+      "caption": "Story hari ini",
+      "media_type": "VIDEO",
+      "media_product_type": "STORY",
+      "permalink": "https://www.instagram.com/stories/pralon/123/",
+      "timestamp": "2026-11-09T12:30:00+0000"
+    },
+    {
+      "id": "17860000000000001",
+      "caption": "Video tanpa jenis permukaan",
+      "media_type": "VIDEO",
+      "permalink": "https://www.instagram.com/p/CxNoTyPe345/",
+      "timestamp": "2026-11-08T12:30:00+0000"
+    }
+  ],
+  "paging": {
+    "cursors": {
+      "before": "QVFIUmx1WTBpMGpQ",
+      "after": "QVFIUjNXZAnBQSlRa"
+    },
+    "next": "https://graph.facebook.com/v27.0/17841405822304914/media?fields=id&limit=50&after=QVFIUjNXZAnBQSlRa"
+  }
+}

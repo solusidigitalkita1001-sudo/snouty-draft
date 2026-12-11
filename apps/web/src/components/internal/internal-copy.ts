@@ -15,6 +15,7 @@ import { pickCopy, type CopyShape } from '../copy';
 export const INTERNAL_COPY = {
   nav: [
     { href: '/internal/catalog', label: 'Katalog' },
+    { href: '/internal/videos', label: 'Video' },
     { href: '/internal/rules', label: 'Validasi aturan' },
     { href: '/internal/unanswered', label: 'Pertanyaan tak terjawab' },
     { href: '/internal/email', label: 'Peninjauan email' },
@@ -25,6 +26,7 @@ export const INTERNAL_COPY = {
 export const INTERNAL_COPY_EN: CopyShape<typeof INTERNAL_COPY> = {
   nav: [
     { href: '/internal/catalog', label: 'Catalog' },
+    { href: '/internal/videos', label: 'Videos' },
     { href: '/internal/rules', label: 'Rule validation' },
     { href: '/internal/unanswered', label: 'Unanswered questions' },
     { href: '/internal/email', label: 'Email review' },

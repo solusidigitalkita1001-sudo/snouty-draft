@@ -44,6 +44,8 @@ COPY data/knowledge ./data/knowledge
 COPY data/standards ./data/standards
 # Daftar kota/kabupaten (GeoNames, CC BY 4.0) untuk wilayah event pasar (P40-52).
 COPY data/places ./data/places
+# Contoh topik video Instagram (`data/social-video`, P41-02) untuk saran tag; dibaca API saat boot.
+COPY data/social-video ./data/social-video
 RUN pnpm build:types \
   && pnpm --filter @snouty/api build \
   && pnpm --filter @snouty/worker build

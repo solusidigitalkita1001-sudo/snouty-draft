@@ -97,8 +97,10 @@ const UP = [
   '0036_recommendation_existing_pipe.sql',
   '0037_handoff_resolution_note.sql',
   '0038_unanswered_sentences.sql',
+  '0039_social_videos.sql',
 ];
 const DOWN = [
+  '0039_social_videos.down.sql',
   '0038_unanswered_sentences.down.sql',
   '0037_handoff_resolution_note.down.sql',
   '0036_recommendation_existing_pipe.down.sql',
@@ -147,6 +149,8 @@ const DOWN = [
  */
 const TABLES = [
   'unanswered_sentences',
+  'social_video_syncs',
+  'social_videos',
   'lead_activities',
   'notifications',
   'sales_leads',
