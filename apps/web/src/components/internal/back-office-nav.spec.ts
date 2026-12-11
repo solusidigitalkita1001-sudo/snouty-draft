@@ -21,6 +21,13 @@ describe('navigasi back-office', () => {
     expect(toolLinks(user('catalog_admin'), 'id').map((l) => l.section)).toContain('catalog');
   });
 
+  it('video untuk admin dan catalog_admin — sama dengan yang diterima API-nya', () => {
+    expect(toolLinks(user('admin'), 'id').map((l) => l.href)).toContain('/internal/videos');
+    expect(toolLinks(user('catalog_admin'), 'id').map((l) => l.section)).toContain('videos');
+    expect(toolLinks(user('sales'), 'id').map((l) => l.section)).not.toContain('videos');
+    expect(toolLinks(user('technical_team'), 'id').map((l) => l.section)).not.toContain('videos');
+  });
+
   it('antrean teknis untuk tim teknis dan admin — API pun menolak yang lain', () => {
     expect(toolLinks(user('catalog_admin'), 'id').map((l) => l.section)).not.toContain('handoff');
     expect(toolLinks(user('admin'), 'id').map((l) => l.section)).toContain('handoff');

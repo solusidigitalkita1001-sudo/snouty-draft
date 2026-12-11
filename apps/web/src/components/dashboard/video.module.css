@@ -1,0 +1,142 @@
+/* Layar Video (P41-02). Kartu, keping, dan barisnya dari `panel.module.css`; kontrol bersegmen
+   dari `crm.module.css`. Yang ada di sini hanya yang khas video: sampul dan keping tag yang
+   bisa ditekan. */
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.sync {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Sampul di kiri, isi di kanan, sejajar atas: keterangan video bisa beberapa baris. */
+.row {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+
+/* Reel berbentuk tegak; video feed yang melebar dipotong tengah supaya barisnya sama tinggi. */
+.thumb {
+  flex: none;
+  width: 72px;
+  height: 96px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--bo-tint);
+}
+
+/* Petak polos saat sampul belum ada atau gagal dimuat — bukan ikon gambar rusak. */
+.thumbEmpty {
+  display: grid;
+  place-items: center;
+  color: var(--snouty-muted);
+}
+
+.body {
+  gap: 8px;
+}
+
+.caption {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.captionEmpty {
+  color: var(--snouty-muted);
+}
+
+.link {
+  color: var(--snouty-action-text);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--snouty-focus-ring);
+}
+
+.gone {
+  align-self: flex-start;
+}
+
+.tagGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tagLabel {
+  min-width: 108px;
+  color: var(--snouty-muted);
+  font-size: 12px;
+}
+
+/* Keping yang bisa ditekan: tampilannya keping biasa, tingginya cukup untuk jari. */
+.tag {
+  min-height: 30px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tag[aria-pressed='false'] {
+  border-color: var(--snouty-border-soft);
+  background: transparent;
+  color: var(--snouty-muted);
+}
+
+.tag:hover {
+  color: var(--snouty-ink);
+}
+
+.tag[aria-pressed='true']:hover {
+  color: var(--snouty-action-on);
+}
+
+.tag:focus-visible {
+  outline: none;
+  box-shadow: var(--snouty-focus-ring);
+}
+
+.actions {
+  margin: 4px 0 0;
+}
+
+.more {
+  align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+  .thumb {
+    width: 56px;
+    height: 75px;
+  }
+
+  .tagLabel {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+}
