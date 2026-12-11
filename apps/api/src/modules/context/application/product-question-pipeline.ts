@@ -75,6 +75,7 @@ import {
   reformat,
 } from './pipe-knowledge.js';
 import type { ReplyTurn, ReplyWriter } from './reply-writer.js';
+import type { UnansweredReason } from '../../unanswered/domain/unanswered-sentence.js';
 import { answerText, aspectLabel, overviewText, productAnswerCopy } from './product-answer-text.js';
 import {
   familyRange,
@@ -139,6 +140,11 @@ export interface ProductQuestionInput {
   readonly state?: RequirementState;
   /** Dipanggil untuk tiap data resmi yang belum ada di jawaban pengetahuan (log, bukan state). */
   readonly onGap?: (gap: { readonly topic: string; readonly gap: string }) => void;
+  /**
+   * Dipanggil sekali bila giliran ini berakhir tanpa jawaban, dengan jalurnya (P41-01). Seperti
+   * `onGap`: pipeline hanya memberi tahu, pemanggil yang mencatat.
+   */
+  readonly onUnanswered?: (reason: UnansweredReason) => void;
 }
 
 /** Pesan lanjutan atas subjek produk: entitas subjek yang ditanya, bukan pesannya. */
@@ -427,6 +433,7 @@ export async function runProductQuestion(
       // Data resmi yang belum ada: dicatat (bahan OQ-54/55) dan ditawarkan langkah konkret —
       // tombol teruskan ke tim teknis, bukan kalimat saja (tes FAQ 2026-10-12 bagian 4).
       for (const gap of known.gaps) input.onGap?.(gap);
+      if (known.gaps.length > 0) input.onUnanswered?.('knowledge_gap');
       return [
         { type: 'message.start', messageId: input.messageId },
         { type: 'token', text },
@@ -801,6 +808,7 @@ export async function runProductQuestion(
           aliasesFrom(input.lexicon),
           (term) => displayNameOf(term, input.lexicon),
         );
+  if (outcome.unanswered !== undefined) input.onUnanswered?.(outcome.unanswered);
 
   return [
     { type: 'message.start', messageId: input.messageId },
@@ -819,6 +827,8 @@ function hasRecordedCase(input: ProductQuestionInput): boolean {
 interface Outcome {
   readonly text: string;
   readonly cards: readonly AssistantCard[];
+  /** Jalur ini tidak menjawab pertanyaannya — lihat `ProductQuestionInput.onUnanswered`. */
+  readonly unanswered?: UnansweredReason;
 }
 
 // ── Jalur KONSEP ────────────────────────────────────────────────────────────
@@ -863,7 +873,11 @@ async function answerConcept(
         ? runsReply(input.solution, locale, drainageOnly)
         : null;
     if (runs !== null) return { text: runs, cards: [] };
-    return { text: COPY.noSourcedAnswer, cards: [{ kind: 'cta', action: 'CONTACT_TECHNICAL' }] };
+    return {
+      text: COPY.noSourcedAnswer,
+      cards: [{ kind: 'cta', action: 'CONTACT_TECHNICAL' }],
+      unanswered: 'no_source',
+    };
   }
 
   const asksRange = u.intent?.label === 'product_range';
@@ -975,17 +989,29 @@ async function answerConcept(
     // (laporan pemilik 2026-10-08). Nama yang disebut tetapi tidak ada di katalog Pralon
     // dikatakan dulu, lalu ragam yang memang ada.
     const range = await rangeOverview(catalog, locale);
-    if (!support.authoritative || support.missing.length === 0) return range;
+    // Sampai di sini tidak ada produk dan tidak ada topik yang cocok: daftar ragam adalah jalan
+    // terakhir, bukan jawaban atas yang ditanya (P41-01). Pertanyaan ragam yang memang dikenali
+    // sudah dijawab di atas dan tidak lewat sini.
+    if (!support.authoritative || support.missing.length === 0) {
+      return { ...range, unanswered: 'overview_fallback' };
+    }
     return {
       ...range,
       text: `${COPY.notInCatalog(missing)}\n\n${range.text}`,
+      unanswered: 'not_in_catalog',
     };
   }
 
   const data = [availabilityFirst ? COPY.notInCatalog(missing) : '', knowledge, ...facts]
     .filter((part) => part !== '')
     .join('\n\n');
-  if (!reply || !faqPrompt) return { text: data, cards };
+  // Produk yang disebut tetapi tidak ada di katalog Pralon: penjelasan bahannya tetap diberikan,
+  // dan namanya dicatat supaya terlihat produk apa yang dicari orang (P41-01).
+  const unanswered =
+    support.authoritative && support.missing.length > 0
+      ? ({ unanswered: 'not_in_catalog' } as const)
+      : {};
+  if (!reply || !faqPrompt) return { text: data, cards, ...unanswered };
 
   const written = await reply.write({
     intent: 'PRODUCT_LOOKUP',
@@ -1001,7 +1027,7 @@ async function answerConcept(
   // persis "oversimplified" yang dikeluhkan. Struktur dijaga kode, bukan hanya diminta prompt.
   const accepted = written.source === 'llm' && keepsStructure(written.text, knowledge);
   const text = accepted ? withUncoveredFacts(written.text, facts, support.products) : data;
-  return { text, cards };
+  return { text, cards, ...unanswered };
 }
 
 /**
@@ -1066,7 +1092,9 @@ async function answerSpec(
   const COPY = productAnswerCopy(locale);
   // Aspek tanpa produk ("ukurannya apa aja?" di awal percakapan): tunjukkan ragamnya dulu,
   // bukan bertanya balik.
-  if (query === null) return rangeOverview(catalog, locale);
+  if (query === null) {
+    return { ...(await rangeOverview(catalog, locale)), unanswered: 'overview_fallback' };
+  }
 
   const support = await lookup(catalog, query, { optional: false, aliases, size: rawSize });
   if (support.unavailable) {
@@ -1085,7 +1113,11 @@ async function answerSpec(
   };
 
   if (support.products.length === 0) {
-    return { text: notFound(query), cards: [{ kind: 'cta', action: 'CONTACT_TECHNICAL' }] };
+    return {
+      text: notFound(query),
+      cards: [{ kind: 'cta', action: 'CONTACT_TECHNICAL' }],
+      unanswered: 'not_in_catalog',
+    };
   }
 
   const facts: string[] = [];
@@ -1095,6 +1127,7 @@ async function answerSpec(
   if (support.missing.length > 0) facts.push(notFound(support.missing.join(', ')));
 
   let needsTechnical = support.missing.length > 0;
+  let specMissing = false;
   for (const product of support.products) {
     const size = rawSize ? (PipeSize.parse(rawSize) ?? undefined) : undefined;
     const answer = await questions.answer({
@@ -1104,11 +1137,19 @@ async function answerSpec(
     });
     facts.push(answerText(product, answer, locale));
     if (answer.kind === 'insufficientData') needsTechnical = true;
+    // Kolom yang kosong — dengan atau tanpa dokumen teknis untuk dibuka — tetap pertanyaan yang
+    // tidak dijawab katalog (P41-01).
+    if (answer.kind === 'insufficientData' || answer.kind === 'unavailable') specMissing = true;
   }
   if (needsTechnical) cards.push({ kind: 'cta', action: 'CONTACT_TECHNICAL' });
   cards.push({ kind: 'product', products: support.products.map(toCard) });
 
-  return { text: facts.join('\n\n'), cards };
+  const unanswered: UnansweredReason | null = specMissing
+    ? 'spec_missing'
+    : support.missing.length > 0
+      ? 'not_in_catalog'
+      : null;
+  return { text: facts.join('\n\n'), cards, ...(unanswered !== null ? { unanswered } : {}) };
 }
 
 // ── Katalog ─────────────────────────────────────────────────────────────────

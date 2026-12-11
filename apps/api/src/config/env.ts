@@ -91,6 +91,11 @@ const EnvSchema = z.object({
   UPLOAD_MAX_MB: z.coerce.number().int().min(1).max(50).default(10),
   /** Retensi lampiran denah (hari) — OQ-13, docs/SECURITY.md §7. */
   UPLOAD_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(180),
+  /**
+   * Masa simpan kalimat tak terjawab (hari) — P41-01, docs/PRIVACY.md §5. Paling lama 90: itu
+   * janji pemilik (2026-12-11), jadi konfigurasi hanya boleh memendekkannya.
+   */
+  UNANSWERED_RETENTION_DAYS: z.coerce.number().int().min(1).max(90).default(90),
   OPENROUTER_API_KEY: z.string().min(1).optional(),
   OPENROUTER_BASE_URL: z.string().url().default('https://openrouter.ai/api/v1'),
   /**

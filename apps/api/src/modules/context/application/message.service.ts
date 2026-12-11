@@ -115,6 +115,10 @@ import type { ActiveSolution, ActiveSolutionRegistry } from '../domain/active-so
 import { ulid } from '../../../shared/ulid.js';
 import { stageTimer, type StageTimer } from '../../../shared/logging/stage-timer.js';
 import type { EventSink } from '../../../shared/sse/event-stream.js';
+import type {
+  UnansweredReason,
+  UnansweredSentenceRecorder,
+} from '../../unanswered/domain/unanswered-sentence.js';
 import type { Logger } from 'pino';
 
 /**
@@ -154,6 +158,11 @@ export class MessageService {
      * ditawarkan ke tim teknis, persis seperti sebelumnya.
      */
     @Optional() private readonly knowledge: GeneralKnowledgeWriter | null = null,
+    /**
+     * Pencatat kalimat tak terjawab (P41-01). Yang diserahkan kepadanya hanya kalimat, jalur, dan
+     * label pemahaman — id percakapan dan aktor berhenti di kelas ini.
+     */
+    @Optional() private readonly unanswered: UnansweredSentenceRecorder | null = null,
   ) {}
 
   /**
@@ -238,6 +247,7 @@ export class MessageService {
         locale,
         mode,
         userMessage.id,
+        text,
       );
       await this.retitle(conversationId, actor, row.title ?? null, locale);
       return events;
@@ -260,6 +270,11 @@ export class MessageService {
     locale: Locale = DEFAULT_LOCALE,
     mode: 'hemat' | 'kualitas' = 'hemat',
     userMessageId: string | null = null,
+    /**
+     * Kalimat pengguna apa adanya. `text` bisa diawali catatan proyek (P24-02), dan catatan itu
+     * memuat lokasi — yang dicatat sebagai tak terjawab hanya yang ia tulis di giliran ini.
+     */
+    spoken: string = text,
   ): Promise<readonly AssistantStreamEvent[]> {
     const ai = this.ai!;
     // Instrumentasi tahap (P14-07): waktu per tahap giliran, bukan hanya per panggilan model
@@ -562,6 +577,7 @@ export class MessageService {
         locale,
       });
       timer.mark('answer');
+      this.noteUnanswered(spoken, result.unanswered, u);
       await this.rememberSubject(conversationId, state, result.subject);
       await this.conversations.appendAssistantMessage(
         conversationId,
@@ -576,6 +592,7 @@ export class MessageService {
 
     // Pertanyaan produk: ruas sendiri, nol ekstraksi, jawaban dari katalog.
     if (decision.intent === 'PRODUCT_LOOKUP') {
+      let unanswered: UnansweredReason | undefined;
       const events = await runProductQuestion(
         ai,
         this.catalog,
@@ -597,6 +614,9 @@ export class MessageService {
               { conversationId, topic: gap.topic, gap: gap.gap },
               'data pengetahuan belum ada',
             ),
+          onUnanswered: (reason) => {
+            unanswered = reason;
+          },
         },
         this.reply,
         // Baku nonaktif: teks deterministiknya utuh; model 7B hampir selalu ditolak pagar
@@ -605,6 +625,7 @@ export class MessageService {
         this.knowledge,
       );
       timer.mark('answer');
+      this.noteUnanswered(spoken, unanswered, u);
       // Subjek berganti ke produk yang disebut — pergantian topik yang disengaja pengguna.
       await this.rememberSubject(
         conversationId,
@@ -645,6 +666,7 @@ export class MessageService {
       this.reply,
     );
     timer.mark('answer');
+    this.noteUnanswered(spoken, result.unanswered, u);
 
     if (result.changed) {
       // Kebutuhan yang berubah menjadikan kasusnya subjek aktif: "lanjut" setelah ini berarti
@@ -676,6 +698,25 @@ export class MessageService {
   private tagIntent(messageId: string, label: string): void {
     void this.conversations.tagIntent(messageId, label).catch((error: unknown) => {
       this.logger?.warn({ err: error, messageId }, 'label intent tidak tertulis');
+    });
+  }
+
+  /**
+   * Giliran yang berakhir tanpa jawaban dicatat sebagai kalimat tanpa identitas (P41-01,
+   * docs/PRIVACY.md §5). Jalurnya ditetapkan pipeline; di sini hanya diteruskan. Pencatatnya
+   * berjalan di latar dan tidak pernah menggagalkan giliran.
+   */
+  private noteUnanswered(
+    sentence: string,
+    reason: UnansweredReason | undefined,
+    u: MessageUnderstanding,
+  ): void {
+    if (reason === undefined) return;
+    this.unanswered?.record({
+      sentence,
+      reason,
+      intent: u.intent?.label ?? null,
+      topic: u.knowledgeTopics[0] ?? u.productAspect ?? u.companyTopic ?? null,
     });
   }
 

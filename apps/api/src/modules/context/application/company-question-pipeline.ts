@@ -18,6 +18,7 @@ import type { MessageUnderstanding } from '../../understanding/application/messa
 import { resolveCompanySubject } from '../domain/subject.js';
 import { sectionsShownAt } from '../../company-knowledge/domain/company-answer.js';
 import { endEvent } from './message-pipeline.js';
+import type { UnansweredReason } from '../../unanswered/domain/unanswered-sentence.js';
 
 export interface CompanyQuestionInput {
   readonly messageId: string;
@@ -29,6 +30,8 @@ export interface CompanyQuestionInput {
 export interface CompanyQuestionResult {
   readonly events: readonly AssistantStreamEvent[];
   readonly subject: ConversationSubject;
+  /** Bagian yang diminta belum punya sumber, jadi yang ditawarkan tim Pralon (P41-01). */
+  readonly unanswered?: UnansweredReason;
 }
 
 export async function runCompanyQuestion(
@@ -57,6 +60,7 @@ export async function runCompanyQuestion(
   });
   return {
     subject,
+    ...(answer.needsTeam ? { unanswered: 'company_unknown' as const } : {}),
     events: [
       { type: 'message.start', messageId: input.messageId },
       { type: 'token', text: answer.text },

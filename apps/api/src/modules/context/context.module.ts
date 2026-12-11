@@ -37,6 +37,11 @@ import { requirementSnapshotRepositoryProvider } from './infrastructure/mysql-re
 import { MessageController } from './presentation/message.controller.js';
 import { TurnPlanner } from './application/turn-planner.js';
 import { ActiveSolutionRegistry } from './domain/active-solution.port.js';
+import { UnansweredModule } from '../unanswered/unanswered.module.js';
+import {
+  UNANSWERED_SENTENCE_RECORDER,
+  type UnansweredSentenceRecorder,
+} from '../unanswered/domain/unanswered-sentence.js';
 
 const rateLimiterProvider = {
   provide: RateLimiter,
@@ -98,6 +103,7 @@ const messageServiceProvider = {
     UnderstandingService,
     ActiveSolutionRegistry,
     GeneralKnowledgeWriter,
+    UNANSWERED_SENTENCE_RECORDER,
   ],
   useFactory: (
     conversations: ConversationService,
@@ -112,6 +118,7 @@ const messageServiceProvider = {
     understanding: UnderstandingService,
     activeSolution: ActiveSolutionRegistry,
     knowledge: GeneralKnowledgeWriter | null,
+    unanswered: UnansweredSentenceRecorder,
   ) =>
     new MessageService(
       conversations,
@@ -128,6 +135,7 @@ const messageServiceProvider = {
       ai && loadEnv().LLM_TURN_PLANNER ? new TurnPlanner(ai, loadEnv().LLM_REPLY_TIMEOUT_MS) : null,
       activeSolution,
       knowledge,
+      unanswered,
     ),
 };
 
@@ -135,6 +143,7 @@ const messageServiceProvider = {
   // Katalog + pengetahuan produk: ruas PRODUCT_LOOKUP menjawab dari keduanya, nol LLM.
   // Pengetahuan perusahaan (Fase 16): ruas COMPANY_QUESTION, terpisah dari katalog.
   // Pemahaman pertanyaan (P16-11): contoh sebagai data + penyandi teks, sebelum model generatif.
+  // Kalimat tak terjawab (P41-01): hanya pencatatnya, satu arah.
   imports: [
     AiModule,
     ConversationModule,
@@ -142,6 +151,7 @@ const messageServiceProvider = {
     ProductKnowledgeModule,
     CompanyKnowledgeModule,
     UnderstandingModule,
+    UnansweredModule,
   ],
   controllers: [MessageController],
   providers: [
