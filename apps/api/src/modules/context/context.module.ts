@@ -42,6 +42,9 @@ import {
   UNANSWERED_SENTENCE_RECORDER,
   type UnansweredSentenceRecorder,
 } from '../unanswered/domain/unanswered-sentence.js';
+import { VideoRecommendationService } from '../social-video/application/video-recommendation.service.js';
+import { videoRecommendationProvider } from '../social-video/application/video-recommendation.provider.js';
+import { emptyVideoLibraryProvider } from '../social-video/infrastructure/in-memory-video-library.js';
 
 const rateLimiterProvider = {
   provide: RateLimiter,
@@ -104,6 +107,7 @@ const messageServiceProvider = {
     ActiveSolutionRegistry,
     GeneralKnowledgeWriter,
     UNANSWERED_SENTENCE_RECORDER,
+    VideoRecommendationService,
   ],
   useFactory: (
     conversations: ConversationService,
@@ -119,6 +123,7 @@ const messageServiceProvider = {
     activeSolution: ActiveSolutionRegistry,
     knowledge: GeneralKnowledgeWriter | null,
     unanswered: UnansweredSentenceRecorder,
+    videos: VideoRecommendationService,
   ) =>
     new MessageService(
       conversations,
@@ -136,6 +141,7 @@ const messageServiceProvider = {
       activeSolution,
       knowledge,
       unanswered,
+      videos,
     ),
 };
 
@@ -163,6 +169,10 @@ const messageServiceProvider = {
     generalKnowledgeProvider,
     // Diikat modul recommendation saat init (P22-04): context tidak mengimpor recommendation.
     ActiveSolutionRegistry,
+    // Video Pralon di samping jawaban produk (P41-03). Pustakanya kosong sampai SocialVideoModule
+    // terpasang: saat itu kedua provider ini pindah ke sana dan modulnya diimpor di atas.
+    emptyVideoLibraryProvider,
+    videoRecommendationProvider,
     messageServiceProvider,
   ],
   exports: [RequirementSnapshotStore, ActiveSolutionRegistry],

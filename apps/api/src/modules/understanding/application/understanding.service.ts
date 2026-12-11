@@ -158,6 +158,22 @@ export class UnderstandingService {
     }
   }
 
+  /**
+   * Vektor sebuah pesan beserta identitas penyandinya — untuk pembanding di luar katalog contoh
+   * (caption video, P41-03). Pesan yang baru dipahami sudah ada di cache kueri, jadi ini tidak
+   * menyandikan dua kali; `null` bila pemahaman semantik sedang tidak tersedia.
+   */
+  async questionVector(
+    message: string,
+  ): Promise<{ readonly encoderId: string; readonly vector: Float32Array } | null> {
+    if (!this.ready || !this.encoder) return null;
+    try {
+      return { encoderId: this.encoder.id, vector: await this.encodeQuery(message) };
+    } catch {
+      return null;
+    }
+  }
+
   private verdict(name: CatalogName, query: Float32Array, masked: Float32Array = query): Verdict {
     const catalog = this.byName.get(name);
     const examples = this.embedded.get(name);

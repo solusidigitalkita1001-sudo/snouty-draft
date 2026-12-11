@@ -201,6 +201,22 @@ export const CHAT_COPY = {
     title: 'PRODUK PRALON TERKAIT',
     open: 'Lihat detail',
   },
+  /**
+   * Kartu video Instagram Pralon di bawah jawaban (P41-03) — belum ada di desain. Judul umum
+   * dipakai bila caption videonya tidak layak jadi judul.
+   */
+  videoCards: {
+    title: 'VIDEO DARI PRALON',
+    topic: { product: 'Kenal produk', installation: 'Cara pasang', usage: 'Cara pakai' },
+    untitled: {
+      product: 'Video produk Pralon',
+      installation: 'Video pemasangan pipa Pralon',
+      usage: 'Video pemakaian pipa Pralon',
+    },
+    open: 'Tonton di Instagram',
+    newTab: 'dibuka di tab baru',
+    thumbnailAlt: (title: string) => `Cuplikan video: ${title}`,
+  },
   /** Alasan handoff dari kartu CTA jawaban produk (tombol "Kirim ke tim teknis Pralon"). */
   contactTechnicalReason: 'Pertanyaan produk Pralon dari percakapan',
   unsupported: {
@@ -426,6 +442,18 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
   productCards: {
     title: 'RELATED PRALON PRODUCTS',
     open: 'View details',
+  },
+  videoCards: {
+    title: 'VIDEOS FROM PRALON',
+    topic: { product: 'About the product', installation: 'How to install', usage: 'How to use' },
+    untitled: {
+      product: 'Pralon product video',
+      installation: 'Pralon pipe installation video',
+      usage: 'Pralon pipe usage video',
+    },
+    open: 'Watch on Instagram',
+    newTab: 'opens in a new tab',
+    thumbnailAlt: (title: string) => `Video still: ${title}`,
   },
   contactTechnicalReason: 'Pralon product question from the conversation',
   unsupported: {

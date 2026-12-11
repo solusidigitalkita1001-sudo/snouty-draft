@@ -1,0 +1,94 @@
+/* Kartu video Pralon di bawah jawaban (P41-03) — belum ada di desain; minimal, dari token yang ada. */
+.videos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-family: var(--snouty-font-mono);
+  font-size: var(--snouty-text-caption);
+  letter-spacing: 0.07em;
+  color: var(--snouty-caption);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card {
+  width: 232px;
+  max-width: 100%;
+  border: 1px solid var(--snouty-border);
+  background: var(--snouty-surface);
+  border-radius: 8px;
+  padding: 11px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: var(--snouty-node-border);
+}
+
+.card:focus-visible {
+  outline: none;
+  border-color: var(--snouty-focus-border);
+  box-shadow: var(--snouty-focus-ring);
+}
+
+.thumb,
+.tile {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 5px;
+  border: 1px solid var(--snouty-border-soft);
+}
+
+.thumb {
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.tile {
+  background: var(--snouty-image-placeholder);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Segitiga "putar" dari border — tanda bahwa ini video, tanpa ikon baru. */
+.play {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 9px 0 9px 15px;
+  border-color: transparent transparent transparent var(--snouty-muted-2);
+}
+
+.topic {
+  font-size: var(--snouty-text-label);
+  color: var(--snouty-muted);
+}
+
+.name {
+  font-size: var(--snouty-text-list);
+  font-weight: 500;
+  color: var(--snouty-ink);
+  overflow-wrap: anywhere;
+}
+
+.open {
+  font-size: var(--snouty-text-label);
+  color: var(--snouty-action-text);
+}
