@@ -251,11 +251,17 @@ function MarketBody({
         </Panel>
       </div>
 
-      <p className={market.foot}>
-        <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">
-          {COPY.market.attribution}
-        </a>
-      </p>
+      {/* Kredit sumber data wajib ada (DB-IP dan GeoNames, CC BY 4.0), tetapi orang sales tidak
+          perlu membacanya tiap membuka halaman: ia tersimpan di balik "Sumber data" (pemilik
+          2026-12-11). */}
+      <details className={market.foot}>
+        <summary>{COPY.market.sources}</summary>
+        <p>
+          <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">
+            {COPY.market.attribution}
+          </a>
+        </p>
+      </details>
     </>
   );
 }

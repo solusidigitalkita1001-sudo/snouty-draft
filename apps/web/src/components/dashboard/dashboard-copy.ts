@@ -136,6 +136,7 @@ export const DASHBOARD_COPY = {
       besar: 'besar',
       tidak_diketahui: 'skala tidak diketahui',
     } as Record<string, string>,
+    sources: 'Sumber data',
     attribution:
       'Wilayah dari lokasi yang diizinkan pengguna, selebihnya dari alamat IP: DB-IP (db-ip.com), CC BY 4.0. Kota/kabupaten: GeoNames (geonames.org), CC BY 4.0. Peta: Natural Earth (domain publik).',
   },
@@ -492,6 +493,7 @@ export const DASHBOARD_COPY_EN: CopyShape<typeof DASHBOARD_COPY> = {
       besar: 'large',
       tidak_diketahui: 'unknown scale',
     },
+    sources: 'Data sources',
     attribution:
       'Region from the location users allow, otherwise from the IP address: DB-IP (db-ip.com), CC BY 4.0. Districts: GeoNames (geonames.org), CC BY 4.0. Map: Natural Earth (public domain).',
   },

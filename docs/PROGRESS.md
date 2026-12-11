@@ -6741,3 +6741,10 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
         satu-satunya keping gelap), catatan penggantian versi menjadi catatan kaki kartu.
       - Prospek, prospek saya, antrean teknis, validasi aturan, dan peninjauan email sudah
         ditata ulang di P40-47..50; di sini mereka hanya mendapat judul dan kedalaman yang sama.
+
+- [x] P40-57 Halaman Pasar: kredit sumber data di balik "Sumber data"
+
+      Pemilik 2026-12-11: kalimat DB-IP/GeoNames/Natural Earth di bawah halaman terlalu teknis
+      untuk pembacanya. Kreditnya diwajibkan lisensi (CC BY 4.0) dan halaman ini satu-satunya
+      tempatnya, jadi ia tidak dihapus: pemilik memilih (AskUserQuestion) menyimpannya di balik
+      tulisan kecil "Sumber data" yang baru terbuka bila ditekan.

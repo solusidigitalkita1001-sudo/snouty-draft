@@ -192,6 +192,33 @@
   line-height: 1.5;
 }
 
+.foot summary {
+  display: inline-block;
+  padding: 4px 0;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.foot summary::-webkit-details-marker {
+  display: none;
+}
+
+.foot summary:hover {
+  color: var(--snouty-ink);
+}
+
+.foot summary:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--snouty-focus-ring);
+}
+
+.foot p {
+  margin: 4px 0 0;
+}
+
 .foot a {
   color: inherit;
   text-decoration: underline;

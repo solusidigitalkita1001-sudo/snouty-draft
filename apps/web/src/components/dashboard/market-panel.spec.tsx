@@ -49,7 +49,10 @@ describe('tab Pasar (P26-07)', () => {
     expect(screen.getByText('Rumah tinggal')).toBeDefined();
     expect(screen.getByText(/kecil · Jawa Barat/)).toBeDefined();
     expect(screen.getByText(/2 kelompok \(5 konsultasi\) tidak ditampilkan/)).toBeDefined();
-    expect(screen.getByText(/DB-IP/)).toBeDefined();
+    // Kredit sumber data tetap ada, tetapi tertutup di balik "Sumber data" sampai ditekan.
+    const credit = screen.getByText(/DB-IP/);
+    expect(credit.closest('details')?.open).toBe(false);
+    expect(screen.getByText('Sumber data')).toBeDefined();
   });
 
   it('tanpa data: kalimat kosong, bukan tabel kosong', async () => {
