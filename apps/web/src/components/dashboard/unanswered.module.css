@@ -147,4 +147,15 @@
   .sentences {
     margin-left: 0;
   }
+
+  /* Aturan ponsel kartu bersama memberi isi baris satu baris penuh, sehingga jumlahnya jatuh
+     ke bawah tombol. Di sini jumlah adalah inti barisnya: ia tetap di kanan kalimatnya. */
+  .topic > :nth-child(2) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .count {
+    min-width: 0;
+  }
 }

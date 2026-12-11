@@ -6748,3 +6748,46 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       untuk pembacanya. Kreditnya diwajibkan lisensi (CC BY 4.0) dan halaman ini satu-satunya
       tempatnya, jadi ia tidak dihapus: pemilik memilih (AskUserQuestion) menyimpannya di balik
       tulisan kecil "Sumber data" yang baru terbuka bila ditekan.
+
+## Fase 41 — belajar dari pertanyaan yang gagal, dan video Pralon di samping jawaban (11 Des 2026)
+
+Gagasan pemilik 2026-12-11. Tiga item dikerjakan sejajar di worktree terpisah lalu digabung.
+Bagian keempat gagasan itu — menggali sumber pengetahuan perpipaan dari luar — sengaja belum
+dikerjakan: bahan luar tidak boleh menjadi jawaban teknis tanpa diperiksa Pralon, dan layar
+P41-01 dulu yang harus menunjukkan topik mana yang paling sering gagal.
+
+- [x] P41-01 Kalimat yang tidak terjawab disimpan tanpa identitas
+
+      Membalik satu aturan privasi atas keputusan pemilik (pilihan, 2026-12-11): kalimatnya kini
+      disimpan — tanpa akun, percakapan, atau alamat — dan terhapus sendiri setelah 90 hari.
+      Dicatat di sepuluh ujung percakapan (tidak ada di katalog, kolom kosong, tidak dipahami,
+      di luar cakupan, dialihkan ke tim teknis, …); harga dan merek lain tidak dicatat. Nomor
+      telepon, email, dan tautan WhatsApp disamarkan sebelum disimpan. Kalimat dikelompokkan
+      per kemiripan makna dengan penyandi teks yang sudah ada. Layar `/internal/unanswered`
+      (admin, ahli domain). Migration 0038. `docs/PRIVACY.md` §5 diperbarui.
+
+- [x] P41-02 Pustaka video dari Instagram Pralon
+
+      Pemilik memilih penarikan otomatis dari akun Pralon lewat jalur resmi pemilik akun, bukan
+      scraping. Hanya video; tiap video mendapat saran topik dan keluarga produk dari
+      keterangannya, tetapi **tidak ada yang bisa disarankan ke pengguna sebelum disetujui orang**
+      di layar `/internal/videos` (admin, admin katalog). Sampul disalin dan disajikan dari
+      origin sendiri. Tanpa token, penarikan diam. Migration 0039. `docs/SOCIAL_VIDEO.md`.
+      **Terbuka:** akun belum disambungkan (langkahnya di dokumen itu); belum ada satu pun
+      panggilan nyata ke Instagram.
+
+- [x] P41-03 Video Pralon di bawah jawaban
+
+      Jawaban produk dan pengetahuan pipa membawa paling banyak dua video yang cocok (keluarga
+      produk, topik, lalu kemiripan makna); tidak cocok berarti tidak ada kartu. Keterangan video
+      tidak pernah menjadi jawaban dan tidak pernah masuk prompt. Kartu chat minimal, menunggu
+      desain. `docs/VIDEO_RECOMMENDATION.md`.
+
+Setelah digabung: tombol "Setujui" di layar Video memakai warna aksi (tadinya hijau, melanggar
+aturan token), keterangan "tag diambil dari keterangan video" hanya tampil bila memang ada saran,
+dan di ponsel jumlah "n kali" tetap di samping kalimatnya. Ketiga layar dipotret desktop + ponsel
+dengan data contoh.
+
+**Belum terbukti:** migration 0038 dan 0039 belum pernah dijalankan di mana pun (MySQL tes mati di
+mesin pengembang, tiga spec repositori tidak jalan); ambang pengelompokan 0,74 dan ambang kecocokan
+video 0,55 belum diukur dengan data asli. Keputusan terbuka: OQ-108.

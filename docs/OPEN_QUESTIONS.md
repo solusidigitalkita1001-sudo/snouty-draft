@@ -1952,3 +1952,25 @@ pernah tampil terverifikasi sampai ENG-311..313 dan keempat angka itu ditandatan
 
 Yang belum dihitung: pompa (hanya debitnya yang disebut), bak nutrisi, netpot, dan pipa pembagi
 di ujung rak (butuh lebar rak, yang belum ditanyakan).
+
+### OQ-108 — Default Fase 41 yang menunggu konfirmasi pemilik (P41, 2026-12-11)
+
+**Status:** terbuka; default di bawah sudah berlaku di kode
+
+Sudah diputuskan pemilik 2026-12-11: kalimat tak terjawab disimpan tanpa identitas selama 90 hari;
+video ditarik otomatis dari akun Instagram Pralon.
+
+Default yang dipakai sampai pemilik memilih lain:
+
+- Pertanyaan harga dan pertanyaan tentang merek lain **tidak** masuk daftar tak terjawab
+  (jawabannya kebijakan, bukan celah pengetahuan).
+- Giliran yang kehabisan waktu dan kasus yang dialihkan ke tim teknis **masuk** daftar.
+- Topik yang sudah ditandai ditangani muncul lagi bila ditanyakan lagi.
+- Sambungan akun Instagram lewat token yang tidak kedaluwarsa (jalur Halaman Facebook + Meta
+  Business); carousel dilewati; penarikan tiap 6 jam; "Tarik sekarang" hanya admin.
+- Video dengan produk yang sama tetapi topik berbeda tidak ditampilkan.
+- Judul kartu yang memuat angka diganti judul umum, supaya tidak ada angka tanpa sumber di samping
+  jawaban teknis.
+- Video hanya di chat, belum di layar solusi (menunggu desain).
+- Video yang dicabut persetujuannya tetap terlihat di pesan lama.
+- Ambang 0,74 (pengelompokan) dan 0,55 (kecocokan video) ditinjau setelah ada data asli.

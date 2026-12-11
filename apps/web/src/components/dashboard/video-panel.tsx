@@ -243,7 +243,12 @@ function VideoRow({
 
   // Keluarga yang pernah dipilih tetapi sudah keluar dari katalog tetap tampil, supaya bisa dilepas.
   const familyChoices = [...new Set([...families, ...tags.families])];
-  const suggestedOnly = video.status === 'pending' && video.suggested !== null;
+  // Keterangannya hanya benar bila memang ada tag yang disarankan; video tanpa saran tidak
+  // boleh mengaku tag-nya "diambil dari keterangan".
+  const suggestedOnly =
+    video.status === 'pending' &&
+    video.suggested !== null &&
+    video.suggested.families.length + video.suggested.topics.length > 0;
 
   return (
     <>
@@ -308,7 +313,7 @@ function VideoRow({
           {video.status !== 'approved' && (
             <button
               type="button"
-              className={crm.approve}
+              className={styles.primary}
               disabled={busy}
               onClick={() => void decide('approved')}
             >
