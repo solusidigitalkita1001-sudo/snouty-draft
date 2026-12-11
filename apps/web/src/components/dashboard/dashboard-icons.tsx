@@ -88,8 +88,19 @@ export function sectionIcon(section: BackOfficeSection) {
   if (section === 'team') return <TeamIcon />;
   if (section === 'catalog') return <BoxIcon />;
   if (section === 'rules') return <RulerIcon />;
+  if (section === 'unanswered') return <QuestionIcon />;
   if (section === 'email') return <MailIcon />;
   return <InboxIcon />;
+}
+
+/** Gelembung bertanda tanya: pertanyaan yang belum terjawab. */
+export function QuestionIcon() {
+  return (
+    <Icon>
+      <path d="M3 5a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 17 5v7a1.5 1.5 0 0 1-1.5 1.5H9.5L6 16.5v-3H4.5A1.5 1.5 0 0 1 3 12V5Z" />
+      <path d="M8.4 7.1a1.7 1.7 0 1 1 2.5 1.5c-.6.3-.9.7-.9 1.2M10 11.6v.1" />
+    </Icon>
+  );
 }
 
 /** Kotak: katalog produk. */

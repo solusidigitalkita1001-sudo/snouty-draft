@@ -16,6 +16,7 @@ export const INTERNAL_COPY = {
   nav: [
     { href: '/internal/catalog', label: 'Katalog' },
     { href: '/internal/rules', label: 'Validasi aturan' },
+    { href: '/internal/unanswered', label: 'Pertanyaan tak terjawab' },
     { href: '/internal/email', label: 'Peninjauan email' },
     { href: '/internal/handoff', label: 'Antrean teknis' },
   ],
@@ -25,6 +26,7 @@ export const INTERNAL_COPY_EN: CopyShape<typeof INTERNAL_COPY> = {
   nav: [
     { href: '/internal/catalog', label: 'Catalog' },
     { href: '/internal/rules', label: 'Rule validation' },
+    { href: '/internal/unanswered', label: 'Unanswered questions' },
     { href: '/internal/email', label: 'Email review' },
     { href: '/internal/handoff', label: 'Technical queue' },
   ],
