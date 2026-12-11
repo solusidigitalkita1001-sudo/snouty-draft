@@ -277,6 +277,22 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
   };
   const empty = map.provinces.length === 0;
 
+  // Mengapa sebuah provinsi tanpa titik, atau titiknya lebih sedikit dari jumlahnya: kalimatnya
+  // harus menyebut sebab yang benar (P40-54). "Tiap kota kurang dari 5" bohong bila kotanya
+  // memang tidak pernah tercatat.
+  const opened = map.provinces.find((p) => p.name === focus) ?? null;
+  const drawn = points.reduce((sum, p) => sum + p.count, 0);
+  const focusNote =
+    opened === null
+      ? null
+      : points.length === 0
+        ? opened.withCity === 0
+          ? COPY.map.noCity(opened.count)
+          : COPY.map.noPoints
+        : drawn < opened.count
+          ? COPY.map.partCity(drawn, opened.count)
+          : null;
+
   return (
     <div className={styles.wrap}>
       <div className={styles.head}>
@@ -506,7 +522,7 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
         )}
       </div>
 
-      {focus !== null && points.length === 0 && <p className={styles.note}>{COPY.map.noPoints}</p>}
+      {focusNote !== null && <p className={styles.note}>{focusNote}</p>}
       {(map.withoutRegion > 0 || map.suppressedPoints > 0) && (
         <p className={styles.note}>{COPY.map.hidden(map.withoutRegion, map.suppressedPoints)}</p>
       )}

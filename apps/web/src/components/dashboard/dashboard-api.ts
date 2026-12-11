@@ -244,7 +244,12 @@ export interface AggregateResult {
 }
 
 export interface MapDemand {
-  readonly provinces: readonly { readonly name: string; readonly count: number }[];
+  readonly provinces: readonly {
+    readonly name: string;
+    readonly count: number;
+    /** Berapa dari `count` yang kotanya tercatat; sisanya hanya membawa provinsi. */
+    readonly withCity?: number;
+  }[];
   readonly points: readonly {
     readonly city: string;
     readonly province: string;

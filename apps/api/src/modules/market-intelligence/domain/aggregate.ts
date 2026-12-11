@@ -135,7 +135,16 @@ export function consultationFunnel(events: readonly MarketEvent[]): Consultation
 
 /** Zona provinsi dan titik kota untuk peta (P26-12). */
 export interface MapDemand {
-  readonly provinces: readonly { readonly name: string; readonly count: number }[];
+  /**
+   * `withCity`: berapa dari `count` yang kotanya tercatat. Event lama dan IP tanpa titik hanya
+   * membawa provinsi; layar perlu membedakan "kotanya belum cukup ramai" dari "kotanya tidak
+   * pernah tercatat" (P40-54) — kalimat yang pertama bohong untuk keadaan yang kedua.
+   */
+  readonly provinces: readonly {
+    readonly name: string;
+    readonly count: number;
+    readonly withCity: number;
+  }[];
   readonly points: readonly {
     readonly city: string;
     readonly province: string;
@@ -159,6 +168,7 @@ export function mapDemand(events: readonly MarketEvent[]): MapDemand {
     string,
     { city: string; province: string; lat: number; lng: number; count: number }
   >();
+  const withCity = new Map<string, number>();
   let withoutRegion = 0;
 
   for (const event of events) {
@@ -169,6 +179,7 @@ export function mapDemand(events: readonly MarketEvent[]): MapDemand {
     provinces.set(event.region, (provinces.get(event.region) ?? 0) + 1);
     const { city, lat, lng } = event;
     if (!city || lat === null || lat === undefined || lng === null || lng === undefined) continue;
+    withCity.set(event.region, (withCity.get(event.region) ?? 0) + 1);
     const key = `${event.region}|${city}|${lat}|${lng}`;
     const point = points.get(key) ?? { city, province: event.region, lat, lng, count: 0 };
     point.count += 1;
@@ -185,7 +196,7 @@ export function mapDemand(events: readonly MarketEvent[]): MapDemand {
   return {
     provinces: [...provinces.entries()]
       .filter(([, count]) => count >= K_ANONYMITY_THRESHOLD)
-      .map(([name, count]) => ({ name, count }))
+      .map(([name, count]) => ({ name, count, withCity: withCity.get(name) ?? 0 }))
       .sort((x, y) => y.count - x.count || x.name.localeCompare(y.name)),
     points: kept.sort((x, y) => y.count - x.count || x.city.localeCompare(y.city)),
     withoutRegion,

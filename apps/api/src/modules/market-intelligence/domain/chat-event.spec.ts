@@ -157,7 +157,7 @@ describe('agregat peta (P26-12)', () => {
       event({ region: null, city: null, lat: null, lng: null }),
     ];
     const map = mapDemand(events);
-    expect(map.provinces).toEqual([{ name: 'Jawa Barat', count: 6 }]);
+    expect(map.provinces).toEqual([{ name: 'Jawa Barat', count: 6, withCity: 6 }]);
     expect(map.points).toEqual([
       { city: 'Bandung', province: 'Jawa Barat', lat: -6.9, lng: 107.6, count: 6 },
     ]);
@@ -168,7 +168,8 @@ describe('agregat peta (P26-12)', () => {
     const map = mapDemand(
       Array.from({ length: 5 }, () => event({ city: null, lat: null, lng: null })),
     );
-    expect(map.provinces).toEqual([{ name: 'Jawa Barat', count: 5 }]);
+    // withCity 0: layar menulis "kotanya tidak tercatat", bukan "tiap kota kurang dari 5".
+    expect(map.provinces).toEqual([{ name: 'Jawa Barat', count: 5, withCity: 0 }]);
     expect(map.points).toEqual([]);
   });
 });

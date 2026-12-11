@@ -6697,3 +6697,12 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       sekitar Tangerang), bingkai merapat ke kota-kotanya. Menunjuk kota di daftar samping
       menandai titiknya di peta. Di ponsel peta lebih tinggi (3:2) dan skala warna turun menjadi
       pita di bawah peta, tidak lagi menutupi separuhnya.
+
+- [x] P40-54 Peta permintaan: provinsi tanpa titik menyebut sebab yang benar
+
+      Pemilik 2026-12-11 ("mana titiknya?"): Jawa Barat dibuka, 32 konsultasi, tanpa satu titik
+      pun, dan layar menulis "tiap kota masih kurang dari 5 konsultasi". Itu salah: tidak ada kota
+      yang ditahan ambang — ke-32 konsultasi itu hanya membawa provinsi, kotanya tidak pernah
+      tercatat. `mapDemand` kini mengirim `withCity` per provinsi, dan layar membedakan tiga
+      keadaan: kotanya tidak tercatat, kotanya tercatat tetapi tiap kota di bawah 5, dan titik
+      yang tampil lebih sedikit dari jumlah provinsinya ("12 dari 40 tampil sebagai titik kota").

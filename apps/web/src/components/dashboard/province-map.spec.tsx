@@ -85,6 +85,39 @@ describe('peta permintaan (P26-12)', () => {
     expect(cities?.textContent).toContain('Bekasi5');
   });
 
+  it('provinsi tanpa titik menyebut sebab yang benar (P40-54)', () => {
+    const only = (withCity: number) => ({
+      provinces: [{ name: 'Jawa Barat', count: 32, withCity }],
+      points: [],
+      withoutRegion: 0,
+      suppressedPoints: 0,
+    });
+    const { unmount } = render(<ProvinceMap map={only(0)} />);
+    fireEvent.click(screen.getByRole('button', { name: /Jawa Barat/ }));
+    expect(
+      screen.getByText(/32 konsultasi di provinsi ini hanya tercatat provinsinya/),
+    ).toBeDefined();
+    expect(screen.queryByText(/tiap kota masih kurang dari 5/)).toBeNull();
+    unmount();
+
+    render(<ProvinceMap map={only(8)} />);
+    fireEvent.click(screen.getByRole('button', { name: /Jawa Barat/ }));
+    expect(screen.getByText(/tiap kota masih kurang dari 5/)).toBeDefined();
+  });
+
+  it('titik yang lebih sedikit dari jumlah provinsinya dijelaskan (P40-54)', () => {
+    render(
+      <ProvinceMap
+        map={{
+          ...MAP,
+          provinces: [{ name: 'Jawa Barat', count: 40, withCity: 15 }],
+        }}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Jawa Barat/ }));
+    expect(screen.getByText(/12 dari 40 konsultasi tampil sebagai titik kota/)).toBeDefined();
+  });
+
   it('bisa kembali ke seluruh Indonesia', () => {
     render(<ProvinceMap map={MAP} />);
     fireEvent.click(screen.getByRole('button', { name: /Bali\s*5/ }));

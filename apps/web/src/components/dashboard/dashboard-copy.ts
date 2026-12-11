@@ -150,6 +150,10 @@ export const DASHBOARD_COPY = {
     legendHigh: 'Banyak',
     legendNone: 'Belum ada konsultasi',
     noPoints: 'Kotanya belum bisa ditampilkan: tiap kota masih kurang dari 5 konsultasi.',
+    noCity: (n: number) =>
+      `Tidak ada titik kota: ${n} konsultasi di provinsi ini hanya tercatat provinsinya, kotanya tidak terbaca.`,
+    partCity: (drawn: number, total: number) =>
+      `${drawn} dari ${total} konsultasi tampil sebagai titik kota. Sisanya tanpa kota yang terbaca atau di kota dengan kurang dari 5.`,
     hidden: (unknown: number, suppressed: number) =>
       [
         unknown > 0 ? `${unknown} konsultasi tanpa wilayah` : null,
@@ -500,6 +504,10 @@ export const DASHBOARD_COPY_EN: CopyShape<typeof DASHBOARD_COPY> = {
     legendHigh: 'Many',
     legendNone: 'No consultations yet',
     noPoints: 'Cities cannot be shown yet: each has fewer than 5 consultations.',
+    noCity: (n: number) =>
+      `No city points: the ${n} consultation${n === 1 ? '' : 's'} in this province carry only the province, the city could not be read.`,
+    partCity: (drawn: number, total: number) =>
+      `${drawn} of ${total} consultations are drawn as city points. The rest have no readable city or sit in cities with fewer than 5.`,
     hidden: (unknown: number, suppressed: number) =>
       [
         unknown > 0 ? `${unknown} consultations without a region` : null,
