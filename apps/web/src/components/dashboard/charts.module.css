@@ -123,29 +123,56 @@
 }
 
 .chartGrid {
-  stroke: var(--snouty-grid-line);
+  stroke: var(--snouty-border-soft);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.chartBase {
+  stroke: var(--snouty-border);
   stroke-width: 1;
 }
 
 .chartTick {
   fill: var(--snouty-muted);
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chartAreaTop {
+  stop-color: var(--snouty-action);
+  stop-opacity: 0.22;
+}
+
+.chartAreaBottom {
+  stop-color: var(--snouty-action);
+  stop-opacity: 0;
 }
 
 .chartPath {
   fill: none;
   stroke: var(--snouty-action);
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .chartDot {
-  fill: var(--snouty-action);
-  /* Cincin permukaan 2px supaya penanda yang bertumpuk tetap terbaca. */
-  stroke: var(--snouty-surface);
-  stroke-width: 2;
+  fill: var(--snouty-surface);
+  stroke: var(--snouty-action);
+  stroke-width: 2.5;
+}
+
+.chartValue {
+  fill: var(--snouty-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.chartValueOn {
+  fill: var(--snouty-action-text);
 }
 
 .chartCrosshair {
@@ -169,57 +196,73 @@
   }
 }
 
-/* ── Daftar peringkat (P26-16): nomor, ikon, nama, lencana, batang, angka ──── */
+/* ── Daftar peringkat (P26-16, dirapatkan P40-55): satu baris per butir ───── */
 
 .rankList {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: rank;
 }
 
 .rankRow {
   display: grid;
-  grid-template-columns: 22px 1fr auto;
+  grid-template-columns: 24px minmax(0, 1.5fr) minmax(64px, 1fr) minmax(36px, auto) 40px;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  min-height: 40px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: var(--snouty-radius-control);
+}
+
+.rankRow + .rankRow {
+  box-shadow: 0 -1px 0 var(--snouty-hairline);
+}
+
+.rankRow:hover {
+  background: var(--snouty-hairline-2);
 }
 
 .rankNo {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--snouty-surface-subtle);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--snouty-hairline);
   color: var(--snouty-muted);
-  font-family: var(--snouty-font-mono);
   font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .rankRow:first-child .rankNo {
-  background: var(--snouty-action-soft-bg);
-  color: var(--snouty-action-text);
-}
-
-.rankMain {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+  background: var(--snouty-action);
+  color: var(--snouty-action-on);
 }
 
 .rankTitle {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
+/* Dengan keterangan (pola proyek): nama di atas, keterangan di bawahnya — nama tidak terpotong
+   demi keterangan yang berebut satu baris. */
+.rankTitleStack {
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.rankTitleStack .rankDetail {
+  flex-basis: 100%;
+}
+
 .rankIcon {
+  flex: none;
   display: inline-flex;
   color: var(--snouty-muted);
 }
@@ -229,7 +272,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .rankBadge {
@@ -237,47 +280,95 @@
   padding: 1px 7px;
   border: 1px solid var(--snouty-border);
   border-radius: var(--snouty-radius-pill);
-  background: var(--snouty-surface-subtle);
+  background: var(--snouty-hairline-2);
   color: var(--snouty-ink-2);
   font-family: var(--snouty-font-mono);
   font-size: 11px;
 }
 
+.rankDetail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--snouty-muted);
+  font-size: 12px;
+}
+
 .rankTrack {
   height: 8px;
-  border-radius: var(--snouty-radius-pill);
-  background: var(--snouty-surface-subtle);
+  border-radius: 4px;
+  background: var(--snouty-hairline);
   overflow: hidden;
 }
 
 .rankFill {
   display: block;
   height: 100%;
-  border-radius: 0 4px 4px 0;
-  background: var(--snouty-action);
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--snouty-action) 62%, var(--snouty-surface)),
+    var(--snouty-action)
+  );
   transition: width 0.25s ease;
 }
 
-.rankDetail {
-  color: var(--snouty-muted);
-  font-size: 11px;
+/* Kolom per bulan: bentuk permintaannya dari waktu ke waktu, bukan hanya jumlahnya. */
+.rankSpark {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 24px;
+}
+
+.rankSpark i {
+  flex: 1;
+  max-width: 14px;
+  border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--snouty-action) 55%, var(--snouty-surface));
+}
+
+.rankSpark i:last-child {
+  background: var(--snouty-action);
+}
+
+.rankSpark .rankSparkNone {
+  background: var(--snouty-border);
 }
 
 .rankValue {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  min-width: 46px;
-}
-
-.rankValue strong {
-  font-family: var(--snouty-font-mono);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
-.rankValue small {
+.rankShare {
   color: var(--snouty-muted);
-  font-size: 11px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Di layar sempit batangnya turun ke baris kedua; nama tidak lagi berebut tempat dengannya. */
+@media (max-width: 600px) {
+  .rankRow {
+    grid-template-columns: 24px minmax(0, 1fr) auto 40px;
+    gap: 6px 10px;
+  }
+
+  .rankTitle {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+
+  .rankTrack,
+  .rankSpark {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+
+  .rankSpark {
+    height: 18px;
+  }
 }

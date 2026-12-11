@@ -1,0 +1,314 @@
+/* Halaman Pasar (P40-55). Back-office belum punya desain (OQ-21); halaman ini memakai token yang
+   sama dengan layar lain, tetapi tidak lagi serata tabel: kartu punya kedalaman, kepala kartu
+   punya ikon dan keterangan, dan angka punya hierarki. Kelas di sini hanya dipakai halaman Pasar,
+   supaya layar back-office lain tidak ikut berubah. */
+
+.page {
+  --tint: var(--snouty-hairline);
+  --elev: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 20px -12px rgb(0 0 0 / 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Kepala halaman ─────────────────────────────────────────────────────────── */
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  max-width: 62ch;
+  color: var(--snouty-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Periode sebagai tiga pilihan yang terlihat sekaligus, bukan menu yang harus dibuka. */
+.period {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--snouty-border);
+  border-radius: var(--snouty-radius-pill);
+  background: var(--snouty-surface);
+  box-shadow: var(--elev);
+}
+
+.period button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--snouty-radius-pill);
+  background: none;
+  color: var(--snouty-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.period button:hover {
+  color: var(--snouty-ink);
+}
+
+.period button[aria-pressed='true'] {
+  background: var(--snouty-ink-fill);
+  color: var(--snouty-surface);
+}
+
+:global([data-theme='dark']) .period button[aria-pressed='true'] {
+  color: var(--snouty-ink);
+}
+
+.period button:focus-visible {
+  outline: none;
+  box-shadow: var(--snouty-focus-ring);
+}
+
+/* ── Empat angka ────────────────────────────────────────────────────────────── */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kpi {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--snouty-border);
+  border-radius: var(--snouty-radius-card);
+  background: var(--snouty-surface);
+  box-shadow: var(--elev);
+  overflow: hidden;
+}
+
+/* Angka utama halaman: garis merek tipis di tepi atas membedakannya dari tiga turunannya. */
+.kpiLead::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--snouty-action);
+}
+
+.kpiLabel {
+  grid-column: 1;
+  color: var(--snouty-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.kpiIcon {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--snouty-action-soft-bg);
+  color: var(--snouty-action-text);
+}
+
+.kpiValue {
+  grid-column: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiShare {
+  padding: 2px 8px;
+  border-radius: var(--snouty-radius-pill);
+  background: var(--tint);
+  color: var(--snouty-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.kpiMeter {
+  grid-column: 1 / -1;
+  align-self: end;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--tint);
+  overflow: hidden;
+}
+
+.kpiMeter span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--snouty-action);
+}
+
+.kpiDetail {
+  grid-column: 1 / -1;
+  align-self: end;
+  margin-top: 6px;
+  color: var(--snouty-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ── Kartu ──────────────────────────────────────────────────────────────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  grid-column: span 12;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--snouty-border);
+  border-radius: var(--snouty-radius-card);
+  background: var(--snouty-surface);
+  box-shadow: var(--elev);
+}
+
+.span7 {
+  grid-column: span 7;
+}
+
+.span5 {
+  grid-column: span 5;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--snouty-border-soft);
+}
+
+.panelIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--snouty-ink-2);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.panelCaption {
+  margin-left: auto;
+  color: var(--snouty-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  flex: 1;
+}
+
+.panelNote {
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid var(--snouty-border-soft);
+  color: var(--snouty-muted);
+  font-size: 12px;
+}
+
+.quiet {
+  margin: 0;
+  color: var(--snouty-muted);
+  font-size: 13px;
+}
+
+/* ── Kaki halaman: sumber data, bukan tautan merah sepanjang paragraf ───────── */
+
+.foot {
+  margin: 0;
+  color: var(--snouty-muted-2);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.foot a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.foot a:hover {
+  color: var(--snouty-ink);
+}
+
+@media (max-width: 980px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .span7,
+  .span5 {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 600px) {
+  .kpi {
+    padding: 12px;
+  }
+
+  .kpiValue {
+    font-size: 24px;
+  }
+
+  .kpiIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .period {
+    width: 100%;
+  }
+
+  .period button {
+    flex: 1;
+    padding: 0 8px;
+  }
+}

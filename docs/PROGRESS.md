@@ -6706,3 +6706,24 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       tercatat. `mapDemand` kini mengirim `withCity` per provinsi, dan layar membedakan tiga
       keadaan: kotanya tidak tercatat, kotanya tercatat tetapi tiap kota di bawah 5, dan titik
       yang tampil lebih sedikit dari jumlah provinsinya ("12 dari 40 tampil sebagai titik kota").
+
+- [x] P40-55 Halaman Pasar dirombak: kartu berkedalaman, daftar satu baris, peta lebih halus
+
+      Pemilik 2026-12-11 (pilihan lewat AskUserQuestion: seluruh halaman Pasar; bentuk peta
+      kasar, warna, tampilan provinsi dibuka, tata letak; kartu minat produk "terlalu memanjang",
+      permintaan per provinsi dan pola proyek "terlalu flat dan tidak profesional"). Back-office
+      belum punya desain (OQ-21), jadi ini bentuk pertamanya dengan token yang sama.
+
+      - Kepala halaman: periode menjadi tiga pilihan yang terlihat sekaligus, bukan menu.
+      - Empat angka: ikon dalam keping, angka besar, porsi terhadap seluruh konsultasi sebagai
+        lencana dan pita; kartu pertama menyebut sejak kapan.
+      - Kartu punya kepala (ikon, judul, keterangan), bayangan, dan catatan kaki untuk kelompok
+        yang ditahan ambang. Susunan 7/5: tren + provinsi, produk + pola proyek.
+      - Daftar peringkat satu baris per butir (dulu tiga baris bertumpuk). Provinsi dan produk
+        dijumlahkan lintas bulan — dulu "Banten" muncul sekali per bulan dan itu bukan peringkat;
+        provinsi kini membawa kolom kecil per bulan.
+      - Tren menjadi bidang bergradasi dengan nama tiap bulan dan angkanya; lebarnya mengikuti
+        layar, jadi teksnya tidak mengecil di ponsel.
+      - Peta: garis provinsi dibangun ulang dari Natural Earth 1:10 juta (10.656 titik, dulu
+        2.781), daratan bergaris pantai, lencana angka yang bertumpuk saling menjauh, dan
+        provinsi yang dibuka digambar di atas tetangganya.

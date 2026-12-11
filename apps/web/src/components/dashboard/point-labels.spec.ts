@@ -43,3 +43,33 @@ describe('nama kota di sekitar titiknya (P40-53)', () => {
     expect(spots[4]).toBeNull();
   });
 });
+
+describe('lencana angka provinsi yang bertetangga (P40-55)', () => {
+  it('yang bertumpuk saling menjauh sampai tidak menimpa', async () => {
+    const { spreadDiscs } = await import('./point-labels');
+    const discs = [
+      { x: 100, y: 100, r: 12 },
+      { x: 104, y: 98, r: 10 },
+      { x: 110, y: 104, r: 10 },
+    ];
+    const placed = spreadDiscs(discs);
+    for (let i = 0; i < placed.length; i += 1) {
+      for (let j = i + 1; j < placed.length; j += 1) {
+        const distance = Math.hypot(placed[i]!.x - placed[j]!.x, placed[i]!.y - placed[j]!.y);
+        expect(distance).toBeGreaterThanOrEqual(discs[i]!.r + discs[j]!.r);
+      }
+    }
+  });
+
+  it('yang sudah lega tidak digeser', async () => {
+    const { spreadDiscs } = await import('./point-labels');
+    const discs = [
+      { x: 100, y: 100, r: 10 },
+      { x: 300, y: 100, r: 10 },
+    ];
+    expect(spreadDiscs(discs)).toEqual([
+      { x: 100, y: 100 },
+      { x: 300, y: 100 },
+    ]);
+  });
+});

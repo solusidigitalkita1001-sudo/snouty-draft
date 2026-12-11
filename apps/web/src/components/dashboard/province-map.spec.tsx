@@ -7,9 +7,7 @@ import { describe, expect, it } from 'vitest';
 import type { MapDemand } from './dashboard-api';
 import { readFileSync } from 'node:fs';
 import { ProvinceMap } from './province-map';
-import atlas from './provinces.json';
 
-const NAMES = atlas.provinces.map((p) => p.name);
 const css = readFileSync('src/components/dashboard/province-map.module.css', 'utf8');
 
 const MAP: MapDemand = {
@@ -51,7 +49,7 @@ describe('peta permintaan (P26-12)', () => {
   it('provinsi lain bisa ditekan di peta selagi satu provinsi terbuka, dan kotanya ikut pindah (P40-53)', () => {
     render(<ProvinceMap map={MAP} />);
     const zone = (name: string) =>
-      screen.getByRole('img').querySelectorAll('path')[NAMES.indexOf(name)]!;
+      screen.getByRole('img').querySelector(`path[data-province="${name}"]`)!;
 
     fireEvent.click(zone('Jawa Barat'));
     fireEvent.click(zone('Bali'));

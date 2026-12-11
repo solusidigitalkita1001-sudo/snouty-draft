@@ -101,3 +101,38 @@ export function placeLabels(
     return null;
   });
 }
+
+/**
+ * Lencana angka provinsi yang bertetangga (Banten, Jakarta, Jawa Barat) jatuh di tempat yang hampir
+ * sama dan saling menutupi angkanya. Di sini lencana yang bertumpuk saling mendorong sampai lega;
+ * pemanggil menggambar garis tipis dari lencana ke tempat asalnya. Urutan masuk = urutan keluar.
+ */
+export function spreadDiscs(
+  discs: readonly { readonly x: number; readonly y: number; readonly r: number }[],
+): readonly { readonly x: number; readonly y: number }[] {
+  const placed = discs.map((d) => ({ x: d.x, y: d.y }));
+  for (let round = 0; round < 40; round += 1) {
+    let moved = false;
+    for (let i = 0; i < placed.length; i += 1) {
+      for (let j = i + 1; j < placed.length; j += 1) {
+        const a = placed[i]!;
+        const b = placed[j]!;
+        const need = discs[i]!.r + discs[j]!.r + GAP / 2;
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance >= need) continue;
+        // Dua lencana di titik yang persis sama: dorong mendatar, arah mana pun sama baiknya.
+        if (distance < 0.01) [dx, dy] = [1, 0];
+        const push = (need - distance) / 2 / Math.max(distance, 1);
+        a.x -= dx * push;
+        a.y -= dy * push;
+        b.x += dx * push;
+        b.y += dy * push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return placed;
+}

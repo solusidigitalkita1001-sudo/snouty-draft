@@ -2,10 +2,10 @@
 /**
  * Membangun aset peta provinsi Indonesia untuk dashboard pasar (P26-12).
  *
- *   node scripts/build-province-map.mjs [berkas-ne-50m.geojson]
+ *   node scripts/build-province-map.mjs [berkas-ne-10m.geojson]
  *
  * Sumber: Natural Earth admin-1 (**domain publik**, naturalearthdata.com) — dipilih karena lisensinya
- * jelas dan namanya mutakhir. Berkas sumbernya 2,3 MB; yang masuk repo hanya Indonesia, disederhanakan
+ * jelas dan namanya mutakhir. Berkas sumbernya 40 MB; yang masuk repo hanya Indonesia, disederhanakan
  * Douglas–Peucker dan dibulatkan 3 desimal (±100 m) — cukup untuk peta selebar layar.
  *
  * Tanpa argumen, berkasnya diunduh ke direktori sementara. Hasil: src/components/dashboard/provinces.json
@@ -15,10 +15,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const SOURCE =
-  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_1_states_provinces.geojson';
+  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson';
 const OUT = new URL('../src/components/dashboard/provinces.json', import.meta.url);
-/** Derajat; ±0,02° ≈ 2 km — garis pantai tetap terbaca pada peta selebar 900 px. */
-const TOLERANCE = 0.02;
+/**
+ * Derajat; ±0,006° ≈ 650 m. Dulu 0,02° dari sumber 1:50 juta: cukup untuk seluruh Indonesia, tetapi
+ * provinsi yang dibuka tampil bersudut-sudut (Jakarta sembilan titik). Sumber 1:10 juta dengan
+ * toleransi ini tetap halus saat satu provinsi memenuhi layar (P40-55).
+ */
+const TOLERANCE = 0.006;
 const DECIMALS = 3;
 
 /** Nama Natural Earth → nama yang dipakai event pasar (`market-intelligence/domain/region.ts`). */
@@ -71,7 +75,7 @@ if (source) {
   const response = await fetch(SOURCE);
   if (!response.ok) throw new Error(`unduhan gagal: ${response.status}`);
   raw = await response.text();
-  writeFileSync(join(mkdtempSync(join(tmpdir(), 'ne-')), 'ne50.geojson'), raw);
+  writeFileSync(join(mkdtempSync(join(tmpdir(), 'ne-')), 'ne10.geojson'), raw);
 }
 
 const features = JSON.parse(raw).features.filter((f) => f.properties.admin === 'Indonesia');

@@ -30,7 +30,7 @@ import { useLocale } from '../locale';
 import { dashboardCopy } from './dashboard-copy';
 import type { MapDemand } from './dashboard-api';
 import { MapPinIcon, ZoomOutIcon } from './dashboard-icons';
-import { LABEL_FONT, placeLabels } from './point-labels';
+import { LABEL_FONT, placeLabels, spreadDiscs } from './point-labels';
 import styles from './province-map.module.css';
 import atlas from './provinces.json';
 
@@ -244,9 +244,10 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
         : map.points.filter((point) => point.province === focus).sort((a, b) => b.count - a.count),
     [focus, map.points],
   );
+  const full = useMemo(() => framed(0, 0, W, H, 0, ratio), [ratio]);
   const target = useMemo(
-    () => (focused ? focusBox(focused.rings, points, width, ratio) : framed(0, 0, W, H, 0, ratio)),
-    [focused, points, width, ratio],
+    () => (focused ? focusBox(focused.rings, points, width, ratio) : full),
+    [focused, points, width, ratio, full],
   );
   const view = useAnimatedBox(target);
   /** Satu piksel layar dalam satuan peta: teks dan titik dikali ini supaya seukuran di zoom mana pun. */
@@ -270,6 +271,32 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
       { width, height },
     );
   }, [points, maxPoint, target, width, height]);
+
+  // Lencana angka provinsi dalam piksel layar; yang bertumpuk saling menjauh (Banten, Jakarta,
+  // dan Jawa Barat berdempetan), dengan garis tipis ke provinsinya.
+  const badges = useMemo(() => {
+    const scale = width / full.w;
+    const homes = ranked.flatMap((province) => {
+      const shape = shapes.find((s) => s.name === province.name);
+      if (shape === undefined) return [];
+      const [homeX, homeY] = project(shape.center[0] ?? 0, shape.center[1] ?? 0);
+      return [
+        {
+          name: province.name,
+          count: province.count,
+          homeX,
+          homeY,
+          x: (homeX - full.x) * scale,
+          y: (homeY - full.y) * scale,
+          r: province.count > 999 ? 15 : province.count > 99 ? 13 : 11,
+        },
+      ];
+    });
+    return spreadDiscs(homes).map((spot, index) => {
+      const home = homes[index]!;
+      return { ...home, ...spot, moved: Math.hypot(spot.x - home.x, spot.y - home.y) > 1 };
+    });
+  }, [ranked, shapes, full, width]);
 
   const open = (name: string) => {
     setHover(null);
@@ -332,48 +359,59 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
             }
             onMouseLeave={() => setHover(null)}
           >
-            {shapes.map((province) => {
-              const count = counts.get(province.name) ?? 0;
-              const step = count === 0 ? 0 : Math.max(1, Math.ceil((count / max) * STEPS));
-              const [cx, cy] = project(province.center[0] ?? 0, province.center[1] ?? 0);
-              const dim = focus !== null && focus !== province.name;
-              return (
-                <path
-                  key={province.name}
-                  d={province.d}
-                  className={[
-                    styles.zone,
-                    styles[`step${step}`],
-                    count > 0 ? styles.zoneLive : '',
-                    focus === province.name ? styles.zoneOn : '',
-                    hover?.label === province.name ? styles.zoneHover : '',
-                    dim ? styles.zoneDim : '',
-                  ].join(' ')}
-                  onMouseEnter={() =>
-                    count > 0 && setHover({ label: province.name, count, x: cx, y: cy })
-                  }
-                  onMouseLeave={() => setHover(null)}
-                  onClick={() => count > 0 && open(province.name)}
-                />
-              );
-            })}
+            {/* Provinsi yang dibuka digambar terakhir: garis tepinya tidak tertutup tetangganya. */}
+            {[...shapes]
+              .sort((a, b) => Number(a.name === focus) - Number(b.name === focus))
+              .map((province) => {
+                const count = counts.get(province.name) ?? 0;
+                const step = count === 0 ? 0 : Math.max(1, Math.ceil((count / max) * STEPS));
+                const [cx, cy] = project(province.center[0] ?? 0, province.center[1] ?? 0);
+                const dim = focus !== null && focus !== province.name;
+                return (
+                  <path
+                    key={province.name}
+                    data-province={province.name}
+                    d={province.d}
+                    className={[
+                      styles.zone,
+                      styles[`step${step}`],
+                      count > 0 ? styles.zoneLive : '',
+                      focus === province.name ? styles.zoneOn : '',
+                      hover?.label === province.name ? styles.zoneHover : '',
+                      dim ? styles.zoneDim : '',
+                    ].join(' ')}
+                    onMouseEnter={() =>
+                      count > 0 && setHover({ label: province.name, count, x: cx, y: cy })
+                    }
+                    onMouseLeave={() => setHover(null)}
+                    onClick={() => count > 0 && open(province.name)}
+                  />
+                );
+              })}
 
             {/* Angka provinsi sebagai lencana: warna zona saja tidak terbaca di provinsi sekecil
                 Jakarta. Yang terbesar digambar terakhir supaya tidak tertutup tetangganya. */}
             {focus === null &&
-              [...ranked].reverse().map((province) => {
-                const shape = shapes.find((s) => s.name === province.name);
-                if (shape === undefined) return null;
-                const [cx, cy] = project(shape.center[0] ?? 0, shape.center[1] ?? 0);
-                return (
-                  <g key={province.name} className={styles.badge}>
-                    <circle cx={cx} cy={cy} r={(province.count > 99 ? 12 : 10) * k} />
-                    <text x={cx} y={cy} style={{ fontSize: 10.5 * k }}>
-                      {province.count}
-                    </text>
-                  </g>
-                );
-              })}
+              [...badges].reverse().map((badge) => (
+                <g key={badge.name} className={styles.badge}>
+                  {badge.moved && (
+                    <line
+                      x1={badge.homeX}
+                      y1={badge.homeY}
+                      x2={view.x + badge.x * k}
+                      y2={view.y + badge.y * k}
+                    />
+                  )}
+                  <circle cx={view.x + badge.x * k} cy={view.y + badge.y * k} r={badge.r * k} />
+                  <text
+                    x={view.x + badge.x * k}
+                    y={view.y + badge.y * k}
+                    style={{ fontSize: 10.5 * k }}
+                  >
+                    {badge.count}
+                  </text>
+                </g>
+              ))}
 
             {/* Terurut dari yang terbesar, jadi titik kecil digambar di atas titik besar di
                 sebelahnya dan tidak tertutup. */}

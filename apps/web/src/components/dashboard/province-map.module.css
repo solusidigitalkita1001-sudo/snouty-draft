@@ -18,9 +18,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--snouty-ink-2);
-  font-size: 13px;
+  color: var(--snouty-ink);
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: -0.005em;
 }
 
 .back {
@@ -65,8 +66,9 @@
 }
 
 .canvas {
-  --sea: color-mix(in srgb, #6f93a8 13%, var(--snouty-surface));
-  --land: color-mix(in srgb, var(--snouty-ink) 13%, var(--snouty-surface));
+  --sea: color-mix(in srgb, #5f8fae 17%, var(--snouty-surface));
+  --land: color-mix(in srgb, var(--snouty-ink) 8%, var(--snouty-surface));
+  --coast: color-mix(in srgb, var(--snouty-ink) 26%, var(--snouty-surface));
   position: relative;
   border: 1px solid var(--snouty-border-soft);
   border-radius: var(--snouty-radius-card);
@@ -83,11 +85,12 @@
   aspect-ratio: var(--map-ratio);
 }
 
-/* Batas provinsi sewarna laut-terang: pulau terpisah oleh celah, bukan oleh garis gelap. */
+/* Daratan terang dengan garis pantai tipis yang lebih gelap, seperti atlas: bentuk pulau terbaca
+   dari garisnya, bukan dari bidang abu-abu yang menempel ke laut. */
 .zone {
   fill: var(--land);
-  stroke: var(--snouty-surface);
-  stroke-width: 0.8;
+  stroke: var(--coast);
+  stroke-width: 0.7;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   transition:
@@ -138,17 +141,18 @@
 /* Provinsi yang dibuka memudar ke nada paling terang: di dalamnya kota yang bicara, dan titik
    merah di atas zona merah tua tidak terbaca. */
 .zoneOn {
-  fill: color-mix(in srgb, var(--snouty-action) 14%, var(--snouty-surface));
+  fill: color-mix(in srgb, var(--snouty-action) 12%, var(--snouty-surface));
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.18));
 }
 
 /* Saat satu provinsi difokuskan, tetangganya mundur — bukan hilang. */
 .zoneDim {
-  opacity: 0.35;
+  opacity: 0.5;
 }
 
 /* Tetangga yang punya konsultasi tetap bisa ditekan: pindah provinsi tanpa kembali dulu. */
 .zoneDim.zoneLive:hover {
-  opacity: 0.75;
+  opacity: 0.85;
 }
 
 .point {
@@ -223,14 +227,14 @@
 }
 
 .badge circle {
-  fill: var(--snouty-surface);
-  stroke: var(--snouty-ink);
-  stroke-width: 1.2;
+  fill: var(--snouty-ink-fill);
+  stroke: var(--snouty-surface);
+  stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
 
 .badge text {
-  fill: var(--snouty-ink);
+  fill: var(--snouty-action-on);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-anchor: middle;
@@ -239,6 +243,12 @@
 
 .badge {
   pointer-events: none;
+}
+
+.badge line {
+  stroke: var(--snouty-ink-fill);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
 }
 
 .emptyOver {
