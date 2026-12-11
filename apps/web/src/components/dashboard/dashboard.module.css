@@ -1237,3 +1237,56 @@ button.stat {
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* ── Kedalaman dan hierarki bersama (P40-56) ────────────────────────────────────
+   Pemilik 2026-12-11 menilai back-office "terlalu flat dan tidak profesional". Halaman Pasar
+   diubah lebih dulu (P40-55); di sini kosakata yang sama berlaku untuk semua layar: judul
+   halaman yang tegas, kartu dengan bayangan halus, dan lintasan batang yang terlihat —
+   `--snouty-surface-subtle` nyaris putih, jadi lintasan di atas kartu putih dulu menghilang. */
+.shell {
+  --bo-tint: var(--snouty-hairline);
+  --bo-elev: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 20px -12px rgb(0 0 0 / 0.14);
+}
+
+.titleRow {
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 13px;
+}
+
+.card,
+.leadDetail,
+.tableWrap,
+.notice,
+.emptyState {
+  box-shadow: var(--bo-elev);
+}
+
+.cardTitle {
+  color: var(--snouty-ink);
+  font-size: 14px;
+}
+
+.loadTrack {
+  background: var(--bo-tint);
+}
+
+/* Teks beban di baris anggota tim: lebarnya tetap supaya batang di sebelahnya sejajar. */
+.loadText {
+  min-width: 150px;
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .loadText {
+    min-width: 0;
+  }
+}

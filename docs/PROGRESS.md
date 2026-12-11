@@ -6727,3 +6727,17 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       - Peta: garis provinsi dibangun ulang dari Natural Earth 1:10 juta (10.656 titik, dulu
         2.781), daratan bergaris pantai, lencana angka yang bertumpuk saling menjauh, dan
         provinsi yang dibuka digambar di atas tetangganya.
+
+- [x] P40-56 Gaya kartu halaman Pasar diterapkan ke layar back-office lain
+
+      Permintaan pemilik 2026-12-11 setelah P40-55. Kartu, keping status, dan baris orang pindah
+      ke `panel.tsx` + `panel.module.css` supaya semua layar memakai kartu yang sama.
+
+      - Semua layar: judul halaman yang tegas (22px), kartu dan tabel berbayangan halus, dan
+        lintasan batang yang terlihat (dulu nyaris putih di atas kartu putih).
+      - Tim sales: satu kartu berkepala; kolom tambah anggota duduk di atas daftarnya, tiap
+        anggota berinisial, beban sebagai batang + tautan. Di ponsel nama memegang satu baris.
+      - Katalog: tiga kartu berkepala; status versi menjadi keping di samping namanya ("Dipakai"
+        satu-satunya keping gelap), catatan penggantian versi menjadi catatan kaki kartu.
+      - Prospek, prospek saya, antrean teknis, validasi aturan, dan peninjauan email sudah
+        ditata ulang di P40-47..50; di sini mereka hanya mendapat judul dan kedalaman yang sama.

@@ -15,7 +15,10 @@ import {
 } from './dashboard-api';
 import { dashboardCopy } from './dashboard-copy';
 import { EmptyState } from './empty-state';
+import { TeamIcon } from './dashboard-icons';
 import styles from './dashboard.module.css';
+import { Panel, initials } from './panel';
+import panel from './panel.module.css';
 
 export function TeamPanel() {
   const { locale } = useLocale();
@@ -72,24 +75,6 @@ export function TeamPanel() {
         <p className={styles.subtitle}>{COPY.team.subtitle}</p>
       </div>
 
-      {isAdmin ? (
-        <form className={styles.addForm} onSubmit={(e) => void add(e)}>
-          <input
-            className={[styles.control, styles.search].join(' ')}
-            type="email"
-            required
-            placeholder={COPY.team.email}
-            aria-label={COPY.team.email}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <button type="submit" className={styles.primary} disabled={busy}>
-            {busy ? COPY.team.adding : COPY.team.add}
-          </button>
-        </form>
-      ) : (
-        <p className={styles.muted}>{COPY.team.adminOnly}</p>
-      )}
       {error !== null && (
         <p className={styles.rowError} role="alert">
           {error}
@@ -97,74 +82,108 @@ export function TeamPanel() {
       )}
 
       {team === null && <p className={styles.muted}>{COPY.loading}</p>}
-      {team !== null && team.length === 0 && <EmptyState mood="confused" text={COPY.team.empty} />}
 
-      {team !== null && team.length > 0 && (
-        <section className={styles.card}>
-          <h2 className={styles.cardTitle}>{COPY.team.membersTitle}</h2>
-          <p className={styles.muted}>{COPY.team.spread(team.length, totalLeads(team))}</p>
-          <ul className={styles.teamList}>
-            {team.map((member) => (
-              <li key={member.id} className={styles.teamRow}>
-                <div>
-                  <div className={styles.name}>{member.name}</div>
-                  <div className={styles.meta}>{member.email}</div>
-                </div>
-                {/* Batangnya hiasan: angkanya ada di tautan sebelahnya, jadi tidak ada makna
-                    yang hanya dibawa panjang batang. */}
-                <span className={styles.loadTrack} aria-hidden="true">
-                  <span
-                    className={styles.loadFill}
-                    style={{ width: `${share(member.openLeads, team)}%` }}
-                  />
-                </span>
-                {/* Nol prospek bukan tautan: di balik saringan itu tidak ada apa-apa untuk
-                    dibuka, dan tautan yang membuka layar kosong adalah janji yang tidak ditepati
-                    (P39-06). */}
-                {member.openLeads === 0 ? (
-                  <span className={styles.meta}>{COPY.team.noLeads}</span>
-                ) : (
-                  <a className={styles.back} href={`/internal/prospects?sales=${member.id}`}>
-                    {COPY.team.openLeads(member.openLeads)}
-                  </a>
-                )}
-                {isAdmin && (
-                  <button
-                    type="button"
-                    className={styles.secondary}
-                    onClick={() => setConfirming(member.id)}
-                  >
-                    {COPY.team.remove}
-                  </button>
-                )}
-                {/* Pencabutan menyentuh prospek yang sedang dikerjakan orang, jadi ia
-                    mengatakan akibatnya lebih dulu — di layar, bukan di dialog peramban. */}
-                {confirming === member.id && (
-                  <p className={styles.confirmRow} role="group">
-                    <span>
-                      {COPY.team.confirmRemove(member.name)}{' '}
-                      {COPY.team.confirmReturn(member.openLeads)}
+      {team !== null && (
+        <Panel
+          icon={<TeamIcon />}
+          title={COPY.team.membersTitle}
+          caption={team.length > 0 ? COPY.team.spread(team.length, totalLeads(team)) : undefined}
+        >
+          {/* Menambah anggota duduk di kartu yang sama dengan daftarnya: hasilnya muncul tepat
+              di bawah kolom isiannya. */}
+          {isAdmin ? (
+            <form className={styles.addForm} onSubmit={(e) => void add(e)}>
+              <input
+                className={[styles.control, styles.search].join(' ')}
+                type="email"
+                required
+                placeholder={COPY.team.email}
+                aria-label={COPY.team.email}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <button type="submit" className={styles.primary} disabled={busy}>
+                {busy ? COPY.team.adding : COPY.team.add}
+              </button>
+            </form>
+          ) : (
+            <p className={panel.quiet}>{COPY.team.adminOnly}</p>
+          )}
+
+          {team.length === 0 && <EmptyState mood="confused" text={COPY.team.empty} />}
+
+          {team.length > 0 && (
+            <ul className={panel.rows}>
+              {team.map((member) => (
+                <li key={member.id} className={panel.row}>
+                  <span className={panel.avatar} aria-hidden="true">
+                    {initials(member.name)}
+                  </span>
+                  <div className={panel.rowMain}>
+                    <span className={panel.rowName}>{member.name}</span>
+                    <span className={panel.rowMeta}>{member.email}</span>
+                  </div>
+                  {/* Batangnya hiasan: angkanya ada di tautan sebelahnya, jadi tidak ada makna
+                      yang hanya dibawa panjang batang. */}
+                  <span className={styles.loadTrack} aria-hidden="true">
+                    <span
+                      className={styles.loadFill}
+                      style={{ width: `${share(member.openLeads, team)}%` }}
+                    />
+                  </span>
+                  {/* Nol prospek bukan tautan: di balik saringan itu tidak ada apa-apa untuk
+                      dibuka, dan tautan yang membuka layar kosong adalah janji yang tidak
+                      ditepati (P39-06). */}
+                  {member.openLeads === 0 ? (
+                    <span className={[panel.rowMeta, styles.loadText].join(' ')}>
+                      {COPY.team.noLeads}
                     </span>
-                    <button
-                      type="button"
-                      className={styles.primary}
-                      onClick={() => void remove(member.id)}
+                  ) : (
+                    <a
+                      className={[styles.back, styles.loadText].join(' ')}
+                      href={`/internal/prospects?sales=${member.id}`}
                     >
-                      {COPY.team.confirmYes}
-                    </button>
+                      {COPY.team.openLeads(member.openLeads)}
+                    </a>
+                  )}
+                  {isAdmin && (
                     <button
                       type="button"
                       className={styles.secondary}
-                      onClick={() => setConfirming(null)}
+                      onClick={() => setConfirming(member.id)}
                     >
-                      {COPY.team.confirmNo}
+                      {COPY.team.remove}
                     </button>
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
+                  )}
+                  {/* Pencabutan menyentuh prospek yang sedang dikerjakan orang, jadi ia
+                      mengatakan akibatnya lebih dulu — di layar, bukan di dialog peramban. */}
+                  {confirming === member.id && (
+                    <p className={styles.confirmRow} role="group">
+                      <span>
+                        {COPY.team.confirmRemove(member.name)}{' '}
+                        {COPY.team.confirmReturn(member.openLeads)}
+                      </span>
+                      <button
+                        type="button"
+                        className={styles.primary}
+                        onClick={() => void remove(member.id)}
+                      >
+                        {COPY.team.confirmYes}
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.secondary}
+                        onClick={() => setConfirming(null)}
+                      >
+                        {COPY.team.confirmNo}
+                      </button>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
       )}
     </>
   );

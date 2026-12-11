@@ -1549,3 +1549,11 @@
   flex-direction: column;
   gap: 6px;
 }
+
+/* Kedalaman yang sama dengan kartu lain di back-office (P40-56). Hanya wadah besar: keping dan
+   tombol yang punya cincin pilihan sendiri tidak disentuh. */
+.journey,
+.tableCard,
+.ruleProgress {
+  box-shadow: var(--bo-elev);
+}

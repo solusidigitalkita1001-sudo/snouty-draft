@@ -33,6 +33,8 @@ import {
 import { ProvinceMap } from './province-map';
 import styles from './dashboard.module.css';
 import market from './market.module.css';
+import { Panel } from './panel';
+import panel from './panel.module.css';
 import { EmptyState } from './empty-state';
 import { salesCopy } from './sales-copy';
 
@@ -177,14 +179,14 @@ function MarketBody({
       </div>
 
       <div className={market.grid}>
-        <section className={market.panel}>
-          <div className={market.panelBody}>
+        <section className={panel.panel}>
+          <div className={panel.panelBody}>
             <ProvinceMap map={value.map} />
           </div>
         </section>
 
         <Panel
-          className={market.span7}
+          className={panel.span7}
           icon={<ChartIcon />}
           title={COPY.market.trendTitle}
           caption={trend.length >= 2 ? COPY.market.months(trend.length) : undefined}
@@ -193,7 +195,7 @@ function MarketBody({
         </Panel>
 
         <Panel
-          className={market.span5}
+          className={panel.span5}
           icon={<MapPinIcon />}
           title={COPY.market.regional}
           caption={
@@ -209,7 +211,7 @@ function MarketBody({
         </Panel>
 
         <Panel
-          className={market.span7}
+          className={panel.span7}
           icon={<PipeIcon />}
           title={COPY.market.products}
           caption={COPY.market.top(Math.min(TOP, products.length))}
@@ -226,7 +228,7 @@ function MarketBody({
         </Panel>
 
         <Panel
-          className={market.span5}
+          className={panel.span5}
           icon={<ScaleIcon scale="district" />}
           title={COPY.market.projects}
           caption={COPY.market.top(Math.min(TOP, value.projects.buckets.length))}
@@ -301,38 +303,6 @@ function Kpi({
       )}
       {detail !== undefined && <span className={market.kpiDetail}>{detail}</span>}
     </div>
-  );
-}
-
-function Panel({
-  className,
-  icon,
-  title,
-  caption,
-  note,
-  children,
-}: {
-  className: string | undefined;
-  icon: ReactNode;
-  title: string;
-  /** Keterangan singkat di kanan kepala kartu: rentang bulan, "8 teratas". */
-  caption?: string | undefined;
-  /** Catatan kaki kartu, mis. kelompok yang ditahan ambang. */
-  note?: string | null;
-  children: ReactNode;
-}) {
-  return (
-    <section className={[market.panel, className ?? ''].join(' ')}>
-      <header className={market.panelHead}>
-        <span className={market.panelIcon} aria-hidden="true">
-          {icon}
-        </span>
-        <h2 className={market.panelTitle}>{title}</h2>
-        {caption !== undefined && <span className={market.panelCaption}>{caption}</span>}
-      </header>
-      <div className={market.panelBody}>{children}</div>
-      {note !== undefined && note !== null && <p className={market.panelNote}>{note}</p>}
-    </section>
   );
 }
 
@@ -418,7 +388,7 @@ function TrendCard({
   points: readonly { readonly label: string; readonly value: number }[];
   copy: ReturnType<typeof dashboardCopy>;
 }) {
-  if (points.length < 2) return <p className={market.quiet}>{copy.market.trendThin}</p>;
+  if (points.length < 2) return <p className={panel.quiet}>{copy.market.trendThin}</p>;
   return <TrendLine points={points} valueLabel={(n) => copy.market.consultations(n)} />;
 }
 
@@ -431,6 +401,6 @@ function Ranked({
   total: number;
   copy: ReturnType<typeof dashboardCopy>;
 }) {
-  if (rows.length === 0) return <p className={market.quiet}>{copy.market.empty}</p>;
+  if (rows.length === 0) return <p className={panel.quiet}>{copy.market.empty}</p>;
   return <RankList rows={rows} total={total} valueLabel={(n) => copy.market.consultations(n)} />;
 }

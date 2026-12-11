@@ -4,8 +4,6 @@
    supaya layar back-office lain tidak ikut berubah. */
 
 .page {
-  --tint: var(--snouty-hairline);
-  --elev: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 20px -12px rgb(0 0 0 / 0.14);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -43,7 +41,7 @@
   border: 1px solid var(--snouty-border);
   border-radius: var(--snouty-radius-pill);
   background: var(--snouty-surface);
-  box-shadow: var(--elev);
+  box-shadow: var(--bo-elev);
 }
 
 .period button {
@@ -97,7 +95,7 @@
   border: 1px solid var(--snouty-border);
   border-radius: var(--snouty-radius-card);
   background: var(--snouty-surface);
-  box-shadow: var(--elev);
+  box-shadow: var(--bo-elev);
   overflow: hidden;
 }
 
@@ -144,7 +142,7 @@
 .kpiShare {
   padding: 2px 8px;
   border-radius: var(--snouty-radius-pill);
-  background: var(--tint);
+  background: var(--bo-tint);
   color: var(--snouty-ink-2);
   font-size: 12px;
   font-weight: 600;
@@ -157,7 +155,7 @@
   height: 4px;
   margin-top: 10px;
   border-radius: 2px;
-  background: var(--tint);
+  background: var(--bo-tint);
   overflow: hidden;
 }
 
@@ -185,80 +183,6 @@
   gap: 16px;
 }
 
-.panel {
-  grid-column: span 12;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border: 1px solid var(--snouty-border);
-  border-radius: var(--snouty-radius-card);
-  background: var(--snouty-surface);
-  box-shadow: var(--elev);
-}
-
-.span7 {
-  grid-column: span 7;
-}
-
-.span5 {
-  grid-column: span 5;
-}
-
-.panelHead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--snouty-border-soft);
-}
-
-.panelIcon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--tint);
-  color: var(--snouty-ink-2);
-}
-
-.panelTitle {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-}
-
-.panelCaption {
-  margin-left: auto;
-  color: var(--snouty-muted);
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.panelBody {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  flex: 1;
-}
-
-.panelNote {
-  margin: 0;
-  padding: 10px 16px;
-  border-top: 1px solid var(--snouty-border-soft);
-  color: var(--snouty-muted);
-  font-size: 12px;
-}
-
-.quiet {
-  margin: 0;
-  color: var(--snouty-muted);
-  font-size: 13px;
-}
-
 /* ── Kaki halaman: sumber data, bukan tautan merah sepanjang paragraf ───────── */
 
 .foot {
@@ -281,11 +205,6 @@
 @media (max-width: 980px) {
   .kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .span7,
-  .span5 {
-    grid-column: span 12;
   }
 }
 

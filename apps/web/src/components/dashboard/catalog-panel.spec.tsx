@@ -106,7 +106,7 @@ describe('riwayat versi tidak menenggelamkan layarnya', () => {
 
     expect(await screen.findByText('v0')).toBeTruthy();
     expect(screen.queryByText('v5')).toBeNull();
-    expect(screen.getByText('4 versi lama tidak ditampilkan.')).toBeTruthy();
+    expect(screen.getByText(/4 versi lama tidak ditampilkan\./)).toBeTruthy();
   });
 
   it('draft tidak pernah tersembunyi di balik arsip', async () => {

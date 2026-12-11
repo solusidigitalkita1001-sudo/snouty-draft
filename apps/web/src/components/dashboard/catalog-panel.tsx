@@ -20,7 +20,10 @@ import {
 } from './dashboard-api';
 import { dashboardCopy } from './dashboard-copy';
 import { EmptyState } from './empty-state';
+import { BoxIcon, InboxIcon } from './dashboard-icons';
 import styles from './dashboard.module.css';
+import { Panel } from './panel';
+import panel from './panel.module.css';
 
 /** Berapa versi lama yang ikut ditampilkan sebelum sisanya cukup disebut jumlahnya. */
 const ARCHIVED_SHOWN = 5;
@@ -93,59 +96,61 @@ export function CatalogPanel() {
         <h1 className={styles.title}>{COPY.title}</h1>
         <p className={styles.subtitle}>{COPY.subtitle}</p>
       </div>
+      <div className={panel.stack}>
+        {error !== null && (
+          <p className={styles.rowError} role="alert">
+            {error}
+          </p>
+        )}
 
-      {error !== null && (
-        <p className={styles.rowError} role="alert">
-          {error}
-        </p>
-      )}
+        {items.length === 0 && <EmptyState mood="confused" text={COPY.empty} />}
 
-      {items.length === 0 && <EmptyState mood="confused" text={COPY.empty} />}
-
-      {active !== null && active.kind === 'sample' && (
-        <div className={styles.notice} role="status">
-          <p>{COPY.sampleWarning}</p>
-        </div>
-      )}
-
-      {active !== null && (
-        <section className={styles.card}>
-          <h2 className={styles.cardTitle}>{COPY.activeTitle}</h2>
-          <div className={styles.versionRow}>
-            <VersionRow item={active} locale={locale} />
+        {active !== null && active.kind === 'sample' && (
+          <div className={styles.notice} role="status">
+            <p>{COPY.sampleWarning}</p>
           </div>
-        </section>
-      )}
+        )}
 
-      {others.length > 0 && (
-        <section className={styles.card}>
-          <h2 className={styles.cardTitle}>{COPY.otherTitle}</h2>
-          <ul className={styles.versionList}>
-            {shown.map((item) => (
-              <li key={item.id} className={styles.versionRow}>
-                <VersionRow item={item} locale={locale} />
-                {item.status === 'draft' && (
-                  <button
-                    type="button"
-                    className={styles.secondary}
-                    disabled={busy !== null}
-                    onClick={() => void promote(item.id)}
-                  >
-                    {busy === item.id ? COPY.promoting : COPY.promote}
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-          {hidden > 0 && <p className={styles.muted}>{COPY.olderHidden(hidden)}</p>}
-          <p className={styles.muted}>{COPY.promoteHint}</p>
-        </section>
-      )}
+        {active !== null && (
+          <Panel icon={<BoxIcon />} title={COPY.activeTitle}>
+            <div className={panel.row}>
+              <VersionRow item={active} locale={locale} />
+            </div>
+          </Panel>
+        )}
 
-      <section className={styles.card}>
-        <h2 className={styles.cardTitle}>{COPY.uploadTitle}</h2>
-        <p className={styles.muted}>{COPY.uploadBody}</p>
-      </section>
+        {others.length > 0 && (
+          <Panel
+            icon={<BoxIcon />}
+            title={COPY.otherTitle}
+            note={[hidden > 0 ? COPY.olderHidden(hidden) : null, COPY.promoteHint]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            <ul className={panel.rows}>
+              {shown.map((item) => (
+                <li key={item.id} className={panel.row}>
+                  <VersionRow item={item} locale={locale} />
+                  {item.status === 'draft' && (
+                    <button
+                      type="button"
+                      className={styles.secondary}
+                      disabled={busy !== null}
+                      onClick={() => void promote(item.id)}
+                    >
+                      {busy === item.id ? COPY.promoting : COPY.promote}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+
+        <Panel icon={<InboxIcon />} title={COPY.uploadTitle}>
+          <p className={panel.quiet}>{COPY.uploadBody}</p>
+        </Panel>
+      </div>
     </>
   );
 }
@@ -159,18 +164,20 @@ function VersionRow({
 }) {
   const COPY = dashboardCopy(locale).catalog;
   return (
-    <div className={styles.versionText}>
-      <span className={styles.name}>{item.label}</span>
-      <span className={styles.meta}>
-        {COPY.source(item.sourceDocument)} · {COPY.effective(day(item.effectiveFrom, locale))}
-      </span>
-      <span className={styles.leadTags}>
-        <span className={styles.stageTag}>{COPY.status[item.status]}</span>
+    <div className={panel.rowMain}>
+      <span className={panel.rowName}>
+        {item.label}
+        <span className={[panel.chip, item.status === 'active' ? panel.chipOn : ''].join(' ')}>
+          {COPY.status[item.status]}
+        </span>
         {/* Peringatan katalog contoh hanya di versi yang bisa menjawab hari ini; di arsip ia
             hanya kebisingan yang menutupi versi yang benar-benar perlu diperhatikan. */}
         {item.kind === 'sample' && item.status !== 'archived' && (
           <span className={[styles.priority, styles['priority_hot']].join(' ')}>{COPY.sample}</span>
         )}
+      </span>
+      <span className={panel.rowMeta}>
+        {COPY.source(item.sourceDocument)} · {COPY.effective(day(item.effectiveFrom, locale))}
       </span>
     </div>
   );
