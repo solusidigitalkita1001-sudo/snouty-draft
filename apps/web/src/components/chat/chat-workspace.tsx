@@ -43,6 +43,7 @@ import { ComposerField } from './composer-field';
 import { useRevealedText } from './assistant-reveal';
 import { useCaseRows } from './use-case-rows';
 import { ProductLookupCards } from './product-lookup-cards';
+import { VideoCards } from './video-cards';
 import { InstallationDrawingCard } from '../solution/installation-drawing-card';
 import {
   createConversation,
@@ -2511,6 +2512,11 @@ function CardView({
   // Potongan instalasi di dalam chat (P22-02) — gambar yang sama dengan tab Denah.
   if (card.kind === 'drawing') {
     return <InstallationDrawingCard needs={card.needs} />;
+  }
+
+  // Video Pralon yang pas dengan jawabannya (P41-03) — tautan ke Instagram, bukan pemutar.
+  if (card.kind === 'video') {
+    return <VideoCards videos={card.videos} />;
   }
 
   if (card.kind === 'cta' && card.action === 'CONTACT_SALES') {
