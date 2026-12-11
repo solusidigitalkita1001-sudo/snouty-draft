@@ -37,6 +37,9 @@ import { requirementSnapshotRepositoryProvider } from './infrastructure/mysql-re
 import { MessageController } from './presentation/message.controller.js';
 import { TurnPlanner } from './application/turn-planner.js';
 import { ActiveSolutionRegistry } from './domain/active-solution.port.js';
+import { VideoRecommendationService } from '../social-video/application/video-recommendation.service.js';
+import { videoRecommendationProvider } from '../social-video/application/video-recommendation.provider.js';
+import { emptyVideoLibraryProvider } from '../social-video/infrastructure/in-memory-video-library.js';
 
 const rateLimiterProvider = {
   provide: RateLimiter,
@@ -98,6 +101,7 @@ const messageServiceProvider = {
     UnderstandingService,
     ActiveSolutionRegistry,
     GeneralKnowledgeWriter,
+    VideoRecommendationService,
   ],
   useFactory: (
     conversations: ConversationService,
@@ -112,6 +116,7 @@ const messageServiceProvider = {
     understanding: UnderstandingService,
     activeSolution: ActiveSolutionRegistry,
     knowledge: GeneralKnowledgeWriter | null,
+    videos: VideoRecommendationService,
   ) =>
     new MessageService(
       conversations,
@@ -128,6 +133,7 @@ const messageServiceProvider = {
       ai && loadEnv().LLM_TURN_PLANNER ? new TurnPlanner(ai, loadEnv().LLM_REPLY_TIMEOUT_MS) : null,
       activeSolution,
       knowledge,
+      videos,
     ),
 };
 
@@ -153,6 +159,10 @@ const messageServiceProvider = {
     generalKnowledgeProvider,
     // Diikat modul recommendation saat init (P22-04): context tidak mengimpor recommendation.
     ActiveSolutionRegistry,
+    // Video Pralon di samping jawaban produk (P41-03). Pustakanya kosong sampai SocialVideoModule
+    // terpasang: saat itu kedua provider ini pindah ke sana dan modulnya diimpor di atas.
+    emptyVideoLibraryProvider,
+    videoRecommendationProvider,
     messageServiceProvider,
   ],
   exports: [RequirementSnapshotStore, ActiveSolutionRegistry],

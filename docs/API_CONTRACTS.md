@@ -248,7 +248,8 @@ type AssistantCard =
   | { kind: 'unsupported'; reasons: string[]; captured: KeyValue[]; slaHours: number }
   | { kind: 'product'; products: ProductCardDto[] }
   | { kind: 'cta'; action: 'ANALYZE' | 'REGISTER' | 'CONTACT_TECHNICAL' }
-  | { kind: 'drawing'; needs: SolutionNeed[] }; // P22-02: potongan instalasi di chat, data = tab Denah
+  | { kind: 'drawing'; needs: SolutionNeed[] } // P22-02: potongan instalasi di chat, data = tab Denah
+  | { kind: 'video'; videos: VideoCardItem[] }; // P41-03: video Pralon di samping jawaban, maks 2 — docs/VIDEO_RECOMMENDATION.md
 ```
 
 Membatasi kartu pada union tertutup sekaligus menutup satu jalur prompt injection: dokumen atau email

@@ -45,6 +45,8 @@ export type {
   KeyValue,
   ProductCardDto,
   SummaryField,
+  VideoCardItem,
+  VideoTopic,
 } from './assistant-card.js';
 export { MAX_CLARIFICATION_QUESTIONS } from './assistant-card.js';
 export type {
