@@ -6682,3 +6682,18 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
         `/handoff` (header `x-snouty-place`) hanya bila lokasi diizinkan; server memeriksa izin
         pemilik percakapan sebelum memakainya, dan menyimpan kota/kabupaten + titik 0,1°.
       - Event lama: `deploy/deploy.sh market-places [--apply]` mengganti nama kotanya.
+
+- [x] P40-53 Peta permintaan: kota terbaca saat provinsi dibuka, dan provinsi lain bisa langsung ditekan
+
+      Pemilik 2026-12-11: titik kota tidak terbaca saat sebuah zona dibuka, dan zona lain tidak
+      bisa ditekan selama satu zona terbuka. Sebabnya tiga. Ukuran teks dan titik dihitung dalam
+      satuan peta, jadi nama "10" tampil 7px di desktop dan 3,5px di ponsel — sekarang piksel
+      layar. Nama selalu ditulis di bawah titik, jadi kota bertetangga menumpuk — sekarang tiap
+      nama mencari sisi yang lega (`point-labels.ts`), dan titik memuat jumlahnya. Dan zona yang
+      meredup dimatikan terhadap klik — sekarang tetap bisa ditekan, dan judul, titik, serta
+      daftar kotanya pindah ke provinsi itu.
+
+      Bila kota sebuah provinsi berkumpul di satu sudut sampai titiknya saling menimpa (Banten di
+      sekitar Tangerang), bingkai merapat ke kota-kotanya. Menunjuk kota di daftar samping
+      menandai titiknya di peta. Di ponsel peta lebih tinggi (3:2) dan skala warna turun menjadi
+      pita di bawah peta, tidak lagi menutupi separuhnya.

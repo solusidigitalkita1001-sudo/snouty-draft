@@ -75,10 +75,12 @@
   overflow: hidden;
 }
 
+/* Bentuk peta ditetapkan di sini, bukan oleh viewBox: viewBox mengikuti bentuk ini. */
 .svg {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: var(--map-ratio);
 }
 
 /* Batas provinsi sewarna laut-terang: pulau terpisah oleh celah, bukan oleh garis gelap. */
@@ -142,27 +144,46 @@
 /* Saat satu provinsi difokuskan, tetangganya mundur — bukan hilang. */
 .zoneDim {
   opacity: 0.35;
-  pointer-events: none;
+}
+
+/* Tetangga yang punya konsultasi tetap bisa ditekan: pindah provinsi tanpa kembali dulu. */
+.zoneDim.zoneLive:hover {
+  opacity: 0.75;
 }
 
 .point {
-  fill: color-mix(in srgb, var(--snouty-action) 72%, transparent);
+  fill: var(--snouty-action);
   stroke: var(--snouty-surface);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
-  cursor: pointer;
 }
 
-.point:hover {
-  fill: var(--snouty-action);
+.pointOn .point {
+  stroke: var(--snouty-ink);
+  stroke-width: 2;
+}
+
+.pointCount {
+  fill: var(--snouty-on-action, #fff);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
 }
 
 .pointLabel {
   fill: var(--snouty-ink);
-  text-anchor: middle;
+  font-weight: 500;
+  dominant-baseline: central;
   pointer-events: none;
   paint-order: stroke;
   stroke: var(--snouty-surface);
+  stroke-linejoin: round;
+}
+
+.pointOn .pointLabel {
+  font-weight: 700;
 }
 
 /* Tooltip HTML: tidak ikut zoom, teksnya tajam di layar mana pun. */
@@ -182,6 +203,10 @@
   white-space: nowrap;
   pointer-events: none;
   box-shadow: var(--snouty-shadow-menu);
+}
+
+.tipBelow {
+  transform: translate(-50%, 22px);
 }
 
 .tip strong {
@@ -382,6 +407,14 @@
   font-size: 13px;
 }
 
+.cityList li {
+  border-radius: var(--snouty-radius-control);
+}
+
+.cityOn {
+  background: var(--snouty-surface-subtle);
+}
+
 .note {
   margin: 0;
   color: var(--snouty-muted);
@@ -393,9 +426,27 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Di layar sempit peta hanya setinggi ±130px: skala warna yang melayang menutupi separuhnya,
+     jadi ia turun menjadi pita di bawah peta. */
+  .scale {
+    position: static;
+    border: 0;
+    border-top: 1px solid var(--snouty-border-soft);
+    border-radius: 0;
+    background: var(--snouty-surface);
+  }
+
   .side {
     height: auto;
     min-height: 0;
     overflow: visible;
+  }
+}
+
+/* Di ponsel peta selebar Indonesia hanya setinggi ±125px dan kota sebuah provinsi berdesakan;
+   bingkai yang lebih tinggi memberi provinsi yang dibuka ruang untuk titik dan namanya. */
+@media (max-width: 600px) {
+  .svg {
+    aspect-ratio: 3 / 2;
   }
 }

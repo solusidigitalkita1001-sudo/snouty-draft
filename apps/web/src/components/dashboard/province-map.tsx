@@ -16,14 +16,21 @@
  * nadanya sendiri, angka provinsi menjadi lencana, ada skala warna di dalam peta, dan daftar
  * provinsi terurut berdiri di samping peta menggantikan deretan keping di bawahnya.
  *
+ * P40-53 (pemilik 2026-12-11): nama kota tidak terbaca saat provinsi dibuka, dan provinsi lain
+ * tidak bisa ditekan selama satu provinsi terbuka. Ukuran teks dan titik dulu dalam satuan peta
+ * (1000 lebar), jadi di kanvas 700px sebuah nama "10" tampil 7px dan di ponsel 3,5px; sekarang
+ * ukurannya piksel layar yang sebenarnya. Nama kota mencari sisi yang lega (`point-labels.ts`),
+ * titik memuat jumlahnya, dan provinsi tetangga tetap bisa ditekan untuk pindah.
+ *
  * Zona diwarnai satu hue terang→gelap menurut jumlah konsultasi; warna tidak pernah satu-satunya
  * pembawa makna — ada label angka, tooltip, dan daftar teks di bawah peta.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from '../locale';
 import { dashboardCopy } from './dashboard-copy';
 import type { MapDemand } from './dashboard-api';
 import { MapPinIcon, ZoomOutIcon } from './dashboard-icons';
+import { LABEL_FONT, placeLabels } from './point-labels';
 import styles from './province-map.module.css';
 import atlas from './provinces.json';
 
@@ -48,7 +55,6 @@ const STEPS = 5;
 const ZOOM_MS = 420;
 
 type Box = { x: number; y: number; w: number; h: number };
-const FULL: Box = { x: 0, y: 0, w: W, h: H };
 
 function project(lng: number, lat: number): [number, number] {
   return [((lng - MIN_LNG) / (MAX_LNG - MIN_LNG)) * W, ((MAX_LAT - lat) / (MAX_LAT - MIN_LAT)) * H];
@@ -67,7 +73,7 @@ const pathOf = (rings: Atlas['provinces'][number]['rings']) =>
     .join(' Z ')} Z`;
 
 /** Kotak provinsi, dipaskan ke rasio bingkai supaya zoom tidak menggepengkan isinya. */
-function boxOf(rings: Atlas['provinces'][number]['rings']): Box {
+function boxOf(rings: Atlas['provinces'][number]['rings'], ratio: number): Box {
   let [minX, minY, maxX, maxY] = [Infinity, Infinity, -Infinity, -Infinity];
   for (const ring of rings) {
     for (const [lng = 0, lat = 0] of ring) {
@@ -78,13 +84,73 @@ function boxOf(rings: Atlas['provinces'][number]['rings']): Box {
       maxY = Math.max(maxY, y);
     }
   }
-  const pad = Math.max(10, (maxX - minX) * 0.14);
+  return framed(minX, minY, maxX, maxY, Math.max(10, (maxX - minX) * 0.14), ratio);
+}
+
+/** Kotak berbantalan yang dilebarkan ke `ratio` bingkai, supaya isinya tidak gepeng. */
+function framed(
+  minX: number,
+  minY: number,
+  maxX: number,
+  maxY: number,
+  pad: number,
+  ratio: number,
+): Box {
   let w = maxX - minX + pad * 2;
   let h = maxY - minY + pad * 2;
-  const ratio = W / H;
   if (w / h > ratio) h = w / ratio;
   else w = h * ratio;
   return { x: (minX + maxX) / 2 - w / 2, y: (minY + maxY) / 2 - h / 2, w, h };
+}
+
+type CityPoint = MapDemand['points'][number];
+
+/** Jari-jari titik kota dalam piksel layar; yang terkecil masih memuat angkanya. */
+const radius = (count: number, max: number) => 8 + 6 * Math.sqrt(count / max);
+
+/** Apakah ada dua titik yang saling menimpa bila provinsi digambar selebar `box` di kanvas `width`. */
+function collide(points: readonly CityPoint[], box: Box, width: number): boolean {
+  const max = Math.max(...points.map((p) => p.count), 1);
+  const scale = width / box.w;
+  return points.some((a, i) =>
+    points.slice(i + 1).some((b) => {
+      const [ax, ay] = project(a.lng, a.lat);
+      const [bx, by] = project(b.lng, b.lat);
+      return Math.hypot(ax - bx, ay - by) * scale < radius(a.count, max) + radius(b.count, max) + 2;
+    }),
+  );
+}
+
+/**
+ * Bingkai provinsi yang dibuka. Biasanya seluruh provinsi; tetapi bila kotanya berkumpul di satu
+ * sudut (Banten: semuanya di sekitar Tangerang) titiknya saling menimpa, jadi bingkai merapat ke
+ * kota-kotanya. Tidak lebih sempit dari ~1,4° bujur supaya tetangganya masih tampak dan bisa ditekan.
+ */
+function focusBox(
+  rings: Atlas['provinces'][number]['rings'],
+  points: readonly CityPoint[],
+  width: number,
+  ratio: number,
+): Box {
+  const whole = boxOf(rings, ratio);
+  if (points.length < 2 || !collide(points, whole, width)) return whole;
+  const projected = points.map((p) => project(p.lng, p.lat));
+  const xs = projected.map(([x]) => x);
+  const ys = projected.map(([, y]) => y);
+  const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+  const tight = framed(
+    Math.min(...xs),
+    Math.min(...ys),
+    Math.max(...xs),
+    Math.max(...ys),
+    Math.max(6, span * 0.45),
+    ratio,
+  );
+  const grow = Math.max(1, 30 / tight.w);
+  const w = tight.w * grow;
+  const h = tight.h * grow;
+  const box = { x: tight.x + (tight.w - w) / 2, y: tight.y + (tight.h - h) / 2, w, h };
+  return box.w < whole.w ? box : whole;
 }
 
 /** Perpindahan bingkai yang mulus; langsung bila pengguna meminta gerak dikurangi. */
@@ -124,6 +190,28 @@ function useAnimatedBox(target: Box): Box {
   return box;
 }
 
+/**
+ * Ukuran peta di layar. Sebelum terukur (dan di jsdom) ia seukuran satuan peta, jadi semua
+ * hitungan tetap berjalan dengan skala 1.
+ */
+function useSize(): [RefObject<SVGSVGElement | null>, { width: number; height: number }] {
+  const ref = useRef<SVGSVGElement | null>(null);
+  const [size, setSize] = useState({ width: W, height: H });
+  useEffect(() => {
+    const node = ref.current;
+    if (node === null || typeof ResizeObserver !== 'function') return;
+    const observer = new ResizeObserver(([entry]) => {
+      const box = entry?.contentRect;
+      if (box !== undefined && box.width > 0 && box.height > 0) {
+        setSize({ width: box.width, height: box.height });
+      }
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, size];
+}
+
 export function ProvinceMap({ map }: { map: MapDemand }) {
   const { locale } = useLocale();
   const COPY = dashboardCopy(locale);
@@ -145,17 +233,43 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
   const located = map.provinces.reduce((sum, p) => sum + p.count, 0);
 
   const focused = shapes.find((p) => p.name === focus) ?? null;
-  const target = useMemo(() => (focused ? boxOf(focused.rings) : FULL), [focused]);
+  const [svg, { width, height }] = useSize();
+  // Bingkai mengikuti bentuk peta di layar: di ponsel peta lebih tinggi daripada rentang
+  // Indonesia, dan provinsi yang dibuka memakai seluruh tinggi itu.
+  const ratio = width / height;
+  const points = useMemo(
+    () =>
+      focus === null
+        ? []
+        : map.points.filter((point) => point.province === focus).sort((a, b) => b.count - a.count),
+    [focus, map.points],
+  );
+  const target = useMemo(
+    () => (focused ? focusBox(focused.rings, points, width, ratio) : framed(0, 0, W, H, 0, ratio)),
+    [focused, points, width, ratio],
+  );
   const view = useAnimatedBox(target);
-  /** Faktor zoom: dipakai membagi ukuran teks dan titik supaya tetap seukuran di layar. */
-  const k = view.w / W;
+  /** Satu piksel layar dalam satuan peta: teks dan titik dikali ini supaya seukuran di zoom mana pun. */
+  const k = view.w / width;
 
-  const points =
-    focus === null
-      ? []
-      : map.points.filter((point) => point.province === focus).sort((a, b) => b.count - a.count);
   const maxPoint = Math.max(...points.map((p) => p.count), 1);
-  const radius = (count: number) => (5 + 11 * Math.sqrt(count / maxPoint)) * k;
+  // Tempat nama dihitung untuk bingkai tujuan, bukan bingkai yang sedang bergerak: nama tidak
+  // berpindah sisi selama animasi zoom.
+  const spots = useMemo(() => {
+    const scale = width / target.w;
+    return placeLabels(
+      points.map((point) => {
+        const [x, y] = project(point.lng, point.lat);
+        return {
+          x: (x - target.x) * scale,
+          y: (y - target.y) * scale,
+          r: radius(point.count, maxPoint),
+          label: point.city,
+        };
+      }),
+      { width, height },
+    );
+  }, [points, maxPoint, target, width, height]);
 
   const open = (name: string) => {
     setHover(null);
@@ -191,7 +305,9 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
         <div className={styles.canvas}>
           <svg
             viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+            ref={svg}
             className={styles.svg}
+            style={{ '--map-ratio': `${W} / ${H}` } as CSSProperties}
             role="img"
             aria-label={
               empty
@@ -220,6 +336,7 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
                   onMouseEnter={() =>
                     count > 0 && setHover({ label: province.name, count, x: cx, y: cy })
                   }
+                  onMouseLeave={() => setHover(null)}
                   onClick={() => count > 0 && open(province.name)}
                 />
               );
@@ -242,28 +359,44 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
                 );
               })}
 
-            {points.map((point) => {
+            {/* Terurut dari yang terbesar, jadi titik kecil digambar di atas titik besar di
+                sebelahnya dan tidak tertutup. */}
+            {points.map((point, index) => {
               const [cx, cy] = project(point.lng, point.lat);
-              const r = radius(point.count);
+              const spot = spots[index] ?? null;
+              const on = hover?.label === point.city;
               return (
-                <g key={`${point.city}|${point.lat}|${point.lng}`}>
+                <g
+                  key={`${point.city}|${point.lat}|${point.lng}`}
+                  className={[styles.pointGroup, on ? styles.pointOn : ''].join(' ')}
+                  onMouseEnter={() =>
+                    setHover({ label: point.city, count: point.count, x: cx, y: cy })
+                  }
+                  onMouseLeave={() => setHover(null)}
+                >
                   <circle
                     cx={cx}
                     cy={cy}
-                    r={r}
+                    r={radius(point.count, maxPoint) * k}
                     className={styles.point}
-                    onMouseEnter={() =>
-                      setHover({ label: point.city, count: point.count, x: cx, y: cy })
-                    }
                   />
-                  <text
-                    x={cx}
-                    y={cy + r + 11 * k}
-                    className={styles.pointLabel}
-                    style={{ fontSize: 10 * k, strokeWidth: 3 * k }}
-                  >
-                    {point.city}
+                  <text x={cx} y={cy} className={styles.pointCount} style={{ fontSize: 10.5 * k }}>
+                    {point.count}
                   </text>
+                  {spot !== null && (
+                    <text
+                      x={cx + spot.dx * k}
+                      y={cy + spot.dy * k}
+                      className={styles.pointLabel}
+                      style={{
+                        fontSize: LABEL_FONT * k,
+                        strokeWidth: 3 * k,
+                        textAnchor: spot.anchor,
+                      }}
+                    >
+                      {point.city}
+                    </text>
+                  )}
                 </g>
               );
             })}
@@ -295,10 +428,14 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
           {/* Tooltip sebagai elemen HTML: ukurannya tidak ikut zoom, dan teksnya tajam. */}
           {hover !== null && (
             <div
-              className={styles.tip}
+              // Di dekat tepi atas tooltip turun ke bawah titiknya; kalau tidak ia terpotong bingkai.
+              className={[
+                styles.tip,
+                (hover.y - view.y) / view.h < 0.3 ? styles.tipBelow : '',
+              ].join(' ')}
               style={{
-                left: `${((hover.x - view.x) / view.w) * 100}%`,
-                top: `${((hover.y - view.y) / view.h) * 100}%`,
+                left: ((hover.x - view.x) / view.w) * width,
+                top: ((hover.y - view.y) / view.h) * height,
               }}
               role="status"
             >
@@ -317,7 +454,15 @@ export function ProvinceMap({ map }: { map: MapDemand }) {
                 <h3 className={styles.sideTitle}>{COPY.map.cities}</h3>
                 <ul className={styles.cityList}>
                   {points.map((point) => (
-                    <li key={`${point.city}|${point.lat}|${point.lng}`}>
+                    <li
+                      key={`${point.city}|${point.lat}|${point.lng}`}
+                      className={hover?.label === point.city ? styles.cityOn : ''}
+                      onMouseEnter={() => {
+                        const [x, y] = project(point.lng, point.lat);
+                        setHover({ label: point.city, count: point.count, x, y });
+                      }}
+                      onMouseLeave={() => setHover(null)}
+                    >
                       <span>{point.city}</span>
                       <span className={styles.rankCount}>{point.count}</span>
                     </li>

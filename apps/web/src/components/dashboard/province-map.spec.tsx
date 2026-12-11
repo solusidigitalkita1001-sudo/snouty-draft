@@ -5,7 +5,12 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { MapDemand } from './dashboard-api';
+import { readFileSync } from 'node:fs';
 import { ProvinceMap } from './province-map';
+import atlas from './provinces.json';
+
+const NAMES = atlas.provinces.map((p) => p.name);
+const css = readFileSync('src/components/dashboard/province-map.module.css', 'utf8');
 
 const MAP: MapDemand = {
   provinces: [
@@ -41,6 +46,31 @@ describe('peta permintaan (P26-12)', () => {
     expect(within(svg).getByText('Bekasi')).toBeDefined();
     expect(within(svg).queryByText('Denpasar')).toBeNull();
     expect(screen.getByText(/Jawa Barat — sebaran kota/)).toBeDefined();
+  });
+
+  it('provinsi lain bisa ditekan di peta selagi satu provinsi terbuka, dan kotanya ikut pindah (P40-53)', () => {
+    render(<ProvinceMap map={MAP} />);
+    const zone = (name: string) =>
+      screen.getByRole('img').querySelectorAll('path')[NAMES.indexOf(name)]!;
+
+    fireEvent.click(zone('Jawa Barat'));
+    fireEvent.click(zone('Bali'));
+
+    const svg = screen.getByRole('img');
+    expect(within(svg).getByText('Denpasar')).toBeDefined();
+    expect(within(svg).queryByText('Bandung')).toBeNull();
+    expect(screen.getByText(/Bali — sebaran kota/)).toBeDefined();
+    const cities = screen.getByText('Kota').nextElementSibling;
+    expect(cities?.textContent).toBe('Denpasar5');
+    // Zona tetangga yang meredup tidak boleh mati terhadap klik.
+    expect(css).not.toMatch(/\.zoneDim\s*\{[^}]*pointer-events:\s*none/);
+  });
+
+  it('titik kota memuat jumlahnya, jadi terbaca tanpa menunjuknya (P40-53)', () => {
+    render(<ProvinceMap map={MAP} />);
+    fireEvent.click(screen.getByRole('button', { name: /Jawa Barat/ }));
+    const bandung = within(screen.getByRole('img')).getByText('Bandung').parentElement;
+    expect(bandung?.textContent).toBe('7Bandung');
   });
 
   it('daftar di samping peta terurut dari yang terbanyak, dan kota provinsi terpilih ikut terdaftar', () => {
