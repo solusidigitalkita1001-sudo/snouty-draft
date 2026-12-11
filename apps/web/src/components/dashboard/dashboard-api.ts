@@ -397,3 +397,60 @@ export const decideRule = (
 
 export const withdrawRuleDecision = (ruleId: string, version: number) =>
   send('DELETE', `${BASE}/rules/${ruleId}/${version}/decision`);
+
+// ── Pertanyaan tak terjawab (P41-01) ────────────────────────────────────────
+
+export type UnansweredReason =
+  | 'no_source'
+  | 'knowledge_gap'
+  | 'not_in_catalog'
+  | 'spec_missing'
+  | 'overview_fallback'
+  | 'company_unknown'
+  | 'not_understood'
+  | 'out_of_scope'
+  | 'technical_handoff'
+  | 'timed_out';
+
+export type UnansweredView = 'open' | 'handled';
+
+export interface UnansweredSentence {
+  readonly id: string;
+  readonly sentence: string;
+  readonly reason: UnansweredReason;
+  readonly occurredOn: string;
+  readonly handledOn: string | null;
+}
+
+export interface UnansweredReasonCount {
+  readonly reason: UnansweredReason;
+  readonly count: number;
+}
+
+/** Kalimat yang maknanya berdekatan; `representative` adalah bentuk yang paling sering ditulis. */
+export interface UnansweredGroup {
+  readonly id: string;
+  readonly representative: string;
+  readonly count: number;
+  readonly reasons: readonly UnansweredReasonCount[];
+  readonly firstOn: string;
+  readonly lastOn: string;
+  readonly sentences: readonly UnansweredSentence[];
+}
+
+export interface UnansweredReport {
+  readonly days: number;
+  readonly fromDay: string;
+  readonly view: UnansweredView;
+  readonly total: number;
+  readonly truncated: boolean;
+  readonly reasons: readonly UnansweredReasonCount[];
+  readonly groups: readonly UnansweredGroup[];
+}
+
+export const fetchUnanswered = (days: number, view: UnansweredView) =>
+  get<UnansweredReport>(`${BASE}/unanswered?days=${days}&view=${view}`);
+
+/** Tandanya melekat pada kalimat, bukan pada kelompok: kelompok dibentuk ulang tiap layar dibuka. */
+export const markUnansweredHandled = (sentenceIds: readonly string[], handled: boolean) =>
+  send('POST', `${BASE}/unanswered/handled`, { sentenceIds, handled });

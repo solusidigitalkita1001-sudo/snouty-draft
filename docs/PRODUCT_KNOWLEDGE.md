@@ -327,9 +327,15 @@ cenderung membenarkan teknologi yang sedang ingin dipakai. Setiap pertanyaan yan
 katalog menulis satu baris log terstruktur bernama `product_question.unanswered`, memuat **hanya**
 `productId`, `aspect`, `hasDocuments`, dan `catalogVersionId`.
 
-**Isi pertanyaan pengguna tidak pernah dicatat** (`docs/PRIVACY.md` §5). Untuk memutuskan ambang 10%,
-aspek sudah cukup; kalimat pengguna tidak menambah apa pun selain risiko — dan tidak ada yang perlu
-dihapus saat pengguna meminta datanya dihapus.
+Baris log itu **tidak memuat kalimat pengguna**: untuk memutuskan ambang 10% aspek sudah cukup, dan
+log bukan tempat menyimpan teks pengguna.
+
+Kalimatnya sendiri dicatat terpisah sejak P41-01 (keputusan pemilik 2026-12-11, menggantikan aturan
+lama "isi pertanyaan tidak pernah dicatat"): setiap giliran yang berakhir tanpa jawaban menyimpan
+kalimatnya **tanpa identitas** — tanpa pengguna, percakapan, IP, atau jam; kontak diredaksi — dan
+baris itu dihapus setelah sembilan puluh hari. Layar back-office "Pertanyaan tak terjawab"
+mengelompokkannya menurut kemiripan makna, jadi terlihat topik apa yang paling sering gagal dijawab,
+bukan hanya aspek katalog mana yang kosong. Rinciannya di `docs/PRIVACY.md` §5.
 
 `hasDocuments` yang ikut dicatat menjawab pertanyaan yang lebih berguna daripada rasionya: **aspek mana**
 yang paling sering kosong. Kalau jawabannya `pressure_class`, solusinya mengisi kolom — bukan

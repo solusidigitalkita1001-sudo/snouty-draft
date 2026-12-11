@@ -51,6 +51,8 @@ export const USER_AUDIT = {
   leadFollowUp: { action: 'lead.follow_up', entityType: 'user' },
   /** Tanda tangan ahli domain atas satu versi aturan hitung (P31-82). */
   ruleDecision: { action: 'rule.decision', entityType: 'rule' },
+  /** Kelompok kalimat tak terjawab ditandai sudah ditangani atau dibuka lagi (P41-01). */
+  unansweredHandled: { action: 'unanswered.handled', entityType: 'unanswered_sentence' },
   reportCreate: { action: 'report.create', entityType: 'report' },
   reportRebuild: { action: 'report.rebuild', entityType: 'report' },
   uploadCreate: { action: 'upload.create', entityType: 'upload' },

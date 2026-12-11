@@ -11,7 +11,7 @@
  * kartu punya kepala dan kedalaman, daftar peringkat satu baris per butir, dan provinsi serta
  * produk dijumlahkan lintas bulan — dulu "Banten" muncul sekali per bulan.
  */
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useLocale } from '../locale';
 import { RankList, TrendLine, type RankRow } from './charts';
 import {
@@ -30,6 +30,7 @@ import {
   ScaleIcon,
   StageIcon,
 } from './dashboard-icons';
+import { Kpi } from './kpi';
 import { ProvinceMap } from './province-map';
 import styles from './dashboard.module.css';
 import market from './market.module.css';
@@ -271,45 +272,6 @@ function marketScale(scale: string): string {
   if (scale === 'besar') return 'district';
   if (scale === 'sedang') return 'building';
   return 'house';
-}
-
-function Kpi({
-  icon,
-  value,
-  label,
-  share,
-  ratio,
-  detail,
-  lead = false,
-}: {
-  icon: ReactNode;
-  value: string;
-  label: string;
-  /** Porsi terhadap seluruh konsultasi, ditulis di samping angkanya. */
-  share?: string;
-  /** Porsi yang sama sebagai pita tipis; tanpa ini kartunya tidak berpita. */
-  ratio?: number;
-  detail?: string;
-  lead?: boolean;
-}) {
-  return (
-    <div className={[market.kpi, lead ? market.kpiLead : ''].join(' ')}>
-      <span className={market.kpiLabel}>{label}</span>
-      <span className={market.kpiIcon} aria-hidden="true">
-        {icon}
-      </span>
-      <span className={market.kpiValue}>
-        {value}
-        {share !== undefined && <span className={market.kpiShare}>{share}</span>}
-      </span>
-      {ratio !== undefined && (
-        <span className={market.kpiMeter} aria-hidden="true">
-          <span style={{ width: `${Math.min(100, Math.max(0, ratio * 100))}%` }} />
-        </span>
-      )}
-      {detail !== undefined && <span className={market.kpiDetail}>{detail}</span>}
-    </div>
-  );
 }
 
 const suppressedNote = (result: AggregateResult, copy: ReturnType<typeof dashboardCopy>) =>

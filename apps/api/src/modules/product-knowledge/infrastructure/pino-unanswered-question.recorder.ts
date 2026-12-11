@@ -1,10 +1,11 @@
 /**
  * Pencatat pertanyaan tak terjawab, ke log terstruktur — bukan ke tabel.
  *
- * Tabel akan menggoda untuk menyimpan kalimat pengguna "supaya bisa dianalisis
- * nanti", dan kalimat pengguna tidak dibutuhkan untuk memutuskan ambang 10% di
- * kriteria adopsi RAG. Log terstruktur memberi angka yang sama tanpa menyimpan
- * apa pun yang perlu dihapus saat pengguna meminta datanya dihapus.
+ * Kalimat pengguna tidak dibutuhkan untuk memutuskan ambang 10% di kriteria adopsi
+ * RAG, dan log tidak punya masa simpan yang bisa dijanjikan — jadi kalimatnya tidak
+ * pernah ditulis di sini. Kalimat tak terjawab punya tempatnya sendiri sejak P41-01:
+ * modul `unanswered`, tanpa identitas dan dihapus setelah sembilan puluh hari
+ * (docs/PRIVACY.md §5).
  *
  * Yang dicatat hanya empat field, dan `catalogVersionId` ikut karena ia yang
  * menjelaskan kenapa rasionya berubah: kolom yang terisi di versi berikutnya

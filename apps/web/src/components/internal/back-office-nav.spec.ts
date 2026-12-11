@@ -29,6 +29,18 @@ describe('navigasi back-office', () => {
     expect(toolLinks(user('technical_team'), 'id').map((l) => l.section)).toContain('handoff');
   });
 
+  it('pertanyaan tak terjawab untuk admin dan ahli domain — persis peran API-nya (P41-01)', () => {
+    const sees = (...roles: string[]) =>
+      toolLinks(user(...roles), 'id').some((l) => l.href === '/internal/unanswered');
+    expect(sees('admin')).toBe(true);
+    expect(sees('domain_expert')).toBe(true);
+    expect(sees('sales')).toBe(false);
+    expect(sees('sales_reviewer')).toBe(false);
+    expect(sees('technical_team')).toBe(false);
+    expect(sees('catalog_admin')).toBe(false);
+    expect(toolLinks(user('admin'), 'en').map((l) => l.label)).toContain('Unanswered questions');
+  });
+
   it('sales hanya melihat prospeknya sendiri, bukan seluruh papan', () => {
     expect(boardLinks(user('sales'), 'id').map((l) => l.section)).toEqual(['leads']);
   });

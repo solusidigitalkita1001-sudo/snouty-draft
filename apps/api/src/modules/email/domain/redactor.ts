@@ -26,6 +26,12 @@ export const REDACTION_TOKENS = {
 /** Domain yang tidak diredaksi — alamat internal bukan data pribadi pihak luar. */
 export interface RedactOptions {
   readonly keepDomains?: readonly string[];
+  /**
+   * Baris alamat ikut diredaksi (baku). Dimatikan untuk kalimat chat (P41-01): polanya menyapu
+   * seluruh baris yang diawali kata seperti "ruko" atau "jalan", dan di chat itu justru awal
+   * pertanyaannya ("ruko 3 lantai pakai pipa apa?") — bukan baris alamat di kaki sebuah email.
+   */
+  readonly addressLines?: boolean;
 }
 
 export interface RedactionResult {
@@ -132,10 +138,12 @@ export function redact(text: string, options: RedactOptions = {}): RedactionResu
     return REDACTION_TOKENS.number;
   });
 
-  result = result.replace(ADDRESS_LINE, () => {
-    counts.address += 1;
-    return REDACTION_TOKENS.address;
-  });
+  if (options.addressLines !== false) {
+    result = result.replace(ADDRESS_LINE, () => {
+      counts.address += 1;
+      return REDACTION_TOKENS.address;
+    });
+  }
 
   return { text: result, counts };
 }

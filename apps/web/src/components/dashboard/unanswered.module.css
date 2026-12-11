@@ -1,0 +1,150 @@
+/* Pertanyaan tak terjawab (P41-01). Kartu, keping, dan baris datang dari `panel.module.css`,
+   kepala halaman dan kartu angka dari `market.module.css`; di sini hanya yang khas layar ini:
+   baris topik dengan nomor urut, kutipan kalimat, dan daftar kalimat yang dibuka di bawahnya. */
+
+/* Dua tampilan sebagai keping yang bisa ditekan, di kepala kartu topik. */
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.views button {
+  min-height: 30px;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.views button:focus-visible,
+.actions button:focus-visible,
+.more:focus-visible {
+  outline: none;
+  box-shadow: var(--snouty-focus-ring);
+}
+
+/* ── Baris topik ────────────────────────────────────────────────────────────── */
+
+.topic {
+  align-items: flex-start;
+}
+
+.no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 7px;
+  background: var(--snouty-hairline);
+  color: var(--snouty-muted);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Topik teratas membawa warna merek, sama seperti nomor satu di daftar peringkat. */
+.topic:first-child .no {
+  background: var(--snouty-action);
+  color: var(--snouty-action-on);
+}
+
+/* Kalimatnya tulisan orang, bukan label: boleh turun baris, tidak dipotong. */
+.quote {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 4px;
+  color: var(--snouty-muted);
+  font-size: 12px;
+}
+
+.count {
+  flex: none;
+  min-width: 64px;
+  text-align: right;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Tombolnya di bawah kalimat, bukan di sampingnya: di kartu tujuh kolom dua tombol di kanan
+   menyisakan kalimatnya selebar satu kata. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ── Kalimat sebuah topik ───────────────────────────────────────────────────── */
+
+.sentences {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 0 42px;
+  padding: 4px 14px;
+  border-radius: var(--snouty-radius-control);
+  background: var(--bo-tint);
+  list-style: none;
+}
+
+.sentences li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 9px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sentences li + li {
+  border-top: 1px solid var(--snouty-hairline);
+}
+
+.sentences q {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  quotes: none;
+}
+
+.when {
+  flex: none;
+  color: var(--snouty-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.more {
+  align-self: flex-start;
+}
+
+/* Kalimat topik terbanyak di kartu angka: paling banyak dua baris. */
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .sentences {
+    margin-left: 0;
+  }
+}

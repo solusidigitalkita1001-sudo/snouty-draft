@@ -39,6 +39,7 @@ keputusan teknis. Lihat §5.
 | Izin dihubungi tim Pralon, permintaan "minta dihubungi" (P26-04)          | persetujuan               | daftar, menu Akun, tombol | dasar sah sales menghubungi (OQ-76)                                                  |
 | Provinsi dari alamat IP (P26-07)                                          | lokasi kasar, tanpa IP    | geolokasi DB-IP Lite      | **hanya** agregat pasar tanpa identitas; tidak tampil per orang (OQ-77)              |
 | Nama, email, dan nomor HP di antrean teknis (P29-01)                      | identitas                 | akun pengirim kasus       | menjawab kasus yang pengguna sendiri serahkan — tidak tampil di layar lain           |
+| Kalimat yang tidak bisa dijawab SNOUTY (P41-01)                           | teks tanpa identitas      | chat                      | **hanya** melihat topik apa yang paling sering gagal dijawab — lihat §5              |
 | Log & correlation ID                                                      | metadata teknis           | sistem                    | diagnosis                                                                            |
 
 Yang **tidak pernah** dikumpulkan: NIK, data keuangan, biometrik, lokasi presisi (koordinat), kontak
@@ -143,6 +144,47 @@ Ketentuan umum untuk semua jalur: minta penyedia mematikan retensi dan pelatihan
 catat model dan endpoint yang dipakai di `llm_calls`, dan **jangan pernah** mengirim password hash,
 token, atau isi berkas unggahan.
 
+### Kalimat yang tidak bisa dijawab (P41-01)
+
+Sampai 2026-12-10 aturannya: isi pertanyaan pengguna tidak pernah dicatat di luar percakapannya
+sendiri. Pemilik mengubah aturan itu pada 2026-12-11, dengan batas yang mengikat kode. Alasannya: tim
+perlu tahu topik apa yang paling sering gagal dijawab, dan itu tidak terbaca dari angka saja.
+
+Bila sebuah giliran berakhir tanpa jawaban — tidak ada fakta bersumber, produknya tidak ada di katalog,
+kolom katalognya kosong, pertanyaan perusahaan yang belum punya sumber, maksud yang tidak terbaca, di
+luar topik, kasus yang diserahkan ke tim teknis, atau giliran yang kehabisan waktu — kalimat pengguna
+di giliran itu disimpan di tabel `unanswered_sentences`. Yang disimpan dan yang tidak:
+
+| Disimpan                                              | Tidak pernah disimpan                                    |
+| ----------------------------------------------------- | -------------------------------------------------------- |
+| kalimatnya, setelah kontak diredaksi (≤ 500 karakter) | id pengguna, id tamu, id percakapan, id pesan            |
+| jalur tempat giliran itu berakhir                     | alamat IP, lokasi, perangkat                             |
+| label maksud dan topik yang dikenali                  | jam kejadian — hanya **hari**-nya                        |
+| hari kejadian, dan hari kelompoknya ditandai selesai  | catatan proyek atau pesan lain dari percakapan yang sama |
+
+Empat hal yang menjaganya tetap tanpa identitas:
+
+1. **Tidak ada jalan balik ke orangnya.** Tabelnya tidak punya kolom yang menunjuk pengguna atau
+   percakapan, dan id barisnya dibuat dari awal hari, bukan dari saat pesan dikirim — jadi baris ini
+   tidak bisa dicocokkan dengan pesan di percakapan seseorang lewat waktunya.
+2. **Kontak diredaksi sebelum disimpan, dan sekali lagi saat ditampilkan.** Nomor telepon, alamat
+   email, nama akun, tautan pesan singkat, dan deret angka panjang diganti penanda (`[TELEPON]`,
+   `[EMAIL]`, `[AKUN]`, `[NOMOR]`). Yang dipakai pengenal nilai — bukan tebakan atas isi pertanyaan.
+3. **Sembilan puluh hari, lalu dihapus.** Penghapusannya berjalan otomatis; konfigurasi
+   (`UNANSWERED_RETENTION_DAYS`) hanya bisa memendekkan masa itu, tidak memanjangkannya.
+4. **Tidak pernah masuk log.** Log tidak punya masa simpan yang bisa dijanjikan.
+
+Batas yang jujur: redaksi tidak mengenali nama orang atau alamat yang ditulis sebagai kalimat biasa
+("rumah saya di sebelah masjid …"). Karena itu redaksi hanya lapis kedua; lapis pertamanya adalah baris
+yang berdiri sendiri tanpa identitas dan umurnya yang pendek.
+
+Yang melihat: `admin` dan `domain_expert`, di layar back-office "Pertanyaan tak terjawab". Kalimat
+dikelompokkan menurut kemiripan makna dengan penyandi teks yang sama dengan pemahaman pesan — berjalan
+di server sendiri, tanpa model generatif dan tanpa penyedia luar. Pertanyaan harga dan penawaran,
+pertanyaan tentang merek lain, dan giliran yang gagal karena layanan sedang tidak terjangkau **tidak**
+dicatat: yang pertama dan kedua jawabannya sudah ditetapkan kebijakan, yang ketiga bukan kekurangan
+pengetahuan.
+
 ---
 
 ## 6. Retensi
@@ -157,6 +199,7 @@ Usulan (OQ-13); semuanya konfigurasi, bukan literal.
 | Laporan yang dibangkitkan | 12 bulan                  | dihapus; metadata disimpan                      |
 | Email + analisisnya       | 24 bulan                  | dianonimkan                                     |
 | Agregat market            | tanpa batas               | sudah anonim sejak awal                         |
+| Kalimat tak terjawab      | 90 hari (batas atas)      | dihapus; tidak ada agregat yang disimpan        |
 | Log aplikasi              | 30 hari                   | dirotasi                                        |
 | Audit log                 | 24 bulan                  | disimpan demi kepatuhan                         |
 | `llm_calls`               | 12 bulan                  | hanya metadata biaya, tanpa isi prompt          |
@@ -206,6 +249,10 @@ sesinya masih ada. Ini disebutkan jujur di kebijakan privasi, bukan disembunyika
 
 Penghapusan tidak menghapus agregat yang sudah anonim — data itu bukan lagi data pribadi. Batas ini
 juga dinyatakan di kebijakan.
+
+Hal yang sama berlaku untuk kalimat tak terjawab (§5): barisnya tidak menunjuk siapa pun, jadi ia tidak
+ikut di ekspor data dan tidak bisa dicari untuk dihapus atas permintaan satu orang — ia hilang sendiri
+paling lama sembilan puluh hari setelah ditulis.
 
 ---
 

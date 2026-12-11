@@ -153,6 +153,7 @@ import {
   solutionReply,
 } from './solution-facts.js';
 import type { ReplyTurn, ReplyWriter } from './reply-writer.js';
+import type { UnansweredReason } from '../../unanswered/domain/unanswered-sentence.js';
 import type { ActiveSolution } from '../domain/active-solution.port.js';
 
 export interface PipelineInput {
@@ -183,6 +184,12 @@ export interface PipelineResult {
   readonly nextState: RequirementState;
   readonly changed: boolean;
   readonly trigger: SnapshotTrigger;
+  /**
+   * Giliran ini berakhir tanpa jawaban, dan di jalur mana (P41-01). Ditetapkan di ujung jalurnya
+   * sendiri — tidak pernah ditebak dari teks balasan — dan hanya dibaca pencatat kalimat tak
+   * terjawab.
+   */
+  readonly unanswered?: UnansweredReason;
 }
 
 /**
@@ -327,6 +334,21 @@ export async function runUnderstanding(
                             ? // Giliran yang kehabisan waktu, bukan pertanyaan yang tidak terbaca (P28-02).
                               modelBusyReply(input.locale)
                             : replyFor(input.decision.intent, input.locale);
+    // Jalur yang tidak menjawab (P41-01): di luar topik, giliran yang kehabisan waktu, dan maksud
+    // yang tidak terbaca. Lanjutan dan basa-basi yang jatuh ke kalimat di-luar-topik tidak dihitung:
+    // "lanjut" tanpa subjek bukan topik yang gagal dijawab.
+    const unanswered: UnansweredReason | null =
+      fallback === null || fromSolution
+        ? null
+        : fallback === outOfTopicReply(input.locale)
+          ? label === undefined || label === 'out_of_scope'
+            ? 'out_of_scope'
+            : null
+          : fallback === modelBusyReply(input.locale)
+            ? 'timed_out'
+            : fallback === replyFor('CLARIFICATION_NEEDED', input.locale)
+              ? 'not_understood'
+              : null;
     if (fallback !== null) {
       // Model merangkai balasan di atas DATA kasus (P16-28): yang sudah dicatat, status kasus, dan
       // cara SNOUTY menghitung — semuanya dari kode. Angka di luar DATA ditolak `ReplyWriter`, jadi
@@ -405,7 +427,13 @@ export async function runUnderstanding(
     if (label === 'commercial_question')
       events.push({ type: 'card', card: { kind: 'cta', action: 'CONTACT_SALES' } });
     events.push(endEvent(input.messageId));
-    return { events, nextState: input.state, changed: false, trigger: 'extraction' };
+    return {
+      events,
+      nextState: input.state,
+      changed: false,
+      trigger: 'extraction',
+      ...(unanswered !== null ? { unanswered } : {}),
+    };
   }
 
   // Jalur IRIGASI (OQ-47): alur yang sama seperti rumah — fakta tersurat dicatat, arahan
@@ -509,7 +537,13 @@ export async function runUnderstanding(
     events.push({ type: 'token', text: handedToTechnicalReply(locale) });
     if (card) events.push({ type: 'card', card });
     events.push(endEvent(input.messageId));
-    return { events, nextState: input.state, changed: false, trigger: 'extraction' };
+    return {
+      events,
+      nextState: input.state,
+      changed: false,
+      trigger: 'extraction',
+      unanswered: 'technical_handoff',
+    };
   }
 
   // Jalur KASUS TEKNIS UMUM (Fase 14): kolam/tambak, transfer pompa, gravitasi, air hujan,
@@ -784,7 +818,13 @@ export async function runUnderstanding(
       if (plan)
         events.push({ type: 'card', card: { kind: 'clarification', questions: plan.questions } });
       events.push(endEvent(input.messageId));
-      return { events, nextState: input.state, changed: false, trigger: 'extraction' };
+      return {
+        events,
+        nextState: input.state,
+        changed: false,
+        trigger: 'extraction',
+        unanswered: 'timed_out',
+      };
     }
 
     if (
@@ -810,7 +850,18 @@ export async function runUnderstanding(
       // Ajakan bertanya tidak punya fakta untuk dirangkai — jadi ia ditulis kode, seketika.
       events.push({ type: 'token', text: openerReply(input.locale) });
       events.push(endEvent(input.messageId));
-      return { events, nextState: input.state, changed: false, trigger: 'extraction' };
+      return {
+        events,
+        nextState: input.state,
+        changed: false,
+        trigger: 'extraction',
+        // "mau nanya dong" memang hanya pembuka. Pesan yang MENYEBUT sesuatu — produk, hal
+        // kebutuhan, topik — lalu tetap dijawab ajakan bertanya adalah pertanyaan yang tidak
+        // terbaca (P41-01). Pembedanya kosakata dan label pemahaman, bukan bentuk kalimatnya.
+        ...(input.understanding !== undefined && carriesSubject(input.understanding)
+          ? { unanswered: 'not_understood' as const }
+          : {}),
+      };
     }
 
     const result = mergeRequirement(input.state, updates, input.now);
@@ -916,6 +967,9 @@ export async function runUnderstanding(
   // Kasus yang SUDAH diserahkan di giliran sebelumnya: kalimat besar penyerahannya tidak diulang
   // kata per kata, tetapi data baru tetap disebut balik supaya terlihat ikut ke tim teknis.
   const policyCardShown = (card?.kind === 'unsupported' && !handedOff) || card?.kind === 'criteria';
+  // Penyerahan ke tim teknis yang terjadi DI giliran ini — bukan pesan lanjutan atas kasus yang
+  // sudah diserahkan — dicatat sebagai kalimat tak terjawab (P41-01).
+  let handedNow = false;
   // Kasus yang sudah diserahkan dan tidak berubah: kartu besar dan kalimatnya tidak diulang tiap
   // pesan — pesannya dijawab di atas DATA kasus di bawah (laporan pemilik 2026-10-09).
   const repeatedHandoff = card?.kind === 'unsupported' && !changed;
@@ -927,6 +981,7 @@ export async function runUnderstanding(
     merged.useCase === undefined
   ) {
     events.push({ type: 'token', text: handedToTechnicalReply(locale) });
+    handedNow = true;
   }
   // Pipa lamanya sudah dijawab di atas: ringkasan kebutuhan atau ikhtisar solusi di bawahnya
   // membuat satu giliran menjawab dua hal, dan yang ditanya tenggelam di antaranya.
@@ -1056,7 +1111,25 @@ ${sentences}`
   events.push(endEvent(input.messageId));
 
   const trigger: SnapshotTrigger = input.decision.mutatesState ? 'user_edit' : 'extraction';
-  return { events, nextState: merged, changed, trigger };
+  return {
+    events,
+    nextState: merged,
+    changed,
+    trigger,
+    ...(handedNow ? { unanswered: 'technical_handoff' as const } : {}),
+  };
+}
+
+/** Pesan ini menyebut sesuatu yang dikenali kosakata atau pemahaman — bukan sekadar pembuka. */
+function carriesSubject(u: MessageUnderstanding): boolean {
+  return (
+    u.families.length > 0 ||
+    u.knowledgeTopics.length > 0 ||
+    u.mentionsRequirement ||
+    u.mentionsOwnBrand ||
+    u.mentionsOutOfScopeFluid ||
+    u.mentionsOutOfScopeSystem
+  );
 }
 
 /**
