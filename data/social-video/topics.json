@@ -1,0 +1,66 @@
+{
+  "description": "Contoh keterangan video Instagram per topik, untuk SARAN tag di back-office (P41-02). Keterangan video baru dibandingkan dengan contoh ini lewat kemiripan makna; menambah contoh mengubah saran tanpa mengubah kode. Saran tidak pernah sampai ke pengguna: orang di back-office yang menyetujui tag sebenarnya. Ambang diukur dengan penyandi bge-m3 (docs/SOCIAL_VIDEO.md §7).",
+  "topicThreshold": 0.6,
+  "topicWindow": 0.04,
+  "familyThreshold": 0.52,
+  "familyWindow": 0.04,
+  "maxFamilies": 3,
+  "topics": {
+    "product": [
+      "Kenalan dengan pipa PVC Pralon, kuat dan tahan lama untuk rumah Anda",
+      "Produk baru dari Pralon sudah hadir, ini keunggulannya",
+      "Kenapa memilih pipa Pralon? Ini kelebihannya dibanding pipa biasa",
+      "Pipa Pralon berstandar SNI, kualitas terjamin dari pabrik",
+      "Mengenal jenis-jenis pipa Pralon dan perbedaan kelasnya",
+      "Fitting Pralon lengkap: elbow, tee, socket, tersedia berbagai ukuran",
+      "Spesifikasi pipa Pralon: tebal dinding, panjang, dan ukuran yang tersedia",
+      "Uji kekuatan pipa Pralon, tetap utuh walau ditekan dan dibanting",
+      "Rangkaian produk Pralon untuk kebutuhan pipa bangunan Anda",
+      "Our PVC pipe range: strong, durable and certified",
+      "Introducing the new Pralon pipe and what makes it different",
+      "Ciri pipa Pralon asli, perhatikan marking dan logonya"
+    ],
+    "installation": [
+      "Cara menyambung pipa PVC dengan lem yang benar supaya tidak bocor",
+      "Tutorial pemasangan pipa air bersih di rumah, langkah demi langkah",
+      "Tips memotong pipa PVC biar rata dan rapi sebelum disambung",
+      "Langkah memasang fitting elbow dan tee pada instalasi pipa",
+      "Cara pasang pipa dengan sambungan rubber ring",
+      "Panduan instalasi pipa pembuangan dengan kemiringan yang tepat",
+      "Begini cara mengelem pipa: bersihkan, oleskan lem, masukkan, tahan sebentar",
+      "Kesalahan yang sering terjadi saat memasang pipa dan cara menghindarinya",
+      "Cara memasang klem dan penggantung pipa di dinding dan plafon",
+      "How to join PVC pipes with solvent cement, step by step",
+      "Pipe installation guide: cutting, gluing and fitting",
+      "Tukang wajib tahu, urutan menyambung pipa yang benar"
+    ],
+    "usage": [
+      "Pipa ini cocok dipakai untuk saluran air bersih di rumah tinggal",
+      "Pipa untuk air buangan dan air hujan, pilih yang sesuai peruntukannya",
+      "Penggunaan pipa Pralon di proyek gedung bertingkat dan perumahan",
+      "Pipa yang tepat untuk irigasi kebun dan pertanian",
+      "Untuk apa saja pipa kelas AW, D, dan C dipakai?",
+      "Aplikasi pipa di kamar mandi, dapur, dan talang air hujan",
+      "Tips merawat instalasi pipa rumah supaya awet bertahun-tahun",
+      "Pipa pelindung kabel listrik, pemakaiannya di dalam dinding",
+      "Dipakai di proyek ini: pipa Pralon untuk jaringan air bersih kawasan",
+      "Which pipe to use for clean water, drainage and rainwater",
+      "Where our pipes are used: homes, buildings and irrigation",
+      "Pipa mana yang dipakai untuk air panas dan mana untuk air dingin"
+    ]
+  },
+  "none": [
+    "Selamat Hari Raya Idul Fitri, mohon maaf lahir dan batin",
+    "Selamat Tahun Baru dari keluarga besar Pralon",
+    "Dirgahayu Republik Indonesia, selamat Hari Kemerdekaan",
+    "Selamat Hari Natal dan selamat berlibur",
+    "Keseruan acara gathering karyawan tahun ini, terima kasih sudah hadir",
+    "Giveaway! Follow, like, dan tag teman kamu untuk menangkan hadiah",
+    "Lowongan kerja: kami membuka kesempatan bergabung bersama tim kami",
+    "Terima kasih sudah mengunjungi booth kami di pameran",
+    "Kegiatan bakti sosial dan donasi bersama warga sekitar pabrik",
+    "Pemenang kuis minggu ini sudah diumumkan, selamat!",
+    "Happy holidays from all of us",
+    "Selamat ulang tahun perusahaan, terima kasih atas kepercayaan Anda"
+  ]
+}

@@ -6,6 +6,13 @@ import { z } from 'zod';
  * deploy daripada gagal halus saat pengguna pertama datang
  * (docs/ARCHITECTURE.md §10).
  */
+/**
+ * Baris `NAMA=` yang dibiarkan kosong di berkas env sampai ke sini sebagai string kosong, bukan
+ * sebagai "tidak diisi". Untuk integrasi opsional yang contoh env-nya memang dikirim kosong,
+ * keduanya harus berarti sama — kalau tidak, menyalin contoh apa adanya menggagalkan boot.
+ */
+const unsetWhenEmpty = (value: unknown): unknown => (value === '' ? undefined : value);
+
 const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(3001),
@@ -98,6 +105,34 @@ const EnvSchema = z.object({
    * Opsional: tanpa berkas ini event pasar tetap dicatat, tanpa wilayah.
    */
   GEOIP_DB_PATH: z.string().min(1).optional(),
+  /**
+   * Akun Instagram resmi Pralon (P41-02, docs/SOCIAL_VIDEO.md §6) — semuanya OPSIONAL. Tanpa
+   * token DAN id akun, penarikan video tidak berjalan (dicatat sekali) dan aplikasi berjalan
+   * seperti biasa: pustaka video hanya tidak bertambah.
+   *
+   * Token adalah rahasia: hanya di env, tidak pernah di log, dokumen, atau commit.
+   */
+  INSTAGRAM_ACCESS_TOKEN: z.preprocess(unsetWhenEmpty, z.string().min(20).optional()),
+  /** Id akun Instagram profesional (angka), bukan nama pengguna. */
+  INSTAGRAM_ACCOUNT_ID: z.preprocess(
+    unsetWhenEmpty,
+    z
+      .string()
+      .regex(/^\d{5,32}$/)
+      .optional(),
+  ),
+  /**
+   * Host API beserta versinya. Baku: jalur Facebook Login (`graph.facebook.com`); token dari
+   * jalur Instagram Login memakai `https://graph.instagram.com/v27.0`. Hanya dua host Meta itu
+   * yang diterima — token tidak boleh bisa dikirim ke alamat lain karena salah isi.
+   */
+  INSTAGRAM_API_BASE_URL: z.preprocess(
+    unsetWhenEmpty,
+    z
+      .string()
+      .regex(/^https:\/\/graph\.(facebook|instagram)\.com\/v\d{1,3}\.\d{1,2}\/?$/)
+      .default('https://graph.facebook.com/v27.0'),
+  ),
   LLM_MODEL_FAST: z.string().min(1).optional(),
   LLM_MODEL_BALANCED: z.string().min(1).optional(),
   LLM_MODEL_STRONG: z.string().min(1).optional(),

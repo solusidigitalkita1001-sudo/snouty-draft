@@ -279,6 +279,7 @@ Rincian kolom menyusul bersama implementasi tiap fase; yang ditetapkan sekarang 
 | ops            | `audit_logs`, `llm_calls`, `job_runs`, `feedback`                                                                                | 3+           |
 | email          | `emails`, `email_analyses`, `email_drafts`, `leads`                                                                              | 11           |
 | market         | `market_events`, `market_aggregates`                                                                                             | 12           |
+| social-video   | `social_videos`, `social_video_syncs` (`SOCIAL_VIDEO.md` §4)                                                                     | 41           |
 
 ### Indeks yang direncanakan sejak awal
 

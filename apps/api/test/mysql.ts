@@ -96,8 +96,10 @@ const UP = [
   '0035_market_event_building_type.sql',
   '0036_recommendation_existing_pipe.sql',
   '0037_handoff_resolution_note.sql',
+  '0039_social_videos.sql',
 ];
 const DOWN = [
+  '0039_social_videos.down.sql',
   '0037_handoff_resolution_note.down.sql',
   '0036_recommendation_existing_pipe.down.sql',
   '0035_market_event_building_type.down.sql',
@@ -144,6 +146,8 @@ const DOWN = [
  * `users` harus terakhir, karena `guest_sessions` merujuknya dengan `RESTRICT`.
  */
 const TABLES = [
+  'social_video_syncs',
+  'social_videos',
   'lead_activities',
   'notifications',
   'sales_leads',
