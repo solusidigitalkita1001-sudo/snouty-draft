@@ -412,18 +412,20 @@
   gap: 8px;
 }
 
+/* Rincian adalah tumpukan kartu (P40-58), bukan satu kotak besar berisi bagian-bagian rata. */
 .leadDetail {
   min-width: 0;
-  padding: 20px;
-  border: 1px solid var(--snouty-border);
-  border-radius: var(--snouty-radius-card);
-  background: var(--snouty-surface);
 }
 
 .leadBody {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Selebar rincian kecuali kartu yang meminta berbagi baris (konteks di samping jadwal). */
+:where(.leadBody > *) {
+  grid-column: span 12;
 }
 
 .leadHead {
@@ -561,10 +563,6 @@
 @media (max-width: 860px) {
   .leadLayout {
     grid-template-columns: 1fr;
-  }
-
-  .leadDetail {
-    padding: 16px;
   }
 }
 
@@ -1263,7 +1261,6 @@ button.stat {
 }
 
 .card,
-.leadDetail,
 .tableWrap,
 .notice,
 .emptyState {

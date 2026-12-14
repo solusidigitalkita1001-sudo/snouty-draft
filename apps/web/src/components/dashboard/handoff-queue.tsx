@@ -24,8 +24,20 @@ import {
   type Loaded,
 } from './dashboard-api';
 import { dashboardCopy } from './dashboard-copy';
-import { MailIcon, PhoneIcon, WhatsAppIcon } from './dashboard-icons';
+import {
+  ChatIcon,
+  CheckIcon,
+  InboxIcon,
+  MailIcon,
+  NoteIcon,
+  PersonIcon,
+  PhoneIcon,
+  TeamIcon,
+  WhatsAppIcon,
+} from './dashboard-icons';
 import { EmptyState } from './empty-state';
+import { Panel } from './panel';
+import panel from './panel.module.css';
 import { initialsOf } from './prospect-dashboard';
 import { whatsappNumber } from './sales-dashboard';
 import css from './crm.module.css';
@@ -37,6 +49,12 @@ const ATTACHMENT = 'lampiran:';
 
 type Tab = 'todo' | 'mine' | 'others' | 'done';
 const TABS: readonly Tab[] = ['todo', 'mine', 'others', 'done'];
+const TAB_ICON: Readonly<Record<Tab, () => React.ReactNode>> = {
+  todo: InboxIcon,
+  mine: PersonIcon,
+  others: TeamIcon,
+  done: CheckIcon,
+};
 type LocaleCode = ReturnType<typeof useLocale>['locale'];
 
 /** Di tab mana sebuah kasus berada — satu kasus, satu tempat. */
@@ -157,8 +175,11 @@ export function HandoffQueuePanel() {
                     setSelected(null);
                   }}
                 >
-                  <span className={css.queueTabCount}>{cases.length}</span>
                   <span className={css.queueTabName}>{COPY.tabs[key]}</span>
+                  <span className={css.queueTabIcon} aria-hidden="true">
+                    {TAB_ICON[key]()}
+                  </span>
+                  <span className={css.queueTabCount}>{cases.length}</span>
                   <span className={css.queueTabHint}>
                     {late > 0 ? (
                       <span className={css.queueLate}>{COPY.late(late)}</span>
@@ -286,55 +307,88 @@ function CaseDetail({
 
   return (
     <div className={styles.leadBody}>
-      <div className={styles.leadHead}>
-        <span className={styles.leadName}>{item.submitter?.name ?? COPY.guest}</span>
-        <span className={styles.leadTags}>
-          <span className={css.caseStatus}>{statusLabel(item, locale)}</span>
-          <span className={[css.agePill, item.overdue ? css.ageLate : ''].join(' ')}>
-            {age(item, locale)}
+      <div className={[panel.panel, css.caseHead].join(' ')}>
+        <div className={styles.leadHead}>
+          <span className={styles.leadName}>{item.submitter?.name ?? COPY.guest}</span>
+          <span className={styles.leadTags}>
+            <span className={css.caseStatus}>{statusLabel(item, locale)}</span>
+            <span className={[css.agePill, item.overdue ? css.ageLate : ''].join(' ')}>
+              {age(item, locale)}
+            </span>
           </span>
-        </span>
+        </div>
+
+        {/* Tiga langkah yang sama untuk setiap kasus: orang baru tidak perlu diajari alurnya. */}
+        <ol className={css.workSteps}>
+          {steps.map((label, index) => (
+            <li
+              key={label}
+              className={[
+                css.workStep,
+                index < done ? css.workStepDone : '',
+                index === done ? css.workStepNow : '',
+              ].join(' ')}
+              aria-current={index === done ? 'step' : undefined}
+            >
+              <span className={css.workStepNumber}>{index < done ? '✓' : index + 1}</span>
+              {label}
+            </li>
+          ))}
+        </ol>
+        <p className={css.workGuide}>
+          {where === 'others'
+            ? COPY.guide.others(item.assignee?.name ?? '')
+            : where === 'done'
+              ? answered
+                ? COPY.guide.done
+                : COPY.guide.closedUnanswered
+              : COPY.guide[where]}
+        </p>
+
+        {/* Tombol langkah pertama duduk di bawah langkahnya, bukan di dasar layar setelah semua
+            isi kasus: yang membuka kasus baru langsung melihat apa yang ditekan. */}
+        {where === 'todo' && (
+          <p className={styles.actionRow}>
+            <button
+              type="button"
+              className={styles.primary}
+              disabled={busy}
+              onClick={() => onMove('IN_REVIEW')}
+            >
+              {COPY.take}
+            </button>
+          </p>
+        )}
+        {where === 'done' && (
+          <p className={styles.actionRow}>
+            <button
+              type="button"
+              className={styles.secondary}
+              disabled={busy}
+              onClick={() => onMove('QUEUED')}
+            >
+              {COPY.reopen}
+            </button>
+          </p>
+        )}
       </div>
 
-      {/* Tiga langkah yang sama untuk setiap kasus: orang baru tidak perlu diajari alurnya. */}
-      <ol className={css.workSteps}>
-        {steps.map((label, index) => (
-          <li
-            key={label}
-            className={[
-              css.workStep,
-              index < done ? css.workStepDone : '',
-              index === done ? css.workStepNow : '',
-            ].join(' ')}
-            aria-current={index === done ? 'step' : undefined}
-          >
-            <span className={css.workStepNumber}>{index < done ? '✓' : index + 1}</span>
-            {label}
-          </li>
-        ))}
-      </ol>
-      <p className={css.workGuide}>
-        {where === 'others'
-          ? COPY.guide.others(item.assignee?.name ?? '')
-          : where === 'done'
-            ? answered
-              ? COPY.guide.done
-              : COPY.guide.closedUnanswered
-            : COPY.guide[where]}
-      </p>
-
-      {where === 'done' && item.resolutionNote !== null && (
-        <section className={css.answerBox}>
-          <h2 className={css.answerTitle}>{COPY.answered}</h2>
+      {item.resolutionNote !== null && (
+        <Panel
+          className={css.answerPanel}
+          icon={<CheckIcon />}
+          title={where === 'done' ? COPY.answered : COPY.earlierAnswer}
+          note={
+            where === 'done' && item.assignee !== null
+              ? COPY.answeredBy(item.assignee.name)
+              : undefined
+          }
+        >
           <p className={css.answerText}>{item.resolutionNote}</p>
-          {item.assignee !== null && (
-            <p className={css.hint}>{COPY.answeredBy(item.assignee.name)}</p>
-          )}
-        </section>
+        </Panel>
       )}
 
-      <section className={styles.block}>
-        <h2 className={styles.blockTitle}>{COPY.contactTitle}</h2>
+      <Panel icon={<PhoneIcon />} title={COPY.contactTitle}>
         {item.submitter !== null ? (
           <div className={css.contactActions}>
             {wa !== null && (
@@ -371,146 +425,111 @@ function CaseDetail({
         ) : (
           <p className={styles.muted}>{COPY.guest}</p>
         )}
-      </section>
+      </Panel>
 
-      <section className={styles.block}>
-        <h2 className={styles.blockTitle}>{COPY.asked}</h2>
+      {/* Satu kartu untuk seluruh kebutuhannya: perkaranya, kalimat pelanggan, dan angka yang
+          terbaca darinya adalah satu pokok — empat kartu terpisah hanya memanjangkan layar. */}
+      <Panel icon={<ChatIcon />} title={COPY.asked}>
         <p className={css.askedText}>{item.reason}</p>
-      </section>
 
-      {/* Kalimat pelanggan sendiri, sebelum apa pun yang dibaca sistem: kasus yang tidak
+        {/* Kalimat pelanggan sendiri, sebelum apa pun yang dibaca sistem: kasus yang tidak
           menghasilkan satu pun fakta terstruktur dulu mengaku "belum menceritakan apa pun",
           padahal yang diketiknya tersimpan utuh (P39-04). */}
-      {item.said.length > 0 && (
-        <section className={styles.block}>
-          <h2 className={styles.blockTitle}>{COPY.said}</h2>
-          <ul className={css.saidList}>
-            {item.said.map((line, index) => (
-              <li key={index}>“{line}”</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section className={styles.block}>
-        <h2 className={styles.blockTitle}>{COPY.captured}</h2>
-        {stated.length === 0 ? (
-          <p className={styles.muted}>{item.said.length > 0 ? COPY.noValues : COPY.noCaptured}</p>
-        ) : (
-          <dl className={css.factTiles}>
-            {stated.map((kv) => (
-              <div key={kv.label}>
-                <dt>{kv.label}</dt>
-                <dd>{kv.value}</dd>
-              </div>
-            ))}
-          </dl>
+        {item.said.length > 0 && (
+          <section className={panel.part}>
+            <h3 className={panel.partTitle}>{COPY.said}</h3>
+            <ul className={css.saidList}>
+              {item.said.map((line, index) => (
+                <li key={index}>“{line}”</li>
+              ))}
+            </ul>
+          </section>
         )}
-      </section>
 
-      {assumptions.length > 0 && (
-        <section className={styles.block}>
-          <h2 className={styles.blockTitle}>{COPY.assumption}</h2>
-          <ul className={styles.factList}>
-            {assumptions.map((kv) => (
-              <li key={kv.label}>{kv.value}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {attachments.length > 0 && (
-        <section className={styles.block}>
-          <h2 className={styles.blockTitle}>{COPY.attachment}</h2>
-          <ul className={styles.factList}>
-            {attachments.map((kv) => (
-              <li key={kv.label}>{kv.value}</li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {where !== 'done' && (
-        <section className={css.answerForm}>
-          {item.resolutionNote !== null && (
-            <div className={css.answerBox}>
-              <h2 className={css.answerTitle}>{COPY.earlierAnswer}</h2>
-              <p className={css.answerText}>{item.resolutionNote}</p>
-            </div>
+        <section className={panel.part}>
+          <h3 className={panel.partTitle}>{COPY.captured}</h3>
+          {stated.length === 0 ? (
+            <p className={styles.muted}>{item.said.length > 0 ? COPY.noValues : COPY.noCaptured}</p>
+          ) : (
+            <dl className={css.factTiles}>
+              {stated.map((kv) => (
+                <div key={kv.label}>
+                  <dt>{kv.label}</dt>
+                  <dd>{kv.value}</dd>
+                </div>
+              ))}
+            </dl>
           )}
-          {where === 'todo' ? (
-            <p className={styles.actionRow}>
+        </section>
+
+        {assumptions.length > 0 && (
+          <section className={panel.part}>
+            <h3 className={panel.partTitle}>{COPY.assumption}</h3>
+            <ul className={styles.factList}>
+              {assumptions.map((kv) => (
+                <li key={kv.label}>{kv.value}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {attachments.length > 0 && (
+          <section className={panel.part}>
+            <h3 className={panel.partTitle}>{COPY.attachment}</h3>
+            <ul className={styles.factList}>
+              {attachments.map((kv) => (
+                <li key={kv.label}>{kv.value}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </Panel>
+
+      {(where === 'mine' || where === 'others') && (
+        <Panel icon={<NoteIcon />} title={COPY.answerTitle}>
+          <p className={css.hint}>{COPY.answerHint}</p>
+          <textarea
+            className={[styles.control, css.ruleNote].join(' ')}
+            aria-label={COPY.answerTitle}
+            rows={4}
+            maxLength={2000}
+            placeholder={COPY.answerPlaceholder}
+            value={answer}
+            onChange={(event) => {
+              setAnswer(event.target.value);
+              setMissing(false);
+            }}
+          />
+          {missing && (
+            <p className={styles.rowError} role="alert">
+              {COPY.answerRequired}
+            </p>
+          )}
+          <p className={styles.actionRow}>
+            <button type="button" className={css.approve} disabled={busy} onClick={close}>
+              {COPY.resolve}
+            </button>
+            {where === 'others' ? (
               <button
                 type="button"
-                className={styles.primary}
+                className={styles.secondary}
                 disabled={busy}
                 onClick={() => onMove('IN_REVIEW')}
               >
-                {COPY.take}
+                {COPY.takeOver}
               </button>
-            </p>
-          ) : (
-            <>
-              <label className={css.answerField}>
-                <span className={css.answerTitle}>{COPY.answerTitle}</span>
-                <span className={css.hint}>{COPY.answerHint}</span>
-                <textarea
-                  className={[styles.control, css.ruleNote].join(' ')}
-                  rows={4}
-                  maxLength={2000}
-                  placeholder={COPY.answerPlaceholder}
-                  value={answer}
-                  onChange={(event) => {
-                    setAnswer(event.target.value);
-                    setMissing(false);
-                  }}
-                />
-              </label>
-              {missing && (
-                <p className={styles.rowError} role="alert">
-                  {COPY.answerRequired}
-                </p>
-              )}
-              <p className={styles.actionRow}>
-                <button type="button" className={css.approve} disabled={busy} onClick={close}>
-                  {COPY.resolve}
-                </button>
-                {where === 'others' ? (
-                  <button
-                    type="button"
-                    className={styles.secondary}
-                    disabled={busy}
-                    onClick={() => onMove('IN_REVIEW')}
-                  >
-                    {COPY.takeOver}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className={styles.secondary}
-                    disabled={busy}
-                    onClick={() => onMove('QUEUED')}
-                  >
-                    {COPY.release}
-                  </button>
-                )}
-              </p>
-            </>
-          )}
-        </section>
-      )}
-
-      {where === 'done' && (
-        <p className={styles.actionRow}>
-          <button
-            type="button"
-            className={styles.secondary}
-            disabled={busy}
-            onClick={() => onMove('QUEUED')}
-          >
-            {COPY.reopen}
-          </button>
-        </p>
+            ) : (
+              <button
+                type="button"
+                className={styles.secondary}
+                disabled={busy}
+                onClick={() => onMove('QUEUED')}
+              >
+                {COPY.release}
+              </button>
+            )}
+          </p>
+        </Panel>
       )}
     </div>
   );

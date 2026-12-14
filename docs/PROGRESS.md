@@ -1,6 +1,6 @@
 # SNOUTY — Progress
 
-Last updated: 2026-10-28 · Current phase: **31 — Lebih sedikit panggilan model, dan cacat yang dilihat pengguna**
+Last updated: 2026-12-14 · Current phase: **40 — keputusan pemilik dan back-office**
 
 ## Summary
 
@@ -6748,3 +6748,25 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       untuk pembacanya. Kreditnya diwajibkan lisensi (CC BY 4.0) dan halaman ini satu-satunya
       tempatnya, jadi ia tidak dihapus: pemilik memilih (AskUserQuestion) menyimpannya di balik
       tulisan kecil "Sumber data" yang baru terbuka bila ditekan.
+
+- [x] P40-58 Prospek, Prospek saya, Antrean teknis, dan Validasi aturan memakai kartu berkepala
+
+      Lanjutan P40-56 (pemilik memilih lewat AskUserQuestion 2026-12-14): empat layar itu baru
+      mendapat judul dan bayangan, isinya masih bagian-bagian rata di dalam satu kotak besar.
+      Kelimanya dipotret dulu (desktop dan ponsel), baru diubah; Peninjauan email hanya keadaan
+      menunggu dan tidak disentuh.
+
+      - `Panel` mendapat tempat tombol di kepalanya (`action`) dan bagian-dalam berjudul kecil
+        (`.part`), supaya hal yang satu pokok tidak dipecah menjadi kartu sendiri-sendiri.
+      - Prospek: perjalanan 5A dan daftar pelanggan berkepala ikon; pilihan prioritas duduk di
+        kepala kartu daftarnya.
+      - Prospek saya: rincian bukan lagi satu kotak panjang, melainkan kartu Status, Konteks,
+        Tengok lagi, Catatan tindak lanjut, Konsultasi, dan Kalimat pelanggan. Konteks dan Tengok
+        lagi berbagi satu baris di layar lebar.
+      - Antrean teknis: empat kotak ringkasan memakai susunan angka halaman Pasar (ikon dalam
+        keping, angka besar). Kepala kasus memuat langkahnya **dan tombol langkah itu** — "Saya
+        kerjakan" dulu berada di dasar layar, setelah seluruh isi kasus. Perkara, kalimat
+        pelanggan, dan angka yang terbaca darinya menjadi satu kartu; jawaban yang sudah dicatat
+        satu-satunya kartu hijau.
+      - Validasi aturan: kemajuan pengesahan menjadi kartu berkepala, kalimat penjelasnya catatan
+        kaki; kartu aturan mendapat kedalaman yang sama.

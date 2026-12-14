@@ -22,9 +22,21 @@ import {
   type TranscriptLine,
 } from './dashboard-api';
 import { dashboardCopy } from './dashboard-copy';
-import { MailIcon, PhoneIcon, ScaleIcon, StageIcon, WhatsAppIcon } from './dashboard-icons';
+import {
+  ChatIcon,
+  FlagIcon,
+  MailIcon,
+  PersonIcon,
+  PhoneIcon,
+  PipeIcon,
+  ScaleIcon,
+  StageIcon,
+  WhatsAppIcon,
+} from './dashboard-icons';
 import css from './crm.module.css';
 import styles from './dashboard.module.css';
+import { Panel } from './panel';
+import panel from './panel.module.css';
 import { initialsOf } from './prospect-dashboard';
 import { relativeTime } from './relative-time';
 import { LeadFollowUp } from './lead-followup';
@@ -353,8 +365,7 @@ function LeadView({
         </div>
       )}
 
-      <div className={styles.block}>
-        <span className={styles.blockTitle}>{COPY.status}</span>
+      <Panel icon={<FlagIcon />} title={COPY.status}>
         {/* Status sebagai jalur yang ditekan: di mana prospek ini sekarang terlihat tanpa membuka
             daftar pilihan, dan langkah berikutnya ada di sebelahnya. */}
         <div className={css.pipeline} role="group" aria-label={COPY.status}>
@@ -378,41 +389,45 @@ function LeadView({
             </button>
           ))}
         </div>
-        <div className={styles.addForm}>
-          {status === 'lost' && (
-            <input
-              className={[styles.control, styles.search].join(' ')}
-              aria-label={COPY.lostReason}
-              placeholder={COPY.lostReasonPlaceholder}
-              maxLength={255}
-              value={lostReason}
-              onChange={(e) => setLostReason(e.target.value)}
-            />
-          )}
-          {/* Tombol simpan hanya ada bila ada yang berubah: tombol merah yang selalu menyala
+        {(status === 'lost' || status !== detail.status) && (
+          <div className={styles.addForm}>
+            {status === 'lost' && (
+              <input
+                className={[styles.control, styles.search].join(' ')}
+                aria-label={COPY.lostReason}
+                placeholder={COPY.lostReasonPlaceholder}
+                maxLength={255}
+                value={lostReason}
+                onChange={(e) => setLostReason(e.target.value)}
+              />
+            )}
+            {/* Tombol simpan hanya ada bila ada yang berubah: tombol merah yang selalu menyala
               di bawah status yang sudah benar mengundang klik yang tidak perlu. */}
-          {(status !== detail.status ||
-            (status === 'lost' && lostReason.trim() !== (detail.lostReason ?? ''))) && (
-            <button
-              type="button"
-              className={styles.primary}
-              disabled={busy}
-              onClick={() => void saveStatus()}
-            >
-              {busy ? COPY.saving : COPY.saveStatus}
-            </button>
-          )}
-        </div>
+            {(status !== detail.status ||
+              (status === 'lost' && lostReason.trim() !== (detail.lostReason ?? ''))) && (
+              <button
+                type="button"
+                className={styles.primary}
+                disabled={busy}
+                onClick={() => void saveStatus()}
+              >
+                {busy ? COPY.saving : COPY.saveStatus}
+              </button>
+            )}
+          </div>
+        )}
         {notice && (
           <p className={notice.ok ? styles.muted : styles.rowError} role="status">
             {notice.text}
           </p>
         )}
-      </div>
+      </Panel>
 
-      <div className={styles.block}>
-        <div className={styles.blockHead}>
-          <span className={styles.blockTitle}>{COPY.context.title}</span>
+      <Panel
+        className={panel.span7}
+        icon={<PersonIcon />}
+        title={COPY.context.title}
+        action={
           <button
             type="button"
             className={styles.secondary}
@@ -421,17 +436,17 @@ function LeadView({
           >
             {writing ? COPY.context.refreshing : COPY.context.refresh}
           </button>
-        </div>
+        }
+      >
         <p className={context ? styles.contextText : styles.muted}>
           {context ? context.text : COPY.context.none}
         </p>
-      </div>
+      </Panel>
 
       {/* Tindak lanjut: jadwal menengok, catatan, dan jejaknya (P27-09). */}
       <LeadFollowUp userId={userId} followUpAt={detail.followUpAt} onChanged={onChanged} />
 
-      <div className={styles.block}>
-        <span className={styles.blockTitle}>{COPY.projects}</span>
+      <Panel icon={<PipeIcon />} title={COPY.projects}>
         {detail.facts.projects.map((project, index) => (
           <ProjectCard
             key={project.conversationId}
@@ -440,17 +455,16 @@ function LeadView({
             latest={index === 0}
           />
         ))}
-      </div>
+      </Panel>
 
       {detail.facts.quotes.length > 0 && (
-        <div className={styles.block}>
-          <span className={styles.blockTitle}>{COPY.quotes}</span>
+        <Panel icon={<ChatIcon />} title={COPY.quotes}>
           <ul className={styles.quoteList}>
             {detail.facts.quotes.map((quote, index) => (
               <li key={index}>“{quote.text}”</li>
             ))}
           </ul>
-        </div>
+        </Panel>
       )}
     </div>
   );

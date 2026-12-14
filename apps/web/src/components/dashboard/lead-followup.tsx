@@ -16,6 +16,9 @@ import {
   setLeadFollowUp,
   type LeadActivityItem,
 } from './dashboard-api';
+import { CalendarIcon, NoteIcon } from './dashboard-icons';
+import { Panel } from './panel';
+import panel from './panel.module.css';
 import { salesCopy } from './sales-copy';
 import styles from './dashboard.module.css';
 
@@ -111,8 +114,7 @@ export function LeadFollowUp({
 
   return (
     <>
-      <div className={styles.block}>
-        <span className={styles.blockTitle}>{COPY.followUp.title}</span>
+      <Panel className={panel.span5} icon={<CalendarIcon />} title={COPY.followUp.title}>
         <div className={styles.addForm}>
           <input
             type="date"
@@ -149,10 +151,9 @@ export function LeadFollowUp({
             </p>
           )
         )}
-      </div>
+      </Panel>
 
-      <div className={styles.block}>
-        <span className={styles.blockTitle}>{COPY.notes.title}</span>
+      <Panel icon={<NoteIcon />} title={COPY.notes.title}>
         <div className={styles.addForm}>
           <input
             className={[styles.control, styles.search].join(' ')}
@@ -185,7 +186,7 @@ export function LeadFollowUp({
             ))}
           </ol>
         )}
-      </div>
+      </Panel>
     </>
   );
 }

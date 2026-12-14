@@ -23,9 +23,10 @@ import {
   type RuleStatus,
 } from './dashboard-api';
 import { dashboardCopy } from './dashboard-copy';
-import { SearchIcon } from './dashboard-icons';
+import { RulerIcon, SearchIcon } from './dashboard-icons';
 import css from './crm.module.css';
 import styles from './dashboard.module.css';
+import { Panel } from './panel';
 
 type StatusFilter = RuleStatus | 'all';
 
@@ -144,7 +145,12 @@ export function RuleBoardPanel() {
       </div>
 
       {/* Seberapa jauh pekerjaannya, dalam satu pandang: tiga angka dan satu pita. */}
-      <section className={css.ruleProgress}>
+      <Panel
+        icon={<RulerIcon />}
+        title={COPY.progressTitle}
+        caption={COPY.of(total)}
+        note={COPY.progress(signedOff, total)}
+      >
         <div className={css.ruleCounts}>
           <div className={[css.ruleCount, css.ruleApproved].join(' ')}>
             <span className={css.ruleCountValue}>{signedOff}</span>
@@ -158,7 +164,6 @@ export function RuleBoardPanel() {
             <span className={css.ruleCountValue}>{waiting}</span>
             <span className={css.ruleCountLabel}>{COPY.counts.waiting}</span>
           </div>
-          <span className={css.ruleTotal}>{COPY.of(total)}</span>
         </div>
         {total > 0 && (
           <div className={css.ruleBar} aria-hidden="true">
@@ -171,8 +176,7 @@ export function RuleBoardPanel() {
             {waiting > 0 && <span className={css.ruleBarWaiting} style={{ flexGrow: waiting }} />}
           </div>
         )}
-        <p className={css.ruleProgressText}>{COPY.progress(signedOff, total)}</p>
-      </section>
+      </Panel>
 
       {error !== null && (
         <p className={styles.rowError} role="alert">

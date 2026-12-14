@@ -305,6 +305,7 @@ export const DASHBOARD_COPY = {
   rules: {
     title: 'Validasi aturan teknik',
     subtitle: 'Aturan hitung yang dipakai SNOUTY, dan siapa yang sudah menyetujuinya.',
+    progressTitle: 'Kemajuan pengesahan',
     progress: (signed: number, total: number) =>
       signed === 0
         ? `Belum ada aturan yang ditandatangani. Selama itu setiap angka yang dihitung SNOUTY tampil sebagai asumsi, bukan sebagai angka yang sudah dipastikan.`
@@ -662,6 +663,7 @@ export const DASHBOARD_COPY_EN: CopyShape<typeof DASHBOARD_COPY> = {
   rules: {
     title: 'Engineering rule validation',
     subtitle: 'The sizing rules SNOUTY uses, and who has signed off on them.',
+    progressTitle: 'Sign-off progress',
     progress: (signed: number, total: number) =>
       signed === 0
         ? `No rule has been signed off yet. Until one is, every figure SNOUTY calculates is shown as an assumption rather than a settled number.`

@@ -314,3 +314,43 @@ export function PipeIcon() {
     </Icon>
   );
 }
+
+/** Kalender: jadwal menengok prospek lagi. */
+export function CalendarIcon() {
+  return (
+    <Icon>
+      <rect x="3" y="4.5" width="14" height="12" rx="2" />
+      <path d="M3 8.5h14M7 3v3M13 3v3" />
+    </Icon>
+  );
+}
+
+/** Lembar catatan: catatan tindak lanjut dan jawaban tim teknis. */
+export function NoteIcon() {
+  return (
+    <Icon>
+      <path d="M5 3h7l3.5 3.5V17H5V3Z" />
+      <path d="M12 3v3.5h3.5M7.5 10h5M7.5 13h5" />
+    </Icon>
+  );
+}
+
+/** Centang dalam lingkaran: yang sudah selesai atau disetujui. */
+export function CheckIcon() {
+  return (
+    <Icon>
+      <circle cx="10" cy="10" r="7" />
+      <path d="m7 10.2 2.1 2.1L13.2 8" />
+    </Icon>
+  );
+}
+
+/** Bendera: status prospek di tangan sales. */
+export function FlagIcon() {
+  return (
+    <Icon>
+      <path d="M5 17V3.5" />
+      <path d="M5 4h9.5l-2 3.25 2 3.25H5" />
+    </Icon>
+  );
+}

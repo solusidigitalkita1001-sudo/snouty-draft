@@ -25,7 +25,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 16px;
+  /* Tinggi tetap, supaya kepala yang membawa tombol dan yang tidak tetap segaris bila dua
+     kartu bersebelahan. */
+  min-height: 60px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--snouty-border-soft);
 }
 
@@ -52,6 +55,18 @@
   color: var(--snouty-muted);
   font-size: 12px;
   white-space: nowrap;
+}
+
+.panelAction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.panelCaption + .panelAction {
+  margin-left: 0;
 }
 
 .panelBody {
@@ -166,6 +181,27 @@
   .span5 {
     grid-column: span 12;
   }
+}
+
+/* Bagian di dalam satu kartu: judul kecil, lalu isinya. Dipakai bila beberapa hal memang satu
+   pokok (kalimat pelanggan dan angka yang terbaca darinya) dan kartu sendiri-sendiri hanya
+   memanjangkan layar. */
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.part:not(:first-child) {
+  padding-top: 14px;
+  border-top: 1px solid var(--snouty-hairline);
+}
+
+.partTitle {
+  margin: 0;
+  color: var(--snouty-muted);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 /* Kartu yang ditumpuk satu kolom (katalog). */

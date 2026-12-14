@@ -29,12 +29,21 @@ import {
   type Stage,
 } from './dashboard-api';
 import { dashboardCopy } from './dashboard-copy';
-import { ContactIcon, ScaleIcon, SearchIcon, StageIcon } from './dashboard-icons';
+import {
+  ContactIcon,
+  FunnelIcon,
+  ScaleIcon,
+  SearchIcon,
+  StageIcon,
+  TeamIcon,
+} from './dashboard-icons';
 import { EmptyState } from './empty-state';
 import { pageList } from './pager';
 import { relativeTime } from './relative-time';
 import css from './crm.module.css';
 import styles from './dashboard.module.css';
+import { Panel } from './panel';
+import panel from './panel.module.css';
 
 const STAGES: readonly Stage[] = ['aware', 'appeal', 'ask', 'act', 'advocate'];
 const PRIORITIES: readonly Priority[] = ['hot', 'warm', 'cold'];
@@ -193,11 +202,12 @@ export function ProspectBoard() {
         <p className={styles.subtitle}>{COPY.prospects.subtitle}</p>
       </div>
 
-      <section className={css.journey} aria-label={COPY.prospects.journeyTitle}>
-        <header className={css.journeyHead}>
-          <h2 className={css.sectionTitle}>{COPY.prospects.journeyTitle}</h2>
-          <span className={css.journeyTotal}>{COPY.prospects.total(everyone)}</span>
-        </header>
+      <Panel
+        icon={<FunnelIcon />}
+        title={COPY.prospects.journeyTitle}
+        caption={COPY.prospects.total(everyone)}
+        note={COPY.prospects.funnelHint}
+      >
         <ol className={css.steps}>
           {STAGES.map((stage) => {
             const on = query.stage === stage;
@@ -240,12 +250,14 @@ export function ProspectBoard() {
             ))}
           </div>
         )}
-        <p className={css.hint}>{COPY.prospects.funnelHint}</p>
-      </section>
+      </Panel>
 
       <section className={css.tableCard} aria-label={COPY.prospects.listTitle}>
-        <div className={css.toolbar}>
-          <h2 className={css.sectionTitle}>{COPY.prospects.listTitle}</h2>
+        <header className={[panel.panelHead, css.toolbar].join(' ')}>
+          <span className={panel.panelIcon} aria-hidden="true">
+            <TeamIcon />
+          </span>
+          <h2 className={panel.panelTitle}>{COPY.prospects.listTitle}</h2>
           <div className={css.segmented} role="group" aria-label={COPY.columns.priority}>
             <button
               type="button"
@@ -273,7 +285,7 @@ export function ProspectBoard() {
               </button>
             ))}
           </div>
-        </div>
+        </header>
 
         <div className={css.filters}>
           <span className={css.search}>

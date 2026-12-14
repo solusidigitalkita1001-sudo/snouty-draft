@@ -41,29 +41,6 @@
 
 /* ── Perjalanan pelanggan (5A) ───────────────────────────────────────────── */
 
-.journey {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border: 1px solid var(--snouty-border);
-  border-radius: var(--snouty-radius-card);
-  background: var(--snouty-surface);
-}
-
-.journeyHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.journeyTotal {
-  font-size: 12.5px;
-  color: var(--snouty-muted);
-}
-
 .steps {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -209,13 +186,13 @@
   background: var(--snouty-surface);
 }
 
+/* Kepala kartu daftar: pilihan prioritas duduk di kanan judulnya. */
 .toolbar {
-  display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 18px 0;
+}
+
+.toolbar .segmented {
+  margin-left: auto;
 }
 
 .segmented {
@@ -287,7 +264,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 14px 18px;
+  padding: 14px 16px;
 }
 
 .search {
@@ -976,16 +953,6 @@
   --tone-text: var(--snouty-action-text);
 }
 
-.ruleProgress {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 18px;
-  border: 1px solid var(--snouty-border);
-  border-radius: var(--snouty-radius-card);
-  background: var(--snouty-surface);
-}
-
 .ruleCounts {
   display: flex;
   flex-wrap: wrap;
@@ -1012,12 +979,6 @@
   color: var(--snouty-ink);
 }
 
-.ruleTotal {
-  margin-left: auto;
-  font-size: 12.5px;
-  color: var(--snouty-muted);
-}
-
 .ruleBar {
   display: flex;
   gap: 3px;
@@ -1039,14 +1000,6 @@
 
 .ruleBarWaiting {
   background: var(--snouty-border);
-}
-
-.ruleProgressText {
-  margin: 0;
-  max-width: 78ch;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--snouty-ink-2);
 }
 
 .ruleTools {
@@ -1290,12 +1243,14 @@
   gap: 10px;
 }
 
+/* Susunan yang sama dengan empat angka di halaman Pasar: nama, angka besar, lalu keterangan,
+   dengan ikon dalam keping di kanan atas. */
 .queueTab {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 2px 12px;
+  padding: 16px 16px 14px;
   border: 1px solid var(--snouty-border);
   border-radius: var(--snouty-radius-card);
   background: var(--snouty-surface);
@@ -1321,10 +1276,34 @@
 }
 
 .queueTabCount {
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.1;
+  grid-column: 1;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
+}
+
+.queueTabIcon {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bo-tint);
+  color: var(--snouty-ink-2);
+}
+
+.queueTab_mine .queueTabIcon {
+  background: var(--snouty-action-soft-bg);
+  color: var(--snouty-action-text);
+}
+
+.queueTab_done .queueTabIcon {
+  background: var(--snouty-verified-soft-bg);
+  color: var(--snouty-verified-text);
 }
 
 .queueTab_mine .queueTabCount {
@@ -1336,13 +1315,32 @@
 }
 
 .queueTabName {
-  font-size: 13.5px;
-  font-weight: 600;
+  grid-column: 1;
+  color: var(--snouty-muted);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .queueTabHint {
+  grid-column: 1 / -1;
   font-size: 12px;
   color: var(--snouty-muted);
+}
+
+/* Kepala kasus: siapa, sejak kapan, di langkah mana, dan tombol langkah itu. */
+.caseHead {
+  gap: 12px;
+  padding: 16px;
+}
+
+/* Jawaban yang sudah dicatat: satu-satunya kartu hijau di layar. */
+.answerPanel {
+  border-color: var(--snouty-verified-soft-border);
+}
+
+.answerPanel > header > span:first-child {
+  background: var(--snouty-verified-soft-bg);
+  color: var(--snouty-verified-text);
 }
 
 .queueLate {
@@ -1503,33 +1501,6 @@
   font-weight: 500;
 }
 
-.answerForm {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border: 1px solid var(--snouty-border);
-  border-radius: var(--snouty-radius-card);
-  background: var(--snouty-surface-subtle);
-}
-
-.answerBox {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  border: 1px solid var(--snouty-verified-soft-border);
-  border-radius: var(--snouty-radius-card);
-  background: var(--snouty-verified-soft-bg);
-}
-
-.answerTitle {
-  margin: 0;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--snouty-ink);
-}
-
 .answerText {
   margin: 0;
   max-width: 76ch;
@@ -1544,16 +1515,11 @@
   }
 }
 
-.answerField {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
 /* Kedalaman yang sama dengan kartu lain di back-office (P40-56). Hanya wadah besar: keping dan
    tombol yang punya cincin pilihan sendiri tidak disentuh. */
-.journey,
 .tableCard,
-.ruleProgress {
+.hero,
+.ruleCard:not(.ruleCardOpen),
+.queueTab {
   box-shadow: var(--bo-elev);
 }

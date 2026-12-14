@@ -1,6 +1,7 @@
 /**
  * Kartu back-office: kepala (ikon, judul, keterangan), badan, dan catatan kaki. Lahir di halaman
- * Pasar (P40-55); dipindah ke sini supaya tim sales dan katalog memakai kartu yang sama (P40-56).
+ * Pasar (P40-55); dipindah ke sini supaya tim sales dan katalog memakai kartu yang sama (P40-56),
+ * lalu prospek, antrean teknis, dan validasi aturan (P40-58).
  */
 import type { ReactNode } from 'react';
 import styles from './panel.module.css';
@@ -10,6 +11,7 @@ export function Panel({
   icon,
   title,
   caption,
+  action,
   note,
   children,
 }: {
@@ -18,6 +20,8 @@ export function Panel({
   title: string;
   /** Keterangan singkat di kanan kepala kartu: rentang bulan, "8 teratas". */
   caption?: string | undefined;
+  /** Tombol atau pilihan yang bekerja atas seluruh isi kartu, di kanan kepalanya. */
+  action?: ReactNode;
   /** Catatan kaki kartu, mis. kelompok yang ditahan ambang. */
   note?: string | null | undefined;
   children: ReactNode;
@@ -30,6 +34,7 @@ export function Panel({
         </span>
         <h2 className={styles.panelTitle}>{title}</h2>
         {caption !== undefined && <span className={styles.panelCaption}>{caption}</span>}
+        {action !== undefined && <div className={styles.panelAction}>{action}</div>}
       </header>
       <div className={styles.panelBody}>{children}</div>
       {note !== undefined && note !== null && <p className={styles.panelNote}>{note}</p>}
