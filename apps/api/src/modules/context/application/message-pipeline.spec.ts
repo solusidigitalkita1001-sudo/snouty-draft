@@ -1849,3 +1849,26 @@ describe('permintaan melanjutkan (P33-11)', () => {
     expect(again.trim().length).toBeLessThan(first.trim().length);
   });
 });
+
+// Probe v7, produksi 2026-12-14: pesan PERTAMA yang tidak menghasilkan satu nilai pun dijawab "Kebutuhan Anda tetap tercatat seperti di panel".
+// Panelnya kosong; yang ditanya ukuran pipa, jadi yang diucapkan apa yang masih diperlukan.
+describe('pesan pertama yang tidak menghasilkan satu nilai pun (probe v7)', () => {
+  it('menyebut data yang diperlukan, bukan "tetap tercatat seperti di panel"', async () => {
+    const message = 'gw mau psg pipa air bru brp inch';
+    // Model mengembalikan angka yang tidak ada di kalimatnya; pagar ekstraksi membuangnya, jadi
+    // yang tersisa nol nilai walau ekstraksinya tidak kosong.
+    const { events } = await runUnderstanding(
+      aiExtracting({ fixtures: { bathrooms: 5 } }),
+      input({
+        message,
+        understanding: understood(message, { intent: 'requirement_building' }),
+      }),
+    );
+    const said = events
+      .filter((e): e is { type: 'token'; text: string } => e.type === 'token')
+      .map((e) => e.text)
+      .join(' ');
+    expect(said).not.toContain('tetap tercatat');
+    expect(said).toContain('jumlah lantai');
+  });
+});

@@ -1952,3 +1952,30 @@ pernah tampil terverifikasi sampai ENG-311..313 dan keempat angka itu ditandatan
 
 Yang belum dihitung: pompa (hanya debitnya yang disebut), bak nutrisi, netpot, dan pipa pembagi
 di ujung rak (butuh lebar rak, yang belum ditanyakan).
+
+### OQ-108 — Lanjutan yang mengganti pokok kasus teknis (P40, 2026-12-14)
+
+**Status:** open · **Blocks:** tidak ada · _non-blocking_
+
+Kasus teknis yang sedang berjalan tidak pernah berganti: `detectTechnicalCase` selalu mengembalikan
+kasus yang tercatat. Probe v7: setelah "pipa buat sumur bor 20 meter pakai apa?", pesan "kalau
+airnya buat kolam ikan koi?" (dikenali kolam ikan 0,836) dijawab daftar data sumur yang masih
+kurang. Kalimatnya sendiri bermakna ganda — air sumur itu dipakai mengisi kolam (kasus sumur
+tetap, tujuannya kolam), atau pengguna pindah ke proyek kolam.
+
+**Usulan default:** bila pesan dikenali sebagai kasus LAIN dan kasus yang berjalan belum dihitung,
+tanyakan lewat kartu pilihan ("lanjut sumur" / "pindah ke kolam ikan"), tidak berganti diam-diam
+dan tidak mengabaikan. Belum dikerjakan: pilihannya menentukan apakah data kasus lama dibuang.
+
+### OQ-109 — Air minum ternak dijawab sebagai irigasi (P40, 2026-12-14)
+
+**Status:** open · **Blocks:** tidak ada · _non-blocking_
+
+Sejak OQ-106 kandang diperlakukan seperti kasus lahan. Probe v7: "kandang ayam 3000 ekor pakai
+nipple minum, pipa airnya ukuran berapa?" dibuka dengan "Untuk irigasi, yang menentukan…" dan
+ditanya jenis irigasi serta luas lahan. Yang menentukan ukuran pipanya jumlah ternak dan kebutuhan
+minum per ekor — angka yang tidak ada di data mana pun dan tidak boleh dikarang.
+
+**Usulan default:** sampai Pralon memberi angka kebutuhan air per ekor, pertanyaan air minum ternak
+yang menyebut jumlah ekor diteruskan ke tim teknis dengan jumlah ekornya tercatat, bukan dibuka
+sebagai irigasi. Kandang yang menyebut luas lahan tetap seperti OQ-106.

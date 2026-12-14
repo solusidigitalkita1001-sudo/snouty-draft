@@ -80,6 +80,32 @@ function buildingFactsInText(message: string): number {
 }
 
 /**
+ * Topik pengetahuan yang pokoknya ALAT SUMBER AIR itu sendiri: pompa, toren, sumur. Kata yang sama
+ * dibaca parser nilai sebagai sumber air, jadi di pertanyaan tentang alat itu ia pokok yang
+ * ditanyakan, bukan nilai yang dinyatakan.
+ */
+const SOURCE_DEVICE_TOPICS: ReadonlySet<string> = new Set(['pompa', 'ukuran toren', 'pipa casing']);
+
+/**
+ * Satu-satunya data inti di pesan adalah sumber air, pesannya dikenali YAKIN sebagai pertanyaan
+ * (bukan pernyataan kebutuhan), dan topiknya alat sumber itu. Produksi 2026-11-12 dan lagi
+ * 2026-12-14: "pipa hisap pompa ukurannya sama dengan pipa keluarnya?" (pertanyaan pemakaian,
+ * topik pompa 1,000) dijawab "sudah saya catat: pompa" berikut formulir setelah 50 detik.
+ * Pesan yang juga menyebut bangunannya ("rumah 3 lantai perlu pompa dorong ngga?") membawa data
+ * inti lain dan tetap dihitung.
+ */
+function asksAboutSourceDevice(u: MessageUnderstanding): boolean {
+  if (u.intent === null || isRequirement(u.intent.label)) return false;
+  if (!u.knowledgeTopics.some((t) => SOURCE_DEVICE_TOPICS.has(t))) return false;
+  const facts = extractionToUpdates({}, u.text).filter(
+    (v) =>
+      (CORE_REQUIREMENT_FIELDS as readonly string[]).includes(v.path) &&
+      v.path !== 'water.installationType',
+  );
+  return facts.length === 1 && facts[0]?.path === 'water.source';
+}
+
+/**
  * Label CONTOH yang jawabannya menutup giliran: di luar topik, urusan komersial, dan pertanyaan
  * tentang apa yang bisa dikerjakan di sini. Ketiganya dijawab teks tetap, dan isyarat kebutuhan di
  * pesan tidak boleh membatalkannya — lihat `withRequirementPrecedence`.
@@ -185,6 +211,10 @@ export function certainIntent(
     return null;
   }
 
+  // Sapaan yang isinya nama produk adalah pertanyaan tentang produk itu. "aw" paling mirip contoh
+  // sapaan (0,775) karena pendeknya, dan dijawab pembuka (produksi 2026-12-14) — padahal kosakata
+  // mengenalinya sebagai PVC kelas AW, dan itu pencocokan nama, bukan tebakan.
+  if (fine === 'greeting' && u.families.length > 0) return sure('PRODUCT_LOOKUP');
   if (
     fine === 'greeting' ||
     fine === 'out_of_scope' ||
@@ -698,6 +728,7 @@ export function isCaseStatement(u: MessageUnderstanding): boolean {
   // bertingkat lalu menanyakan jumlah lantai dan tinggi antar lantai — yang ditanya ketersediaan
   // satu ukuran pipa.
   if (u.intent !== null && PRODUCT_QUESTION_INTENTS.has(u.intent.label)) return false;
+  if (asksAboutNamedPipe(u)) return false;
   if (!u.knowledgeTopics.some((t) => CALCULATION_TOPICS.has(t))) return true;
   // Topik hitungan hanya mengalahkan pernyataan kasus bila pesannya memang hanya menyebut panjang
   // jalurnya ("27 meter butuh berapa batang?"). "Pipa yg cocok buat proyek perumahan 50 unit?"
@@ -710,6 +741,25 @@ export function isCaseStatement(u: MessageUnderstanding): boolean {
     caseValues.length > 0 ||
     extractionToUpdates({}, u.text).some((v) => v.path !== 'building.dimensions')
   );
+}
+
+/**
+ * Pertanyaan pemakaian yang dikenali YAKIN, punya fakta bersumber, dan satu-satunya angkanya
+ * ukuran pipa yang ditanyakan: angka itu menerangkan pipanya, bukan proyeknya. Produksi
+ * 2026-12-14: "hidroponik pakai pipa pvc 3 inch aman ngga buat sayurnya?" (pertanyaan pemakaian
+ * 1,000, topik air minum 0,922) membuka kasus hidroponik dan menanyakan jumlah talang — yang
+ * ditanya aman-tidaknya. Pesan yang membawa angka proyeknya ("6 talang panjang 4 meter",
+ * "perumahan 50 unit") tetap kasus yang dihitung.
+ */
+function asksAboutNamedPipe(u: MessageUnderstanding): boolean {
+  if (u.intent?.label !== 'use_question' || u.useCase === null || !isCaseId(u.useCase))
+    return false;
+  const facts = answerableTopics();
+  if (!u.knowledgeTopics.some((t) => facts.has(t))) return false;
+  const figures = extractTechnicalContext(u.text, u.useCase).filter(
+    (fact) => typeof fact.value === 'number',
+  );
+  return figures.every((fact) => fact.unit === 'inci') && coreFactsInText(u.text) === 0;
 }
 
 /**
@@ -775,7 +825,13 @@ export function answersFromKnowledge(
   // adalah DATA INTI bangunan: jenis instalasi tidak termasuk, supaya "apa bedanya pipa drainase
   // dan pipa uPVC?" tetap pertanyaan pengetahuan (pagar yang sama seperti P33-09).
   const productQuestion = u.intent !== null && PRODUCT_QUESTION_INTENTS.has(u.intent.label);
-  if (!calculation && buildingFactsInText(u.text) > 0 && !productQuestion) return false;
+  if (
+    !calculation &&
+    buildingFactsInText(u.text) > 0 &&
+    !productQuestion &&
+    !asksAboutSourceDevice(u)
+  )
+    return false;
   // Pesan yang menyatakan kasusnya sendiri dengan angkanya ("pipa yg cocok buat proyek perumahan
   // 50 unit?") adalah kebutuhan, bukan pelajaran umum — apa pun bentuk kalimatnya. Tanpa aturan
   // ini satu contoh pertanyaan bentuk sistem menariknya ke jawaban pengetahuan (FAQ MA-07).

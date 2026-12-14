@@ -2477,6 +2477,41 @@
       "text": "mau bikin hidroponik pakai pipa pvc, hitungin dong",
       "useCase": "hydroponic",
       "source": "produksi 2026-12-10"
+    },
+    {
+      "text": "irigasi tetes lahan 1 hektar pipa induknya berapa inch?",
+      "intent": "requirement_irrigation",
+      "useCase": "irrigation",
+      "source": "probe v7, produksi 2026-12-14"
+    },
+    {
+      "text": "pipa pralon tkdn nya berapa persen?",
+      "intent": "company_question",
+      "companyTopic": "certifications",
+      "source": "probe v7, produksi 2026-12-14"
+    },
+    {
+      "text": "pralon ada lowongan kerja?",
+      "intent": "company_question",
+      "companyTopic": "contact",
+      "source": "probe v7, produksi 2026-12-14"
+    },
+    {
+      "text": "sumur resapan di halaman rumah pipa masuknya pakai apa?",
+      "topics": [
+        "pipa pembuangan"
+      ],
+      "topicsOnly": true,
+      "source": "probe v7, produksi 2026-12-14"
+    },
+    {
+      "text": "pipa hisap pompa ukurannya sama dengan pipa keluarnya?",
+      "intent": "use_question",
+      "topics": [
+        "pompa"
+      ],
+      "topicsOnly": true,
+      "source": "probe v7, produksi 2026-12-14"
     }
   ]
 }

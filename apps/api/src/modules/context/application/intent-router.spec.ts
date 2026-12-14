@@ -723,3 +723,80 @@ describe('presedensi putaran keenam', () => {
     expect(d.intent).toBe('PRODUCT_LOOKUP');
   });
 });
+
+describe('IntentRouter — kata yang ditanyakan bukan nilai yang dinyatakan (probe v7, 2026-12-14)', () => {
+  it('pertanyaan tentang pompa itu sendiri tidak membuka kasus dengan "sumber air: pompa"', async () => {
+    const { ai, calls } = countingAi({ intent: 'REQUIREMENT_STATEMENT', confidence: 0.9 });
+    const d = await new IntentRouter(ai).route(
+      understood('pipa hisap pompa ukurannya sama dengan pipa keluarnya?', {
+        intent: 'use_question',
+        knowledgeTopics: ['pompa'],
+      }),
+      false,
+    );
+    expect(d.intent).toBe('PRODUCT_LOOKUP');
+    expect(d.shouldExtract).toBe(false);
+    expect(calls()).toBe(0);
+  });
+
+  it('sumber yang disebut bersama topik lain tetap nilai yang dinyatakan', async () => {
+    const d = await router({ intent: 'PRODUCT_LOOKUP', confidence: 0.8 }).route(
+      understood('airnya dari pompa, pipa pembuangannya pakai apa?', {
+        intent: 'use_question',
+        knowledgeTopics: ['pipa pembuangan'],
+      }),
+      false,
+    );
+    expect(d.intent).toBe('REQUIREMENT_STATEMENT');
+  });
+
+  it('pernyataan kebutuhan yang menyebut pompa tetap kebutuhan', async () => {
+    const d = await router({ intent: 'PRODUCT_LOOKUP', confidence: 0.8 }).route(
+      understood('airnya pakai pompa', {
+        intent: 'requirement_building',
+        knowledgeTopics: ['pompa'],
+      }),
+      false,
+    );
+    expect(d.intent).toBe('REQUIREMENT_STATEMENT');
+  });
+
+  it('"aw" adalah nama produk, bukan sapaan', async () => {
+    const { ai, calls } = countingAi({ intent: 'OUT_OF_SCOPE', confidence: 0.9 });
+    const d = await new IntentRouter(ai).route(understood('aw', { intent: 'greeting' }), false);
+    expect(d.intent).toBe('PRODUCT_LOOKUP');
+    expect(calls()).toBe(0);
+    // Sapaan biasa tetap pembuka.
+    const hello = await new IntentRouter(ai).route(
+      understood('halo', { intent: 'greeting' }),
+      false,
+    );
+    expect(hello.intent).toBe('OUT_OF_SCOPE');
+  });
+
+  it('ukuran pipa yang ditanyakan bukan angka proyek: pertanyaan aman-tidaknya dijawab, bukan dihitung', async () => {
+    const d = await router({ intent: 'REQUIREMENT_STATEMENT', confidence: 0.9 }).route(
+      understood('hidroponik pakai pipa pvc 3 inch aman ngga buat sayurnya?', {
+        intent: 'use_question',
+        knowledgeTopics: ['air minum'],
+        useCase: 'hydroponic',
+        mentionsRequirement: true,
+      }),
+      false,
+    );
+    expect(d.intent).toBe('PRODUCT_LOOKUP');
+  });
+
+  it('angka proyeknya sendiri tetap membuka kasus', async () => {
+    const d = await router({ intent: 'PRODUCT_LOOKUP', confidence: 0.8 }).route(
+      understood('hidroponik selada 6 talang panjang 4 meter pakai pipa 3 inci, aman?', {
+        intent: 'use_question',
+        knowledgeTopics: ['air minum'],
+        useCase: 'hydroponic',
+        mentionsRequirement: true,
+      }),
+      false,
+    );
+    expect(d.intent).toBe('REQUIREMENT_STATEMENT');
+  });
+});

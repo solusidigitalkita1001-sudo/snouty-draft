@@ -359,3 +359,20 @@ describe('kamar kos di bangunan campuran (produksi 2026-11-03)', () => {
     expect(value('lantai 2 masih kosong, 4 kamar', 'building.rooms')).toBeUndefined();
   });
 });
+
+describe('sumur resapan bukan sumber air (produksi 2026-12-14)', () => {
+  const value = (message: string, path: string) =>
+    extractionToUpdates({}, message).find((u) => u.path === path)?.value;
+
+  it('sumur resapan dicatat sebagai tujuan air bekas, tanpa sumber pompa', () => {
+    const message = 'sumur resapan di halaman rumah pipa masuknya pakai apa?';
+    expect(value(message, 'water.greyWaterDestination')).toBe('soakaway');
+    expect(value(message, 'water.source')).toBeUndefined();
+  });
+
+  it('sumur yang memang sumbernya tetap terbaca di samping sumur resapan', () => {
+    const message = 'airnya dari sumur bor, air bekasnya ke sumur resapan';
+    expect(value(message, 'water.source')).toBe('pump');
+    expect(value(message, 'water.greyWaterDestination')).toBe('soakaway');
+  });
+});

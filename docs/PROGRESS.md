@@ -6770,3 +6770,45 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
         satu-satunya kartu hijau.
       - Validasi aturan: kemajuan pengesahan menjadi kartu berkepala, kalimat penjelasnya catatan
         kaki; kartu aturan mendapat kedalaman yang sama.
+
+- [x] P40-59 Probe v7 dijalankan ulang di produksi; kata yang ditanyakan bukan nilai yang dinyatakan
+
+      Pemilik 2026-12-14 ("lanjut sisa temuan probe v7"). Ke-32 kasus ditanyakan lagi ke produksi
+      dan jawabannya dibaca: septic tank, PDAM ke rumah, dan grease trap sudah benar sejak fase
+      sebelumnya; dua belas masih salah atau lambat. Pemahamannya sebagian besar sudah benar —
+      yang salah rutenya.
+
+      - "pipa hisap pompa ukurannya sama dengan pipa keluarnya?" (50,9 detik, "sudah saya catat:
+        pompa"): kata "pompa" dibaca parser sebagai sumber air. Bila satu-satunya data inti
+        adalah sumber air dan topiknya alat sumber itu (pompa, toren, casing), ia pokok yang
+        ditanyakan dan dijawab dari pengetahuan.
+      - "sumur resapan … pipa masuknya pakai apa?" dicatat "rumah tinggal, pompa": sumur resapan
+        menerima air bekas, bukan sumber air.
+      - "aw" dijawab sapaan: sapaan yang isinya nama keluarga produk adalah pertanyaan produk.
+      - "hidroponik pakai pipa pvc 3 inch aman ngga buat sayurnya?" membuka kasus hidroponik:
+        pertanyaan pemakaian yang yakin, bertopik bersumber, dan angkanya hanya ukuran pipa yang
+        ditanyakan dijawab, bukan dihitung. Angka proyeknya sendiri tetap membuka kasus.
+
+- [x] P40-60 "rmh 3 lntai" terbaca, dan pesan pertama tanpa nilai tidak dijawab "tetap tercatat"
+
+      "gw mau psg pipa air rmh bru 3 lntai brp inch": 25,6 detik di model ekstraksi, lalu
+      "Kebutuhan Anda tetap tercatat seperti di panel" atas panel yang kosong. Dua sebab. Parser
+      nilai tidak mengenali kata bangunan yang vokalnya dibuang — `clipped-words.ts` memulihkan
+      enam kata benda bernilai (rumah, lantai, kamar, mandi, tingkat, gedung) dengan satu aturan
+      huruf mati, jadi kalimat itu kini rumah tiga lantai tanpa model. Dan cabang "pesan pembuka
+      tanpa fakta" menilai apakah model mengembalikan sesuatu, bukan nilai yang tersisa setelah
+      pagar ekstraksi; sekarang yang dinilai nilainya.
+
+- [x] P40-61 Contoh untuk irigasi tetes berhektar, TKDN, lowongan, dan pipa ke sumur resapan
+
+      "irigasi tetes lahan 1 hektar pipa induknya berapa inch?" kalah 0,698 lawan 0,718 dari
+      pertanyaan penjelasan dan dijawab ajakan bertanya setelah 18 detik; kini irigasi 0,848.
+      TKDN masuk topik sertifikasi (dulu dijawab daftar keluarga katalog), lowongan masuk kontak
+      (dulu profil perusahaan), dan pipa ke sumur resapan masuk topik pipa pembuangan tanpa ikut
+      menarik sambungan rumah. Lima kasus eval baru; eval pemahaman 246/247 (99,6 %) — yang gagal
+      tiga kasus lama yang tidak tersentuh perubahan ini.
+
+      Tidak dikerjakan dan dicatat sebagai pertanyaan: lanjutan yang mengganti kasus teknis
+      (OQ-108) dan air minum ternak yang dijawab sebagai irigasi (OQ-109). Ventilasi tegak gedung
+      3 lantai tetap membuka kasus gedungnya (18,8 detik di model ekstraksi); "kalau hidran
+      halaman yang ditanam?" tetap dijawab "itu yang saya jelaskan" karena faktanya memang sama.

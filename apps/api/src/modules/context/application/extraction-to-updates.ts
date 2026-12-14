@@ -13,6 +13,7 @@
  */
 
 import type { Extraction } from '../../ai/domain/extraction-schema.js';
+import { restoreClippedWords } from '../domain/clipped-words.js';
 import type { FieldUpdate } from '../domain/context-merger.js';
 import {
   PipeSize,
@@ -359,8 +360,13 @@ const OBVIOUS = {
   pumpSource: (m: string): NonNullable<Extraction['water']>['source'] => {
     if (namesCompetingOrigins(m)) return undefined;
     if (/\b(toren|tandon|tangki|tanks?)(?:nya)?\b/i.test(m)) return undefined;
-    if (/\b(sumur|wells?|borehole|jet pump|pompa air|pompa sumur)\b/i.test(m)) return 'pump';
-    if (/\b(?<!booster )(pompa|pumps?)\b(?!\s*(booster|pendorong|dorong))/i.test(m)) return 'pump';
+    // Sumur resapan MENERIMA air bekas (`greyWaterDestination`); ia bukan sumber air. Di produksi
+    // 2026-12-14 "sumur resapan di halaman rumah pipa masuknya pakai apa?" dijawab "sudah saya
+    // catat: rumah tinggal, pompa, dan air bekas ke sumur resapan".
+    const text = m.replace(/\b(?:sumur resapan|soak ?away|soak pit|infiltration wells?)\b/gi, ' ');
+    if (/\b(sumur|wells?|borehole|jet pump|pompa air|pompa sumur)\b/i.test(text)) return 'pump';
+    if (/\b(?<!booster )(pompa|pumps?)\b(?!\s*(booster|pendorong|dorong))/i.test(text))
+      return 'pump';
     return undefined;
   },
   /**
@@ -1128,7 +1134,9 @@ export function drainageJoinsCleanWater(
   return updates.map((u) => (u === stated ? { ...u, value: 'both' } : u));
 }
 
-export function extractionToUpdates(extraction: Extraction, message = ''): FieldUpdate[] {
+export function extractionToUpdates(extraction: Extraction, typed = ''): FieldUpdate[] {
+  // "rmh 3 lntai" dibaca sebagai "rumah 3 lantai": lihat `restoreClippedWords`.
+  const message = restoreClippedWords(typed);
   const updates: FieldUpdate[] = [];
   // Jumlah lantai dipakai memeriksa kalimat yang membagi per lantai ("tiap lantai 2 kamar mandi").
   const floorsStated = extraction.building?.floors ?? OBVIOUS.floors(message);

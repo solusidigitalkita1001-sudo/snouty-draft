@@ -789,7 +789,10 @@ export async function runUnderstanding(
 
     if (
       input.decision.intent === 'REQUIREMENT_STATEMENT' &&
-      isEmptyExtraction(extraction) &&
+      // Yang dinilai NILAI YANG TERSISA, bukan apakah model mengembalikan sesuatu: tebakan yang
+      // dibuang pagar ekstraksi sama kosongnya dengan ekstraksi kosong. Di produksi 2026-12-14
+      // "gw mau psg pipa air rmh bru 3 lntai brp inch" — pesan pertama, nol nilai — dijawab
+      // "Kebutuhan Anda tetap tercatat seperti di panel" atas panel yang kosong.
       updates.length === 0 &&
       // "mending pvc apa hdpe?" bukan pembuka: nasihat bahannya ditulis di bawah.
       !adviceOnly &&
