@@ -112,6 +112,11 @@ export const PARAMETER_ENGLISH: Readonly<Record<ParameterKey, ParameterEnglish>>
     questionEn: 'How many litres per minute run through each channel?',
     reasonEn: 'Circulation flow and supply pipe size.',
   },
+  livestock_count: {
+    labelEn: 'Number of animals',
+    questionEn: 'How many animals are there?',
+    reasonEn: 'Recorded for the technical team; the pipe is sized from the flow.',
+  },
   route_length: {
     labelEn: 'Route length',
     questionEn: 'Roughly how many meters is it from the water source to the destination?',

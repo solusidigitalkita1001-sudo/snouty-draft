@@ -9,6 +9,8 @@ import type { AssistantStreamEvent, RequirementState } from '@snouty/shared-type
 import { MessageService, isSaneTitle, joinBlocks } from './message.service.js';
 import { scriptedUnderstanding } from '../../understanding/testing/understood.js';
 import { emptyRequirementState } from '../domain/requirement-state.factory.js';
+import { applyTechnicalFacts, technicalGuidance } from '../domain/technical.js';
+import { caseSwitchFor } from '../domain/case-switch.js';
 import { mergeRequirement } from '../domain/context-merger.js';
 import { extractionToUpdates } from './extraction-to-updates.js';
 import { withCompleteness } from '../domain/completeness.js';
@@ -204,6 +206,29 @@ describe('MessageService.answerClarification — semua jawaban sekaligus, tanpa 
     // Store palsu tidak menyimpan state; cukup pastikan jawabannya terbaca dan kartunya kebijakan
     // atau klarifikasi — bukan lemparan.
     expect(['clarification', 'cta']).toContain(done.card?.kind);
+  });
+
+  it('pilihan pindah kasus (OQ-108): kasus baru dibuka dengan kalimat pembukanya, gelembung pengguna nama kasusnya', async () => {
+    const { service, store } = serviceWith({ route: async () => undefined });
+    const well = applyTechnicalFacts(
+      emptyRequirementState('2026-01-01T00:00:00.000Z'),
+      'well_distribution',
+      'pipa buat sumur bor 20 meter pakai apa?',
+    ).state;
+    const offered = caseSwitchFor(well, 'fish_pond', 'kalau airnya buat kolam ikan koi?', {
+      computed: false,
+    })!.state;
+    store.current.mockResolvedValueOnce({ state: offered } as never);
+    const result = await service.answerClarification(
+      'C'.repeat(26),
+      ACTOR,
+      [{ id: 'case_switch', option: 'fish_pond' }],
+      '2026-01-01T00:00:00.000Z',
+    );
+    expect(result.userText).toBe('Kolam / tambak ikan');
+    expect((result.state.useCase as { caseId: string }).caseId).toBe('fish_pond');
+    expect(result.text).toBe(technicalGuidance(result.state, 'id', { withIntro: true }));
+    expect(store.append).toHaveBeenCalledWith('C'.repeat(26), result.state, 'clarification_answer');
   });
 
   it('"Belum tahu" memakai default ASSUMED bila ada; yang tanpa default ditanya lagi', async () => {

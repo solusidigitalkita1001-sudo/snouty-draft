@@ -437,3 +437,27 @@ describe('jumlah lantai dan pecahan', () => {
     });
   });
 });
+
+describe('air minum ternak (OQ-109)', () => {
+  it('jumlah ekor dicatat, dengan atau tanpa pemisah ribuan — hanya di kasus ternak', () => {
+    expect(facts('kandang ayam 3000 ekor pakai nipple minum', 'livestock_water')).toMatchObject({
+      livestock_count: 3000,
+    });
+    expect(facts('ayam petelur 12.500 ekor', 'livestock_water')).toMatchObject({
+      livestock_count: 12500,
+    });
+    expect(facts('nipple line for 4000 birds', 'livestock_water')).toMatchObject({
+      livestock_count: 4000,
+    });
+    expect(facts('kolam lele isi 3000 ekor', 'fish_pond')).not.toHaveProperty('livestock_count');
+  });
+
+  it('debit per jam dibaca sebagai debit; kebutuhan per hari tidak, karena itu volume', () => {
+    expect(facts('butuh 900 liter per jam', 'livestock_water')).toMatchObject({
+      design_flow: 0.25,
+    });
+    expect(facts('kebutuhannya 600 liter per hari', 'livestock_water')).not.toHaveProperty(
+      'design_flow',
+    );
+  });
+});

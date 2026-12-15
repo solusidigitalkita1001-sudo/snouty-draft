@@ -1872,3 +1872,57 @@ describe('pesan pertama yang tidak menghasilkan satu nilai pun (probe v7)', () =
     expect(said).toContain('jumlah lantai');
   });
 });
+
+describe('lanjutan yang mengganti pokok kasus teknis (OQ-108)', () => {
+  const well = applyTechnicalFacts(
+    emptyRequirementState(T0),
+    'well_distribution',
+    'pipa buat sumur bor 20 meter pakai apa?',
+  ).state;
+  const koi = 'kalau airnya buat kolam ikan koi?';
+  const asksAboutPond = understood(koi, { intent: 'requirement_technical', useCase: 'fish_pond' });
+
+  it('ditanyakan lewat kartu pilihan: kasus sumur tetap, daftar data sumur tidak diulang', async () => {
+    const { events, nextState, changed } = await runUnderstanding(
+      aiExtracting({}),
+      input({ message: koi, state: well, understanding: asksAboutPond }),
+    );
+    expect((nextState.useCase as { caseId: string }).caseId).toBe('well_distribution');
+    expect(changed).toBe(true);
+    const cards = events.filter((e) => e.type === 'card').map((e) => (e as { card: unknown }).card);
+    expect(cards).toEqual([
+      {
+        kind: 'clarification',
+        questions: [
+          expect.objectContaining({
+            id: 'case_switch',
+            options: ['well_distribution', 'fish_pond'],
+            optionLabels: ['Sumur dan distribusi', 'Kolam / tambak ikan'],
+          }),
+        ],
+      },
+    ]);
+    const text = (events.find((e) => e.type === 'token') as { text: string }).text;
+    expect(text).toContain('saya pastikan dulu');
+  });
+
+  it('kasus itu disebut lagi tanpa menjawab kartunya: giliran ini membuka kasus kolam', async () => {
+    const offered = (
+      await runUnderstanding(
+        aiExtracting({}),
+        input({ message: koi, state: well, understanding: asksAboutPond }),
+      )
+    ).nextState;
+    const again = 'kolam ikan koi 4 x 6 meter';
+    const { nextState, changed } = await runUnderstanding(
+      aiExtracting({}),
+      input({
+        message: again,
+        state: offered,
+        understanding: understood(again, { intent: 'requirement_technical', useCase: 'fish_pond' }),
+      }),
+    );
+    expect((nextState.useCase as { caseId: string }).caseId).toBe('fish_pond');
+    expect(changed).toBe(true);
+  });
+});

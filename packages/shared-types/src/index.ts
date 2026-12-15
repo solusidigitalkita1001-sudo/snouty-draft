@@ -78,6 +78,7 @@ export type {
   IrrigationUseCase,
   TechnicalParameter,
   TechnicalUseCase,
+  CaseSwitchOffer,
   RequirementState,
   UseCaseState,
   SnapshotTrigger,

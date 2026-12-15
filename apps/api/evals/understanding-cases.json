@@ -2498,20 +2498,31 @@
     },
     {
       "text": "sumur resapan di halaman rumah pipa masuknya pakai apa?",
-      "topics": [
-        "pipa pembuangan"
-      ],
+      "topics": ["pipa pembuangan"],
       "topicsOnly": true,
       "source": "probe v7, produksi 2026-12-14"
     },
     {
       "text": "pipa hisap pompa ukurannya sama dengan pipa keluarnya?",
       "intent": "use_question",
-      "topics": [
-        "pompa"
-      ],
+      "topics": ["pompa"],
       "topicsOnly": true,
       "source": "probe v7, produksi 2026-12-14"
+    },
+    {
+      "text": "kandang ayam 3000 ekor pakai nipple minum, pipa airnya ukuran berapa?",
+      "useCase": "livestock_water",
+      "source": "probe v7, OQ-109 2026-12-15"
+    },
+    {
+      "text": "kandang sapi perah 30 ekor, pipa ke tempat minumnya berapa inch",
+      "useCase": "livestock_water",
+      "source": "probe v7, OQ-109 2026-12-15"
+    },
+    {
+      "text": "what pipe do I need for drinkers in a 4000 bird broiler house",
+      "useCase": "livestock_water",
+      "source": "probe v7, OQ-109 2026-12-15"
     }
   ]
 }

@@ -1955,7 +1955,7 @@ di ujung rak (butuh lebar rak, yang belum ditanyakan).
 
 ### OQ-108 — Lanjutan yang mengganti pokok kasus teknis (P40, 2026-12-14)
 
-**Status:** open · **Blocks:** tidak ada · _non-blocking_
+**Status:** decided 2026-12-15 — ditanyakan lewat kartu pilihan (P40-62)
 
 Kasus teknis yang sedang berjalan tidak pernah berganti: `detectTechnicalCase` selalu mengembalikan
 kasus yang tercatat. Probe v7: setelah "pipa buat sumur bor 20 meter pakai apa?", pesan "kalau
@@ -1967,9 +1967,14 @@ tetap, tujuannya kolam), atau pengguna pindah ke proyek kolam.
 tanyakan lewat kartu pilihan ("lanjut sumur" / "pindah ke kolam ikan"), tidak berganti diam-diam
 dan tidak mengabaikan. Belum dikerjakan: pilihannya menentukan apakah data kasus lama dibuang.
 
+**Keputusan pemilik 2026-12-15: kartu pilihan.** Data kasus lama dibuang hanya bila pengguna memilih
+pindah. Yang belum tercakup: kasus yang sudah dihitung (tetap seperti dulu, tidak berganti), dan
+pindah dari kasus teknis ke rumah tinggal atau irigasi.
+
 ### OQ-109 — Air minum ternak dijawab sebagai irigasi (P40, 2026-12-14)
 
-**Status:** open · **Blocks:** tidak ada · _non-blocking_
+**Status:** decided 2026-12-15 — debitnya ditanyakan, pipanya dihitung (P40-63); **validasi Pralon
+masih terbuka**
 
 Sejak OQ-106 kandang diperlakukan seperti kasus lahan. Probe v7: "kandang ayam 3000 ekor pakai
 nipple minum, pipa airnya ukuran berapa?" dibuka dengan "Untuk irigasi, yang menentukan…" dan
@@ -1979,6 +1984,11 @@ minum per ekor — angka yang tidak ada di data mana pun dan tidak boleh dikaran
 **Usulan default:** sampai Pralon memberi angka kebutuhan air per ekor, pertanyaan air minum ternak
 yang menyebut jumlah ekor diteruskan ke tim teknis dengan jumlah ekornya tercatat, bukan dibuka
 sebagai irigasi. Kandang yang menyebut luas lahan tetap seperti OQ-106.
+
+**Keputusan pemilik 2026-12-15: tanya debit yang dibutuhkan** (bukan usulan default di atas). Debit
+total ditanyakan ke pengguna dan jalurnya dihitung dengan hitungan jalur bertekanan yang sudah ada;
+tanpa debit tidak ada hitungan. Yang masih terbuka untuk Pralon: angka kebutuhan air per ekor —
+selama belum ada, jumlah ekor dan kebutuhan per hari tidak diubah menjadi debit.
 
 ### OQ-110 — Default Fase 41 yang menunggu konfirmasi pemilik (P41, 2026-12-11)
 

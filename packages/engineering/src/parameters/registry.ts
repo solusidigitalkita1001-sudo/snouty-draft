@@ -87,6 +87,8 @@ export type ParameterKey =
   | 'hole_spacing_cm'
   | 'gully_flow_lpm'
   | 'reservoir_distance'
+  // air minum ternak
+  | 'livestock_count'
   // site / geometry
   | 'route_length'
   | 'field_length'
@@ -367,6 +369,19 @@ const BASE_PARAMETERS: readonly ParameterBase[] = [
     'Tiap talang dialiri berapa liter per menit?',
     'Debit sirkulasi dan ukuran pipa pasok.',
     { unit: 'liter/menit' },
+  ),
+
+  // ── air minum ternak (OQ-109): jumlah ekor dicatat, tidak dipakai menghitung — belum ada angka
+  // kebutuhan air per ekor yang bersumber ──
+  P(
+    'livestock_count',
+    'project',
+    'number',
+    'Jumlah ternak',
+    'optional',
+    'Ternaknya berapa ekor?',
+    'Dicatat untuk tim teknis; ukuran pipa dihitung dari debitnya.',
+    { unit: 'ekor' },
   ),
 
   // ── site / geometry ──

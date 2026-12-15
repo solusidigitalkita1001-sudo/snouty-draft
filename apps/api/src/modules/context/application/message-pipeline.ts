@@ -155,6 +155,7 @@ import {
 import type { ReplyTurn, ReplyWriter } from './reply-writer.js';
 import type { UnansweredReason } from '../../unanswered/domain/unanswered-sentence.js';
 import type { ActiveSolution } from '../domain/active-solution.port.js';
+import { caseSwitchCard, caseSwitchFor, caseSwitchReply } from '../domain/case-switch.js';
 
 export interface PipelineInput {
   readonly messageId: string;
@@ -553,7 +554,25 @@ export async function runUnderstanding(
   // Jenis kasus dari katalog `use-case` (P16-14): "kos 3 lantai, 12 kamar mandi, air dari sumur" adalah
   // kebutuhan bangunan; "sumur bor 60 m ke tandon" adalah kasus distribusi sumur; "gedung 8 lantai"
   // kasus gedung bertingkat — dibedakan dari contoh, bukan dari bobot kata.
-  const detected = detectTechnicalCase(input.understanding?.useCase ?? null, input.state);
+  // Kasus LAIN yang disebut selagi kasus teknis belum dihitung (OQ-108): ditanyakan lewat kartu
+  // pilihan — tidak berganti diam-diam, tidak diabaikan. Menyebutnya lagi tanpa menjawab kartunya
+  // adalah jawabannya, dan giliran ini berjalan sebagai giliran pertama kasus yang baru.
+  const caseSwitch = caseSwitchFor(
+    input.state,
+    input.understanding?.useCase ?? null,
+    input.message,
+    { computed: !!input.solution },
+  );
+  if (caseSwitch?.kind === 'offer') {
+    events.push({ type: 'requirement.updated', state: caseSwitch.state });
+    events.push({ type: 'token', text: caseSwitchReply(locale) });
+    const choice = caseSwitchCard(caseSwitch.state, locale);
+    if (choice) events.push({ type: 'card', card: choice });
+    events.push(endEvent(input.messageId));
+    return { events, nextState: caseSwitch.state, changed: true, trigger: 'extraction' };
+  }
+  const caseState = caseSwitch?.kind === 'switch' ? caseSwitch.state : input.state;
+  const detected = detectTechnicalCase(input.understanding?.useCase ?? null, caseState);
   // Percakapan rumah yang kebutuhannya sudah tercatat tidak dibajak kasus teknis oleh sebuah
   // PERTANYAAN: di produksi 2026-10-26 "septic tanknya di mana" di rumah 2 lantai yang solusinya
   // sudah dihitung membuka kasus saluran gravitasi, mencatat "jenis cairan air limbah", dan
@@ -579,7 +598,8 @@ export async function runUnderstanding(
       : ((lowRiseHint(detected, input.state, input.message) ? null : detected) ??
         tallBuildingCase(input.state, input.message));
   if (technicalCase !== null) {
-    const facts = applyTechnicalFacts(input.state, technicalCase, input.message);
+    const read = applyTechnicalFacts(caseState, technicalCase, input.message);
+    const facts = { ...read, changed: read.changed || caseSwitch?.kind === 'switch' };
     const carried = carryBuildingFloors(facts.state, technicalCase);
     // Pengguna meminta menghitung: yang belum diketahui tetapi punya anggapan diisi anggapan
     // bertanda, lalu kasusnya dihitung di giliran ini (P31-62).
@@ -591,7 +611,7 @@ export async function runUnderstanding(
     };
     events.push({ type: 'requirement.updated', state: applied.state });
     // Kalimat pembuka kasus hanya di giliran pertama; giliran berikutnya langsung data + pertanyaan.
-    const firstTurn = input.state.useCase?.kind !== 'technical';
+    const firstTurn = input.state.useCase?.kind !== 'technical' || caseSwitch?.kind === 'switch';
     const card = technicalFollowUp(applied.state, locale);
     const questions = technicalQuestionCard(applied.state, locale);
     // Data yang saling bertentangan ditanyakan balik lebih dulu — sebelum panduan dan tombol hitung.

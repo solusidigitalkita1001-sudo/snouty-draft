@@ -97,6 +97,7 @@ import {
   summarizeAnswers,
   type ClarificationAnswer,
 } from '../domain/clarification.js';
+import { applyCaseSwitchAnswer, CASE_SWITCH_ID } from '../domain/case-switch.js';
 import { withCompleteness } from '../domain/completeness.js';
 import {
   applyIrrigationAnswers,
@@ -1015,7 +1016,15 @@ export class MessageService {
       if (value !== null) irrigation[answer.id] = value;
     }
     const applied = applyIrrigationAnswers(state, irrigation);
-    const afterIrrigation = Object.keys(irrigation).length > 0 ? applied.state : state;
+    const irrigated = Object.keys(irrigation).length > 0 ? applied.state : state;
+
+    // Pilihan lanjut/pindah kasus (OQ-108) lebih dulu: jawaban parameter di kartu yang sama, bila
+    // ada, milik kasus yang dipilih.
+    const choice = answers.find((answer) => answer.id === CASE_SWITCH_ID);
+    const caseChoice = choice
+      ? applyCaseSwitchAnswer(irrigated, choice.option)
+      : { state: irrigated, changed: false, switched: false };
+    const afterIrrigation = caseChoice.state;
 
     // Jawaban kasus teknis (id = kunci parameter universal) masuk ke parameter kasusnya.
     const technicalAnswers =
@@ -1036,6 +1045,7 @@ export class MessageService {
         .filter((answer) => !isIrrigationField(answer.id))
         .filter((answer) => !isOutlierAnswerId(answer.id))
         .filter((answer) => !technicalAnswers.some((t) => t.key === answer.id))
+        .filter((answer) => answer.id !== CASE_SWITCH_ID)
         .map((answer) => answerToUpdate(answer, (path) => defaultUpdateFor(path, state)))
         .filter((update): update is NonNullable<typeof update> => update !== null),
       ...outliers.flatMap((a) => ('update' in a ? [a.update] : [])),
@@ -1050,7 +1060,8 @@ export class MessageService {
       result.changed.length > 0 ||
       confirmed.changed ||
       (Object.keys(irrigation).length > 0 && applied.changed) ||
-      technical.changed
+      technical.changed ||
+      caseChoice.changed
     ) {
       await this.store.append(conversationId, merged, 'clarification_answer');
     }
@@ -1065,7 +1076,8 @@ export class MessageService {
     const card = followUpCard(merged, conversation.language);
     // Giliran jawaban kartu tidak pernah bisu (laporan pemilik 2026-10-07: kasus teknis yang sisa
     // pertanyaannya angka tidak punya kartu lanjutan → layar diam). Teksnya deterministik.
-    const text = clarificationReply(merged, card, conversation.language);
+    // Kasus yang baru dipilih dibuka dengan kalimat pembukanya, seperti giliran pertamanya.
+    const text = clarificationReply(merged, card, conversation.language, caseChoice.switched);
     const questions = technicalQuestionCard(merged, conversation.language);
     const cards = [questions, card].filter((c): c is AssistantCard => c !== null);
     await this.conversations.appendAssistantMessage(conversationId, text, cards, null);
@@ -1166,10 +1178,11 @@ function clarificationReply(
   state: RequirementState,
   card: AssistantCard | null,
   locale: Locale,
+  opensCase = false,
 ): string {
   if (card?.kind === 'unsupported' || card?.kind === 'criteria') return '';
   if (state.useCase?.kind === 'technical')
-    return technicalGuidance(state, locale, { withIntro: false });
+    return technicalGuidance(state, locale, { withIntro: opensCase });
   if (state.useCase?.kind === 'irrigation')
     return irrigationGuidance(state, locale, { withIntro: false });
   return understoodReply(state, card?.kind ?? null, locale) ?? '';

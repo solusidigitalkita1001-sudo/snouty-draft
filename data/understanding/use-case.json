@@ -146,7 +146,6 @@
       "lahan pertanian hektaran butuh jaringan air",
       "irrigation for a 3 hectare coffee plantation",
       "kandang bebek 2 hektar butuh jaringan air",
-      "mau bikin peternakan ayam, perlu pipa air minum ternak",
       "rumah bebek seluas 1 hektar mau dipasang pipa",
       "kandang sapi di lahan 5000 m2 butuh air",
       "pipa air buat peternakan kambing",
@@ -154,7 +153,8 @@
       "piping for a poultry house",
       "irigasi tetes kebun 2 hektar, pipa utamanya ukuran berapa",
       "pipa induk irigasi tetes lahan cabai berapa inci",
-      "drip irrigation for 2 hectares, what size main line"
+      "drip irrigation for 2 hectares, what size main line",
+      "mau bikin peternakan ayam, perlu pipa air minum ternak"
     ],
     "pump_transfer": [
       "ganti pipa transfer lama dari sumur ke tandon, 300 m",
@@ -394,6 +394,17 @@
       "pengen bikin hidroponik pakai paralon",
       "bikin hidroponik di halaman belakang",
       "want to build hydroponics on my balcony"
+    ],
+    "livestock_water": [
+      "pipa air minum buat 5000 ekor ayam broiler",
+      "nipple drinker kandang ayam petelur 2000 ekor, pipanya berapa inci",
+      "tempat minum sapi 40 ekor mau disambung pipa dari toren",
+      "air minum kambing 100 ekor pakai pipa ukuran berapa",
+      "jalur pipa nipple minum kandang closed house 10000 ekor",
+      "palung minum bebek 500 ekor, pipa dari sumur ke kandang",
+      "drinking water line for 3000 broilers",
+      "nipple drinker pipe size for a layer house with 5000 birds",
+      "water pipe for cattle troughs, 60 head"
     ]
   }
 }

@@ -344,6 +344,19 @@ export interface TechnicalUseCase {
    * (P23-01) — jenis pekerjaannya ditanya, bukan ditebak. Hilang setelah `work_type` tercatat.
    */
   readonly renovationHinted?: true;
+  /**
+   * Pesan yang dikenali sebagai kasus LAIN selagi kasus ini belum dihitung (OQ-108): kasusnya
+   * tidak berganti diam-diam, pengguna yang memilih. `evidence` adalah kalimat yang memicunya,
+   * supaya nilainya ikut terbaca bila ia memilih pindah. `declined` = sudah memilih lanjut, jadi
+   * kasus yang sama tidak ditawarkan dua kali.
+   */
+  readonly switchOffer?: CaseSwitchOffer;
+}
+
+export interface CaseSwitchOffer {
+  readonly caseId: string;
+  readonly evidence: string;
+  readonly declined?: true;
 }
 
 export type UseCaseState = IrrigationUseCase | TechnicalUseCase;

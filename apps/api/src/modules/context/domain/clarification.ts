@@ -32,6 +32,7 @@ import {
   unitLabel,
 } from '@snouty/engineering';
 import { irrigationFieldLabel, isIrrigationField } from './irrigation.js';
+import { CASE_SWITCH_ID, caseSwitchAnswerLabel } from './case-switch.js';
 import { requirementFieldLabel } from './requirement-labels.js';
 import { FLOOR_HEIGHT_RANGE_M } from './completeness.js';
 
@@ -407,7 +408,12 @@ const CORE_CLARIFICATION_IDS: ReadonlySet<string> = new Set<string>(CLARIFICATIO
  * kartu yang dikirim API memang bisa dijawab lewat API.
  */
 export function isClarificationAnswerId(id: string): boolean {
-  return CORE_CLARIFICATION_IDS.has(id) || isIrrigationField(id) || isParameterKey(id);
+  return (
+    CORE_CLARIFICATION_IDS.has(id) ||
+    isIrrigationField(id) ||
+    isParameterKey(id) ||
+    id === CASE_SWITCH_ID
+  );
 }
 
 /**
@@ -670,6 +676,8 @@ export function summarizeAnswers(
   const labels = locale === 'en' ? ANSWER_LABEL_EN : ANSWER_LABEL;
   return answers
     .map((a) => {
+      // Pilihan lanjut/pindah kasus: gelembungnya nama kasus yang dipilih, bukan ID-nya.
+      if (a.id === CASE_SWITCH_ID) return caseSwitchAnswerLabel(a.option, locale) ?? a.option;
       // Kunci parameter kasus teknis → label dan pilihan dari registry (bug "fluid_type: Air
       // limbah" di gelembung pengguna, 2026-10-07); field irigasi → templat per bahasa.
       if (isParameterKey(a.id)) {

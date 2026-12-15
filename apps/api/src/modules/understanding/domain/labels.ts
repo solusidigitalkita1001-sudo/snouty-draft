@@ -224,6 +224,7 @@ export const USE_CASES = [
   'well_distribution',
   'fish_pond',
   'hydroponic',
+  'livestock_water',
   'swimming_pool',
   'water_supply_network',
   'sewerage',

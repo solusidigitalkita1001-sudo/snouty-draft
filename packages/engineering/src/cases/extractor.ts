@@ -417,6 +417,21 @@ export function extractTechnicalContext(
       add('design_flow', Math.round((num(m[1]!) / 60) * 100) / 100, m[0], 'l/s');
     },
   );
+  // Kebutuhan minum kandang biasa disebut per jam. Per HARI sengaja tidak dibaca: itu volume
+  // sehari, dan menjadikannya debit butuh lama pemakaian yang tidak disebut.
+  take(
+    new RegExp(
+      `${NUM}\\s*(l/jam|liter/jam|liter per jam|l/h|lph|liters? per hour|litres? per hour)`,
+    ),
+    (m) => {
+      add('design_flow', Math.round((num(m[1]!) / 3600) * 1000) / 1000, m[0], 'l/s');
+    },
+  );
+  if (caseId === 'livestock_water') {
+    take(/(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(?:ekor|heads?|birds?)\b/, (m) =>
+      add('livestock_count', Number(m[1]!.replace(/[.,]/g, '')), m[0], 'ekor'),
+    );
+  }
 
   // ── Hujan, kemiringan, tekanan ──
   take(new RegExp(`${NUM}\\s*(?:mm/jam|mm/h|mm/hr|mm per hour)`), (m) =>

@@ -1,6 +1,6 @@
 # SNOUTY — Progress
 
-Last updated: 2026-12-14 · Current phase: **40 — keputusan pemilik dan back-office**
+Last updated: 2026-12-15 · Current phase: **40 — keputusan pemilik dan back-office**
 
 ## Summary
 
@@ -6813,6 +6813,41 @@ bersih; yang salah justru terbaca saat jawabannya dibaca satu per satu.
       3 lantai tetap membuka kasus gedungnya (18,8 detik di model ekstraksi); "kalau hidran
       halaman yang ditanam?" tetap dijawab "itu yang saya jelaskan" karena faktanya memang sama.
 
+- [x] P40-62 Kasus lain yang disebut di tengah kasus teknis ditanyakan lewat kartu pilihan (OQ-108)
+
+      Keputusan pemilik 2026-12-15. Setelah "pipa buat sumur bor 20 meter pakai apa?", pesan "kalau
+      airnya buat kolam ikan koi?" dulu dijawab daftar data sumur yang masih kurang. Sekarang
+      muncul kartu "Mana yang mau dilanjutkan?" dengan dua pilihan bernama kasusnya; kasusnya tidak
+      berganti sampai pengguna memilih.
+
+      - Memilih pindah membuka kasus baru dengan kalimat pembukanya dan membuang parameter kasus
+        lama; kalimat yang memicu tawarannya dibaca ulang sebagai kasus baru, jadi ukurannya tidak
+        perlu diketik lagi. Menyebut kasus itu sekali lagi tanpa menjawab kartunya dihitung sebagai
+        pilihan pindah.
+      - Memilih lanjut dicatat, dan kasus yang sama tidak ditawarkan dua kali.
+      - Tidak ditawarkan bila kasus yang berjalan sudah dihitung, atau bila pesannya lebih banyak
+        mengisi data kasus yang berjalan daripada kasus yang lain.
+      - Batasnya: hanya antar kasus di jalur teknis. Pindah ke rumah tinggal atau irigasi dari
+        kasus teknis belum ditawarkan — keduanya menyimpan datanya di tempat lain.
+
+- [x] P40-63 Air minum ternak dihitung dari debit yang disebut pengguna (OQ-109)
+
+      Keputusan pemilik 2026-12-15: bukan diteruskan ke tim teknis, melainkan debitnya ditanyakan
+      lalu pipanya dihitung. "kandang ayam 3000 ekor pakai nipple minum, pipa airnya ukuran
+      berapa?" dulu dibuka "Untuk irigasi…" dan ditanya luas lahan.
+
+      - Kasus baru `livestock_water` memakai hitungan jalur bertekanan yang sudah ada (debit,
+        panjang jalur, beda tinggi) — tidak ada aturan teknik baru.
+      - Debit **tidak punya anggapan pengganti**: "itung aja" tanpa debit tetap menanyakannya.
+        Kebutuhan minum per ekor tidak ada di data mana pun dan tidak dikarang.
+      - Jumlah ekor dicatat sebagai keterangan dan tidak ikut menghitung. Debit per jam terbaca;
+        kebutuhan per hari sengaja tidak, karena itu volume sehari, bukan debit.
+      - Kandang yang menyebut luas lahan tetap kasus lahan (OQ-106). Satu contoh lama berbentuk
+        kerangka ("mau bikin peternakan ayam…") sempat dipindah ke kasus baru dan menarik "mau
+        bangun kandang ayam di tanah 1 hektar" ikut pindah; dikembalikan. Eval pemahaman 246/247,
+        yang gagal tiga kasus lama yang sama.
+      - Gambar alirannya masih gambar transfer pompa yang umum.
+
 ## Fase 41 — belajar dari pertanyaan yang gagal, dan video Pralon di samping jawaban (11 Des 2026)
 
 Gagasan pemilik 2026-12-11. Tiga item dikerjakan sejajar di worktree terpisah lalu digabung.
@@ -6852,6 +6887,10 @@ aturan token), keterangan "tag diambil dari keterangan video" hanya tampil bila 
 dan di ponsel jumlah "n kali" tetap di samping kalimatnya. Ketiga layar dipotret desktop + ponsel
 dengan data contoh.
 
-**Belum terbukti:** migration 0038 dan 0039 belum pernah dijalankan di mana pun (MySQL tes mati di
-mesin pengembang, tiga spec repositori tidak jalan); ambang pengelompokan 0,74 dan ambang kecocokan
-video 0,55 belum diukur dengan data asli. Keputusan terbuka: OQ-110.
+**Digabung ke jalur Fase 40 pada 2026-12-15** (pemilik memilih "gabung dan langsung rilis").
+Migration 0038 dan 0039 diterapkan ke MySQL lokal untuk pertama kali dan seluruh tes, termasuk
+tiga spec repositori yang dulu tidak jalan, lulus terhadapnya. Pertanyaan terbuka Fase 41 dinomori
+ulang menjadi OQ-110 karena OQ-108 sudah dipakai di jalur ini.
+
+**Belum terbukti:** ambang pengelompokan 0,74 dan ambang kecocokan video 0,55 belum diukur dengan
+data asli; akun Instagram belum disambungkan. Keputusan terbuka: OQ-110.

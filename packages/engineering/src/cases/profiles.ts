@@ -27,6 +27,9 @@ export type CaseId =
   | 'fish_pond'
   // Hidroponik talang pipa PVC berlubang (keputusan pemilik 2026-12-10).
   | 'hydroponic'
+  // Air minum ternak: jalur dari sumber ke kandang, dihitung dari debit yang disebut pengguna
+  // (OQ-109, keputusan pemilik 2026-12-15).
+  | 'livestock_water'
   // P32-11: kolam renang — sirkulasi dan filter, bukan isi-kuras seperti kolam ikan.
   | 'swimming_pool'
   // P22-05: proyek jaringan air minum (SPAM) dan jaringan air limbah (sewerage).
@@ -400,6 +403,22 @@ export const CASE_PROFILES: readonly CaseProfile[] = [
         improves: ['gully_size_inch'],
       },
     ],
+    calculatorStatus: 'available',
+  },
+  {
+    // Kalkulatornya jalur bertekanan yang sama dengan transfer pompa. Sengaja TANPA
+    // `unknownDefaults` untuk debit: kebutuhan minum per ekor tidak ada di data mana pun, jadi
+    // angkanya harus dari pengguna — tidak ada nilai yang boleh menggantikannya.
+    id: 'livestock_water',
+    label: 'Air minum ternak',
+    labelEn: 'Livestock drinking water',
+    description: 'Jalur air minum dari sumber ke kandang (nipple, tempat minum, palung).',
+    descriptionEn: 'Drinking-water line from the source to the barn (nipples, drinkers, troughs).',
+    critical: ['design_flow', 'route_length', 'static_head'],
+    important: ['source_type', 'material'],
+    optional: ['livestock_count', 'required_pressure', 'nominal_diameter'],
+    outputs: ['material_selection', 'pipe_sizing', 'bom', 'product_matching'],
+    calculations: ['pipe_diameter', 'friction_loss', 'total_dynamic_head', 'material_quantity'],
     calculatorStatus: 'available',
   },
   {

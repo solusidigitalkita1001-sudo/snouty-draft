@@ -41,6 +41,11 @@ export const UNKNOWN = 'Belum tahu';
 /** Kasus yang dilayani jalur lain — klasifikasi ke sini tidak membuka jalur teknis. */
 const OWN_TRACK: readonly CaseId[] = ['residential_clean_water', 'irrigation'];
 
+/** Kasus yang dihitung di jalur teknis umum ini — bukan rumah tinggal, bukan irigasi. */
+export function isTechnicalTrackCase(id: string | null): id is CaseId {
+  return id !== null && isCaseId(id) && !OWN_TRACK.includes(id);
+}
+
 /**
  * Kasus yang sebenarnya BAGIAN dari pekerjaan bangunan yang sedang dibahas: buangannya ke
  * septic tank, air hujan dari atapnya, pompa pendorongnya, sumurnya. Di percakapan yang
@@ -102,11 +107,18 @@ function withParameters(
   renovationHinted = state.useCase?.kind === 'technical' && state.useCase.renovationHinted === true,
 ): RequirementState {
   const hinted = renovationHinted && parameters['work_type'] === undefined;
+  // Tawaran pindah kasus milik kasus yang sedang berjalan: ikut selama kasusnya sama, gugur
+  // begitu kasusnya berganti.
+  const offer =
+    state.useCase?.kind === 'technical' && state.useCase.caseId === caseId
+      ? state.useCase.switchOffer
+      : undefined;
   const useCase: TechnicalUseCase = {
     kind: 'technical',
     caseId,
     parameters,
     ...(hinted ? { renovationHinted: true } : {}),
+    ...(offer ? { switchOffer: offer } : {}),
   };
   return { ...state, useCase };
 }
@@ -708,6 +720,8 @@ const INTRO: Readonly<Record<CaseId, string>> = {
   fish_pond: 'Oke, kolam/tambak. Saya hitung pipa masuk, pipa kuras, dan fitting-nya.',
   hydroponic:
     'Oke, hidroponik talang pipa. Saya hitung pipa talang, lubang tanam, pipa pasok, dan pipa baliknya.',
+  livestock_water:
+    'Oke, air minum ternak. Kebutuhan minum per ekor berbeda menurut jenis dan umur ternaknya, jadi pipanya saya hitung dari debit yang Anda sebutkan.',
   // Kelas pipanya sendiri sudah pasti (ENG-013): jalur bertekanan AW, jalur buangan D. Yang
   // belum ada aturannya ukurannya — itu yang dihitung tim teknis.
   swimming_pool:
@@ -737,6 +751,8 @@ const INTRO_EN: Readonly<Record<CaseId, string>> = {
   fish_pond: "Okay, a fish pond. I'll work out the inlet pipe, the drain pipe, and the fittings.",
   hydroponic:
     "Okay, pipe-channel hydroponics. I'll work out the channel pipes, the planting holes, and the supply and return pipes.",
+  livestock_water:
+    "Okay, livestock drinking water. How much each animal drinks depends on the species and age, so I'll size the pipe from the flow you give me.",
   swimming_pool:
     'Okay, a swimming pool. The circulation and filter sizing is not something I hold, so the pool dimensions you gave go to the Pralon technical team. The pressurised line is class AW and the drain is class D — the sizes are what they work out.',
   water_supply_network:

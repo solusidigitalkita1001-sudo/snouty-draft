@@ -1,6 +1,6 @@
 /**
  * Hasil engine hidraulik bertekanan (Kelompok F) + trace → layar solusi, untuk kasus teknis
- * `pump_transfer` dan `well_distribution`. Kembaran `pond-view.ts`; invarian T-1 sama.
+ * `pump_transfer`, `well_distribution`, dan `livestock_water`. Kembaran `pond-view.ts`; invarian T-1 sama.
  * **Fungsi murni.**
  */
 import {
@@ -69,7 +69,13 @@ export interface PressurizedPlan {
 export function pressurizedPlanFrom(state: RequirementState): PressurizedPlan | null {
   if (state.useCase?.kind !== 'technical') return null;
   const caseId = state.useCase.caseId;
-  if (caseId !== 'pump_transfer' && caseId !== 'well_distribution') return null;
+  if (
+    caseId !== 'pump_transfer' &&
+    caseId !== 'well_distribution' &&
+    caseId !== 'livestock_water'
+  ) {
+    return null;
+  }
   const p = state.useCase.parameters;
 
   // Debit "Belum tahu": asumsi registry yang dipasang profil kasus (pengisian tandon 0,25 l/s), tercatat
