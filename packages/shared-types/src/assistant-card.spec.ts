@@ -69,7 +69,26 @@ describe('AssistantCard tertutup di tingkat tipe', () => {
 });
 
 describe('daftar varian', () => {
-  it('memuat tepat tujuh bentuk balasan yang didukung', () => {
+  it('kartu video tidak membawa caption — teks luar tidak punya jalur ke layar lewat kartu ini', () => {
+    const impossible: AssistantCard = {
+      kind: 'video',
+      videos: [
+        {
+          id: 'v1',
+          permalink: 'https://www.instagram.com/reel/abc/',
+          thumbnailUrl: null,
+          title: null,
+          topic: 'installation',
+          // @ts-expect-error caption tidak pernah dikirim ke klien (P41-03).
+          caption: 'Tahan 10 bar!',
+        },
+      ],
+    };
+
+    expect(impossible).toBeDefined();
+  });
+
+  it('memuat tepat delapan bentuk balasan yang didukung', () => {
     // Daftar ini ditulis ulang di sini dengan sengaja: menambah varian berarti
     // memperbarui tes ini, dan di situlah pertanyaan "apakah ini butuh jalur render
     // baru?" pasti ditanyakan.
@@ -81,9 +100,10 @@ describe('daftar varian', () => {
       'product',
       'cta',
       'drawing',
+      'video',
     ];
 
-    expect(new Set(kinds).size).toBe(7);
+    expect(new Set(kinds).size).toBe(8);
   });
 
   it('membatasi pertanyaan klarifikasi pada empat — lebih dari itu berhenti terasa seperti percakapan', () => {

@@ -345,6 +345,78 @@ export const fetchCatalogVersions = () =>
 export const promoteCatalogVersion = (id: string) =>
   send('POST', `${BASE}/catalog/versions/${id}/promote`);
 
+// ── Video Instagram (P41-02) ────────────────────────────────────────────────
+
+export type VideoStatus = 'pending' | 'approved' | 'hidden';
+export type VideoTopic = 'product' | 'installation' | 'usage';
+
+export interface VideoTags {
+  readonly families: readonly string[];
+  readonly topics: readonly VideoTopic[];
+}
+
+export interface VideoCard {
+  readonly id: string;
+  readonly permalink: string;
+  readonly caption: string;
+  /** Alamat di origin sendiri; `null` = belum ada salinan sampulnya. */
+  readonly thumbnailUrl: string | null;
+  readonly mediaKind: 'reel' | 'video';
+  readonly publishedAt: string;
+  readonly status: VideoStatus;
+  readonly tags: VideoTags;
+  /** Saran dari isi keterangan; `null` = belum dihitung. */
+  readonly suggested: VideoTags | null;
+  readonly gone: boolean;
+}
+
+export type VideoSyncFailure = 'auth' | 'rate_limited' | 'unavailable' | 'invalid_response';
+
+export interface VideoBoard {
+  readonly connected: boolean;
+  readonly counts: Readonly<Record<VideoStatus, number>>;
+  readonly families: readonly string[];
+  readonly lastSync: {
+    readonly at: string;
+    readonly outcome: 'ok' | 'failed';
+    readonly failure: VideoSyncFailure | null;
+    readonly added: number;
+  } | null;
+  readonly status: VideoStatus;
+  readonly videos: readonly VideoCard[];
+}
+
+export type VideoSyncOutcome =
+  | { readonly kind: 'not_connected' }
+  | { readonly kind: 'busy' }
+  | { readonly kind: 'ok'; readonly fetched: number; readonly added: number }
+  | { readonly kind: 'failed'; readonly reason: VideoSyncFailure };
+
+export const fetchVideoBoard = (status: VideoStatus) =>
+  get<VideoBoard>(`${BASE}/videos?status=${status}`);
+
+export const reviewVideo = (id: string, status: VideoStatus, tags: VideoTags) =>
+  send('POST', `${BASE}/videos/${id}/review`, {
+    status,
+    families: [...tags.families],
+    topics: [...tags.topics],
+  });
+
+/** Menarik sekarang. `null` = permintaannya sendiri gagal (jaringan, atau bukan admin). */
+export async function syncVideos(): Promise<VideoSyncOutcome | null> {
+  try {
+    const response = await apiFetch(`${BASE}/videos/sync`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: authHeaders(),
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as VideoSyncOutcome;
+  } catch {
+    return null;
+  }
+}
+
 // ── Validasi aturan teknik (P31-82) ─────────────────────────────────────────
 
 export type RuleStatus = 'REQUIRES_DOMAIN_VALIDATION' | 'VALIDATED' | 'REJECTED';
@@ -397,3 +469,60 @@ export const decideRule = (
 
 export const withdrawRuleDecision = (ruleId: string, version: number) =>
   send('DELETE', `${BASE}/rules/${ruleId}/${version}/decision`);
+
+// ── Pertanyaan tak terjawab (P41-01) ────────────────────────────────────────
+
+export type UnansweredReason =
+  | 'no_source'
+  | 'knowledge_gap'
+  | 'not_in_catalog'
+  | 'spec_missing'
+  | 'overview_fallback'
+  | 'company_unknown'
+  | 'not_understood'
+  | 'out_of_scope'
+  | 'technical_handoff'
+  | 'timed_out';
+
+export type UnansweredView = 'open' | 'handled';
+
+export interface UnansweredSentence {
+  readonly id: string;
+  readonly sentence: string;
+  readonly reason: UnansweredReason;
+  readonly occurredOn: string;
+  readonly handledOn: string | null;
+}
+
+export interface UnansweredReasonCount {
+  readonly reason: UnansweredReason;
+  readonly count: number;
+}
+
+/** Kalimat yang maknanya berdekatan; `representative` adalah bentuk yang paling sering ditulis. */
+export interface UnansweredGroup {
+  readonly id: string;
+  readonly representative: string;
+  readonly count: number;
+  readonly reasons: readonly UnansweredReasonCount[];
+  readonly firstOn: string;
+  readonly lastOn: string;
+  readonly sentences: readonly UnansweredSentence[];
+}
+
+export interface UnansweredReport {
+  readonly days: number;
+  readonly fromDay: string;
+  readonly view: UnansweredView;
+  readonly total: number;
+  readonly truncated: boolean;
+  readonly reasons: readonly UnansweredReasonCount[];
+  readonly groups: readonly UnansweredGroup[];
+}
+
+export const fetchUnanswered = (days: number, view: UnansweredView) =>
+  get<UnansweredReport>(`${BASE}/unanswered?days=${days}&view=${view}`);
+
+/** Tandanya melekat pada kalimat, bukan pada kelompok: kelompok dibentuk ulang tiap layar dibuka. */
+export const markUnansweredHandled = (sentenceIds: readonly string[], handled: boolean) =>
+  send('POST', `${BASE}/unanswered/handled`, { sentenceIds, handled });

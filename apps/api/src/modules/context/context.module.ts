@@ -37,6 +37,14 @@ import { requirementSnapshotRepositoryProvider } from './infrastructure/mysql-re
 import { MessageController } from './presentation/message.controller.js';
 import { TurnPlanner } from './application/turn-planner.js';
 import { ActiveSolutionRegistry } from './domain/active-solution.port.js';
+import { UnansweredModule } from '../unanswered/unanswered.module.js';
+import {
+  UNANSWERED_SENTENCE_RECORDER,
+  type UnansweredSentenceRecorder,
+} from '../unanswered/domain/unanswered-sentence.js';
+import { VideoRecommendationService } from '../social-video/application/video-recommendation.service.js';
+import { videoRecommendationProvider } from '../social-video/application/video-recommendation.provider.js';
+import { SocialVideoModule } from '../social-video/social-video.module.js';
 
 const rateLimiterProvider = {
   provide: RateLimiter,
@@ -98,6 +106,8 @@ const messageServiceProvider = {
     UnderstandingService,
     ActiveSolutionRegistry,
     GeneralKnowledgeWriter,
+    UNANSWERED_SENTENCE_RECORDER,
+    VideoRecommendationService,
   ],
   useFactory: (
     conversations: ConversationService,
@@ -112,6 +122,8 @@ const messageServiceProvider = {
     understanding: UnderstandingService,
     activeSolution: ActiveSolutionRegistry,
     knowledge: GeneralKnowledgeWriter | null,
+    unanswered: UnansweredSentenceRecorder,
+    videos: VideoRecommendationService,
   ) =>
     new MessageService(
       conversations,
@@ -128,6 +140,8 @@ const messageServiceProvider = {
       ai && loadEnv().LLM_TURN_PLANNER ? new TurnPlanner(ai, loadEnv().LLM_REPLY_TIMEOUT_MS) : null,
       activeSolution,
       knowledge,
+      unanswered,
+      videos,
     ),
 };
 
@@ -135,13 +149,17 @@ const messageServiceProvider = {
   // Katalog + pengetahuan produk: ruas PRODUCT_LOOKUP menjawab dari keduanya, nol LLM.
   // Pengetahuan perusahaan (Fase 16): ruas COMPANY_QUESTION, terpisah dari katalog.
   // Pemahaman pertanyaan (P16-11): contoh sebagai data + penyandi teks, sebelum model generatif.
+  // Kalimat tak terjawab (P41-01): hanya pencatatnya, satu arah.
   imports: [
+    // Pustaka video yang disetujui (VIDEO_LIBRARY) datang dari sini; arah: context → social-video.
+    SocialVideoModule,
     AiModule,
     ConversationModule,
     ProductCatalogModule,
     ProductKnowledgeModule,
     CompanyKnowledgeModule,
     UnderstandingModule,
+    UnansweredModule,
   ],
   controllers: [MessageController],
   providers: [
@@ -153,6 +171,9 @@ const messageServiceProvider = {
     generalKnowledgeProvider,
     // Diikat modul recommendation saat init (P22-04): context tidak mengimpor recommendation.
     ActiveSolutionRegistry,
+    // Video Pralon di samping jawaban produk (P41-03). Pustakanya kosong sampai SocialVideoModule
+    // terpasang: saat itu kedua provider ini pindah ke sana dan modulnya diimpor di atas.
+    videoRecommendationProvider,
     messageServiceProvider,
   ],
   exports: [RequirementSnapshotStore, ActiveSolutionRegistry],

@@ -107,6 +107,7 @@ import { mergeRequirement } from '../domain/context-merger.js';
 import { defaultUpdateFor } from '../domain/requirement-defaults.js';
 import { productQueryOf, runProductQuestion } from './product-question-pipeline.js';
 import { ReplyWriter, type ReplyTurn } from './reply-writer.js';
+import { shownVideoIds, videoAskFor, withVideoCard, type VideoRecommender } from './video-offer.js';
 import type { GeneralKnowledgeWriter } from './general-knowledge.js';
 import type { RequirementSnapshotRow } from '../domain/requirement-snapshot.repository.js';
 import { RequirementSnapshotStore } from './requirement-snapshot.store.js';
@@ -115,6 +116,10 @@ import type { ActiveSolution, ActiveSolutionRegistry } from '../domain/active-so
 import { ulid } from '../../../shared/ulid.js';
 import { stageTimer, type StageTimer } from '../../../shared/logging/stage-timer.js';
 import type { EventSink } from '../../../shared/sse/event-stream.js';
+import type {
+  UnansweredReason,
+  UnansweredSentenceRecorder,
+} from '../../unanswered/domain/unanswered-sentence.js';
 import type { Logger } from 'pino';
 
 /**
@@ -154,6 +159,16 @@ export class MessageService {
      * ditawarkan ke tim teknis, persis seperti sebelumnya.
      */
     @Optional() private readonly knowledge: GeneralKnowledgeWriter | null = null,
+    /**
+     * Pencatat kalimat tak terjawab (P41-01). Yang diserahkan kepadanya hanya kalimat, jalur, dan
+     * label pemahaman — id percakapan dan aktor berhenti di kelas ini.
+     */
+    @Optional() private readonly unanswered: UnansweredSentenceRecorder | null = null,
+    /**
+     * Video Pralon di samping jawaban produk (P41-03); tanpa ini, atau dengan pustaka kosong,
+     * jawabannya persis seperti sebelumnya.
+     */
+    @Optional() private readonly videos: VideoRecommender | null = null,
   ) {}
 
   /**
@@ -238,6 +253,7 @@ export class MessageService {
         locale,
         mode,
         userMessage.id,
+        text,
       );
       await this.retitle(conversationId, actor, row.title ?? null, locale);
       return events;
@@ -260,6 +276,11 @@ export class MessageService {
     locale: Locale = DEFAULT_LOCALE,
     mode: 'hemat' | 'kualitas' = 'hemat',
     userMessageId: string | null = null,
+    /**
+     * Kalimat pengguna apa adanya. `text` bisa diawali catatan proyek (P24-02), dan catatan itu
+     * memuat lokasi — yang dicatat sebagai tak terjawab hanya yang ia tulis di giliran ini.
+     */
+    spoken: string = text,
   ): Promise<readonly AssistantStreamEvent[]> {
     const ai = this.ai!;
     // Instrumentasi tahap (P14-07): waktu per tahap giliran, bukan hanya per panggilan model
@@ -305,7 +326,8 @@ export class MessageService {
 
     // Giliran terakhir dipakai klasifikasi intent (lanjutan vs pesan lepas), penulis
     // balasan, dan pagar anti-ulang — jadi selalu diambil.
-    const recentTurns = await this.recentTurns(conversationId, actor);
+    const history = await this.conversations.messages(conversationId, actor);
+    const recentTurns = recentTurnsOf(history);
     // Pertanyaan tentang kasus itu sendiri ("kenapa harus pakai pompa transfer?") juga lanjutan:
     // dijawab di atas DATA kasus, bukan lewat perencana ke obrolan umum (uji 2026-10-09: 29 s dan
     // jawaban "kami fokus pada ukuran pipa" padahal pompanya dihitung).
@@ -505,7 +527,14 @@ export class MessageService {
           asksAspect: u.productAspect !== null,
         });
         if (outcome.kind === 'answered') {
-          for (const event of outcome.events.slice(1)) emit?.(event);
+          const events = await this.withVideos(outcome.events, {
+            understanding: u,
+            subject: state.subject,
+            answeredFamilies: outcome.family === null ? [] : [outcome.family],
+            history,
+            timer,
+          });
+          for (const event of events.slice(1)) emit?.(event);
           if (outcome.family !== null) {
             await this.rememberSubject(
               conversationId,
@@ -515,8 +544,8 @@ export class MessageService {
           }
           await this.conversations.appendAssistantMessage(
             conversationId,
-            textOf(outcome.events),
-            cardsOf(outcome.events),
+            textOf(events),
+            cardsOf(events),
             null,
           );
           timer.mark('persist');
@@ -526,7 +555,7 @@ export class MessageService {
             timer,
             plan.action,
           );
-          return outcome.events;
+          return events;
         }
         if (outcome.kind === 'route') planned = outcome.decision;
       }
@@ -562,6 +591,7 @@ export class MessageService {
         locale,
       });
       timer.mark('answer');
+      this.noteUnanswered(spoken, result.unanswered, u);
       await this.rememberSubject(conversationId, state, result.subject);
       await this.conversations.appendAssistantMessage(
         conversationId,
@@ -576,7 +606,8 @@ export class MessageService {
 
     // Pertanyaan produk: ruas sendiri, nol ekstraksi, jawaban dari katalog.
     if (decision.intent === 'PRODUCT_LOOKUP') {
-      const events = await runProductQuestion(
+      let unanswered: UnansweredReason | undefined;
+      const answer = await runProductQuestion(
         ai,
         this.catalog,
         this.productQuestions,
@@ -597,6 +628,9 @@ export class MessageService {
               { conversationId, topic: gap.topic, gap: gap.gap },
               'data pengetahuan belum ada',
             ),
+          onUnanswered: (reason) => {
+            unanswered = reason;
+          },
         },
         this.reply,
         // Baku nonaktif: teks deterministiknya utuh; model 7B hampir selalu ditolak pagar
@@ -605,18 +639,22 @@ export class MessageService {
         this.knowledge,
       );
       timer.mark('answer');
+      this.noteUnanswered(spoken, unanswered, u);
       // Subjek berganti ke produk yang disebut — pergantian topik yang disengaja pengguna.
-      await this.rememberSubject(
-        conversationId,
-        state,
-        productSubject(
-          // Keluarga katalog yang disebut ("fitting hdpe") lebih tepat dari bahan saja ("hdpe"):
-          // lanjutan "kalau ukuran 110 mm?" harus tetap tentang fitting (audit 2026-10-09).
-          catalogEntity(text, await this.catalogFamilies()) ?? productQueryOf(u, this.lexicon()),
-          u,
-          state.subject,
-        ),
+      const subject = productSubject(
+        // Keluarga katalog yang disebut ("fitting hdpe") lebih tepat dari bahan saja ("hdpe"):
+        // lanjutan "kalau ukuran 110 mm?" harus tetap tentang fitting (audit 2026-10-09).
+        catalogEntity(text, await this.catalogFamilies()) ?? productQueryOf(u, this.lexicon()),
+        u,
+        state.subject,
       );
+      await this.rememberSubject(conversationId, state, subject);
+      const events = await this.withVideos(answer, {
+        understanding: u,
+        subject: subject ?? state.subject,
+        history,
+        timer,
+      });
       await this.conversations.appendAssistantMessage(
         conversationId,
         textOf(events),
@@ -645,6 +683,7 @@ export class MessageService {
       this.reply,
     );
     timer.mark('answer');
+    this.noteUnanswered(spoken, result.unanswered, u);
 
     if (result.changed) {
       // Kebutuhan yang berubah menjadikan kasusnya subjek aktif: "lanjut" setelah ini berarti
@@ -668,6 +707,46 @@ export class MessageService {
     return result.events;
   }
 
+  /**
+   * Jawaban produk ditemani video Pralon yang pas (P41-03) — sebagai kartu, sebelum `message.end`.
+   *
+   * Hanya dua ruas yang memanggil ini: jawaban pertanyaan produk dan jawaban produk dari perencana.
+   * Giliran kebutuhan, edit, klarifikasi, sapaan, dan pertanyaan perusahaan tidak pernah sampai ke
+   * sini; di dalamnya `videoAskFor` masih menyaring per label sebelum pustaka disentuh.
+   */
+  private async withVideos(
+    events: readonly AssistantStreamEvent[],
+    context: {
+      readonly understanding: MessageUnderstanding;
+      readonly subject: ConversationSubject | null | undefined;
+      readonly answeredFamilies?: readonly string[];
+      readonly history: readonly { readonly cards: readonly AssistantCard[] }[];
+      readonly timer: StageTimer;
+    },
+  ): Promise<readonly AssistantStreamEvent[]> {
+    if (!this.videos) return events;
+    const ask = videoAskFor({
+      understanding: context.understanding,
+      events,
+      subject: context.subject,
+      answeredFamilies: context.answeredFamilies ?? [],
+      isCatalogFamily: (family) => this.lexicon().isCatalogFamily(family),
+      shown: shownVideoIds(context.history),
+    });
+    if (ask === null) return events;
+    try {
+      const question =
+        (await this.understanding?.questionVector?.(context.understanding.text)) ?? null;
+      const videos = await this.videos.recommend({ ask, question });
+      context.timer.mark('videos');
+      return withVideoCard(events, videos);
+    } catch (error) {
+      // Video adalah pelengkap: galat di sini tidak boleh mengubah jawaban yang sudah benar.
+      this.logger?.warn({ err: error }, 'rekomendasi video dilewati');
+      return events;
+    }
+  }
+
   /** Pemahaman pesan; tanpa layanan pemahaman (tes lama) semua keputusan makna kosong. */
   /**
    * Label pemahaman pesan pengguna sebagai sinyal tahap 5A (P26-02). Di latar: giliran tidak menunggu
@@ -676,6 +755,25 @@ export class MessageService {
   private tagIntent(messageId: string, label: string): void {
     void this.conversations.tagIntent(messageId, label).catch((error: unknown) => {
       this.logger?.warn({ err: error, messageId }, 'label intent tidak tertulis');
+    });
+  }
+
+  /**
+   * Giliran yang berakhir tanpa jawaban dicatat sebagai kalimat tanpa identitas (P41-01,
+   * docs/PRIVACY.md §5). Jalurnya ditetapkan pipeline; di sini hanya diteruskan. Pencatatnya
+   * berjalan di latar dan tidak pernah menggagalkan giliran.
+   */
+  private noteUnanswered(
+    sentence: string,
+    reason: UnansweredReason | undefined,
+    u: MessageUnderstanding,
+  ): void {
+    if (reason === undefined) return;
+    this.unanswered?.record({
+      sentence,
+      reason,
+      intent: u.intent?.label ?? null,
+      topic: u.knowledgeTopics[0] ?? u.productAspect ?? u.companyTopic ?? null,
     });
   }
 
@@ -996,13 +1094,18 @@ export class MessageService {
     conversationId: string,
     actor: ConversationOwner,
   ): Promise<readonly ReplyTurn[]> {
-    const rows = await this.conversations.messages(conversationId, actor);
-    return rows
-      .slice(0, -1)
-      .filter((row) => row.text.trim() !== '' && (row.role === 'user' || row.role === 'assistant'))
-      .slice(-6)
-      .map((row) => ({ role: row.role as ReplyTurn['role'], text: row.text }));
+    return recentTurnsOf(await this.conversations.messages(conversationId, actor));
   }
+}
+
+function recentTurnsOf(
+  rows: readonly { readonly role: string; readonly text: string }[],
+): readonly ReplyTurn[] {
+  return rows
+    .slice(0, -1)
+    .filter((row) => row.text.trim() !== '' && (row.role === 'user' || row.role === 'assistant'))
+    .slice(-6)
+    .map((row) => ({ role: row.role as ReplyTurn['role'], text: row.text }));
 }
 
 /**

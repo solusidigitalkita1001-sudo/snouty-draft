@@ -21,12 +21,31 @@ describe('navigasi back-office', () => {
     expect(toolLinks(user('catalog_admin'), 'id').map((l) => l.section)).toContain('catalog');
   });
 
+  it('video untuk admin dan catalog_admin — sama dengan yang diterima API-nya', () => {
+    expect(toolLinks(user('admin'), 'id').map((l) => l.href)).toContain('/internal/videos');
+    expect(toolLinks(user('catalog_admin'), 'id').map((l) => l.section)).toContain('videos');
+    expect(toolLinks(user('sales'), 'id').map((l) => l.section)).not.toContain('videos');
+    expect(toolLinks(user('technical_team'), 'id').map((l) => l.section)).not.toContain('videos');
+  });
+
   it('antrean teknis untuk tim teknis dan admin — API pun menolak yang lain', () => {
     expect(toolLinks(user('catalog_admin'), 'id').map((l) => l.section)).not.toContain('handoff');
     expect(toolLinks(user('admin'), 'id').map((l) => l.section)).toContain('handoff');
     // P29-01: perannya memang `technical_team` (docs/BACKOFFICE.md §4.3); sebelum layarnya ada,
     // menu ini tidak pernah menyebutkannya sama sekali.
     expect(toolLinks(user('technical_team'), 'id').map((l) => l.section)).toContain('handoff');
+  });
+
+  it('pertanyaan tak terjawab untuk admin dan ahli domain — persis peran API-nya (P41-01)', () => {
+    const sees = (...roles: string[]) =>
+      toolLinks(user(...roles), 'id').some((l) => l.href === '/internal/unanswered');
+    expect(sees('admin')).toBe(true);
+    expect(sees('domain_expert')).toBe(true);
+    expect(sees('sales')).toBe(false);
+    expect(sees('sales_reviewer')).toBe(false);
+    expect(sees('technical_team')).toBe(false);
+    expect(sees('catalog_admin')).toBe(false);
+    expect(toolLinks(user('admin'), 'en').map((l) => l.label)).toContain('Unanswered questions');
   });
 
   it('sales hanya melihat prospeknya sendiri, bukan seluruh papan', () => {

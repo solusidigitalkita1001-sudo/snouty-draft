@@ -87,9 +87,21 @@ export function sectionIcon(section: BackOfficeSection) {
   if (section === 'market') return <ChartIcon />;
   if (section === 'team') return <TeamIcon />;
   if (section === 'catalog') return <BoxIcon />;
+  if (section === 'videos') return <VideoIcon />;
   if (section === 'rules') return <RulerIcon />;
+  if (section === 'unanswered') return <QuestionIcon />;
   if (section === 'email') return <MailIcon />;
   return <InboxIcon />;
+}
+
+/** Gelembung bertanda tanya: pertanyaan yang belum terjawab. */
+export function QuestionIcon() {
+  return (
+    <Icon>
+      <path d="M3 5a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 17 5v7a1.5 1.5 0 0 1-1.5 1.5H9.5L6 16.5v-3H4.5A1.5 1.5 0 0 1 3 12V5Z" />
+      <path d="M8.4 7.1a1.7 1.7 0 1 1 2.5 1.5c-.6.3-.9.7-.9 1.2M10 11.6v.1" />
+    </Icon>
+  );
 }
 
 /** Kotak: katalog produk. */
@@ -98,6 +110,16 @@ export function BoxIcon() {
     <Icon>
       <path d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5v-7Z" />
       <path d="M3 6.5 10 10l7-3.5M10 10v7" />
+    </Icon>
+  );
+}
+
+/** Layar dengan tanda putar: video dari akun Instagram Pralon. */
+export function VideoIcon() {
+  return (
+    <Icon>
+      <rect x="2.5" y="4" width="15" height="12" rx="2.5" />
+      <path d="M8.5 7.5v5l4-2.5-4-2.5Z" />
     </Icon>
   );
 }

@@ -22,6 +22,8 @@ import { ProductCatalogModule } from './modules/product-catalog/product-catalog.
 import { ProductKnowledgeModule } from './modules/product-knowledge/product-knowledge.module.js';
 import { RecommendationModule } from './modules/recommendation/recommendation.module.js';
 import { ReportModule } from './modules/report/report.module.js';
+import { UnansweredModule } from './modules/unanswered/unanswered.module.js';
+import { SocialVideoModule } from './modules/social-video/social-video.module.js';
 import { UploadsModule } from './modules/uploads/uploads.module.js';
 
 /**
@@ -53,6 +55,8 @@ import { UploadsModule } from './modules/uploads/uploads.module.js';
     ProspectModule,
     MarketIntelligenceModule,
     UploadsModule,
+    UnansweredModule,
+    SocialVideoModule,
   ],
 })
 export class AppModule implements NestModule {
@@ -83,9 +87,10 @@ export class AppModule implements NestModule {
     // aplikasi yang berjalan, bukan lewat tes unit: tes unit memanggil `use()`
     // langsung dan tidak pernah menyentuh pencocokan rute.
     // Tautan bagikan (P24-03) dibuka tanpa aktor: sesi tamu per kunjungan hanya menimbun baris.
+    // Sampul video (P41-02) sama: satu daftar memuat puluhan gambar, dan tidak satu pun butuh sesi.
     consumer
       .apply(GuestSessionMiddleware)
-      .exclude('health', 'internal/{*rest}', 'shared/{*rest}')
+      .exclude('health', 'internal/{*rest}', 'shared/{*rest}', 'videos/{*rest}')
       .forRoutes('{*rest}');
   }
 }

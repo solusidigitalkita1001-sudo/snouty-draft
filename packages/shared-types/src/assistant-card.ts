@@ -94,6 +94,25 @@ export interface ProductCardDto {
   readonly imageUrl: string | null;
 }
 
+/** Topik sebuah video Pralon — sama dengan tag yang dipasang staf di pustaka video. */
+export type VideoTopic = 'product' | 'installation' | 'usage';
+
+/**
+ * Satu video Instagram Pralon yang ditawarkan di samping jawaban (P41-03).
+ *
+ * Sengaja TIDAK membawa caption: caption adalah teks luar, dan kartu ini pelengkap jawaban —
+ * bukan sumber nilai teknik. `title` adalah baris pertama caption yang sudah dirapikan server
+ * (tanpa angka); `null` berarti klien menulis judul umum per topik.
+ */
+export interface VideoCardItem {
+  readonly id: string;
+  /** Selalu tautan https ke instagram.com — disaring server, diperiksa lagi klien. */
+  readonly permalink: string;
+  readonly thumbnailUrl: string | null;
+  readonly title: string | null;
+  readonly topic: VideoTopic;
+}
+
 export type AssistantCard =
   | {
       readonly kind: 'summary';
@@ -124,7 +143,12 @@ export type AssistantCard =
    * Potongan instalasi di dalam chat (P22-02): kebutuhan bergambar solusi yang sudah dihitung —
    * data yang sama dengan tab Denah, digambar klien. Tidak pernah berisi markup.
    */
-  | { readonly kind: 'drawing'; readonly needs: readonly SolutionNeed[] };
+  | { readonly kind: 'drawing'; readonly needs: readonly SolutionNeed[] }
+  /**
+   * Video Pralon yang pas dengan jawaban (P41-03), maksimum dua. Dibuka di Instagram pada tab
+   * baru; tidak pernah disematkan, tidak pernah diputar otomatis.
+   */
+  | { readonly kind: 'video'; readonly videos: readonly VideoCardItem[] };
 
 export type AssistantCardKind = AssistantCard['kind'];
 

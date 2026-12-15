@@ -143,6 +143,7 @@ Aturannya: **empat lapis hanya untuk modul yang punya aturan domain sendiri** �
 | `feedback`            | ops            | thumbs up/down per jawaban                                                        | 13   |
 | `email-intelligence`  | email          | parsing, analisis, klasifikasi lead                                               | 11   |
 | `market-intelligence` | market         | event, agregasi, anonimisasi                                                      | 12   |
+| `social-video`        | catalog        | video Instagram Pralon: penarikan, saran tag, pemeriksaan; port `VideoLibrary`    | 41   |
 | `admin`               | ops            | agregasi back-office                                                              | 1+   |
 
 ---
@@ -157,7 +158,11 @@ policy            → (tidak ke mana-mana)   WAJIB leaf
 engineering       → packages/engineering   TIDAK BOLEH ke ai/ atau product-catalog/
 ai                → (tidak ke domain)      ai adalah layanan, bukan pengambil keputusan
 context           → ai, understanding, policy, packages/engineering (hanya fungsi murni: registry
-                    parameter, klasifikasi kasus, ekstraksi konteks teknis — Fase 14; tetap tanpa I/O)
+                    parameter, klasifikasi kasus, ekstraksi konteks teknis — Fase 14; tetap tanpa I/O),
+                    unanswered (hanya port pencatat; yang diserahkan kalimat + jalur + label)
+unanswered        → ai (hanya port penyandi teks), understanding (hanya cache vektor berkas),
+                    email (hanya fungsi redaksi)   TIDAK BOLEH ke context/conversation/auth: barisnya
+                    tanpa identitas justru karena modul ini tidak tahu percakapan (P41-01)
 understanding     → ai (hanya port penyandi teks)   TIDAK BOLEH ke context: ia memberi label,
                     bukan keputusan; aturan atas labelnya hidup di context
 recommendation    → context, engineering, product-catalog, material-estimator, schematic, policy,
@@ -165,6 +170,8 @@ recommendation    → context, engineering, product-catalog, material-estimator,
 material-estimator→ engineering, product-catalog
 schematic         → engineering
 report            → recommendation, product-catalog
+social-video      → ai (hanya port penyandi teks), product-catalog (kosakata keluarga)
+                    TIDAK BOLEH ke context/recommendation: merekalah yang membaca `VideoLibrary`
 modul             → shared → infrastructure   (tidak pernah sebaliknya)
 ```
 
