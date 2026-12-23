@@ -155,6 +155,19 @@ function namesCompetingOrigins(message: string): boolean {
  * Hanya tiga hal yang bentuknya tidak bisa salah baca; nilainya dari teks, bukan tebakan,
  * dan hanya dipakai bila model tidak mengisinya.
  */
+/**
+ * Luas yang disebut untuk SATU lantai: "luas setiap lantai 200 m²", "200 m² per lantai". Dibaca dari
+ * teks sebelum angka (di dalam frasa luasnya) atau tepat sesudah satuannya.
+ */
+const PER_FLOOR_AREA =
+  /\b(?:setiap|tiap|per|masing-masing)\s+lantai(?:nya)?\b|\b(?:per|each|every)\s+(?:floor|storey|story)\b/i;
+function perFloorArea(before: string, after: string): boolean {
+  return (
+    PER_FLOOR_AREA.test(before) ||
+    new RegExp('^\\s*(?:' + PER_FLOOR_AREA.source + ')', 'i').test(after)
+  );
+}
+
 const OBVIOUS = {
   floors: (m: string) =>
     // Jumlah lantai tidak pernah pecahan. "rumah 1,5 lantai" dibaca 5 lantai dan rumahnya
@@ -453,9 +466,18 @@ const OBVIOUS = {
       const areaM2 = decimal(match[3]!);
       if (areaM2 < 10 || areaM2 > 100_000) continue;
       const land = isLand(match[1]!) || isLand(match[2] ?? '');
-      const key = land ? 'landAreaM2' : 'areaM2';
+      const key = land
+        ? 'landAreaM2'
+        : perFloorArea(match[0], m.slice(match.index + match[0].length))
+          ? 'floorAreaM2'
+          : 'areaM2';
       // Luas bangunan hanya bila sisi bangunan tidak disebut — sisi lebih tepat.
-      if (out[key] === undefined && (land || out['lengthM'] === undefined)) out[key] = areaM2;
+      if (
+        out[key] === undefined &&
+        (land || out['lengthM'] === undefined) &&
+        !(key === 'areaM2' && out['floorAreaM2'] !== undefined)
+      )
+        out[key] = areaM2;
     }
     // Luas tanpa kata "luas": satuan m² tidak bisa jadi apa pun selain luas. "gudang 1 lantai
     // 2000 m2 cuma ada 2 toilet" dijawab dengan menanyakan panjang × lebar bangunannya (produksi
@@ -476,9 +498,15 @@ const OBVIOUS = {
       ).trim();
       const last = [...clause.matchAll(owner)].at(-1);
       if (last?.[2] !== undefined) continue;
-      const key = last?.[1] !== undefined ? 'landAreaM2' : 'areaM2';
+      const key =
+        last?.[1] !== undefined
+          ? 'landAreaM2'
+          : perFloorArea(clause, m.slice(match.index + match[0].length))
+            ? 'floorAreaM2'
+            : 'areaM2';
       if (
         out[key] === undefined &&
+        out[key === 'areaM2' ? 'floorAreaM2' : key] === undefined &&
         (key === 'landAreaM2' || (aboutBuilding && out['lengthM'] === undefined))
       ) {
         out[key] = areaM2;
@@ -487,7 +515,11 @@ const OBVIOUS = {
     return Object.keys(out).length > 0 ? (out as Dimensions) : undefined;
   },
   type: (m: string): NonNullable<Extraction['building']>['type'] => {
-    if (/\b(kos|kost|kos-kosan|boarding house|dorm(?:itory)?|hostel)\b/i.test(m))
+    if (
+      /\b(kos|kost|kos-kosan|boarding house|dorm(?:itory)?|hostel|hotel|penginapan|losmen|guest ?house)\b/i.test(
+        m,
+      )
+    )
       return 'boarding_house';
     if (/\b(pabrik|industri|gudang|factory|plant|industrial|warehouse)\b/i.test(m))
       return 'industrial';
@@ -498,7 +530,7 @@ const OBVIOUS = {
     if (/\b(sekolah|madrasah|pesantren|klinik|puskesmas|school|clinic)\b/i.test(m))
       return 'public_building';
     if (
-      /\b(ruko|toko|kantor|kafe|cafe|resto|shophouse|shop|store|office|restaurant|hotel|gereja|vihara|pura|church|temple)\b/i.test(
+      /\b(ruko|toko|kantor|perkantoran|kafe|cafe|resto|shophouse|shop|store|office|restaurant|gereja|vihara|pura|church|temple)\b/i.test(
         m,
       )
     )
@@ -850,10 +882,10 @@ const TYPE_MARKERS: Readonly<
   residential:
     /\b(rumah|hunian|villa|vila|perumahan|apartemen|apartement|cluster|rumah tinggal|house|home|residence|apartment|flat)\b/i,
   boarding_house:
-    /\b(kos|kost|kos-kosan|kosan|asrama|kontrakan|mess|boarding house|dorm(?:itory)?|hostel)\b/i,
+    /\b(kos|kost|kos-kosan|kosan|asrama|kontrakan|mess|boarding house|dorm(?:itory)?|hostel|hotel|penginapan|losmen|guest ?house)\b/i,
   industrial: /\b(pabrik|industri|gudang|workshop|bengkel|factory|plant|industrial|warehouse)\b/i,
   light_commercial:
-    /\b(ruko|toko|kantor|kafe|cafe|resto|restoran|hotel|warung|shophouse|shop|store|office|restaurant|gereja|vihara|pura|church|temple)\b/i,
+    /\b(ruko|toko|kantor|perkantoran|kafe|cafe|resto|restoran|warung|shophouse|shop|store|office|restaurant|gereja|vihara|pura|church|temple)\b/i,
   public_building: /\b(sekolah|madrasah|pesantren|klinik|puskesmas|school|clinic)\b/i,
   place_of_worship: /\b(masjid|mesjid|mushol+a|musholla|musala|surau|langgar|mosque)\b/i,
 };

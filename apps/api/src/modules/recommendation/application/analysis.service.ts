@@ -251,7 +251,7 @@ export function schematicFor(
 /** Tempat ibadah dan sekolah/klinik: toilet umum (urinoir, tanpa dapur kecuali disebut). */
 function isPublicRestroom(state: RequirementState): boolean {
   const type = state.building.type.value;
-  return type === 'place_of_worship' || type === 'public_building';
+  return type === 'place_of_worship' || type === 'public_building' || type === 'light_commercial';
 }
 
 /**

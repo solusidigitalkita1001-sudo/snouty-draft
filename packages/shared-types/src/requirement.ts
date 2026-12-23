@@ -84,6 +84,11 @@ export interface Dimensions {
    * Indonesia; tapak = luas ÷ lantai, dianggap persegi (sisi = √tapak).
    */
   readonly areaM2?: number;
+  /**
+   * Luas SATU lantai ("luas setiap lantai 200 m²"): tapak = luas ini, tidak dibagi jumlah lantai.
+   * Gedung kantor 3 lantai 200 m² per lantai pernah dihitung bertapak 8,2 × 8,2 m (2026-12-22).
+   */
+  readonly floorAreaM2?: number;
   /** Ukuran tanah: panjang × lebar dan/atau luas. Dicatat, tidak dipakai menghitung pipa. */
   readonly landLengthM?: number;
   readonly landWidthM?: number;

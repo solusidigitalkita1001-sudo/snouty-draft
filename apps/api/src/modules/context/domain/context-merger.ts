@@ -109,7 +109,7 @@ export function mergeRequirement(
  * (sisi atau luas) menggantikan ukuran bangunan lama seluruhnya, bukan bercampur.
  */
 const DIMENSION_GROUPS: readonly (readonly (keyof Dimensions)[])[] = [
-  ['lengthM', 'widthM', 'areaM2'],
+  ['lengthM', 'widthM', 'areaM2', 'floorAreaM2'],
   ['landLengthM', 'landWidthM', 'landAreaM2'],
   ['mainRunMeters'],
 ];

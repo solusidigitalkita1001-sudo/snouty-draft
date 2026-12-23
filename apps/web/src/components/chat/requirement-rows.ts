@@ -102,6 +102,7 @@ interface PlanValue {
   readonly lengthM?: number;
   readonly widthM?: number;
   readonly areaM2?: number;
+  readonly floorAreaM2?: number;
   readonly mainRunMeters?: number;
   readonly landLengthM?: number;
   readonly landWidthM?: number;
@@ -150,11 +151,13 @@ function sizeRows(field: {
           display: `${num(plan.lengthM)} × ${num(plan.widthM)} m`,
           raw: `${plan.lengthM} x ${plan.widthM}`,
         }
-      : plan?.areaM2 !== undefined
-        ? { display: `luas ${num(plan.areaM2)} m²`, raw: null }
-        : plan?.mainRunMeters !== undefined
-          ? { display: `jalur ${num(plan.mainRunMeters)} m`, raw: null }
-          : { display: MISSING, raw: null };
+      : plan?.floorAreaM2 !== undefined
+        ? { display: `luas tiap lantai ${num(plan.floorAreaM2)} m²`, raw: null }
+        : plan?.areaM2 !== undefined
+          ? { display: `luas ${num(plan.areaM2)} m²`, raw: null }
+          : plan?.mainRunMeters !== undefined
+            ? { display: `jalur ${num(plan.mainRunMeters)} m`, raw: null }
+            : { display: MISSING, raw: null };
   const land =
     plan?.landLengthM !== undefined && plan.landWidthM !== undefined
       ? {

@@ -334,7 +334,12 @@ export function computeSolution(
   // Tempat ibadah (Kelompok L): toilet umum, kamar mandi = kloset + keran, keran wudhu serentak.
   // Sekolah dan klinik (2026-10-12) memakai toilet umum yang sama, tanpa wudhu.
   const worship = input.buildingType === 'place_of_worship';
-  const publicRestroom = worship || input.buildingType === 'public_building';
+  // Kantor, ruko, toko (keputusan pemilik 2026-12-23, laporan SNTY-2026-12-0003): toilet kantor
+  // adalah kloset + keran, bukan kamar mandi berpancuran. Hotel dicatat sebagai penginapan.
+  const publicRestroom =
+    worship ||
+    input.buildingType === 'public_building' ||
+    input.buildingType === 'light_commercial';
   const fixtures = {
     bathrooms: input.bathrooms,
     // Rumah: 1 wastafel per kamar mandi bila belum disebut (pemilik 2026-10-14, 6d); toilet umum
@@ -750,11 +755,18 @@ export function computeSolution(
       : null;
 
   // 6 · panjang cabang dan sambungan, hanya dari ukuran rumah (P16-60).
+  // Cabang selantai berbagi satu jalur mendatar (ENG-704 v3): panjang tiap cabang = panjang
+  // bangunan ÷ banyaknya cabang di lantainya.
+  const branchesOnFloor = new Map<number, number>();
+  for (const b of branches.branches)
+    branchesOnFloor.set(b.floor, (branchesOnFloor.get(b.floor) ?? 0) + 1);
+  const branchShareM = (floor: number, planM: number) => planM / (branchesOnFloor.get(floor) ?? 1);
   const layoutRun =
     plan !== null
       ? run(ENG_704, {
           planLengthM: Math.max(plan.lengthM, plan.widthM),
           branchCount: branches.branchCount,
+          ...(branchesOnFloor.size > 0 ? { branchesPerFloor: [...branchesOnFloor.values()] } : {}),
           outletCount: load.outletCount,
           fixtureDropM: use('HOUSE_FIXTURE_DROP_1_5M'),
         })
@@ -766,7 +778,12 @@ export function computeSolution(
           bySize: branchGroups.map((g) => ({
             size: g.size,
             count: g.count,
-            netM: round1(g.count * Math.max(plan.lengthM, plan.widthM)),
+            netM: round1(
+              g.branches.reduce(
+                (sum, b) => sum + branchShareM(b.floor, Math.max(plan.lengthM, plan.widthM)),
+                0,
+              ),
+            ),
           })),
         }
       : null;

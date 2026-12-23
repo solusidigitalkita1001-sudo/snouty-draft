@@ -6976,6 +6976,34 @@ Eval pemahaman 250/253 (98,8%). Gagal: dua kasus lama, dan parafrase "does pralo
 buried water lines?" yang ragu di antara tiga label produk — kalimat probe aslinya kini benar
 (0,854); tidak ditambal dengan contoh salinan.
 
+- [x] P42-09 Gedung kantor dengan luas per lantai (laporan SNTY-2026-12-0003)
+
+      "Gedung perkantoran 3 lantai dengan luas setiap lantai sekitar 200 m²" tercatat rumah
+      tinggal, dan 200 m² dianggap luas total lalu dibagi 3 lantai: tapak 8,2 × 8,2 m. Kini
+      "perkantoran" dikenali sebagai komersial, dan luas yang disebut per lantai disimpan di field
+      sendiri (`floorAreaM2`) yang langsung menjadi tapak: √200 = 14,1 m.
+
+- [x] P42-10 Toilet kantor, ruko, dan toko = kloset + keran (keputusan pemilik 2026-12-23)
+
+      Komersial ringan memakai model toilet umum yang sudah dipakai sekolah dan klinik: tanpa
+      shower, tanpa keran luar rumah; kartunya menanyakan pantry, wastafel, dan urinoir. Hotel dan
+      penginapan dicatat sebagai penginapan (shower + kloset), dan pertanyaan "lebih dari 4 lantai
+      untuk rumah" tidak lagi berlaku untuknya.
+
+- [x] P42-11 Rumah 70 × 70 m ditanyakan dulu (laporan SNTY-2026-12-0004, OQ-111)
+
+      Rumah tinggal, atau jenis yang belum disebut, dengan lebih dari 500 m² lantai per kamar
+      mandi ditanya balik: gedung, kantor, perumahan, atau salah tulis. Luas bangunan (LB) yang
+      disebut total kini dibagi jumlah lantai sebelum dinilai.
+
+- [x] P42-12 ENG-704 v3: cabang selantai berbagi satu jalur (keputusan pemilik 2026-12-23: tetap
+      dihitung, dengan hitungan teknis yang benar)
+
+      Dulu setiap cabang dihitung sepanjang bangunan, jadi 9 cabang di gedung 70 m = 630 m. Cabang
+      di lantai yang sama terpasang berurutan di satu jalur mendatar, bukan sejajar: kini panjang
+      cabang = lantai bercabang × panjang bangunan (4 × 70 = 280 m), dibagi ke cabangnya. Rumah
+      dengan satu cabang per lantai tidak berubah.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

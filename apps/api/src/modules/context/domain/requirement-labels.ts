@@ -175,7 +175,8 @@ function plural(n: number, one: string, many: string): string {
  * laporan, kartu serah terima, dan antrean tim teknis supaya ketiganya menyebut alat yang sama.
  */
 export function hasPublicToilets(type: BuildingType | null): boolean {
-  return type === 'place_of_worship' || type === 'public_building';
+  // Kantor, ruko, toko: toilet kloset + keran (keputusan pemilik 2026-12-23).
+  return type === 'place_of_worship' || type === 'public_building' || type === 'light_commercial';
 }
 
 export function requirementValueLabel(
@@ -246,6 +247,10 @@ export function requirementValueLabel(
     const parts: string[] = [];
     if (d.lengthM !== undefined && d.widthM !== undefined)
       parts.push(`${en ? 'building' : 'bangunan'} ${n(d.lengthM)} × ${n(d.widthM)} m`);
+    else if (d.floorAreaM2 !== undefined)
+      parts.push(
+        en ? `${n(d.floorAreaM2)} m² per floor` : `luas tiap lantai ${n(d.floorAreaM2)} m²`,
+      );
     else if (d.areaM2 !== undefined)
       parts.push(en ? `floor area ${n(d.areaM2)} m²` : `luas bangunan ${n(d.areaM2)} m²`);
     if (d.landLengthM !== undefined && d.landWidthM !== undefined)

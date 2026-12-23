@@ -310,6 +310,14 @@ export const PUBLIC_REFINEMENT_FIELDS: readonly RequirementFieldPath[] = [
   'fixtures.basins',
 ];
 
+/** Kantor, ruko, toko: toilet kloset + keran, pantry, urinoir (keputusan pemilik 2026-12-23). */
+export const COMMERCIAL_REFINEMENT_FIELDS: readonly RequirementFieldPath[] = [
+  'building.dimensions',
+  'fixtures.kitchens',
+  'fixtures.basins',
+  'fixtures.urinals',
+];
+
 /** Tempat ibadah: wudhu dan urinoir menggantikan dapur (laporan pemilik 2026-10-12). */
 export const WORSHIP_REFINEMENT_FIELDS: readonly RequirementFieldPath[] = [
   'building.dimensions',
@@ -764,7 +772,9 @@ export function houseRefinementQuestions(
       ? WORSHIP_REFINEMENT_FIELDS
       : buildingType === 'public_building'
         ? PUBLIC_REFINEMENT_FIELDS
-        : HOUSE_REFINEMENT_FIELDS;
+        : buildingType === 'light_commercial'
+          ? COMMERCIAL_REFINEMENT_FIELDS
+          : HOUSE_REFINEMENT_FIELDS;
   // Sumur: kedalaman muka airnya menentukan tinggi angkat dan jenis pompa (review putaran 3, 1b).
   const fields: readonly RequirementFieldPath[] = [
     ...renovationRefinementFields(workType),
@@ -815,11 +825,12 @@ export function renovationRefinementFields(
 export const CONFIRMABLE_CORE_FIELDS = ['fixtures.bathrooms', 'water.source'] as const;
 
 /** Setiap jenis bangunan dan jenis pekerjaan yang punya kartu penyempurnanya sendiri. */
-const CARD_SHAPES = [null, 'place_of_worship', 'public_building'].flatMap((buildingType) =>
-  [null, 'replace_all', 'replace_partial', 'extend'].map((workType) => ({
-    buildingType,
-    workType,
-  })),
+const CARD_SHAPES = [null, 'place_of_worship', 'public_building', 'light_commercial'].flatMap(
+  (buildingType) =>
+    [null, 'replace_all', 'replace_partial', 'extend'].map((workType) => ({
+      buildingType,
+      workType,
+    })),
 );
 
 /**

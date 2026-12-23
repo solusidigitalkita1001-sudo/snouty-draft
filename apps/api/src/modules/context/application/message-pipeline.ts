@@ -1212,6 +1212,7 @@ export function notedSummary(
         lengthM?: number;
         widthM?: number;
         areaM2?: number;
+        floorAreaM2?: number;
         landLengthM?: number;
         landWidthM?: number;
         landAreaM2?: number;
@@ -1231,6 +1232,10 @@ export function notedSummary(
             en
               ? `a ${m(d.lengthM)} × ${m(d.widthM)} m footprint`
               : `bangunan ${m(d.lengthM)} × ${m(d.widthM)} m`,
+          );
+        } else if (typeof d.floorAreaM2 === 'number') {
+          captured.push(
+            en ? `${m(d.floorAreaM2)} m² per floor` : `luas tiap lantai ${m(d.floorAreaM2)} m²`,
           );
         } else if (typeof d.areaM2 === 'number') {
           captured.push(
@@ -1804,7 +1809,11 @@ function fieldValueKnown(state: RequirementState, path: string): boolean {
   // Ukuran: yang dihitung adalah bangunan — ukuran tanah saja belum menjawab pertanyaannya.
   if (path === 'building.dimensions') {
     const d = field.value as Dimensions;
-    return (d.lengthM !== undefined && d.widthM !== undefined) || d.areaM2 !== undefined;
+    return (
+      (d.lengthM !== undefined && d.widthM !== undefined) ||
+      d.areaM2 !== undefined ||
+      d.floorAreaM2 !== undefined
+    );
   }
   return true;
 }

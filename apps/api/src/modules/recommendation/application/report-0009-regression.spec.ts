@@ -226,7 +226,9 @@ describe('TC-H-01 · aturan lama tidak ikut di trace', () => {
     const text = traces.map((t) => t.explanation).join(' ');
     expect(text).not.toContain('Unit beban memakai bobot');
     expect(traces.find((t) => t.ruleId === 'ENG-001')!.explanation).toMatch(/= 16 titik\.$/);
-    expect(text).toContain('Beban suplai 26 unit');
+    // Komersial ringan memakai toilet kloset + keran sejak keputusan pemilik 2026-12-23:
+    // 4 kloset × 2,5 + (4 keran + 8 wastafel) × 1 = 22 unit.
+    expect(text).toContain('Toilet umum 4 kloset × 2,5 + 12 keran/wastafel × 1 = 22 unit');
     expect(traces.some((t) => t.ruleId === 'ENG-006')).toBe(false);
     expect(rec.stats.outletCount).toBe(16);
   });

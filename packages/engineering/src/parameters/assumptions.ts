@@ -1341,9 +1341,9 @@ export const ASSUMPTIONS: readonly AssumptionDefinition[] = [
     id: 'WORSHIP_BATHROOM_WC_TAP',
     parameter: 'bathrooms',
     appliesTo: [],
-    condition: 'isi kamar mandi tempat ibadah, sekolah, dan klinik',
+    condition: 'isi kamar mandi tempat ibadah, sekolah, klinik, kantor, ruko, dan toko',
     value: 'kloset + keran',
-    conditionEn: 'fixtures in a place of worship, school or clinic bathroom',
+    conditionEn: 'fixtures in a place of worship, school, clinic, office or shop bathroom',
     descriptionEn:
       'Each bathroom has a toilet and a tap, without a shower; its water drains through a floor drain.',
     reference:

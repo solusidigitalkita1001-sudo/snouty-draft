@@ -31,6 +31,7 @@ const CODES: readonly HouseOutlierCode[] = [
   'area_per_bathroom',
   'land_smaller_than_building',
   'floors_for_residential',
+  'area_for_residential',
 ];
 
 /** Masalah kewajaran dari state jalur bangunan; jalur irigasi/teknis punya pagarnya sendiri. */
@@ -43,7 +44,12 @@ export function stateInputIssues(state: RequirementState): readonly HouseInputIs
     bathrooms: state.fixtures.bathrooms.value,
     ...(d?.lengthM !== undefined ? { lengthM: d.lengthM } : {}),
     ...(d?.widthM !== undefined ? { widthM: d.widthM } : {}),
-    ...(d?.areaM2 !== undefined ? { areaM2: d.areaM2 } : {}),
+    ...(d?.floorAreaM2 !== undefined
+      ? { areaM2: d.floorAreaM2 }
+      : d?.areaM2 !== undefined
+        ? // Luas bangunan (LB) itu total semua lantai; yang dinilai luas tapaknya.
+          { areaM2: d.areaM2 / Math.max(1, state.building.floors.value ?? 1) }
+        : {}),
     ...(d?.landLengthM !== undefined ? { landLengthM: d.landLengthM } : {}),
     ...(d?.landWidthM !== undefined ? { landWidthM: d.landWidthM } : {}),
     ...(d?.landAreaM2 !== undefined ? { landAreaM2: d.landAreaM2 } : {}),

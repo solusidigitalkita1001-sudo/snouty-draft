@@ -2011,3 +2011,16 @@ Default yang dipakai sampai pemilik memilih lain:
 - Video hanya di chat, belum di layar solusi (menunggu desain).
 - Video yang dicabut persetujuannya tetap terlihat di pesan lama.
 - Ambang 0,74 (pengelompokan) dan 0,55 (kecocokan video) ditinjau setelah ada data asli.
+
+### OQ-111 — Kapan "rumah tinggal" terlalu luas untuk ditanyakan balik (P42-11, 2026-12-23)
+
+**Status:** terbuka; default di bawah sudah berlaku di kode
+
+Laporan SNTY-2026-12-0004 menghitung bangunan 70 × 70 m, 4 lantai, 7 kamar mandi sebagai satu rumah
+tinggal karena jenis bangunannya tidak pernah disebut. Kini rumah tinggal (atau jenis yang belum
+disebut) yang luas lantainya lebih dari **500 m² per kamar mandi** ditanyakan dulu: gedung,
+kantor, atau perumahan beberapa rumah — atau ukurannya salah tulis. Bila ditegaskan, tetap dihitung.
+
+**Usulan default:** 500 m² per kamar mandi (`MAX_RESIDENTIAL_FLOOR_AREA_PER_BATHROOM_M2`). Rumah
+besar yang wajar, misalnya 20 × 15 m dua lantai dengan 2 kamar mandi (300 m² per kamar mandi),
+tidak ditanya.

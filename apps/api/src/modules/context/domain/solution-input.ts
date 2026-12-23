@@ -30,6 +30,10 @@ export function planOf(
   if (d?.lengthM !== undefined && d.widthM !== undefined) {
     return { planLengthM: d.lengthM, planWidthM: d.widthM, ...land };
   }
+  if (d?.floorAreaM2 !== undefined && d.floorAreaM2 > 0) {
+    const side = Math.round(Math.sqrt(d.floorAreaM2) * 10) / 10;
+    return { planLengthM: side, planWidthM: side, ...land };
+  }
   if (d?.areaM2 !== undefined && d.areaM2 > 0) {
     const side = Math.round(Math.sqrt(d.areaM2 / Math.max(1, floors)) * 10) / 10;
     return { planLengthM: side, planWidthM: side, ...land };

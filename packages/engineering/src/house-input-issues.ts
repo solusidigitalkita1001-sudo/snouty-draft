@@ -9,7 +9,10 @@
 
 /** Kode masalah — disimpan di state saat pengguna menegaskan angkanya. */
 export type HouseOutlierCode =
-  'area_per_bathroom' | 'land_smaller_than_building' | 'floors_for_residential';
+  | 'area_per_bathroom'
+  | 'land_smaller_than_building'
+  | 'floors_for_residential'
+  | 'area_for_residential';
 
 export interface HouseInputFacts {
   readonly floors: number | null;
@@ -41,6 +44,14 @@ export interface HouseInputIssue {
  * kamar mandi saja.
  */
 export const MIN_FLOOR_AREA_PER_BATHROOM_M2 = 2;
+
+/**
+ * Luas lantai terbesar per kamar mandi yang masih wajar untuk SATU rumah tinggal (default OQ-111,
+ * 2026-12-23). Rumah 70 × 70 m empat lantai dengan 7 kamar mandi — 2.800 m² per kamar mandi —
+ * dihitung tanpa ditanya sebagai rumah tinggal, dengan 135 batang pipa cabang (laporan
+ * SNTY-2026-12-0004). Angka seluas itu hampir selalu gedung, kawasan, atau salah tulis.
+ */
+export const MAX_RESIDENTIAL_FLOOR_AREA_PER_BATHROOM_M2 = 500;
 
 /**
  * Jumlah lantai terbanyak yang masih dibaca sebagai rumah tinggal tanpa ditanya (permintaan
@@ -102,7 +113,8 @@ export function houseInputIssues(f: HouseInputFacts): readonly HouseInputIssue[]
   if (
     floors !== null &&
     floors > MAX_RESIDENTIAL_FLOORS &&
-    (f.buildingType === 'residential' || f.buildingType === 'boarding_house')
+    // Hanya rumah tinggal: hotel dan asrama (penginapan) wajar bertingkat banyak.
+    f.buildingType === 'residential'
   ) {
     const id = `${floors} lantai untuk bangunan yang disebut rumah tinggal lebih dari ${MAX_RESIDENTIAL_FLOORS} lantai.`;
     const en = `${floors} floors is more than the ${MAX_RESIDENTIAL_FLOORS} floors a house is taken to have.`;
@@ -113,6 +125,30 @@ export function houseInputIssues(f: HouseInputFacts): readonly HouseInputIssue[]
       note: id,
       noteEn: en,
     });
+  }
+  // Jenis yang tidak disebut dihitung sebagai rumah tinggal, jadi ikut diperiksa.
+  const residential =
+    f.buildingType === 'residential' || f.buildingType === null || f.buildingType === undefined;
+  if (
+    building !== null &&
+    floors !== null &&
+    f.bathrooms !== null &&
+    f.bathrooms > 0 &&
+    residential
+  ) {
+    const total = building * floors;
+    if (total / f.bathrooms > MAX_RESIDENTIAL_FLOOR_AREA_PER_BATHROOM_M2) {
+      const size = (en: boolean) => sizeText(f.lengthM, f.widthM, building, en);
+      const id = `Bangunan ${size(false)} ${floors} lantai luasnya ${fmt(total, false)} m², untuk ${f.bathrooms} kamar mandi itu lebih dari ${fmt(MAX_RESIDENTIAL_FLOOR_AREA_PER_BATHROOM_M2, false)} m² per kamar mandi — besar sekali untuk satu rumah.`;
+      const en = `A ${size(true)} building on ${floors} floor${floors === 1 ? '' : 's'} has ${fmt(total, true)} m², which for ${f.bathrooms} bathrooms is over ${fmt(MAX_RESIDENTIAL_FLOOR_AREA_PER_BATHROOM_M2, true)} m² per bathroom — very large for one house.`;
+      issues.push({
+        code: 'area_for_residential',
+        question: `${id} Kalau ini gedung, kantor, atau perumahan beberapa rumah, sebutkan saja; kalau ukurannya salah tulis, betulkan di bawah.`,
+        questionEn: `${en} If this is an office, a commercial building or several houses, just say so; if the size is a typo, correct it below.`,
+        note: id,
+        noteEn: en,
+      });
+    }
   }
   const land = landArea(f);
   if (building !== null && land !== null && land < building) {

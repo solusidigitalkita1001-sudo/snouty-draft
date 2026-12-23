@@ -56,6 +56,37 @@ describe('houseInputIssues', () => {
     ).toEqual([]);
   });
 
+  // Laporan SNTY-2026-12-0004: 70 × 70 m, 4 lantai, 7 kamar mandi dihitung sebagai satu rumah.
+  it('rumah yang terlalu luas untuk kamar mandinya ditanyakan jenis dan ukurannya', () => {
+    const [issue] = houseInputIssues({ floors: 4, bathrooms: 7, lengthM: 70, widthM: 70 });
+    expect(issue!.code).toBe('area_for_residential');
+    expect(issue!.question).toMatch(/19\.600 m², untuk 7 kamar mandi/);
+    expect(issue!.question).toMatch(/gedung, kantor, atau perumahan/);
+    // Gedung yang disebut gedung tidak ditanya; rumah besar yang wajar juga tidak.
+    expect(
+      houseInputIssues({
+        floors: 4,
+        bathrooms: 7,
+        lengthM: 70,
+        widthM: 70,
+        buildingType: 'light_commercial',
+      }),
+    ).toEqual([]);
+    expect(houseInputIssues({ floors: 2, bathrooms: 2, lengthM: 20, widthM: 15 })).toEqual([]);
+  });
+
+  it('hotel bertingkat banyak bukan rumah tinggal yang janggal', () => {
+    expect(
+      houseInputIssues({
+        floors: 8,
+        bathrooms: 60,
+        lengthM: 30,
+        widthM: 20,
+        buildingType: 'boarding_house',
+      }),
+    ).toEqual([]);
+  });
+
   it('data belum lengkap → tidak ada yang dinilai', () => {
     expect(houseInputIssues({ floors: null, bathrooms: 6, lengthM: 2, widthM: 2 })).toEqual([]);
     expect(houseInputIssues({ floors: 2, bathrooms: 6 })).toEqual([]);

@@ -1090,6 +1090,11 @@ export interface HouseBranchLengthInput {
   readonly branchCount: number;
   readonly outletCount: number;
   readonly fixtureDropM: number;
+  /**
+   * Banyaknya cabang di tiap lantai yang punya cabang (v3). Cabang di lantai yang sama berbagi satu
+   * jalur mendatar sepanjang bangunan; tanpa ini setiap cabang dihitung sepanjang bangunan.
+   */
+  readonly branchesPerFloor?: readonly number[];
 }
 export interface HouseBranchLengthResult {
   readonly branchNetM: number;
@@ -1105,7 +1110,10 @@ export interface HouseBranchLengthResult {
 export const ENG_704: RuleVersion<HouseBranchLengthInput, HouseBranchLengthResult> = {
   ruleId: 'ENG-704',
   // v2 (review laporan 0015): cabang terakhir di ujung pipa utama disambung elbow, bukan tee.
-  version: 2,
+  // v3 (laporan SNTY-2026-12-0004): cabang selantai berbagi satu jalur sepanjang bangunan. Gedung
+  // 70 m dengan 9 cabang di 4 lantai dulu 9 × 70 = 630 m pipa cabang, padahal yang terpasang
+  // satu jalur per lantai: 4 × 70 = 280 m.
+  version: 3,
   category: 'geometry',
   parseInput: (raw) => {
     const o = (raw ?? {}) as Record<string, unknown>;
@@ -1117,15 +1125,22 @@ export const ENG_704: RuleVersion<HouseBranchLengthInput, HouseBranchLengthResul
         min: 0.1,
         max: 20,
       }),
+      ...(Array.isArray(o['branchesPerFloor'])
+        ? {
+            branchesPerFloor: (o['branchesPerFloor'] as unknown[]).map((n) =>
+              requireInt('ENG-704', 'branchesPerFloor', n, { min: 1, max: 200 }),
+            ),
+          }
+        : {}),
     };
   },
   compute: (i) => ({
-    branchNetM: round1(i.branchCount * i.planLengthM),
+    branchNetM: round1((i.branchesPerFloor?.length ?? i.branchCount) * i.planLengthM),
     fixtureNetM: round1(i.outletCount * i.fixtureDropM),
     teeCount: Math.max(0, i.branchCount - 1),
   }),
   sourceReference:
-    'Perkiraan tanpa denah: cabang = jumlah cabang × panjang bangunan; sambungan = titik air × panjang sambungan; tee = 1 per cabang kecuali cabang di ujung pipa utama (elbow)',
+    'Perkiraan tanpa denah: cabang = lantai bercabang × panjang bangunan (cabang selantai berbagi satu jalur mendatar); sambungan = titik air × panjang sambungan; tee = 1 per cabang kecuali cabang di ujung pipa utama (elbow)',
   validationStatus: PENDING,
   testCases: [
     {
@@ -1133,11 +1148,22 @@ export const ENG_704: RuleVersion<HouseBranchLengthInput, HouseBranchLengthResul
       input: { planLengthM: 12, branchCount: 2, outletCount: 7, fixtureDropM: 1.5 },
       expected: { branchNetM: 24, fixtureNetM: 10.5, teeCount: 1 },
     },
+    {
+      name: 'gedung 70 m, 9 cabang di 4 lantai → satu jalur 70 m per lantai, 280 m',
+      input: {
+        planLengthM: 70,
+        branchCount: 9,
+        outletCount: 27,
+        fixtureDropM: 1.5,
+        branchesPerFloor: [2, 2, 2, 3],
+      },
+      expected: { branchNetM: 280, fixtureNetM: 40.5, teeCount: 8 },
+    },
   ],
   explain: (i, o, locale) =>
     localized(locale, {
-      id: `Cabang ${i.branchCount} × panjang bangunan ${i.planLengthM} m = ${o.branchNetM} m; sambungan ke alat ${i.outletCount} titik × ${i.fixtureDropM} m = ${o.fixtureNetM} m; ${o.teeCount} tee, satu per cabang kecuali cabang di ujung pipa utama yang disambung elbow. Perkiraan sampai denahnya ada.`,
-      en: `Branches ${i.branchCount} × building length ${i.planLengthM} m = ${o.branchNetM} m; fixture connections ${i.outletCount} outlets × ${i.fixtureDropM} m = ${o.fixtureNetM} m; ${o.teeCount} tees, one per branch except the branch at the end of the main, which takes an elbow. An estimate until the floor plan is known.`,
+      id: `${i.branchesPerFloor ? `Satu jalur cabang per lantai: ${i.branchesPerFloor.length} lantai × panjang bangunan ${i.planLengthM} m = ${o.branchNetM} m, dibagi ${i.branchCount} cabang` : `Cabang ${i.branchCount} × panjang bangunan ${i.planLengthM} m = ${o.branchNetM} m`}; sambungan ke alat ${i.outletCount} titik × ${i.fixtureDropM} m = ${o.fixtureNetM} m; ${o.teeCount} tee, satu per cabang kecuali cabang di ujung pipa utama yang disambung elbow. Perkiraan sampai denahnya ada.`,
+      en: `${i.branchesPerFloor ? `One branch run per floor: ${i.branchesPerFloor.length} floors × building length ${i.planLengthM} m = ${o.branchNetM} m, shared by ${i.branchCount} branches` : `Branches ${i.branchCount} × building length ${i.planLengthM} m = ${o.branchNetM} m`}; fixture connections ${i.outletCount} outlets × ${i.fixtureDropM} m = ${o.fixtureNetM} m; ${o.teeCount} tees, one per branch except the branch at the end of the main, which takes an elbow. An estimate until the floor plan is known.`,
     }),
 };
 

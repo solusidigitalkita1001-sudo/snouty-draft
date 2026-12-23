@@ -314,6 +314,28 @@ describe('luas dan volume bukan panjang jalur (produksi 2026-12-22)', () => {
     expect(dims('rumah, toren 2 m³, jalur 12 meter')?.mainRunMeters).toBe(12);
     expect(dims('luas tanah 150 m persegi')?.mainRunMeters).toBeUndefined();
   });
+
+  // Laporan SNTY-2026-12-0003: 200 m² per lantai dibagi lagi 3 lantai, tapak 8,2 × 8,2 m.
+  it('luas setiap lantai dicatat sebagai luas satu lantai, bukan luas bangunan total', () => {
+    const office =
+      'gedung perkantoran 3 lantai dengan luas setiap lantai sekitar 200 m². Gedung ini memiliki 6 toilet';
+    expect(dims(office)).toEqual({ floorAreaM2: 200 });
+    expect(dims('kantor 2 lantai, 150 m2 per lantai')).toEqual({ floorAreaM2: 150 });
+    expect(dims('rumah 2 lantai luas bangunan 120 m2')).toEqual({ areaM2: 120 });
+  });
+
+  it('gedung perkantoran bukan rumah tinggal', () => {
+    const type = extractionToUpdates({}, 'gedung perkantoran 3 lantai').find(
+      (u) => u.path === 'building.type',
+    )?.value;
+    expect(type).toBe('light_commercial');
+    // Hotel: kamar mandi tamu berpancuran, dihitung seperti penginapan.
+    expect(
+      extractionToUpdates({}, 'hotel 5 lantai 40 kamar mandi').find(
+        (u) => u.path === 'building.type',
+      )?.value,
+    ).toBe('boarding_house');
+  });
 });
 
 describe('nomor lantai bukan jumlah alat (produksi 2026-11-02)', () => {

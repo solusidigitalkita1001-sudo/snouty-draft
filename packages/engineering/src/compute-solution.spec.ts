@@ -227,9 +227,11 @@ describe('TC-H-01 · tanpa "unit beban" lama di trace', () => {
     }
     const outlets = masjid.traces.find((t) => t.ruleId === 'ENG-001')!;
     expect(outlets.explanation).toBe(
-      'Titik air dihitung 4 kamar mandi × 2 (shower dan kloset) + 8 wastafel + 0 dapur = 16 titik.',
+      // Komersial ringan: toilet kloset + keran (keputusan pemilik 2026-12-23).
+      'Titik air dihitung 4 kamar mandi × 2 (kloset dan keran) + 8 wastafel + 0 dapur = 16 titik.',
     );
-    expect(masjid.supply.wsfu).toBe(26);
+    // Kloset + keran: beban keran menggantikan beban shower di tiap kamar mandi (26 → 22).
+    expect(masjid.supply.wsfu).toBe(22);
     // ENG-006 (cadangan lapangan tanpa efek) sudah dihapus.
     expect(masjid.traces.some((t) => t.ruleId === 'ENG-006')).toBe(false);
   });

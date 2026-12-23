@@ -125,15 +125,18 @@ describe('material rumah', () => {
       fill: stock('pengisi'),
     });
     const layout = sized.branchLayout!;
-    // Sisi terpanjang 15 m × jumlah cabang; 1,5 m per titik air; 1 tee per cabang.
-    expect(layout.branchNetM).toBe(sized.branchCount * 15);
+    // Satu jalur cabang 15 m (sisi terpanjang) per lantai, dibagi cabang selantai (ENG-704 v3);
+    // 1,5 m per titik air; 1 tee per cabang.
+    const floorsWithBranches = new Set(sized.floorsPlan.map((f) => f.floor)).size;
+    expect(layout.branchNetM).toBe(floorsWithBranches * 15);
+    expect(layout.bySize.reduce((sum, b) => sum + b.netM, 0)).toBeCloseTo(layout.branchNetM, 0);
     expect(layout.fixtureNetM).toBe(sized.outletCount * 1.5);
     expect(bom.map((b) => [b.size, b.quantity, b.unit])).toEqual([
       [sized.mainSize, rods(25.5), 'batang'],
       // Toren atap: pipa pengisi = halaman (tanpa ukuran tanah 0) + 15 m + muka air toren.
       [sized.tankFill!.size, rods(sized.tankFill!.netM), 'batang'],
-      // Cabang per ukuran: jumlah cabang ukuran itu × 15 m.
-      ...layout.bySize.map((b) => [b.size, rods(b.count * 15), 'batang']),
+      // Cabang per ukuran: bagian jalur lantai milik cabang-cabang ukuran itu.
+      ...layout.bySize.map((b) => [b.size, rods(b.netM), 'batang']),
       [sized.fixtureConnectionSize, rods(layout.fixtureNetM), 'batang'],
       // Sambungan per ukuran cabang, satu per cabang — kecuali cabang di ujung pipa utama, yang
       // disambung elbow (review laporan 0015); ukuran tanpa sisa cabang tidak punya baris.

@@ -641,8 +641,8 @@ ENG-705  halaman = sisi terpanjang tanah − sisi terpanjang bangunan (≥ 0) �
          + tinggi lantai × (lantai − 1). ENG-010 v2: batas 0,6–2 m/s dan rencana 1,5 m/s dari registry.
 ENG-706  pipa pengisi toren atap (hanya toren atap + ukuran bangunan) = halaman + sisi terpanjang
          bangunan + muka air toren; ukuran ¾" asumsi (TANK_FILL_PIPE_3_4IN)
-ENG-704  perkiraan panjang (hanya bila ukuran rumah diketahui, OQ-60): cabang = jumlah cabang × sisi
-         terpanjang; sambungan = titik air × 1,5 m (HOUSE_FIXTURE_DROP_1_5M); tee = 1 per cabang
+ENG-704  perkiraan panjang (hanya bila ukuran rumah diketahui, OQ-60): cabang = lantai bercabang ×
+         sisi terpanjang (v3: cabang selantai berbagi satu jalur mendatar, dibagi rata); sambungan = titik air × 1,5 m (HOUSE_FIXTURE_DROP_1_5M); tee = 1 per cabang
 ```
 
 Material: pipa utama dari panjang jalur yang disebut atau dari ukuran rumah; cabang, sambungan, tee,
