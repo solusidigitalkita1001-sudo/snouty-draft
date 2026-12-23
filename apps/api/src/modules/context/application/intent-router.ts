@@ -84,7 +84,13 @@ function buildingFactsInText(message: string): number {
  * dibaca parser nilai sebagai sumber air, jadi di pertanyaan tentang alat itu ia pokok yang
  * ditanyakan, bukan nilai yang dinyatakan.
  */
-const SOURCE_DEVICE_TOPICS: ReadonlySet<string> = new Set(['pompa', 'ukuran toren', 'pipa casing']);
+// Air yang lemah di bawah toren atap juga: "toren" di kalimat itu pokok yang ditanya (probe v8).
+const SOURCE_DEVICE_TOPICS: ReadonlySet<string> = new Set([
+  'pompa',
+  'ukuran toren',
+  'pipa casing',
+  'tekanan rendah',
+]);
 
 /**
  * Satu-satunya data inti di pesan adalah sumber air, pesannya dikenali YAKIN sebagai pertanyaan
@@ -714,6 +720,12 @@ const PRODUCT_QUESTION_INTENTS: ReadonlySet<string> = new Set([
 /** Topik pertanyaan hitung yang menang atas bentuk kalimat kebutuhan. */
 const CALCULATION_TOPICS: ReadonlySet<string> = new Set(['jumlah batang']);
 
+/**
+ * Topik tanpa fakta yang tetap dijawab, dari hitungan engine: "toren 1000 liter cukup ngga buat 6
+ * orang?" (probe v8, keputusan pemilik 2026-12-23) dulu dijawab formulir kebutuhan.
+ */
+const COMPUTED_TOPICS: readonly string[] = ['ukuran toren'];
+
 /** Pesan ini punya topik dengan fakta bersumber dan bukan pernyataan kebutuhan bangunan. */
 /**
  * Kasus teknis bernilai: jenis kasus dikenali dari contoh (`useCase`), pesan menyebut hal
@@ -729,6 +741,9 @@ export function isCaseStatement(u: MessageUnderstanding): boolean {
   // satu ukuran pipa.
   if (u.intent !== null && PRODUCT_QUESTION_INTENTS.has(u.intent.label)) return false;
   if (asksAboutNamedPipe(u)) return false;
+  // "Air di lantai 2 kecil padahal toren di atap, kenapa?": angka itu nomor lantai, dan yang ditanya
+  // alat sumbernya — bukan kasus yang dinyatakan (probe v8, 2026-12-23).
+  if (asksAboutSourceDevice(u)) return false;
   if (!u.knowledgeTopics.some((t) => CALCULATION_TOPICS.has(t))) return true;
   // Topik hitungan hanya mengalahkan pernyataan kasus bila pesannya memang hanya menyebut panjang
   // jalurnya ("27 meter butuh berapa batang?"). "Pipa yg cocok buat proyek perumahan 50 unit?"
@@ -796,7 +811,10 @@ export function answersFromKnowledge(
   /** Ada kebutuhan atau kasus yang tercatat — hanya dengan itu "bentuk sistem" punya acuan. */
   hasCase = false,
 ): boolean {
-  const facts = answerableTopics();
+  // Cakupan toren dijawab dari hitungan (`tankCoverageReply`), bukan dari fakta — tetapi hanya di
+  // luar kasus: di kasus kolam toren dijawab dari hitungan kolamnya (OQ-105), dan di kasus bangunan
+  // pertanyaannya tetap lanjutan kasus itu.
+  const facts = hasCase ? answerableTopics() : new Set([...answerableTopics(), ...COMPUTED_TOPICS]);
   // Bahan + nilai tekanan ("HDPE atau uPVC untuk 8-12 bar?"): pertanyaan kelas tekanan.
   const pressure = mentionsPressure(u.text) && u.families.length > 0 ? ['tekanan kerja'] : [];
   const topics = [...u.knowledgeTopics, ...pressure].filter((t) => facts.has(t));

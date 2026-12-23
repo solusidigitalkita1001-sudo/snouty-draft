@@ -346,3 +346,5 @@ export type { RuleUse } from './ruleset.js';
 export { ASSUMPTION_CATEGORIES, assumptionCategory } from './parameters/assumption-category.js';
 export type { AssumptionCategory } from './parameters/assumption-category.js';
 export { EngineConsistencyError, assertBalanced } from './consistency.js';
+export { tankCoverage, TANK_DEMAND_ASSUMPTION } from './tank-coverage.js';
+export type { TankCoverage } from './tank-coverage.js';

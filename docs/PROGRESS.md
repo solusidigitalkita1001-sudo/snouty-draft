@@ -6948,10 +6948,34 @@ Dua temuan di luar kode:
       lima dipindah ke `greeting`, "saya butuh bantuan" dibuang karena berbentuk kerangka ("saya
       dari bandung" ikut pindah). Eval pemahaman dijalankan ulang penuh.
 
-Belum dikerjakan, dari probe v8 (rute yang salah, bukan angka yang salah): P8-01 gangguan sambungan
-dibaca sebagai kebutuhan; P8-04 air panas mendapat paragraf proteksi kebakaran; P8-12 "kenapa ngga
-3 inch aja biar hemat?" kehabisan waktu; P8-14 "do you sell HDPE…" dicatat sebagai PDAM; P8-15 air
-lantai atas kecil dicatat sebagai toren atap; P8-16 toren 1000 liter untuk 6 orang tidak dijawab;
-P8-24 desain rumah minimalis dicatat sebagai kebutuhan rumah; P8-28 "kalau pakai toren di atap?"
-dijawab ceramah pompa, bukan hitung ulang. Data katalog: "Bend All Flange 11 1/4º PE 3150 mm" di
-ekspor ERP kemungkinan 315 mm.
+- [x] P42-06 Lima pertanyaan probe v8 yang salah rute dibetulkan lewat data
+
+      Diagnosis dengan sonde bge-m3 lokal, yang mencetak contoh mana yang menang:
+      P8-01 "sambungan rembes, lemnya salah ya?" ragu (selisih 0,001) lalu jatuh ke ekstraksi;
+      P8-04 water heater ditarik topik proteksi kebakaran lewat bentuk kalimat "boleh pakai
+      pvc?"; P8-14 "do you sell HDPE…" ragu antara harga dan pemakaian; P8-24 desain rumah
+      seri dengan kebutuhan rumah; P8-28 "kalau pakai toren di atap gimana?" terbaca minta
+      penjelasan, bukan perubahan skenario. Contoh baru membawa kata pembedanya (rembes, water
+      heater, sell, desain/arsitek, sumber air).
+
+- [x] P42-07 "Toren 1000 liter cukup buat 6 orang?" dihitung (keputusan pemilik 2026-12-23)
+
+      Engine `tankCoverage`: penghuni × anggapan `DEMAND_LPCD_150` (150 l/orang/hari, rujukan
+      kriteria umum domestik perkotaan), provenance ASSUMED, angka per orang disebut belum
+      divalidasi Pralon. Tanpa jumlah penghuni, jumlahnya ditanyakan — tidak ditebak. Hanya di
+      luar kasus; di kasus kolam toren tetap dijawab hitungan kolam (OQ-105).
+
+- [x] P42-08 "Air di lantai 2 kecil padahal toren di atap" dijawab (keputusan pemilik 2026-12-23)
+
+      Topik baru `tekanan rendah` dengan fakta hidrostatika (sekitar 1 bar tiap 10 m beda
+      tinggi), penyebab yang lazim, dan pilihannya; ditawarkan menghitung tekanan titik
+      tertinggi. Kalimat "air di keran lemah padahal tandon penuh" dulu negatif karena belum ada
+      topiknya; kini contoh topik ini. Angka "lantai 2" tidak lagi membuat pesan ini kasus.
+
+Eval pemahaman 250/253 (98,8%). Gagal: dua kasus lama, dan parafrase "does pralon sell hdpe for
+buried water lines?" yang ragu di antara tiga label produk — kalimat probe aslinya kini benar
+(0,854); tidak ditambal dengan contoh salinan.
+
+Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
+model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
+katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

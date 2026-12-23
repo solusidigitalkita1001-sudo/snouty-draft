@@ -275,7 +275,10 @@
       "ada pipa buat water heater di pralon?",
       "pipa buat pemanas air pralon ada ngga",
       "does pralon have hot water pipe?",
-      "do you sell pipe for a water heater?"
+      "do you sell pipe for a water heater?",
+      "pipa untuk water heater pakai apa?",
+      "jalur dari pemanas air boleh pvc?",
+      "pipa dari water heater boleh pakai pvc?"
     ],
     "kelas pvc": [
       "pvc aw sama d itu kelas apa?",
@@ -494,7 +497,6 @@
       "pipa pvc tahan sampai suhu berapa?",
       "batas suhu pipa pvc berapa derajat?",
       "kenapa air keran kecil padahal toren penuh?",
-      "air di keran lemah padahal tandon penuh kenapa?",
       "pipa hdpe bisa digulung sampai diameter berapa?",
       "ukuran hdpe paling besar yang masih digulung berapa?",
       "up to what diameter does HDPE come in coils?",
@@ -1008,7 +1010,10 @@
       "sambungan rembes padahal baru dilem kemarin",
       "baru dilem kok bocor lagi",
       "pipa merembes terus di satu titik",
-      "the joint seeps even though it was just glued"
+      "the joint seeps even though it was just glued",
+      "sambungan rembes terus padahal sudah dilem",
+      "sambungan pipa rembes, apa karena lemnya?",
+      "pipa di kamar mandi rembes di sambungan, kenapa?"
     ],
     "warna pipa": [
       "pipa abu-abu sama coklat bedanya apa",
@@ -1247,6 +1252,14 @@
       "tandon airnya sebaiknya berapa kubik",
       "what size water tank do i need?",
       "how many litres should the tank be"
+    ],
+    "tekanan rendah": [
+      "air di keran lemah padahal tandon penuh kenapa?",
+      "shower di lantai atas alirannya lemah padahal pakai toren",
+      "kenapa air kran di lantai 2 ngga deras?",
+      "tekanan air di lantai atas kecil, solusinya apa?",
+      "water pressure upstairs is weak with a roof tank, why?",
+      "why is the tap on the top floor so weak?"
     ]
   },
   "window": 0.015

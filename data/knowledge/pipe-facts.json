@@ -450,6 +450,12 @@
       "textEn": "An air-conditioner drain carries condensate: a small-diameter gravity flow with no pressure, so it runs in a non-pressure class such as uPVC class D. Its size follows the drain outlet of the unit itself — a larger pipe does not make the water run better.\n\nTwo things keep it dripping even with new pipe: the run does not fall continuously, so water stands in a dip and finds its way out at a joint; and the outlet end is blocked by algae or dirt. A condensate line is also never joined into a clean-water line.",
       "source": "Snouty Product Knowledge Master (kelas D untuk saluran tak bertekanan); kemiringan dari dasar perhitungan solusi (ENG-602) — REQUIRES_DOMAIN_VALIDATION",
       "gap": "ukuran pipa kondensat yang disarankan Pralon per kapasitas unit AC"
+    },
+    {
+      "topic": "tekanan rendah",
+      "text": "Air dari toren atap mengalir karena beda tinggi: tekanan di keran sebanding dengan jarak tegak dari muka air toren ke keran itu, sekitar 1 bar untuk tiap 10 meter. Keran di lantai teratas hanya beberapa meter di bawah toren, jadi tekanannya memang kecil, dan sebagian lagi hilang di sepanjang pipa, belokan, dan katup. Penyebab yang lazim: toren terlalu rendah di atas lantai teratas, pipa dari toren terlalu kecil atau terlalu panjang, dan katup yang tidak terbuka penuh atau saluran yang tersumbat. Pilihannya menaikkan toren dengan tiang atau dak yang lebih tinggi, memperbesar pipa utama dari toren, atau memasang pompa pendorong untuk lantai atas. Kalau jumlah lantai, kamar mandi, dan tinggi torennya disebut, tekanan di titik air tertinggi ikut dihitung.",
+      "textEn": "Water from a roof tank flows because of height: the pressure at a tap follows the vertical distance from the water level in the tank down to that tap, about 1 bar for every 10 metres. A tap on the top floor sits only a few metres below the tank, so its pressure is low by nature, and some of it is lost along the pipe, bends and valves. The usual causes: a tank set too low above the top floor, a pipe from the tank that is too small or too long, and a valve not fully open or a blocked line. The options are raising the tank on a stand or a higher roof slab, enlarging the main pipe from the tank, or adding a booster pump for the upper floor. Tell me the floors, bathrooms and tank height and the pressure at the highest outlet is calculated too.",
+      "source": "Hidrostatika (1 bar ≈ 10,2 m kolom air); sisa tekanan di titik air tertinggi dihitung ENG-701"
     }
   ]
 }

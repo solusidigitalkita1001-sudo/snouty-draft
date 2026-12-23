@@ -750,6 +750,40 @@ describe('IntentRouter — kata yang ditanyakan bukan nilai yang dinyatakan (pro
     expect(d.intent).toBe('REQUIREMENT_STATEMENT');
   });
 
+  // Probe v8 2026-12-23: keduanya dibalas "sudah saya catat: toren atap" berikut formulir.
+  it('toren yang ditanya cukup-tidaknya, dan air lemah di bawah toren, adalah pertanyaan', async () => {
+    const { ai, calls } = countingAi({ intent: 'REQUIREMENT_STATEMENT', confidence: 0.9 });
+    const tank = await new IntentRouter(ai).route(
+      understood('toren 1000 liter cukup ngga buat rumah 6 orang?', {
+        intent: 'explanation_request',
+        knowledgeTopics: ['ukuran toren'],
+      }),
+      false,
+    );
+    expect(tank.intent).toBe('PRODUCT_LOOKUP');
+    const weak = await new IntentRouter(ai).route(
+      understood('air di lantai 2 kecil banget padahal toren di atap, kenapa ya?', {
+        intent: 'knowledge_question',
+        knowledgeTopics: ['tekanan rendah'],
+        useCase: 'residential_clean_water',
+      }),
+      false,
+    );
+    expect(weak.intent).toBe('PRODUCT_LOOKUP');
+    expect(calls()).toBe(0);
+  });
+
+  it('pertanyaan toren di kasus yang sudah tercatat tetap lanjutan kasus', async () => {
+    const d = await router({ intent: 'REQUIREMENT_STATEMENT', confidence: 0.9 }).route(
+      understood('toren 1000 liter cukup ngga buat rumah 6 orang?', {
+        intent: 'explanation_request',
+        knowledgeTopics: ['ukuran toren'],
+      }),
+      true,
+    );
+    expect(d.intent).not.toBe('PRODUCT_LOOKUP');
+  });
+
   it('pernyataan kebutuhan yang menyebut pompa tetap kebutuhan', async () => {
     const d = await router({ intent: 'PRODUCT_LOOKUP', confidence: 0.8 }).route(
       understood('airnya pakai pompa', {

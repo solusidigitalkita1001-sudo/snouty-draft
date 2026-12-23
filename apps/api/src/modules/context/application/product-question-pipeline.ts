@@ -42,6 +42,7 @@ import {
 import { asksGeneralKnowledge } from './intent-router.js';
 import { pressureReply, runsReply } from './solution-facts.js';
 import { existingPipeReply } from './existing-pipe-answer.js';
+import { tankCoverageReply } from './tank-answer.js';
 /** Topik yang hanya tentang jalur buangan — jawabannya tidak perlu membacakan jalur air bersih. */
 const DRAINAGE_TOPICS: ReadonlySet<string> = new Set(['pipa pembuangan', 'kemiringan buangan']);
 import type { ActiveSolution } from '../domain/active-solution.port.js';
@@ -318,6 +319,18 @@ export async function runProductQuestion(
     return [
       { type: 'message.start', messageId: input.messageId },
       { type: 'token', text: existingPipeReply(input.state, input.solution ?? null, locale) },
+      endEvent(input.messageId),
+    ];
+  }
+
+  // "Toren 1000 liter cukup buat 6 orang?": dihitung engine dari pemakaian per orang, bukan
+  // dijawab formulir (probe v8, keputusan pemilik 2026-12-23). Kasus kolam punya jawabannya sendiri.
+  const pondCase =
+    input.state?.useCase?.kind === 'technical' && input.state.useCase.caseId === 'fish_pond';
+  if (u.knowledgeTopics.includes('ukuran toren') && !pondCase) {
+    return [
+      { type: 'message.start', messageId: input.messageId },
+      { type: 'token', text: tankCoverageReply(input.message, input.state, locale) },
       endEvent(input.messageId),
     ];
   }

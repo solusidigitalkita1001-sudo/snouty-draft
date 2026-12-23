@@ -179,6 +179,9 @@ export const KNOWLEDGE_TOPICS = [
   'grease trap',
   // Kondensat AC: aliran gravitasi berdiameter kecil. Dijawab kartu klarifikasi rumah (14,2 detik).
   'buangan ac',
+  // "Air di lantai 2 kecil padahal toren di atap" (probe v8, keputusan pemilik 2026-12-23): dulu
+  // dicatat sebagai kebutuhan toren atap berikut formulir; jawabannya fisika tekanan dari beda tinggi.
+  'tekanan rendah',
 ] as const;
 export type KnowledgeTopicLabel = (typeof KNOWLEDGE_TOPICS)[number];
 

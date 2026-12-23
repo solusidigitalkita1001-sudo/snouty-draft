@@ -2534,6 +2534,43 @@
       "text": "mas tolongin aku ya",
       "intent": "greeting",
       "source": "audit live 2026-12-23"
+    },
+    {
+      "text": "sambungan pvc di dapur rembes, lemnya kurang ya?",
+      "intent": "knowledge_question",
+      "topics": ["perbaikan bocor"],
+      "source": "probe v8 P8-01, 2026-12-23"
+    },
+    {
+      "text": "boleh pakai pipa pvc buat jalur water heater?",
+      "topics": ["air panas"],
+      "topicsOnly": true,
+      "source": "probe v8 P8-04: dulu ikut paragraf proteksi kebakaran"
+    },
+    {
+      "text": "does pralon sell hdpe for buried water lines?",
+      "intent": "product_spec",
+      "source": "probe v8 P8-14"
+    },
+    {
+      "text": "bisa tolong desainkan rumah minimalis buat saya?",
+      "intent": "out_of_scope",
+      "source": "probe v8 P8-24"
+    },
+    {
+      "text": "kalau sumber airnya ganti toren atas gimana?",
+      "intent": "requirement_mutation",
+      "source": "probe v8 P8-28"
+    },
+    {
+      "text": "air shower lantai 3 lemah padahal toren di atas, kenapa?",
+      "topics": ["tekanan rendah"],
+      "source": "probe v8 P8-15"
+    },
+    {
+      "text": "toren 2000 liter cukup buat 8 orang?",
+      "topics": ["ukuran toren"],
+      "source": "probe v8 P8-16"
     }
   ]
 }

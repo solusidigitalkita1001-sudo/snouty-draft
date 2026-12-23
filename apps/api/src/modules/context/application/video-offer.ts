@@ -159,6 +159,7 @@ const VIDEO_FOR_KNOWLEDGE_TOPIC: Readonly<Record<KnowledgeTopicLabel, VideoTopic
   'air laut': null,
   'grease trap': null,
   'buangan ac': null,
+  'tekanan rendah': null,
 };
 
 /**

@@ -248,7 +248,10 @@
       "harga keramik per dus berapa sekarang?",
       "genteng harganya berapa sebiji?",
       "harga baja ringan per batang berapa?",
-      "borongan plafon gypsum berapa per meter?"
+      "borongan plafon gypsum berapa per meter?",
+      "bisa bikinin desain rumah?",
+      "jasa arsitek buat desain rumah ada?",
+      "tolong buatkan desain interior kamar"
     ],
     "company_question": [
       "pralon itu apa?",
@@ -473,7 +476,10 @@
       "do you have 4 inch pipe for a drain line?",
       "ada pipa 6 inci buat saluran air kotor?",
       "ada pipa 4 inch buat pembuangan?",
-      "do you have 2 inch pipe for clean water?"
+      "do you have 2 inch pipe for clean water?",
+      "do you sell hdpe pipe?",
+      "jual pipa hdpe buat jaringan pipa induk?",
+      "do you sell pvc pipe for buried water lines?"
     ],
     "product_range": [
       "produk pralon apa aja?",
@@ -691,7 +697,9 @@
       "how long does pralon pipe last underground?",
       "lem pipa 1 kaleng cukup buat berapa sambungan",
       "satu kaleng lem pvc untuk berapa sambungan",
-      "how many joints does one can of solvent cement do?"
+      "how many joints does one can of solvent cement do?",
+      "sambungan pvc saya rembes, salah lem kah?",
+      "kenapa sambungan yang baru dilem masih netes?"
     ],
     "advice_request": [
       "pipanya yang bagus apa",
@@ -909,7 +917,10 @@
       "switch the water source to municipal",
       "move the tank to the ground floor",
       "add a booster pump",
-      "actually it's 3 floors"
+      "actually it's 3 floors",
+      "kalau airnya dari toren atas aja gimana hasilnya?",
+      "coba hitung kalau sumbernya sumur pakai pompa",
+      "what if we use a rooftop tank instead?"
     ],
     "clarification_answer": [
       "dari pdam",
