@@ -244,7 +244,10 @@ export function extractTechnicalContext(
     );
     take(
       new RegExp(
-        `(?:jarak\\s+)?(?:antar\\s+)?(?:lubang|lobang|holes?)(?:nya)?(?:\\s+tanam(?:nya)?)?\\s*(?:tiap|setiap|every|[:=])?\\s*${NUM}\\s*(?:cm|sentimeter|centimeters?)`,
+        // Sela kata pendek tanpa angka antara kata lubang dan angkanya ("lubang tanaman adalah
+        // 35cm", "holes are spaced about 30 cm"): satuan cm yang menutupnya adalah buktinya
+        // (produksi 2026-12-22, diketik di chat dan hilang).
+        `(?:jarak\\s+)?(?:antar\\s+)?(?:lubang|lobang|holes?)(?:nya)?(?:\\s+tanam(?:an)?(?:nya)?)?\\D{0,24}?${NUM}\\s*(?:cm|sentimeter|centimeters?)`,
       ),
       (m) => add('hole_spacing_cm', num(m[1]!), m[0], 'cm'),
     );

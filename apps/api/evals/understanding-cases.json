@@ -774,7 +774,8 @@
     },
     {
       "text": "tolong bantu saya",
-      "intent": "out_of_scope"
+      "intent": "greeting",
+      "$comment": "permintaan tolong tanpa isi adalah pembuka, bukan di luar cakupan (produksi 2026-12-22)"
     },
     {
       "text": "saya dari bandung",
@@ -2523,6 +2524,16 @@
       "text": "what pipe do I need for drinkers in a 4000 bird broiler house",
       "useCase": "livestock_water",
       "source": "probe v7, OQ-109 2026-12-15"
+    },
+    {
+      "text": "bang snouty, bantuin saya dong,.",
+      "intent": "greeting",
+      "source": "pengguna asli 2026-12-22, dulu dijawab di luar cakupan"
+    },
+    {
+      "text": "mas tolongin aku ya",
+      "intent": "greeting",
+      "source": "audit live 2026-12-23"
     }
   ]
 }

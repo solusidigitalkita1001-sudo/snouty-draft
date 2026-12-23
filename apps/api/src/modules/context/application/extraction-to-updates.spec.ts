@@ -162,6 +162,25 @@ describe('jumlah per lantai (produksi 2026-10-26)', () => {
     expect(value('kantor 4 lantai, 2 wastafel setiap lantai', 'fixtures.basins')).toBe(8);
   });
 
+  // Produksi 2026-12-22: penanda per lantai di UJUNG daftar berlaku untuk semua anggotanya —
+  // dulu 6 toilet di gedung 3 lantai dihitung 6, sepertiga bebannya.
+  it('penanda per lantai di ujung daftar berlaku untuk seluruh daftar', () => {
+    const office =
+      'gedung perkantoran 3 lantai. Gedung ini memiliki 6 toilet, 2 pantry, dan 1 area kebersihan di setiap lantainya.';
+    expect(value(office, 'fixtures.bathrooms')).toBe(18);
+    expect(value(office, 'fixtures.kitchens')).toBe(6);
+    expect(value('ruko 3 lantai, 1 kamar mandi, 2 wastafel per lantai', 'fixtures.basins')).toBe(6);
+    expect(value('ruko 3 lantai, 1 kamar mandi, 2 wastafel per lantai', 'fixtures.bathrooms')).toBe(
+      3,
+    );
+  });
+
+  it('kalimat lain sesudah titik tidak ikut dikali', () => {
+    expect(
+      value('kantor 3 lantai, 6 toilet. Pantrynya 1 di setiap lantai.', 'fixtures.bathrooms'),
+    ).toBe(6);
+  });
+
   it('tanpa penanda per lantai angkanya tetap total', () => {
     expect(value('gedung 3 lantai, 6 kamar mandi', 'fixtures.bathrooms')).toBe(6);
     expect(value('rumah 2 lantai, 3 kamar mandi', 'fixtures.bathrooms')).toBe(3);
@@ -277,6 +296,23 @@ describe('tinggi tower toren bukan panjang jalur (produksi 2026-10-26)', () => {
     expect(value('jalur utamanya 18 meter', 'building.dimensions')).toEqual({
       mainRunMeters: 18,
     });
+  });
+});
+
+// Produksi 2026-12-22: "luas setiap lantai sekitar 200 m²" tercatat sebagai jalur utama ±200 m,
+// dan hitungannya memesan 58 batang pipa utama 1¼" "(jalur yang disebut)". Tanda ² bukan huruf,
+// jadi batas kata setelah "m" lolos; luas dan volume bukan panjang.
+describe('luas dan volume bukan panjang jalur (produksi 2026-12-22)', () => {
+  const dims = (message: string) =>
+    extractionToUpdates({}, message).find((u) => u.path === 'building.dimensions')?.value as
+      Record<string, number> | undefined;
+
+  it('"200 m²" tidak mengisi panjang jalur', () => {
+    const office =
+      'gedung perkantoran 3 lantai dengan luas setiap lantai sekitar 200 m². Gedung ini memiliki 6 toilet';
+    expect(dims(office)?.mainRunMeters).toBeUndefined();
+    expect(dims('rumah, toren 2 m³, jalur 12 meter')?.mainRunMeters).toBe(12);
+    expect(dims('luas tanah 150 m persegi')?.mainRunMeters).toBeUndefined();
   });
 });
 

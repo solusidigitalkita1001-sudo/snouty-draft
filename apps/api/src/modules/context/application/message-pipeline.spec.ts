@@ -789,6 +789,9 @@ describe('runUnderstanding — bentuk event SSE', () => {
     expect(failed).toBeDefined();
     expect(bare.events.some((e) => e.type === 'card')).toBe(true);
     expect(bare.changed).toBe(false);
+    // Kartu tidak pernah sendirian: produksi 2026-12-22 membalas gelembung kosong.
+    const lead = bare.events.find((e) => e.type === 'token') as { text: string } | undefined;
+    expect(lead?.text.trim().length).toBeGreaterThan(0);
   });
 
   it('intent yang tidak mengekstrak: dibalas satu kalimat tetap, tanpa menyentuh ekstraksi', async () => {

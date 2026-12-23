@@ -159,6 +159,16 @@ export function openerReply(locale: Locale = DEFAULT_LOCALE): string {
 }
 
 /**
+ * Kalimat di atas kartu klarifikasi saat pesannya tidak terbaca: kartu sendirian tampil sebagai
+ * gelembung kosong (produksi 2026-12-22).
+ */
+export function clarifyAfterMissReply(locale: Locale = DEFAULT_LOCALE): string {
+  return locale === 'en'
+    ? 'Happy to help. Tell me about the building, or pick the answers below so the calculation fits.'
+    : 'Bisa, saya bantu. Ceritakan bangunannya, atau pilih jawabannya di bawah supaya hitungannya pas.';
+}
+
+/**
  * Pesan yang dikenali DI LUAR urusan pipa ("cuaca hari ini gimana?", "bisa kirim ke bandung?"):
  * bukan sapaan, jadi pembuka "Halo! Saya SNOUTY…" terbaca seperti percakapan di-reset (audit live
  * 2026-10-08). Katakan batasnya, lalu tawarkan yang bisa dibantu.

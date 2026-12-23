@@ -110,6 +110,14 @@ describe('fakta hidroponik dari kalimat', () => {
     expect(read('lubangnya tiap 15 cm aja')).toEqual({ hole_spacing_cm: 15 });
   });
 
+  // Produksi 2026-12-22: diketik di chat, tidak terbaca, lalu hitungannya memakai anggapan 20 cm
+  // (60 lubang, bukan 33).
+  it('"lubang tanaman adalah 35cm" terbaca', () => {
+    expect(read('jaraknya antar lubang tanaman adalah 35cm')).toEqual({ hole_spacing_cm: 35 });
+    expect(read('jarak lubang tanamnya kira-kira 25 cm')).toEqual({ hole_spacing_cm: 25 });
+    expect(read('the holes are spaced about 30 cm apart')).toEqual({ hole_spacing_cm: 30 });
+  });
+
   it('tanpa angka tidak mengarang apa pun', () => {
     expect(read('mau bikin hidroponik di teras')).toEqual({});
   });

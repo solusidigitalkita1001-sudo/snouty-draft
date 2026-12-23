@@ -131,6 +131,7 @@ import {
   explanationHandedOff,
   missingForCalculationReply,
   modelBusyReply,
+  clarifyAfterMissReply,
   openerReply,
   capabilityReply,
   commercialReply,
@@ -835,6 +836,13 @@ export async function runUnderstanding(
         withCompleteness(input.state).missingInformation,
         input.locale,
       );
+      // Kartu tanpa satu kalimat pun tampil sebagai gelembung kosong (produksi 2026-12-22: pesan
+      // "kamu adalah mas mas kontraktor…" menunggu 90 detik lalu dibalas kosong). Kalimatnya
+      // tetap dan ditulis kode — modelnya baru saja gagal.
+      events.push({
+        type: 'token',
+        text: plan ? clarifyAfterMissReply(input.locale) : openerReply(input.locale),
+      });
       if (plan)
         events.push({ type: 'card', card: { kind: 'clarification', questions: plan.questions } });
       events.push(endEvent(input.messageId));

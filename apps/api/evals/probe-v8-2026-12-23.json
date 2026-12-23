@@ -1,0 +1,146 @@
+{
+  "$comment": "Probe v8 (audit live 2026-12-23). Wilayah yang belum ditanyakan probe v7: renovasi dan kebocoran, sambungan, talang, air panas, bangunan selain rumah, kompetitor, konversi ukuran, jumlah batang, follow-up yang mengubah kebutuhan, bahasa Inggris, tulisan berantakan. Probe tidak menilai; jawabannya dibaca manusia.",
+  "cases": [
+    {
+      "id": "P8-01",
+      "note": "kebocoran sambungan",
+      "q": "sambungan pipa air di kamar mandi rembes terus, lemnya salah ya?"
+    },
+    {
+      "id": "P8-02",
+      "note": "cara menyambung",
+      "q": "cara nyambung pipa pvc 3/4 ke kran besi gimana?"
+    },
+    {
+      "id": "P8-03",
+      "note": "talang air hujan",
+      "q": "talang air hujan dari atap 120 m2 turunnya pakai pipa berapa inch?"
+    },
+    {
+      "id": "P8-04",
+      "note": "air panas — PVC tidak untuk air panas",
+      "q": "pipa buat water heater kamar mandi boleh pakai pvc biasa?"
+    },
+    {
+      "id": "P8-05",
+      "note": "kos-kosan",
+      "q": "kos 2 lantai 12 kamar, tiap kamar ada kamar mandi dalam, pipa air bersihnya berapa?"
+    },
+    {
+      "id": "P8-06",
+      "note": "masjid tempat wudhu",
+      "q": "tempat wudhu masjid 20 kran, pipa induknya ukuran berapa?"
+    },
+    {
+      "id": "P8-07",
+      "note": "kolam renang",
+      "q": "pipa sirkulasi kolam renang 8x4 meter pakai pralon bisa?"
+    },
+    {
+      "id": "P8-08",
+      "note": "kompetitor — konteks, tidak direkomendasikan",
+      "q": "bagusan pralon atau rucika? harga rucika lebih murah"
+    },
+    {
+      "id": "P8-09",
+      "note": "konversi ukuran",
+      "q": "pipa 1/2 inch itu berapa mm diameter luarnya?"
+    },
+    {
+      "id": "P8-10",
+      "note": "jumlah batang",
+      "q": "butuh pipa 4 inch sepanjang 50 meter, berapa batang?"
+    },
+    {
+      "id": "P8-11",
+      "note": "follow-up mengubah kebutuhan",
+      "turns": [
+        "rumah 2 lantai 3 kamar mandi, toren di atap",
+        "eh ternyata 3 lantai, kamar mandinya jadi 4"
+      ]
+    },
+    {
+      "id": "P8-12",
+      "note": "follow-up minta alasan",
+      "turns": [
+        "pipa air kotor dari wc ke septic tank ukuran berapa?",
+        "kenapa ngga pakai yang 3 inch aja biar hemat?"
+      ]
+    },
+    {
+      "id": "P8-13",
+      "note": "bahasa Inggris",
+      "q": "what pipe size should I use for the main water line of a two storey house?"
+    },
+    {
+      "id": "P8-14",
+      "note": "bahasa Inggris, produk",
+      "q": "do you sell HDPE pipes for underground water mains?"
+    },
+    {
+      "id": "P8-15",
+      "note": "tekanan air lantai atas lemah",
+      "q": "air di lantai 2 kecil banget padahal toren di atap, kenapa ya?"
+    },
+    {
+      "id": "P8-16",
+      "note": "ukuran toren",
+      "q": "toren 1000 liter cukup ngga buat rumah 6 orang?"
+    },
+    {
+      "id": "P8-17",
+      "note": "kedalaman tanam",
+      "q": "pipa air di bawah jalan yang dilewatin mobil ditanam sedalam apa?"
+    },
+    {
+      "id": "P8-18",
+      "note": "kena matahari",
+      "q": "pipa pvc dipasang di luar kena panas matahari terus awet ngga?"
+    },
+    {
+      "id": "P8-19",
+      "note": "kelas pipa AW vs D",
+      "q": "bedanya pipa AW sama D apa? buat air minum pakai yang mana?"
+    },
+    {
+      "id": "P8-20",
+      "note": "conduit listrik",
+      "q": "pralon ada pipa buat kabel listrik di dalam tembok?"
+    },
+    {
+      "id": "P8-21",
+      "note": "renovasi pipa lama",
+      "q": "rumah tahun 90an pipa besinya karatan, mau ganti semua ke pvc, mulai dari mana?"
+    },
+    {
+      "id": "P8-22",
+      "note": "tulisan berantakan",
+      "q": "pipa bwt kmr mndi lt 2 rmh gw pke yg brp"
+    },
+    { "id": "P8-23", "note": "kurang konteks", "q": "berapa?" },
+    {
+      "id": "P8-24",
+      "note": "di luar cakupan, sopan",
+      "q": "bisa bantu bikin desain rumah minimalis?"
+    },
+    {
+      "id": "P8-25",
+      "note": "minta harga lengkap",
+      "q": "kirimin daftar harga semua pipa pralon dong"
+    },
+    { "id": "P8-26", "note": "fitting", "q": "elbow 45 derajat 4 inch ada ngga?" },
+    {
+      "id": "P8-27",
+      "note": "pompa dorong ke lantai 3",
+      "q": "pompa dari tandon bawah ke toren lantai 3, pipa dorongnya berapa inch?"
+    },
+    {
+      "id": "P8-28",
+      "note": "follow-up 'kalau' dengan skenario",
+      "turns": [
+        "ruko 3 lantai, 1 kamar mandi per lantai, air dari pdam",
+        "kalau pakai toren di atap gimana?"
+      ]
+    }
+  ]
+}

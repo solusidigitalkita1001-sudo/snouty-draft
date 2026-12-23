@@ -397,7 +397,9 @@ const OBVIOUS = {
   mainRun: (m: string): number | undefined => {
     const found = [
       ...m.matchAll(
-        /(?<![\dx×.,]\s?)(\d+(?:[.,]\d+)?)\s*(?:m|meter|metre|meters|metres)\b(?!\s*[x×])/gi,
+        // "200 m²" bukan 200 m jalur: ² dan ³ bukan huruf, jadi `\b` sesudah "m" lolos — luas
+        // dan volume dikecualikan tersurat (produksi 2026-12-22, gedung kantor 200 m² per lantai).
+        /(?<![\dx×.,]\s?)(\d+(?:[.,]\d+)?)\s*(?:m|meter|metre|meters|metres)\b(?![²³]|\s*(?:[x×]|persegi|kubik|square|cubic))/gi,
       ),
     ].filter((match) => {
       const before = m.slice(Math.max(0, match.index - 24), match.index).toLowerCase();
@@ -700,10 +702,19 @@ function floorsNamed(text: string): ReadonlySet<number> {
   return named;
 }
 
+/**
+ * Anggota daftar lain sesudah kata bendanya: ", 2 pantry, dan 1 area kebersihan". Penanda per
+ * lantai di ujung daftar berlaku untuk seluruh daftar (produksi 2026-12-22: "6 toilet, 2 pantry,
+ * dan 1 area kebersihan di setiap lantainya" dihitung 6 toilet untuk gedung 3 lantai). Titik dan
+ * baris baru menutup daftarnya.
+ */
+const LIST_TAIL =
+  '(?:\\s*(?:,|dan|and|serta|&)\\s*(?:dan\\s+|and\\s+)?\\d{1,3}\\s+(?:[a-z]+\\s*){1,3}?)*';
+
 export function mentionsPerFloor(message: string, noun: string): boolean {
   const text = message.toLowerCase();
   return (
-    new RegExp(`(?:${noun})\\b${GAP}(?:${PER_FLOOR})`).test(text) ||
+    new RegExp(`(?:${noun})\\b${LIST_TAIL}${GAP}(?:${PER_FLOOR})`).test(text) ||
     new RegExp(`(?:${PER_FLOOR})${GAP_WITH_NUMBERS}(?:${noun})\\b`).test(text)
   );
 }

@@ -6894,3 +6894,64 @@ ulang menjadi OQ-110 karena OQ-108 sudah dipakai di jalur ini.
 
 **Belum terbukti:** ambang pengelompokan 0,74 dan ambang kecocokan video 0,55 belum diukur dengan
 data asli; akun Instagram belum disambungkan. Keputusan terbuka: OQ-110.
+
+## Fase 42 — audit live 23 Des 2026: benar, tidak mengarang, tidak dongo
+
+Permintaan pemilik 2026-12-23 ("mastiin ai.pralon.co.id bener2 bisa jawab dengan bener dan ngga
+ngarang, serta ngga dongo"). Diukur di produksi: lima suite regresi, probe v8 (28 pertanyaan baru,
+`apps/api/evals/probe-v8-2026-12-23.json`), dan lima percakapan pengguna asli sejak 15 Des yang
+dibaca utuh bersama rekomendasinya.
+
+Hasil: suite regresi 115/115 lolos (perpipaan 49, hitung 23, campuran 16, hitung campuran 8, FAQ
+19). Tidak ada angka produk atau teknik yang dikarang: ukuran, tebal, OD, dan jumlah batang yang
+dicek tangan cocok dengan katalog. Yang salah adalah **pembacaan kalimat** dan **rute** — sembilan
+dari 28 pertanyaan probe dan empat dari lima pengguna asli kena.
+
+Dua temuan di luar kode:
+
+- **Rilis 15 Des belum naik.** Image baru (P41-01..03, P40-62, P40-63) sudah di-build, tetapi
+  kontainer masih image 14 Des karena migration 0038 dan 0039 belum diterapkan — langkah migrate
+  dijalankan pemilik.
+- **Model 9b selalu kehabisan waktu.** `explanation_prose` di qwen3.5:9b: 27 dari 27 panggilan
+  audit gagal di batas 15 detik, dan ekstraksi di 9b gagal di 90 detik. Setiap jawaban pengetahuan
+  menunggu 15 detik untuk hasil yang dibuang (prosa memang jatuh ke templat). Server 4 core, RAM
+  22 dari 23 GB terpakai.
+
+- [x] P42-01 "200 m²" tidak lagi terbaca sebagai jalur pipa 200 m
+
+      Pengguna asli 2026-12-22: gedung kantor "luas setiap lantai sekitar 200 m²" mendapat pipa
+      utama 209 m "(jalur yang disebut)" = 58 batang 1¼". Tanda ² bukan huruf, jadi batas kata
+      sesudah "m" lolos. Luas dan volume (m², m³, persegi, kubik) dikecualikan.
+
+- [x] P42-02 Penanda "di setiap lantainya" di ujung daftar berlaku untuk seluruh daftar
+
+      Kalimat yang sama: "6 toilet, 2 pantry, dan 1 area kebersihan di setiap lantainya" di
+      gedung 3 lantai dihitung 6 toilet, sepertiga bebannya. Kini 18 toilet dan 6 pantry; titik
+      menutup daftarnya.
+
+- [x] P42-03 Jarak lubang hidroponik yang diketik di chat terbaca
+
+      Pengguna asli: "jaraknya antar lubang tanaman adalah 35cm" dijawab "yang masih saya
+      perlukan: jarak antar lubang tanam", lalu dihitung dengan anggapan 20 cm (60 lubang, bukan
+      33). Pembaca menerima sela kata tanpa angka sebelum satuan cm.
+
+- [x] P42-04 Kartu klarifikasi tidak pernah tampil sebagai gelembung kosong
+
+      Pengguna asli ("kamu adalah mas mas kontraktor…") dan probe P8-01 ("sambungan rembes,
+      lemnya salah ya?") dibalas kosong setelah 42–90 detik saat model ekstraksi gagal. Kini ada
+      satu kalimat tetap di atas kartunya, atau ajakan bertanya bila tidak ada yang ditanyakan.
+
+- [x] P42-05 "Bantu saya dong" adalah pembuka, bukan di luar cakupan
+
+      Pengguna asli: "bang snouty, bantuin saya dong" dijawab "itu di luar yang bisa saya bantu
+      … pengiriman, harga". Enam contoh permintaan tolong tanpa isi ada di label `out_of_scope`;
+      lima dipindah ke `greeting`, "saya butuh bantuan" dibuang karena berbentuk kerangka ("saya
+      dari bandung" ikut pindah). Eval pemahaman dijalankan ulang penuh.
+
+Belum dikerjakan, dari probe v8 (rute yang salah, bukan angka yang salah): P8-01 gangguan sambungan
+dibaca sebagai kebutuhan; P8-04 air panas mendapat paragraf proteksi kebakaran; P8-12 "kenapa ngga
+3 inch aja biar hemat?" kehabisan waktu; P8-14 "do you sell HDPE…" dicatat sebagai PDAM; P8-15 air
+lantai atas kecil dicatat sebagai toren atap; P8-16 toren 1000 liter untuk 6 orang tidak dijawab;
+P8-24 desain rumah minimalis dicatat sebagai kebutuhan rumah; P8-28 "kalau pakai toren di atap?"
+dijawab ceramah pompa, bukan hitung ulang. Data katalog: "Bend All Flange 11 1/4º PE 3150 mm" di
+ekspor ERP kemungkinan 315 mm.
