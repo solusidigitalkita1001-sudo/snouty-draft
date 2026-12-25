@@ -18,12 +18,26 @@ export type SocialKind = 'thanks' | 'ack' | 'bye' | 'complaint' | 'question_open
 export function socialKind(u: MessageUnderstanding): SocialKind | null {
   const intent = u.intent?.label;
   if (!isSocial(intent)) return null;
-  if (u.families.length > 0 || u.mentionsRequirement || u.mentionsCompetitor) return null;
+  if (u.families.length > 0 || u.mentionsCompetitor) return null;
+  if (u.mentionsRequirement && !opensAboutHome(u)) return null;
   // "Mau nanya soal lem pipa" sudah menyebut topiknya: yang dijawab topiknya, bukan pembukanya.
   if (intent === 'question_opener' && (u.knowledgeTopics.length > 0 || u.productAspect !== null)) {
     return null;
   }
   return intent;
+}
+
+/**
+ * "Saya mau tanya soal pipa air di rumah" baru membuka obrolan: tanpa satu angka pun belum ada yang
+ * bisa dihitung, dan formulir jumlah kamar mandi bukan jawabannya (uji 2026-12-25). Pekerjaan lain
+ * yang disebut namanya (kolam, irigasi) tetap dibuka sebagai kasusnya.
+ */
+function opensAboutHome(u: MessageUnderstanding): boolean {
+  return (
+    u.intent?.label === 'question_opener' &&
+    (u.useCase === null || u.useCase === 'residential_clean_water') &&
+    !/\d/.test(u.text)
+  );
 }
 
 const COPY: Readonly<Record<Locale, Readonly<Record<SocialKind, string>>>> = {
@@ -69,4 +83,19 @@ export function socialReply(
   if (kind === null) return null;
   const reply = COPY[locale][kind];
   return kind === 'confused' && previousReply === reply ? STILL_CONFUSED[locale] : reply;
+}
+
+/** Balasan ini ajakan bertanya — dipakai supaya ia tidak diucapkan dua kali berturut-turut. */
+export function isOpenerReply(reply: string | null): boolean {
+  return reply !== null && Object.values(COPY).some((copy) => copy.question_opener === reply);
+}
+
+/**
+ * Isi pesan setelah potongan pertamanya: "gw mau nanya. kenapa harus pake pralon" → pertanyaannya.
+ * Yang dipakai hanya tanda bacanya; apa isi sisanya dibaca penyandi seperti pesan lain. `null` bila
+ * pesannya memang satu potong.
+ */
+export function afterFirstClause(text: string): string | null {
+  const rest = /^[^.,;:!?\n]+[.,;:!?\n]+\s*(.*\p{L}.*)$/su.exec(text.trim())?.[1]?.trim();
+  return rest === undefined || rest === '' ? null : rest;
 }

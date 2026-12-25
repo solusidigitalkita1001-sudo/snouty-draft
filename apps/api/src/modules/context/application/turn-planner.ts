@@ -246,6 +246,8 @@ const FIXED_ANSWER: ReadonlySet<string> = new Set([
   // dan yang keluar penjelasan ukuran pipa air bersih — tanpa sepatah kata soal pesanan (P32-55).
   'commercial_question',
   'where_to_buy',
+  'identity_question',
+  'human_contact',
 ]);
 
 export function hasFixedAnswer(u: MessageUnderstanding): boolean {

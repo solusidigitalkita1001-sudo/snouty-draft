@@ -149,3 +149,69 @@ export function dimensionAnswer(
 function capital(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
+
+/**
+ * "Ada pipa 5 inch ga?" tanpa menyebut jenisnya: semua jenis yang dibuat dalam ukuran itu, dari
+ * tabel standar. `null` bila tidak satu pun — kalimat ukuran terdekatnya milik pemanggil.
+ */
+export function typesMadeInSize(
+  message: string,
+  rows: readonly StandardRow[],
+  locale: Locale,
+): string | null {
+  const parsed = parseSize(withoutClassTokens(message));
+  if (parsed === null) return null;
+  const size = PipeSize.parse(parsed)?.label ?? parsed;
+  // Jenis yang disebut menyaring daftarnya, dan nominal JIS ("VP 50") dibaca sebagai ukurannya.
+  const { series: named } = classFilterFrom(message, [], rows);
+  const nominal = named === 'jis_vp' || named === 'jis_vu' ? jisInchLabel(size) : null;
+  const matches = rowsFor(rows, named === undefined ? {} : { series: named }, nominal ?? size);
+  if (matches.length === 0) return null;
+  const en = locale === 'en';
+  const lines = [...new Set(matches.map((r) => r.series))].map((series) => {
+    const classes = [
+      ...new Set(matches.filter((r) => r.series === series).map((r) => r.classLabel)),
+    ];
+    const name = en ? SERIES_NAME[series].en : SERIES_NAME[series].id;
+    return `- **${capital(name)}:** ${classes.join(', ')}`;
+  });
+  if (nominal !== null) {
+    const outer = matches[0]!.outerMm.toLocaleString(en ? 'en-US' : 'id-ID');
+    const name = en ? SERIES_NAME[named!].en : SERIES_NAME[named!].id;
+    return en
+      ? `Yes. ${capital(name)} nominal ${size} is the ${nominal} size, with an outside diameter of ${outer} mm.`
+      : `Ada. ${capital(name)} nominal ${size} itu ukuran ${nominal}, diameter luarnya ${outer} mm.`;
+  }
+  return [
+    en ? `Yes, ${size} is available in:` : `Ada. Ukuran ${size} tersedia di:`,
+    '',
+    ...lines,
+    '',
+    en
+      ? 'What will it carry? I can tell you which one fits.'
+      : 'Mau dipakai untuk apa? Nanti saya bilang mana yang cocok.',
+  ].join('\n');
+}
+
+/**
+ * Ukuran nominal JIS K 6741 dalam milimeter → label inci di tabel Pralon. Nominal, bukan diameter:
+ * VP 50 berdiameter luar 60 mm, jadi ia tidak bisa dicocokkan lewat angka milimeternya.
+ */
+const JIS_NOMINAL_INCH: Readonly<Record<string, string>> = {
+  '13 mm': '1/2"',
+  '20 mm': '3/4"',
+  '25 mm': '1"',
+  '30 mm': '1¼"',
+  '40 mm': '1½"',
+  '50 mm': '2"',
+  '65 mm': '2½"',
+  '75 mm': '3"',
+  '100 mm': '4"',
+  '125 mm': '5"',
+  '150 mm': '6"',
+  '200 mm': '8"',
+  '250 mm': '10"',
+  '300 mm': '12"',
+};
+
+const jisInchLabel = (size: string): string | null => JIS_NOMINAL_INCH[size] ?? null;

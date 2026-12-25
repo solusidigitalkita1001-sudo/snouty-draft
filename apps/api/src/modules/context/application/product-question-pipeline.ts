@@ -100,7 +100,8 @@ import { isAnswerable, isAuthoritative } from '../../product-catalog/domain/cata
 import { CatalogUnavailableError } from '../../product-catalog/domain/catalog.errors.js';
 import type { ProductQuestionService } from '../../product-knowledge/application/product-question.service.js';
 import { endEvent } from './message-pipeline.js';
-import { dimensionAnswer } from './dimension-answer.js';
+import { dimensionAnswer, typesMadeInSize } from './dimension-answer.js';
+import { simpleAnswerFor } from '../infrastructure/simple-answers.js';
 import { pipeStandardRows } from '../../product-knowledge/infrastructure/pipe-standards.loader.js';
 import {
   briefComparison,
@@ -397,8 +398,15 @@ export async function runProductQuestion(
     parseSize(input.message) !== null;
   // Fakta data lebih dulu; topik yang jawabannya konsep dijawab `explain` di bawah — "apa bedanya
   // fitting sama hdpe?" harus tetap dibuka dengan "komponen, bukan bahan", bukan paragraf fitting.
+  // "pipa jis vp 50 mm ada?" menanyakan ada-tidaknya satu ukuran; penjelasan VP dan VU bukan
+  // jawabannya.
+  const sizeAvailable =
+    u.productAspect === 'size_availability' && u.families.length === 0
+      ? typesMadeInSize(input.message, pipeStandardRows(), locale)
+      : null;
   if (
     !sizeOfSubject &&
+    sizeAvailable === null &&
     !comparesComponentWithMaterial(u) &&
     knowledgeTopics.some((t) => factTopics().has(t))
   ) {
@@ -451,6 +459,9 @@ export async function runProductQuestion(
       // Kecuali pertanyaannya memang diulang — lihat `asksAgain`.
       const lastAssistant =
         [...(input.recentTurns ?? [])].reverse().find((t) => t.role === 'assistant')?.text ?? '';
+      const simpler = simpleAnswerFor(u, locale);
+      const saidBefore = (text: string | null) =>
+        text === null || (input.recentTurns ?? []).some((t) => t.text.includes(text));
       if (
         !asksAgain(input.message, input.recentTurns ?? []) &&
         lastAssistant.trim() !== '' &&
@@ -458,7 +469,15 @@ export async function runProductQuestion(
       ) {
         return [
           { type: 'message.start', messageId: input.messageId },
-          { type: 'token', text: repeatedTopicReply(locale, hasRecordedCase(input)) },
+          {
+            type: 'token',
+            // Jawaban yang sama untuk pertanyaan lanjutan: versi gampangnya lebih menolong
+            // daripada "itu barusan saya jelaskan". Kalau versi itu pun sudah diucapkan, baru
+            // ditanya bagian mana.
+            text: saidBefore(simpler)
+              ? repeatedTopicReply(locale, hasRecordedCase(input))
+              : simpler!,
+          },
           endEvent(input.messageId),
         ];
       }
@@ -489,6 +508,14 @@ export async function runProductQuestion(
               {
                 type: 'card',
                 card: { kind: 'cta', action: 'CONTACT_TECHNICAL' },
+              } as AssistantStreamEvent,
+            ]
+          : []),
+        ...(known.contact
+          ? [
+              {
+                type: 'card',
+                card: { kind: 'cta', action: 'CONTACT_SALES' },
               } as AssistantStreamEvent,
             ]
           : []),
@@ -839,6 +866,7 @@ export async function runProductQuestion(
   // pengetahuannya, bukan daftar isi katalog. "nyambungnya gimana?" membawa aspek jenis sambungan
   // dan topik sambungan lem, dan dijawab ikhtisar 7.664 produk (produksi 2026-11-03).
   const topicNotSpec =
+    sizeAvailable === null &&
     query === null &&
     askedFamilies.length === 0 &&
     u.knowledgeTopics.some((t) => answerableTopics().has(t));
@@ -857,7 +885,11 @@ export async function runProductQuestion(
       { type: 'message.start', messageId: input.messageId },
       {
         type: 'token',
-        text: productAnswerCopy(locale).aspectNeedsProduct(aspectLabel(aspect, locale)),
+        text:
+          (aspect === 'size_availability'
+            ? (typesMadeInSize(input.message, pipeStandardRows(), locale) ??
+              absentInchSize(input.message, locale))
+            : null) ?? productAnswerCopy(locale).aspectNeedsProduct(aspectLabel(aspect, locale)),
       },
       endEvent(input.messageId),
     ];

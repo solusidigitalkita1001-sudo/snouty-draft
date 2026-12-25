@@ -7117,6 +7117,20 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       dan parser nilai; 64 percakapan baru yang dulu sampai 124 detik selesai di bawah 1 detik
       dengan isi yang sama. `LLM_IN_CONVERSATION=true` mengembalikannya bila ada GPU.
 
+- [x] P42-26 Pertanyaan sehari-hari dijawab, dan pembuka tidak lagi menelan pertanyaannya
+
+      Laporan pemilik: "gw mau nanya. kenapa harus pake produk pralon" dua kali dibalas "Boleh,
+      silakan". Seluruh kalimat terbaca sebagai pembuka, dan alasan memilih Pralon belum punya
+      jawaban. Kini isi di belakang pembuka dibaca sendiri, dan ajakan bertanya tidak pernah
+      diucapkan dua kali berturut-turut.
+
+      Dua putaran percakapan baru (`evals/probe-v14-2026-12-25.json`) menambah pokok yang sering
+      ditanya orang: keluhan (wc mampet, saluran lambat, shower kecil), pemasangan (jarak klem, seal
+      tape, sok drat, katup), dan urusan Pralon (keaslian, katalog, kerja sama, data pengguna).
+      Keluhan dijawab dulu walau menyebut lantainya; jawaban utuh tidak ditempeli pokok kedua;
+      pertanyaan lanjutan mendapat versi gampangnya, bukan "itu barusan saya jelaskan". Angka
+      jarak klem, ukuran cabang, dan jarak septic tank belum divalidasi dan jawabannya mengatakannya.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

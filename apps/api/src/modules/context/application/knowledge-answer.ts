@@ -50,6 +50,8 @@ export interface KnowledgeAnswer {
    * dengan angka). Pemanggil menawarkan tim teknis dan mencatatnya — bukan angka perkiraan.
    */
   readonly gaps: readonly { readonly topic: string; readonly gap: string }[];
+  /** Tindak lanjutnya di tim Pralon: jawabannya membawa tombol menghubungi. */
+  readonly contact: boolean;
 }
 
 const num = (n: number, locale: Locale) =>
@@ -129,13 +131,17 @@ export async function knowledgeAnswer(
   // (produksi 2026-11-05).
   const cover = topics.includes('penimbunan') ? coverDepthM(message) : null;
   if (cover !== null) leads.push(coverFit(cover, locale));
+  const drop = topics[0] === 'kemiringan buangan' ? drainDrop(message, locale) : null;
+  if (drop !== null) leads.push(drop);
   // Topik dengan fakta bersumber dulu (urutan terdekat tetap terjaga di dalamnya), lalu konsep
   // saja; paling banyak dua topik — topik ketiga hampir selalu tempelan.
   const withFacts: ReadonlySet<string> = new Set(facts.map((f) => f.topic));
+  const nearest = topics.find((t) => withFacts.has(t));
+  const standsAlone = facts.some((f) => f.topic === nearest && f.complete === true);
   const ordered = [
     ...topics.filter((t) => withFacts.has(t)),
     ...topics.filter((t) => !withFacts.has(t)),
-  ].slice(0, 2);
+  ].slice(0, standsAlone ? 1 : 2);
   for (const topic of ordered) {
     if (pressure !== null && topic === 'tekanan kerja') continue;
     const concepts = conceptsFor([topic]).filter((c) => c.topic === topic);
@@ -195,7 +201,8 @@ export async function knowledgeAnswer(
     );
   }
   if (parts.length === 0 && leads.length === 0) return null;
-  return { text: [...leads, ...parts].join('\n\n'), topics: used, gaps };
+  const contact = facts.some((f) => f.contact === true && used.includes(f.topic));
+  return { text: [...leads, ...parts].join('\n\n'), topics: used, gaps, contact };
 }
 
 /** Rentang tekanan di pesan ("8-12 bar", "10 bar") — parser nilai bersatuan, bukan pola pertanyaan. */
@@ -216,6 +223,20 @@ export function pressureRange(message: string): { min: number; max: number } | n
 export function coverDepthM(message: string): number | null {
   const m = COVER_DEPTH_VALUE.exec(message);
   return m ? decimal(m[1]!) : null;
+}
+
+/** Kemiringan saluran buangan mendatar (ENG-602, IPC Tabel 710.1(1); REQUIRES_DOMAIN_VALIDATION). */
+const DRAIN_SLOPE = 0.02;
+
+/** "Jarak 10 meter, miringnya berapa cm?" — beda tinggi kedua ujung jalur, dihitung kode. */
+export function drainDrop(message: string, locale: Locale): string | null {
+  const run = /(\d+(?:[.,]\d+)?)\s*(?:m|meter|metre|meters|metres)\b/i.exec(message);
+  if (!run) return null;
+  const metres = decimal(run[1]!);
+  const cm = num(Math.round(metres * DRAIN_SLOPE * 1000) / 10, locale);
+  return locale === 'en'
+    ? `For ${num(metres, locale)} m, the far end should sit about **${cm} cm** lower than the start.`
+    : `Untuk ${num(metres, locale)} meter, ujungnya perlu sekitar **${cm} cm** lebih rendah daripada pangkalnya.`;
 }
 
 /** Timbunan minimum yang dipakai hitungan di bawah jalan (SEWER_START_DEPTH_1M, REQUIRES_DOMAIN_VALIDATION). */

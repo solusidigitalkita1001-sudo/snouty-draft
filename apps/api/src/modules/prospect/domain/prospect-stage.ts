@@ -61,6 +61,8 @@ const INTENT_STAGE: Readonly<Record<FineIntent, Stage | null>> = {
   // label yang sama; keduanya juga perlu sampai ke orang, bukan mengendap di papan.
   commercial_question: 'act',
   where_to_buy: 'act',
+  identity_question: null,
+  human_contact: 'act',
   // Menimbang pembelian untuk kebutuhan nyata.
   price_question: 'ask',
   advice_request: 'ask',

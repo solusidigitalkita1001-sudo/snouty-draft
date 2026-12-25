@@ -68,6 +68,16 @@ const FactSchema = z
      */
     catalogAnswer: z.boolean().optional(),
     /**
+     * Dijawab dulu walau pesannya menyebut data bangunan ("rumah tingkat 2, shower atas ga keluar
+     * air"): keluhan dan aturan pakai. `always` = pokok ini tidak pernah menjadi kasus hitungan,
+     * seyakin apa pun kalimatnya berbunyi kebutuhan.
+     */
+    answerFirst: z.enum(['always', 'unless_requirement']).optional(),
+    /** Tindak lanjutnya di tim Pralon: jawabannya membawa tombol menghubungi. */
+    contact: z.boolean().optional(),
+    /** Jawabannya utuh sendirian: topik lain yang ikut terbaca tidak ditempelkan di bawahnya. */
+    complete: z.boolean().optional(),
+    /**
      * Data resmi yang belum ada untuk topik ini (umur pakai, tabel kimia, tekanan kerja PVC). Jawaban
      * yang memakai fakta ini menawarkan tim teknis dan tercatat di log sebagai data yang dicari.
      */

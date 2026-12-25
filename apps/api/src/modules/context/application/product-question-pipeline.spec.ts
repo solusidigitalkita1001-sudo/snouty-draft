@@ -13,6 +13,7 @@
  */
 import type { AssistantStreamEvent, CatalogVersionKind, Product } from '@snouty/shared-types';
 import { describe, expect, it } from 'vitest';
+import { simpleAnswerFor } from '../infrastructure/simple-answers.js';
 import { AiOutputInvalidError } from '../../ai/domain/ai.errors.js';
 import { CatalogUnavailableError } from '../../product-catalog/domain/catalog.errors.js';
 import type { ProductAnswer } from '../../product-knowledge/domain/product-answer.js';
@@ -1410,6 +1411,31 @@ describe('runProductQuestion — ukuran terkecil/terbesar dari katalog contoh (P
 });
 
 describe('topik yang baru saja dijawab (P31-17)', () => {
+  /** Versi gampang pokok pompa: jawaban KEDUA untuk pokok yang sama (P42-26). */
+  const SIMPLER = simpleAnswerFor(
+    understood('pompa', { intent: 'explanation_request', knowledgeTopics: ['pompa'] }),
+    'id',
+  )!;
+
+  it('pertanyaan kedua tentang pokok yang sama dijawab versi gampangnya', async () => {
+    const ask = (message: string, recentTurns: { role: 'assistant'; text: string }[]) =>
+      runProductQuestion(
+        ai({ productQuery: null, aspect: null }),
+        catalog({}),
+        noQuestions,
+        input(
+          message,
+          { intent: 'explanation_request', knowledgeTopics: ['pompa'] },
+          { recentTurns },
+        ),
+      );
+    const fact = text(await ask('pompanya apa', []));
+    const again = await ask('kenapa harus pakai pompa transfer?', [
+      { role: 'assistant', text: fact },
+    ]);
+    expect(text(again)).toBe(SIMPLER);
+  });
+
   it('fakta yang sama tidak dikirim ulang kata demi kata', async () => {
     const first = await runProductQuestion(
       ai({ productQuery: null, aspect: null }),
@@ -1427,7 +1453,12 @@ describe('topik yang baru saja dijawab (P31-17)', () => {
       input(
         'kenapa harus pakai pompa transfer?',
         { intent: 'explanation_request', knowledgeTopics: ['pompa'] },
-        { recentTurns: [{ role: 'assistant', text: fact }] },
+        {
+          recentTurns: [
+            { role: 'assistant', text: SIMPLER },
+            { role: 'assistant', text: fact },
+          ],
+        },
       ),
     );
     // Tanpa kebutuhan yang tercatat, tawaran "angka dari lapangan" tidak punya tempat (P32-64).
@@ -1452,7 +1483,10 @@ describe('topik yang baru saja dijawab (P31-17)', () => {
         'kenapa harus pakai pompa transfer?',
         { intent: 'explanation_request', knowledgeTopics: ['pompa'] },
         {
-          recentTurns: [{ role: 'assistant', text: fact }],
+          recentTurns: [
+            { role: 'assistant', text: SIMPLER },
+            { role: 'assistant', text: fact },
+          ],
           state: mergeRequirement(
             emptyRequirementState('2026-01-01T00:00:00.000Z'),
             [{ path: 'building.floors', value: 2, source: 'user_stated' }],

@@ -139,6 +139,8 @@ import {
   openerReply,
   capabilityReply,
   commercialReply,
+  humanContactReply,
+  identityReply,
   outOfTopicReply,
   replyFor,
   savingReply,
@@ -312,43 +314,49 @@ export async function runUnderstanding(
                 ? capabilityReply(input.locale)
                 : label === 'where_to_buy'
                   ? whereToBuyReply(input.message, input.locale)
-                  : label === 'commercial_question'
-                    ? commercialReply(input.locale)
-                    : label === 'out_of_scope'
-                      ? outOfTopicReply(input.locale)
-                      : input.decision.intent === 'EXPLANATION_REQUEST' && handedOff
-                        ? // "Mana perhitungannya?" atas kasus yang diserahkan ke tim teknis: tidak ada solusi untuk
-                          // dibuka — katakan alasannya (laporan pemilik 2026-10-09).
-                          explanationHandedOff(caseCard.reasons, input.locale)
-                        : input.decision.intent === 'EXPLANATION_REQUEST' &&
-                            (!input.solution || input.solution.stale)
-                          ? // Belum ada solusi yang bisa dibuka detailnya — baik karena kebutuhannya belum
-                            // lengkap, maupun karena tombol hitungnya belum ditekan. Lewat model giliran ini
-                            // 27 detik dan jawabannya mengaku mencatat hal yang tidak punya tempat di
-                            // kebutuhan ("sudah saya catat bahwa air kotor dan air bekas dipisahkan",
-                            // produksi 2026-10-26).
-                            // Kebutuhannya yang belum lengkap: yang ditunggu disebut namanya. Menyuruh
-                            // menekan Susun rekomendasi saat tombolnya belum ada adalah jalan buntu —
-                            // di produksi 2026-11-02 "jadi pipa utamanya berapa?" di kasus masjid
-                            // dijawab begitu, dan yang kurang hanya satu hal (jenis instalasinya).
-                            beforeSolution
-                          : input.decision.intent === 'OUT_OF_SCOPE' &&
-                              (input.recentTurns ?? []).some((turn) => turn.role === 'assistant')
-                            ? // Perkenalan hanya untuk giliran pertama. Sapaan ulang dijawab ajakan bertanya;
-                              // pesan lain yang di luar topik ("enaknya makan apa?") dijawab di luar topik —
-                              // dulu keduanya mendapat ajakan bertanya (laporan pemilik 2026-10-09).
-                              label === 'greeting'
-                              ? greetingAgain(input.recentTurns ?? [], input.locale)
-                              : label === undefined &&
-                                  input.decision.confidence <= INTENT_CONFIDENCE_THRESHOLD
-                                ? // Hanya tebakan cadangan setelah model kehabisan waktu: itu belum paham,
-                                  // bukan bukti pesannya di luar bidang ("hah ?", produksi 2026-12-25).
-                                  notUnderstood
-                                : outOfTopicReply(input.locale)
-                            : input.decision.modelUnavailable === true
-                              ? // Giliran yang kehabisan waktu, bukan pertanyaan yang tidak terbaca (P28-02).
-                                modelBusyReply(input.locale)
-                              : replyFor(input.decision.intent, input.locale);
+                  : label === 'identity_question'
+                    ? identityReply(input.locale)
+                    : label === 'human_contact'
+                      ? humanContactReply(input.locale)
+                      : label === 'commercial_question'
+                        ? commercialReply(input.locale)
+                        : label === 'out_of_scope'
+                          ? outOfTopicReply(input.locale)
+                          : input.decision.intent === 'EXPLANATION_REQUEST' && handedOff
+                            ? // "Mana perhitungannya?" atas kasus yang diserahkan ke tim teknis: tidak ada solusi untuk
+                              // dibuka — katakan alasannya (laporan pemilik 2026-10-09).
+                              explanationHandedOff(caseCard.reasons, input.locale)
+                            : input.decision.intent === 'EXPLANATION_REQUEST' &&
+                                (!input.solution || input.solution.stale)
+                              ? // Belum ada solusi yang bisa dibuka detailnya — baik karena kebutuhannya belum
+                                // lengkap, maupun karena tombol hitungnya belum ditekan. Lewat model giliran ini
+                                // 27 detik dan jawabannya mengaku mencatat hal yang tidak punya tempat di
+                                // kebutuhan ("sudah saya catat bahwa air kotor dan air bekas dipisahkan",
+                                // produksi 2026-10-26).
+                                // Kebutuhannya yang belum lengkap: yang ditunggu disebut namanya. Menyuruh
+                                // menekan Susun rekomendasi saat tombolnya belum ada adalah jalan buntu —
+                                // di produksi 2026-11-02 "jadi pipa utamanya berapa?" di kasus masjid
+                                // dijawab begitu, dan yang kurang hanya satu hal (jenis instalasinya).
+                                beforeSolution
+                              : input.decision.intent === 'OUT_OF_SCOPE' &&
+                                  (input.recentTurns ?? []).some(
+                                    (turn) => turn.role === 'assistant',
+                                  )
+                                ? // Perkenalan hanya untuk giliran pertama. Sapaan ulang dijawab ajakan bertanya;
+                                  // pesan lain yang di luar topik ("enaknya makan apa?") dijawab di luar topik —
+                                  // dulu keduanya mendapat ajakan bertanya (laporan pemilik 2026-10-09).
+                                  label === 'greeting'
+                                  ? greetingAgain(input.recentTurns ?? [], input.locale)
+                                  : label === undefined &&
+                                      input.decision.confidence <= INTENT_CONFIDENCE_THRESHOLD
+                                    ? // Hanya tebakan cadangan setelah model kehabisan waktu: itu belum paham,
+                                      // bukan bukti pesannya di luar bidang ("hah ?", produksi 2026-12-25).
+                                      notUnderstood
+                                    : outOfTopicReply(input.locale)
+                                : input.decision.modelUnavailable === true
+                                  ? // Giliran yang kehabisan waktu, bukan pertanyaan yang tidak terbaca (P28-02).
+                                    modelBusyReply(input.locale)
+                                  : replyFor(input.decision.intent, input.locale);
     // Jalur yang tidak menjawab (P41-01): di luar topik, giliran yang kehabisan waktu, dan maksud
     // yang tidak terbaca. Lanjutan dan basa-basi yang jatuh ke kalimat di-luar-topik tidak dihitung:
     // "lanjut" tanpa subjek bukan topik yang gagal dijawab.
@@ -397,7 +405,9 @@ export async function runUnderstanding(
         fallback === outOfTopicReply(input.locale) ||
         (fallback === notUnderstood && input.decision.intent === 'OUT_OF_SCOPE') ||
         fallback === commercialReply(input.locale) ||
-        label === 'where_to_buy';
+        label === 'where_to_buy' ||
+        label === 'identity_question' ||
+        label === 'human_contact';
       const written =
         reply && loadEnv().LLM_CHAT_REPLY && !fixedIsEnough
           ? await reply.write({
@@ -441,7 +451,7 @@ export async function runUnderstanding(
     }
     if (drawing !== null) events.push({ type: 'card', card: drawing });
     // Penawaran milik tim sales (P26-04) — kartunya yang menghubungkan, bukan kalimat yang menyuruh.
-    if (label === 'commercial_question' || label === 'where_to_buy')
+    if (label === 'commercial_question' || label === 'where_to_buy' || label === 'human_contact')
       events.push({ type: 'card', card: { kind: 'cta', action: 'CONTACT_SALES' } });
     events.push(endEvent(input.messageId));
     return {
@@ -962,7 +972,12 @@ export async function runUnderstanding(
   // hemat: "pipa lama saya masih bisa dipakai ngga?" terbaca permintaan hemat dan dijawab apa yang
   // bisa dihemat, padahal yang ditanya kapasitas pipa lamanya (produksi 2026-11-02).
   const asksExistingPipe =
-    input.understanding?.knowledgeTopics.includes('pipa lama cukup') === true;
+    input.understanding?.knowledgeTopics.includes('pipa lama cukup') === true &&
+    // "pipa 2 inch cukup ga buat 5 kamar mandi" menilai ukuran yang DIRENCANAKAN; tanpa pipa lama
+    // di kasusnya, "pipa lamanya belum disebut" bukan jawabannya (uji 2026-12-25).
+    (!checksClaim ||
+      (merged.water.existingMainSize?.value ?? null) !== null ||
+      (merged.water.workType?.value ?? null) !== null);
   if (asksExistingPipe) {
     events.push({ type: 'token', text: existingPipeReply(merged, input.solution ?? null, locale) });
   }

@@ -56,7 +56,14 @@
       "pvc aw 3 inch ada?",
       "pipa hdpe 63 mm ada ga?",
       "pvc d 2 inch ready?",
-      "is 3 inch pvc d available?"
+      "is 3 inch pvc d available?",
+      "ada pipa 5 inch ga",
+      "ada pipa 6 inci ngga",
+      "pipa 8 inch ada?",
+      "pipa jis vp 50 mm ada?",
+      "do you have 6 inch pressure pipe?",
+      "pipa jis vu 3 inch ada?",
+      "pipa vu 4 inch ada ngga"
     ],
     "compatible_fittings": [
       "fitting apa yang cocok buat pvc aw?",
@@ -132,7 +139,9 @@
       "kuat berapa bar",
       "pn berapa ini",
       "what pressure class is this",
-      "sdr nya berapa"
+      "sdr nya berapa",
+      "pipa 3/4 aw sanggup berapa bar",
+      "pipa aw 1 inch tahan berapa bar"
     ],
     "rod_length": [
       "panjang batang pvc berapa?",
@@ -151,7 +160,10 @@
       "dijual per berapa meter",
       "panjang per lonjor berapa",
       "how long is one length",
-      "ada yang 6 meter ngga"
+      "ada yang 6 meter ngga",
+      "pipa hdpe 63 mm per rol berapa meter",
+      "satu gulung hdpe berapa meter?",
+      "how many metres in one HDPE coil?"
     ],
     "joint_type": [
       "sambungan hdpe pakai apa?",
@@ -211,7 +223,9 @@
       "tebal pipa d 6 inci berapa?",
       "tebal pvc d 3 inch berapa mm?",
       "tebalnya pipa aw 3/4 inch berapa?",
-      "pipa d 2 1/2 inch tebal dindingnya berapa?"
+      "pipa d 2 1/2 inch tebal dindingnya berapa?",
+      "pipa aw merk pralon tebelnya berapa yang 1/2 inch",
+      "ketebalan pipa aw 1/2 inci berapa"
     ],
     "none": [
       "pralon itu apa?",

@@ -37,6 +37,7 @@ import type { ReplyTurn } from './reply-writer.js';
 import { CORE_REQUIREMENT_FIELDS } from '@snouty/shared-types';
 import { extractionToUpdates } from './extraction-to-updates.js';
 import { extractTechnicalContext, isCaseId } from '@snouty/engineering';
+import { knowledgeFacts } from '../infrastructure/knowledge-facts.js';
 import { EXAMPLES_ONLY_AI } from './examples-only-ai.js';
 import { answerableTopics } from './knowledge-answer.js';
 import { mentionsPressure, statesRouteLength } from './knowledge-answer.js';
@@ -125,6 +126,8 @@ const TERMINAL_FINE_INTENTS: ReadonlySet<string> = new Set([
   'out_of_scope',
   'commercial_question',
   'where_to_buy',
+  'identity_question',
+  'human_contact',
   'capability_question',
 ]);
 
@@ -135,6 +138,8 @@ const TERMINAL_FINE_INTENTS: ReadonlySet<string> = new Set([
 const KEEPS_OUT_OF_SCOPE: ReadonlySet<string> = new Set([
   'commercial_question',
   'where_to_buy',
+  'identity_question',
+  'human_contact',
   'capability_question',
 ]);
 
@@ -171,11 +176,18 @@ export function certainIntent(
     intent,
     confidence: UNDERSTOOD_CONFIDENCE,
   });
+  if (!u.mentionsCompetitor && asksForAnswerFirst(u)) return sure('PRODUCT_LOOKUP');
   // Permintaan penawaran membawa produk dan jumlahnya ("500 batang aw 4 inci, kirim ke proyek
   // cikarang"), jadi ia lolos sebagai pernyataan kasus dan berakhir di ekstraksi yang tidak
   // menemukan apa pun — 42,5 detik lalu ajakan bertanya (produksi 2026-11-02). Yang diminta
   // penawaran, bukan hitungan, jadi labelnya menang atas bentuk kalimatnya.
-  if (fine === 'commercial_question' || fine === 'where_to_buy') return sure('OUT_OF_SCOPE');
+  if (
+    fine === 'commercial_question' ||
+    fine === 'where_to_buy' ||
+    fine === 'identity_question' ||
+    fine === 'human_contact'
+  )
+    return sure('OUT_OF_SCOPE');
   // Klaim ukuran yang diminta dinilai ("tukang saya bilang pipa 1/2 inci cukup buat 3 lantai,
   // bener ga?"): intentnya memang ragu, karena kalimatnya sekaligus berbunyi seperti pertanyaan
   // harga dan permintaan saran. Menilainya butuh hitungan, jadi ia pernyataan kebutuhan — dan
@@ -550,6 +562,18 @@ export function asksGeneralKnowledge(u: MessageUnderstanding): boolean {
   return intent !== 'product_concept' || u.families.length === 0;
 }
 
+/** Tidak ada satu pun yang terbaca dari pesan ini sendirian. */
+export function isUnread(u: MessageUnderstanding): boolean {
+  return (
+    u.intent === null &&
+    u.knowledgeTopics.length === 0 &&
+    u.families.length === 0 &&
+    u.productAspect === null &&
+    !u.mentionsRequirement &&
+    extractionToUpdates({}, u.text).length === 0
+  );
+}
+
 /** Di bawah ini, sistem bertanya alih-alih menebak (docs/AI_BEHAVIOR.md). */
 export const INTENT_CONFIDENCE_THRESHOLD = 0.6;
 
@@ -728,6 +752,19 @@ const PRODUCT_QUESTION_INTENTS: ReadonlySet<string> = new Set([
   'product_comparison',
 ]);
 
+/** Topik yang faktanya bertanda jawab-dulu (`answerFirst` di data). */
+function asksForAnswerFirst(u: MessageUnderstanding): boolean {
+  const nearest = u.knowledgeTopics[0];
+  if (nearest === undefined) return false;
+  const rule = knowledgeFacts().find((f) => f.topic === nearest)?.answerFirst;
+  if (rule === undefined || rule === 'always') return rule === 'always';
+  // "air wastafel turunnya lambat" terbaca mirip perubahan kebutuhan, padahal tidak membawa satu
+  // nilai pun: yang membuatnya kebutuhan adalah data bangunan yang disebut bersamanya.
+  const statesRequirement =
+    u.intent !== null && isRequirement(u.intent.label) && buildingFactsInText(u.text) > 0;
+  return !statesRequirement;
+}
+
 /** Topik pertanyaan hitung yang menang atas bentuk kalimat kebutuhan. */
 const CALCULATION_TOPICS: ReadonlySet<string> = new Set(['jumlah batang']);
 
@@ -854,6 +891,9 @@ export function answersFromKnowledge(
   // adalah DATA INTI bangunan: jenis instalasi tidak termasuk, supaya "apa bedanya pipa drainase
   // dan pipa uPVC?" tetap pertanyaan pengetahuan (pagar yang sama seperti P33-09).
   const productQuestion = u.intent !== null && PRODUCT_QUESTION_INTENTS.has(u.intent.label);
+  // Keluhan dan aturan pakai menang atas data bangunan yang ikut disebut: "rumah saya tingkat 2,
+  // lantai atas shower ga keluar air" dijawab formulir jumlah kamar mandi (uji 2026-12-25).
+  if (asksForAnswerFirst(u)) return true;
   if (
     !calculation &&
     buildingFactsInText(u.text) > 0 &&

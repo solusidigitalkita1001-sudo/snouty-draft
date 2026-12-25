@@ -46,7 +46,7 @@ import {
   floorNamedAsPlace,
 } from './extraction-to-updates.js';
 import { conversationTitle } from '../domain/conversation-title.js';
-import { socialKind, socialReply } from '../domain/social.js';
+import { afterFirstClause, isOpenerReply, socialKind, socialReply } from '../domain/social.js';
 import { replyLanguageOf } from '../domain/reply-language.js';
 import { LlmUnavailableError } from '../../ai/domain/ai.errors.js';
 import { productFaqSystemPrompt } from '../../ai/application/prompts.js';
@@ -62,9 +62,11 @@ import {
   answersFromKnowledge,
   asksSolutionQuantity,
   asksGeneralKnowledge,
+  isUnread,
   sourcedQuestionOverCase,
   subjectContinuation,
 } from './intent-router.js';
+import { answerableTopics } from './knowledge-answer.js';
 import { pondSupplyQuestion, simpleSolutionReason } from './solution-facts.js';
 import { simpleAnswerFor } from '../infrastructure/simple-answers.js';
 import {
@@ -298,7 +300,7 @@ export class MessageService {
 
     // Satu pemahaman per giliran (P16-11): intent, kedalaman, format, topik, keluarga produk —
     // dari contoh (data) + penyandi teks, puluhan milidetik. Semua keputusan di bawah membacanya.
-    const u = await this.understand(text);
+    const u = await this.understandInContext(conversationId, actor, text);
     timer.mark('understand');
     if (userMessageId !== null && u.intent) this.tagIntent(userMessageId, u.intent.label);
 
@@ -790,6 +792,52 @@ export class MessageService {
       intent: u.intent?.label ?? null,
       topic: u.knowledgeTopics[0] ?? u.productAspect ?? u.companyTopic ?? null,
     });
+  }
+
+  /**
+   * Pesan yang tidak terbaca sendirian ("tanpa motong bisa ga?" sesudah "pipa bocor, benerinnya
+   * gimana?") dibaca ulang bersama pertanyaan sebelumnya. Hanya dipakai bila gabungannya menunjuk
+   * topik yang punya jawaban; selain itu bacaan aslinya yang berlaku.
+   */
+  private async understandInContext(
+    conversationId: string,
+    actor: ConversationOwner,
+    text: string,
+  ): Promise<MessageUnderstanding> {
+    const alone = await this.withoutOpening(await this.understand(text));
+    const opener = socialKind(alone) === 'question_opener';
+    if (!opener && !isUnread(alone)) return alone;
+    const history = await this.conversations.messages(conversationId, actor);
+    if (opener) {
+      // Pengguna yang sudah diajak bertanya lalu masih terbaca sebagai pembuka sedang MENGULANG
+      // pertanyaannya. Ajakan yang sama dua kali adalah jawaban yang tidak mendengarkan (laporan
+      // pemilik 2026-12-25), jadi labelnya dilepas dan pesannya dijawab apa adanya.
+      const lastReply = history.findLast((m) => m.role === 'assistant')?.text ?? null;
+      return isOpenerReply(lastReply) ? { ...alone, intent: null } : alone;
+    }
+    const previous = history.filter((m) => m.role === 'user' && m.text !== text).at(-1)?.text;
+    if (previous === undefined) return alone;
+    const joined = await this.understand(`${previous} ${text}`);
+    const topics = joined.knowledgeTopics.filter((t) => answerableTopics().has(t));
+    return topics.length === 0
+      ? alone
+      : { ...alone, intent: joined.intent, knowledgeTopics: topics };
+  }
+
+  /**
+   * "gw mau nanya. kenapa harus pake produk pralon" dibaca dari pertanyaannya, bukan dari
+   * pembukanya: seluruh pesan terbaca sebagai pembuka dan dibalas "Boleh, silakan" (laporan pemilik
+   * 2026-12-25). Sisanya hanya dipakai bila ia sendiri terbaca sebagai sesuatu yang berisi.
+   */
+  private async withoutOpening(whole: MessageUnderstanding): Promise<MessageUnderstanding> {
+    const label = whole.intent?.label;
+    if (label !== undefined && label !== 'question_opener' && label !== 'greeting') return whole;
+    const rest = afterFirstClause(whole.text);
+    if (rest === null) return whole;
+    const inner = await this.understand(rest);
+    const empty =
+      isUnread(inner) || inner.intent?.label === 'greeting' || socialKind(inner) !== null;
+    return empty ? whole : { ...inner, text: whole.text };
   }
 
   private understand(text: string): Promise<MessageUnderstanding> {

@@ -146,7 +146,12 @@
       "thanks, that is all for now",
       "bye for now",
       "ok saya lanjut besok aja",
-      "udahan dulu deh"
+      "udahan dulu deh",
+      "ga jadi deh",
+      "ngga jadi",
+      "udah ngga usah deh",
+      "batal aja",
+      "never mind"
     ],
     "complaint": [
       "dongo",
@@ -190,7 +195,9 @@
       "jawabannya belum menjawab apa yang saya tanya",
       "masih belum terjawab pertanyaan saya",
       "that still does not answer my question",
-      "you still have not answered it"
+      "you still have not answered it",
+      "yang bener dong",
+      "jawab yang bener dong"
     ],
     "question_opener": [
       "hi, i want to ask something",
@@ -318,7 +325,10 @@
       "bikinin pantun",
       "lagu yang enak apa",
       "skor bola semalam berapa",
-      "ada resep masakan ga"
+      "ada resep masakan ga",
+      "tolong itungin 27 x 14",
+      "berapa 125 dibagi 5",
+      "hitungin 12 kali 9 dong"
     ],
     "company_question": [
       "pralon itu apa?",
@@ -548,7 +558,16 @@
       "do you sell hdpe pipe?",
       "jual pipa hdpe buat jaringan pipa induk?",
       "do you sell pvc pipe for buried water lines?",
-      "mau nanya ukuran pipa yang ada"
+      "mau nanya ukuran pipa yang ada",
+      "ada pipa 5 inch ga",
+      "ada pipa 10 inci ngga?",
+      "pipa jis vp 50 mm ada?",
+      "pipa hdpe 63 mm per rol berapa meter",
+      "satu rol hdpe isinya berapa meter",
+      "3/4 inch berapa mm",
+      "2 inci itu berapa milimeter",
+      "pipa jis vu 3 inch ada?",
+      "pipa vu 4 inch ada ngga"
     ],
     "product_range": [
       "produk pralon apa aja?",
@@ -644,7 +663,13 @@
       "minta harga diskon untuk kontraktor",
       "ada harga khusus kontraktor?",
       "mau nanya harga pipa dong",
-      "mau tanya harga pipa aw"
+      "mau tanya harga pipa aw",
+      "harga pipa 1/2 inch sebatang berapa",
+      "harga satu batang pipa 3 inch",
+      "mahal ngga?",
+      "mahal ga harganya",
+      "murahan mana",
+      "lebih murah yang mana harganya?"
     ],
     "use_question": [
       "pipa buat air panas pake apa?",
@@ -782,7 +807,9 @@
       "toilet sering mampet, ukuran pipanya salah ya?",
       "berapa meter jarak aman sumur dari septic tank?",
       "ga ngerti cara nyambung pipanya",
-      "mau nanya cara nyambung pipa"
+      "mau nanya cara nyambung pipa",
+      "pipa pvc bikin air keruh ngga ya?",
+      "kenapa wc saya mampet terus ya"
     ],
     "advice_request": [
       "pipanya yang bagus apa",
@@ -825,7 +852,9 @@
       "pipa besi lama karatan, sebaiknya diganti pakai pipa apa?",
       "pipa galvanis mau diganti, pakai bahan apa yang bagus?",
       "the galvanised pipes at home are rusty, what should i replace them with?",
-      "old steel pipe keeps rusting, which pipe should i use instead?"
+      "old steel pipe keeps rusting, which pipe should i use instead?",
+      "kalau mau yang murah ada ngga",
+      "ada pilihan yang lebih murah ngga?"
     ],
     "requirement_building": [
       "renovasi instalasi air rumah, tambah 1 kamar mandi",
@@ -1009,7 +1038,11 @@
       "what if we use a rooftop tank instead?",
       "gimana kalau sumbernya pakai toren di atap?",
       "kalau ganti ke toren atas, hasilnya beda?",
-      "andai airnya dari tandon atas, gimana?"
+      "andai airnya dari tandon atas, gimana?",
+      "pipa buangannya sekalian dong",
+      "sekalian hitung jalur buangannya",
+      "tambahin pembuangannya juga",
+      "include the drainage as well"
     ],
     "clarification_answer": [
       "dari pdam",
@@ -1359,7 +1392,12 @@
       "pengiriman bisa besok?",
       "mau nanya garansi pipanya dong",
       "mau nanya stok pipa",
-      "mau tanya soal pengiriman pipa"
+      "mau tanya soal pengiriman pipa",
+      "barang saya belum sampe",
+      "pesanan saya kok belum datang",
+      "beli 1 batang bisa ngga?",
+      "do you ship to singapore?",
+      "bisa kirim ke luar negeri?"
     ],
     "where_to_buy": [
       "belinya di mana ya?",
@@ -1376,6 +1414,32 @@
       "is there a pralon distributor near me?",
       "ada toko di jakarta ngga?",
       "siapa yang jual pipa pralon di bogor?"
+    ],
+    "identity_question": [
+      "lu robot ya?",
+      "kamu ini bot atau orang?",
+      "ini dijawab mesin ya?",
+      "ini ai bukan?",
+      "saya ngobrol sama siapa ini?",
+      "kamu manusia bukan?",
+      "are you a robot?",
+      "am I talking to a real person?",
+      "is this a bot?",
+      "anda ini siapa?",
+      "lu siapa sih"
+    ],
+    "human_contact": [
+      "bisa ngomong sama orang ngga?",
+      "sambungin ke cs dong",
+      "mau bicara sama orang beneran",
+      "ada customer service yang bisa dihubungi?",
+      "minta kontak yang bisa ditelepon",
+      "nomor wa sales pralon berapa?",
+      "ada nomor whatsapp yang bisa dihubungi?",
+      "can I talk to a human?",
+      "connect me to someone from sales",
+      "what is your sales phone number?",
+      "saya mau ngobrol langsung sama tim pralon"
     ]
   }
 }

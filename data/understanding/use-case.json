@@ -181,7 +181,9 @@
       "jalur air pendingin pabrik, air bersih, 25 l/s, jarak 300 meter",
       "pipa air bersih dari pompa ke mesin pabrik, 20 l/s, 250 meter",
       "cooling water line in a factory, 25 l/s over 300 m",
-      "jalur air proses pendingin, debit 30 l/s, panjang 400 m"
+      "jalur air proses pendingin, debit 30 l/s, panjang 400 m",
+      "pipa dari pompa ke toren setinggi 8 meter ukurannya berapa",
+      "pompa ke toren di atas rumah, pipanya ukuran apa"
     ],
     "gravity_drainage": [
       "ganti saluran drainase lama yang sudah pecah, 100 m",
@@ -248,7 +250,9 @@
       "pipa talang buat atap 200 m2 berapa inch?",
       "pipa air hujan dari atap rumah luas 120 m2",
       "downpipe size for a 150 m2 roof",
-      "rainwater pipe for a 200 m2 roof"
+      "rainwater pipe for a 200 m2 roof",
+      "talang rumah bocor mau diganti pipa",
+      "talang air bocor, ganti pakai pipa apa"
     ],
     "culvert": [
       "ganti gorong-gorong lama yang pecah di jalan desa",
@@ -287,7 +291,9 @@
       "mau bikin sumur",
       "mau bikin sumur bor",
       "rencana bikin sumur buat rumah",
-      "pump from a 40 m borehole to the roof tank of the house"
+      "pump from a 40 m borehole to the roof tank of the house",
+      "sumur ke rumah jaraknya 40 meter, pipanya apa",
+      "pipa dari sumur ke rumah 25 meter"
     ],
     "fish_pond": [
       "renovasi kolam lele, ganti pipa inlet lama 4 kolam",
@@ -381,7 +387,10 @@
       "mau bangun kolam renang ukuran 6x3 di rumah",
       "swimming pool 10 x 12 m at my house, what pipe do i need",
       "kolam renang 10 x 12 meter di halaman rumah, pipanya apa saja",
-      "mau bikin kolam renang 8x4 di belakang rumah"
+      "mau bikin kolam renang 8x4 di belakang rumah",
+      "kolam renang 10x5 kedalaman 1,5 meter",
+      "bikin kolam renang 8 x 4 dalam 1,2 meter",
+      "swimming pool 12 x 6, 1.4 m deep"
     ],
     "hydroponic": [
       "mau bikin hidroponik pakai pipa paralon",

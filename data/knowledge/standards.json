@@ -120,6 +120,16 @@
       "id": "IPC 906.2",
       "about": "Panjang ven maksimum",
       "knownFrom": "packages/engineering/src/rules"
+    },
+    {
+      "id": "SNI 2398",
+      "about": "Tangki septik dan pengolahan lanjutannya — acuan jarak resapan ke sumur di fakta \"jarak septic tank\"; teks SNI belum diperiksa langsung",
+      "knownFrom": "data/knowledge/pipe-facts.json (kutipan media dan jurnal)"
+    },
+    {
+      "id": "ISO 9001",
+      "about": "Sistem manajemen mutu — sertifikasi PT Pralon di profil perusahaan",
+      "knownFrom": "data/company/Snouty_Product_Knowledge_Master.md §29.3"
     }
   ]
 }

@@ -130,6 +130,9 @@ const ROOM = 'kamar|kamar kos|kamar sewa|kamar tidur|rooms?|bedrooms?';
 const ROOM_ONLY = 'kamar kos|kamar sewa|kamar tidur|kamar(?![ ]*mandi)|rooms?|bedrooms?';
 const OWN_BATHROOM =
   /kamar mandi(?:nya)? (?:sendiri|dalam|pribadi|masing-masing)|kamar mandi(?:nya)? di dalam|en-?suite|(?:own|private) bathroom/i;
+/** Jumlah unit, lalu kamar mandi untuk TIAP unitnya. */
+const BATHROOMS_PER_UNIT =
+  /\b(\d{1,3})\s*(?:pintu|petak|unit|kamar(?!\s*mandi)|units?|rooms?)\b\D{0,25}?\b(?:masing[-\s]*masing|tiap|setiap|each|per)\b\D{0,20}?\b(\d{1,2}|satu|one|a)\s*(?:kamar mandi|km|wc|toilets?|bathrooms?)\b/i;
 /** Kamar mandi bersama — jawaban sebaliknya, diketik di chat alih-alih dipilih di kartu. */
 const SHARED_BATHROOM =
   /kamar mandi(?:nya)? (?:bersama|bareng|umum|luar|di luar|sharing)|shared bathroom|common bathroom/i;
@@ -200,6 +203,16 @@ const OBVIOUS = {
    * Produksi 2026-10-26: "kos 4 lantai, tiap lantai 6 kamar, tiap kamar ada kamar mandi sendiri"
    * tercatat tanpa satu kamar mandi pun — 16,4 detik di model ekstraksi, dan tetap kosong.
    */
+  /**
+   * "kontrakan 5 pintu masing-masing 1 kamar mandi" = 5 kamar mandi. Dulu tercatat 1: angka di
+   * depan kamar mandinya dibaca, jumlah pintunya tidak (uji 2026-12-25).
+   */
+  bathroomsPerUnit: (m: string): number | undefined => {
+    const each = BATHROOMS_PER_UNIT.exec(m);
+    if (!each) return undefined;
+    const per = /^\d+$/.test(each[2]!) ? Number(each[2]) : 1;
+    return Number(each[1]) * per;
+  },
   roomBathrooms: (m: string, floors: number | undefined): number | undefined => {
     if (!OWN_BATHROOM.test(m)) return undefined;
     const rooms = countOf(ROOM, m, 3);
@@ -1265,8 +1278,13 @@ export function extractionToUpdates(extraction: Extraction, typed = ''): FieldUp
     add('building.dimensions', { mainRunMeters: run });
   }
 
-  add(
-    'fixtures.bathrooms',
+  // Hasil kali unit × kamar mandi tidak tertulis di pesan, jadi pemeriksa "angkanya tersurat"
+  // akan membuangnya; kedua faktornya sendiri tersurat.
+  const perUnit = OBVIOUS.bathroomsPerUnit(message);
+  if (perUnit !== undefined) {
+    updates.push({ path: 'fixtures.bathrooms', value: perUnit, source: 'user_stated' });
+  }
+  const statedBathrooms = () =>
     counted(
       'fixtures.bathrooms',
       extraction.fixtures?.bathrooms,
@@ -1276,8 +1294,8 @@ export function extractionToUpdates(extraction: Extraction, typed = ''): FieldUp
         OBVIOUS.bathrooms(message),
         floorsStated,
       ) ?? OBVIOUS.roomBathrooms(message, floorsStated),
-    ),
-  );
+    );
+  if (perUnit === undefined) add('fixtures.bathrooms', statedBathrooms());
   // Kamar sewa hanya dicatat untuk bangunan yang memang punya kamar sewa: "rumah 3 kamar tidur"
   // tidak memunculkan pertanyaan kamar mandi per kamar.
   // Produksi 2026-11-03: "lantai 1 buat jualan, lantai 2 sama 3 kosan 6 kamar" di ruko 3 lantai

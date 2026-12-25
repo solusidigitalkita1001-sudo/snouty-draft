@@ -357,7 +357,9 @@
       "text": "Tergantung bocornya di mana:\n\n- **Di sambungan:** buat ulang sambungannya, jangan ditambal dari luar. Hampir selalu penyebabnya permukaan yang kotor waktu disambung, atau lemnya kurang merata.\n- **Pipanya retak atau pecah:** potong bagian itu lalu sambung lagi.\n\nUntuk pipa yang sudah terpasang ada fitting perbaikan: Dresser Joint, Gibault Joint, dan Bell Repair Socket.",
       "textEn": "A leaking joint is nearly always about the surface: dirty when it was made, or the cement spread unevenly.\n\nThe fix is to remake that joint, not to patch it from outside. Pipe cracked by impact or over-pressure is cut out and rejoined.\n\nTo rejoin pipe that is already installed, the Pralon material names repair fittings: a Dresser Joint, a Gibault Joint, and a Bell Repair Socket.",
       "source": "Snouty Product Knowledge Master §27 (troubleshooting dan repair fitting)",
-      "gap": "prosedur perbaikan resmi per jenis kerusakan"
+      "gap": "prosedur perbaikan resmi per jenis kerusakan",
+      "complete": true,
+      "answerFirst": "unless_requirement"
     },
     {
       "topic": "warna pipa",
@@ -381,20 +383,25 @@
       "text": "Pukulan air (water hammer) itu hentakan tekanan waktu aliran berhenti mendadak, misalnya katup ditutup cepat atau pompa mati. Hentakannya merambat di sepanjang pipa dan membebani sambungan.\n\nCara menghadapinya: hindari penyebabnya, dan pasang air valve kalau perlu, terutama di jalur panjang dan di jalur yang naik turun seperti perbukitan atau jembatan.",
       "textEn": "Water hammer is the pressure shock when flow stops suddenly — a valve shut quickly, or a pump cutting out.\n\nThe shock travels along the pipe and loads the joints. The Pralon material names two responses: avoid the cause, and use an air valve in certain conditions, particularly on long runs and at changes in elevation such as hills or bridges.\n\nThe length figures it mentions are not yet a design rule.",
       "source": "Snouty Product Knowledge Master §24 (water hammer / air valve — bukan design rule final)",
-      "gap": "aturan desain pencegahan pukulan air (panjang jalur, penempatan air valve)"
+      "gap": "aturan desain pencegahan pukulan air (panjang jalur, penempatan air valve)",
+      "complete": true
     },
     {
       "topic": "kemiringan buangan",
       "text": "Pipa buangan harus turun terus sepanjang jalurnya.\n\n- Kalau terlalu landai, air dan kotorannya mengendap.\n- Kalau terlalu curam, airnya lari duluan dan kotorannya tertinggal.\n\nUntuk saluran mendatar dipakai kemiringan 2 %, sekitar 2 cm turun tiap meter; itu acuan International Plumbing Code dan belum divalidasi tim teknis Pralon.",
       "textEn": "Drainage flows by gravity, so it must fall along its whole run.\n\nToo flat and water and solids settle; too steep and the water outruns the solids and the line still fouls. Horizontal drains are calculated at a 2 % slope, about 2 cm of fall per metre; that figure is the International Plumbing Code reference used by the drainage calculation and is not yet validated by the Pralon technical team.\n\nThe slope SNOUTY uses to size a drain is printed in the calculation basis of each solution, together with each fixture load — so the figure can be checked rather than memorised.",
       "source": "Dasar perhitungan solusi (ENG-602/ENG-604); angka kemiringan menunggu validasi ahli Pralon; kemiringan 2 % dari ENG-602 (IPC Tabel 710.1(1)) — REQUIRES_DOMAIN_VALIDATION",
-      "gap": "kemiringan minimum resmi per ukuran pipa"
+      "gap": "kemiringan minimum resmi per ukuran pipa",
+      "complete": true,
+      "answerFirst": "unless_requirement"
     },
     {
       "topic": "bau saluran",
       "text": "Kalau bau naik dari saluran, artinya udara saluran punya jalan masuk ke ruangan. Yang menahannya ada dua:\n\n- **Perangkap air (leher angsa)** di tiap alat, yang harus selalu berisi air.\n- **Pipa ventilasi** yang membuang udara saluran ke atas atap.\n\nTanpa ventilasi, aliran buangan bisa menyedot air di perangkap itu sampai kosong.\n\nKamar mandi yang jarang dipakai juga bisa bau karena perangkapnya kering, jadi coba siram dulu.",
       "textEn": "A smell coming up from the drain means sewer air has a path into the room.\n\nTwo things hold it back: a water trap at each fixture, which must stay full of water, and a vent pipe taking sewer air above the roof so the flow does not siphon that trap dry. A fixture that is rarely used can smell simply because its trap has dried out.\n\nEvery drainage line in a SNOUTY solution carries its own vent.",
-      "source": "Praktik perpipaan baku (perangkap air dan ventilasi); jalur ventilasi dihitung ENG-602/ENG-603"
+      "source": "Praktik perpipaan baku (perangkap air dan ventilasi); jalur ventilasi dihitung ENG-602/ENG-603",
+      "complete": true,
+      "answerFirst": "unless_requirement"
     },
     {
       "topic": "bahan di luar katalog",
@@ -439,15 +446,15 @@
     },
     {
       "topic": "grease trap",
-      "text": "Pipa keluar dari grease trap itu saluran buangan biasa: mengalir sendiri tanpa tekanan, jadi pakai uPVC kelas D atau pipa SNI air buangan. Ukurannya ikut beban alat yang masuk ke jalur itu, dan jalur mendatarnya harus turun terus.\n\nYang bikin jalur dapur beda itu lemaknya, karena mengeras di dinding pipa dan lama-lama menyempit. Jadi bak penangkapnya dipasang sebelum pipa keluar dan dikuras berkala. Membesarkan pipa tidak menyelesaikan masalahnya.",
-      "textEn": "The outlet of a grease trap is an ordinary waste line: it flows by gravity, carries no pressure, so it runs in a non-pressure class — uPVC class D or the SNI waste-water pipe. Its size follows the fixture load on that line, and the horizontal run has to fall along its whole length.\n\nWhat makes a kitchen line different from a bathroom line is the grease: it hardens on the pipe wall and narrows it. That is the trap's job — fitted ahead of the outlet and emptied on a schedule — not the job of a pipe made oversize to get around it.",
+      "text": "Pipa keluar dari grease trap itu saluran buangan biasa: mengalir sendiri tanpa tekanan, jadi pakai uPVC kelas D atau pipa SNI air buangan. Ukurannya ikut beban alat yang masuk ke jalur itu, dan jalur mendatarnya harus turun terus.\n\nYang bikin jalur dapur beda itu lemaknya, karena mengeras di dinding pipa dan lama-lama menyempit. Jadi bak penangkapnya dipasang sebelum pipa keluar dan dikuras berkala. Membesarkan pipa tidak menyelesaikan masalahnya.\n\nAngka itu belum divalidasi tim teknis Pralon.",
+      "textEn": "The outlet of a grease trap is an ordinary waste line: it flows by gravity, carries no pressure, so it runs in a non-pressure class — uPVC class D or the SNI waste-water pipe. Its size follows the fixture load on that line, and the horizontal run has to fall along its whole length.\n\nWhat makes a kitchen line different from a bathroom line is the grease: it hardens on the pipe wall and narrows it. That is the trap's job — fitted ahead of the outlet and emptied on a schedule — not the job of a pipe made oversize to get around it.\n\nThat figure is not yet validated by the Pralon technical team.",
       "source": "Snouty Product Knowledge Master (kelas D dan pipa SNI air buangan untuk saluran tak bertekanan); beban alat dan kemiringan dari dasar perhitungan solusi (ENG-601/ENG-602) — REQUIRES_DOMAIN_VALIDATION",
       "gap": "panduan Pralon untuk jalur dapur komersial dan grease trap"
     },
     {
       "topic": "buangan ac",
-      "text": "Untuk buangan AC pakai pipa kelas non-tekan seperti uPVC kelas D, karena airnya sedikit dan mengalir sendiri. Ukurannya ikut lubang buang unit AC-nya; pipa yang lebih besar tidak bikin airnya lebih lancar.\n\nKalau masih menetes padahal pipanya baru, biasanya jalurnya tidak turun terus sehingga air menggenang di lengkungan, atau ujung buangnya tersumbat lumut atau kotoran. Jangan disambungkan ke jalur air bersih.",
-      "textEn": "An air-conditioner drain carries condensate: a small-diameter gravity flow with no pressure, so it runs in a non-pressure class such as uPVC class D. Its size follows the drain outlet of the unit itself — a larger pipe does not make the water run better.\n\nTwo things keep it dripping even with new pipe: the run does not fall continuously, so water stands in a dip and finds its way out at a joint; and the outlet end is blocked by algae or dirt. A condensate line is also never joined into a clean-water line.",
+      "text": "Untuk buangan AC pakai pipa kelas non-tekan seperti uPVC kelas D, karena airnya sedikit dan mengalir sendiri. Ukurannya ikut lubang buang unit AC-nya; pipa yang lebih besar tidak bikin airnya lebih lancar.\n\nKalau masih menetes padahal pipanya baru, biasanya jalurnya tidak turun terus sehingga air menggenang di lengkungan, atau ujung buangnya tersumbat lumut atau kotoran. Jangan disambungkan ke jalur air bersih.\n\nAngka itu belum divalidasi tim teknis Pralon.",
+      "textEn": "An air-conditioner drain carries condensate: a small-diameter gravity flow with no pressure, so it runs in a non-pressure class such as uPVC class D. Its size follows the drain outlet of the unit itself — a larger pipe does not make the water run better.\n\nTwo things keep it dripping even with new pipe: the run does not fall continuously, so water stands in a dip and finds its way out at a joint; and the outlet end is blocked by algae or dirt. A condensate line is also never joined into a clean-water line.\n\nThat figure is not yet validated by the Pralon technical team.",
       "source": "Snouty Product Knowledge Master (kelas D untuk saluran tak bertekanan); kemiringan dari dasar perhitungan solusi (ENG-602) — REQUIRES_DOMAIN_VALIDATION",
       "gap": "ukuran pipa kondensat yang disarankan Pralon per kapasitas unit AC"
     },
@@ -455,12 +462,14 @@
       "topic": "tekanan rendah",
       "text": "Air dari toren turun karena beda tinggi, kira-kira 1 bar untuk tiap 10 meter. Keran di lantai teratas cuma beberapa meter di bawah toren, jadi tekanannya memang kecil, dan sebagian lagi hilang di pipa, belokan, dan katup. Coba cek dulu katupnya terbuka penuh atau tidak, dan ada saluran yang tersumbat atau tidak. Kalau itu aman, biasanya torennya kurang tinggi atau pipa dari toren terlalu kecil atau terlalu panjang.\n\nJalan keluarnya tiga: naikkan toren, besarkan pipa utama dari toren, atau pasang pompa pendorong untuk lantai atas. Kalau Anda sebutkan jumlah lantai, kamar mandi, dan tinggi torennya, tekanan di titik air tertinggi bisa saya hitungkan.",
       "textEn": "Water from a roof tank flows because of height: the pressure at a tap follows the vertical distance from the water level in the tank down to that tap, about 1 bar for every 10 metres.\n\nA tap on the top floor sits only a few metres below the tank, so its pressure is low by nature, and some of it is lost along the pipe, bends and valves. The usual causes: a tank set too low above the top floor, a pipe from the tank that is too small or too long, and a valve not fully open or a blocked line.\n\nThe options are raising the tank on a stand or a higher roof slab, enlarging the main pipe from the tank, or adding a booster pump for the upper floor. Tell me the floors, bathrooms and tank height and the pressure at the highest outlet is calculated too.",
-      "source": "Hidrostatika (1 bar ≈ 10,2 m kolom air); sisa tekanan di titik air tertinggi dihitung ENG-701"
+      "source": "Hidrostatika (1 bar ≈ 10,2 m kolom air); sisa tekanan di titik air tertinggi dihitung ENG-701",
+      "complete": true,
+      "answerFirst": "unless_requirement"
     },
     {
       "topic": "ukuran lebih besar",
-      "text": "Pipa yang lebih besar tidak bikin air lebih deras, malah mengalirnya lebih pelan. Tekanan di keran datangnya dari tinggi toren, PDAM, atau pompa, dan aliran tiap keran tetap dibatasi sambungan ½\" ke alatnya. Pipa besar cuma mengurangi tekanan yang hilang di jalan, jadi baru terasa kalau jalurnya panjang dan tekanannya pas-pasan, dan itu sudah ikut diperiksa di hitungannya.\n\nKecepatan airnya dijaga antara 0,6 dan 2 m/s. Di bawah 0,6 m/s endapan gampang menumpuk, padahal harga pipa dan fittingnya naik tajam per ukuran. Kalau airnya terasa kecil, yang biasanya perlu dibenahi tinggi toren, pompa, atau sambungan yang menyempit.",
-      "textEn": "Pipe size is worked out from the peak flow that actually runs, keeping water speed between 0.6 and 2 m/s.\n\nA pipe larger than the calculated size makes the water move more slowly, not more strongly: the pressure at a tap comes from the tank height, the mains or a pump, and the flow at each tap is limited by the ½\" connection to the fixture. A larger pipe only reduces the pressure lost along the pipe — useful when the run is long and the pressure is tight, which the calculation already checks.\n\nBelow 0.6 m/s sediment settles more easily, while pipe and fitting prices rise steeply with each size. When the water feels weak, the fix is usually the tank height, the pump or a narrowed connection, not the main pipe diameter.",
+      "text": "Pipa yang lebih besar tidak bikin air lebih deras, malah mengalirnya lebih pelan. Tekanan di keran datangnya dari tinggi toren, PDAM, atau pompa, dan aliran tiap keran tetap dibatasi sambungan ½\" ke alatnya. Pipa besar cuma mengurangi tekanan yang hilang di jalan, jadi baru terasa kalau jalurnya panjang dan tekanannya pas-pasan, dan itu sudah ikut diperiksa di hitungannya.\n\nKecepatan airnya dijaga antara 0,6 dan 2 m/s. Di bawah 0,6 m/s endapan gampang menumpuk, padahal harga pipa dan fittingnya naik tajam per ukuran. Kalau airnya terasa kecil, yang biasanya perlu dibenahi tinggi toren, pompa, atau sambungan yang menyempit.\n\nAngka itu belum divalidasi tim teknis Pralon.",
+      "textEn": "Pipe size is worked out from the peak flow that actually runs, keeping water speed between 0.6 and 2 m/s.\n\nA pipe larger than the calculated size makes the water move more slowly, not more strongly: the pressure at a tap comes from the tank height, the mains or a pump, and the flow at each tap is limited by the ½\" connection to the fixture. A larger pipe only reduces the pressure lost along the pipe — useful when the run is long and the pressure is tight, which the calculation already checks.\n\nBelow 0.6 m/s sediment settles more easily, while pipe and fitting prices rise steeply with each size. When the water feels weak, the fix is usually the tank height, the pump or a narrowed connection, not the main pipe diameter.\n\nThat figure is not yet validated by the Pralon technical team.",
       "source": "Batas kecepatan 0,6–2 m/s dari registry asumsi (VELOCITY_MIN_SELF_CLEANING, VELOCITY_MAX_PLASTIC, ENG-010); sambungan alat ½\" (asumsi solusi) — REQUIRES_DOMAIN_VALIDATION"
     },
     {
@@ -480,6 +489,288 @@
       "text": "Untuk rumah, patokannya begini:\n\n- **Air bersih ke keran, shower, dan kloset:** PVC AW, karena airnya bertekanan.\n- **Pembuangan dan ventilasi:** PVC D, karena airnya mengalir turun sendiri.\n- **Air panas:** jangan pakai PVC.\n\nKalau yang dibutuhkan pipa berstandar air minum, Pralon punya pipa uPVC SNI seri S.\n\nUkurannya tergantung rumahnya. Sebutkan jumlah lantai, kamar mandi, dan sumber airnya, nanti saya hitung.",
       "textEn": "For a house, the rule of thumb is:\n\n- **Clean water to taps, showers, and toilets:** PVC AW, because the water is under pressure.\n- **Drainage and venting:** PVC D, because the water runs down by itself.\n- **Hot water:** do not use PVC.\n\nIf you need pipe made to a drinking-water standard, Pralon has uPVC SNI pipe in the S series.\n\nThe size depends on the house. Tell me the floors, bathrooms, and water source and I will work it out.",
       "source": "pipe-facts kelas pvc, bertekanan vs gravitasi, air panas, air minum"
+    },
+    {
+      "topic": "belokan pipa",
+      "text": "Elbow dan knee itu barang yang sama, sama-sama penyambung untuk belokan. Yang membedakan sudutnya:\n\n- **90 derajat:** untuk belok siku, misalnya dari lantai naik ke keran.\n- **45 derajat:** untuk belok landai. Di pipa pembuangan, dua buah 45 derajat lebih lancar daripada satu 90 derajat karena kotorannya tidak tertahan di sudut.\n\nMakin tajam dan makin banyak belokannya, makin besar tekanan air yang hilang.",
+      "textEn": "Elbow and knee are the same thing: the fitting for a turn. What differs is the angle:\n\n- **90 degrees:** for a square turn, such as from the floor up to a tap.\n- **45 degrees:** for a gentle turn. On drains, two 45s run more smoothly than one 90 because waste does not catch in the corner.\n\nThe sharper and more numerous the turns, the more water pressure is lost.",
+      "source": "Praktik umum instalasi pipa; katalog Pralon memuat elbow 45° dan 90° serta Long Elbow DV; kehilangan tekanan di belokan sesuai perhitungan hidrolik solusi",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "tee atau y",
+      "text": "Untuk pembuangan, terutama kloset, pilih cabang **Y** atau **TY**. Alirannya masuk miring searah pipa utama, jadi kotoran tidak menabrak dinding dan tidak gampang mampet.\n\n**Tee** biasa bercabang tegak lurus. Itu cocok untuk air bersih, atau untuk pipa ventilasi.\n\nPralon punya ketiganya di lini fitting pembuangan (D).",
+      "textEn": "For drainage, toilets above all, choose a **Y** or **TY** branch. The flow joins at an angle in the direction of the main pipe, so waste does not hit the wall and clogs less.\n\nA plain **tee** branches at a right angle. That suits clean water, or a vent pipe.\n\nPralon has all three in the drainage fitting line (D).",
+      "source": "Praktik umum instalasi pipa; International Plumbing Code §706.3 (fitting perubahan arah aliran buangan); katalog Pralon memuat Y - D, TY - D, dan Tee D",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "udara tekan",
+      "text": "Jangan pakai pipa PVC untuk angin kompresor. Udara bertekanan menyimpan tenaga jauh lebih besar daripada air, jadi kalau pipanya pecah, serpihannya terlempar dan bisa melukai orang. Lembaga keselamatan kerja Amerika (OSHA) juga melarangnya untuk jalur terbuka.\n\nUntuk jalur angin, pakai pipa yang memang dibuat untuk udara bertekanan dan minta teknisi kompresor menentukan jenisnya. Pralon tidak membuat pipa itu.",
+      "textEn": "Do not use PVC pipe for compressor air. Compressed air stores far more energy than water, so if the pipe bursts the fragments fly and can injure people. The US workplace safety agency (OSHA) prohibits it for exposed lines too.\n\nFor an air line, use pipe made for compressed air and let a compressor technician choose the type. Pralon does not make it.",
+      "source": "OSHA Hazard Information Bulletin 1988-05-20 dan standard interpretation 1991-02-28 (PVC untuk udara tekan di atas tanah); lini produk Pralon",
+      "complete": true,
+      "answerFirst": "always"
+    },
+    {
+      "topic": "pipa untuk rangka",
+      "text": "Bisa untuk barang ringan seperti rak tanaman, jemuran kecil, atau rangka mainan. Banyak yang memakainya begitu.\n\nTapi pipa PVC dibuat untuk mengalirkan air, bukan menahan beban. Jangan dipakai untuk rak barang berat, tangga, atau pegangan orang. Kalau rangkanya di luar, lindungi dari matahari supaya tidak cepat getas.",
+      "textEn": "It works for light things such as a plant rack, a small drying rack, or a play frame. Many people use it that way.\n\nBut PVC pipe is made to carry water, not weight. Do not use it for heavy shelving, ladders, or handrails. If the frame stays outdoors, protect it from the sun so it does not turn brittle.",
+      "source": "pipe-facts aplikasi dan sinar matahari (fungsi pipa: mengalirkan fluida; UV melemahkan PVC); tidak ada kapasitas beban struktural di data Pralon",
+      "complete": true,
+      "answerFirst": "always"
+    },
+    {
+      "topic": "lem pengganti",
+      "text": "Jangan. Lem kuning, lem Korea, atau lem kayu cuma menempel di permukaan, jadi sambungannya lepas begitu kena tekanan air.\n\nLem PVC (solvent cement) bekerja lain: ia melunakkan sedikit permukaan pipa dan fitting sampai keduanya menyatu. Pralon punya yang quick dry untuk 1/2\" sampai 3\" dan slow dry untuk 4\" sampai 12\".",
+      "textEn": "No. Contact adhesive, super glue, or wood glue only sticks to the surface, so the joint lets go once there is water pressure.\n\nPVC cement works differently: it softens the surface of the pipe and fitting slightly until the two become one. Pralon has quick dry for 1/2\" to 3\" and slow dry for 4\" to 12\".",
+      "source": "pipe-facts solvent cement (cara kerja dan rentang ukuran)",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "waktu kering lem",
+      "text": "Tidak ada satu angka untuk semua. Lamanya tergantung ukuran pipa, cuaca, dan jenis lemnya: pipa besar dan udara lembap butuh lebih lama. Angka pastinya ada di kaleng lem dan lembar data solvent cement Pralon.\n\nKalau buru-buru, pakai yang **quick dry** untuk ukuran sampai 3\". Waktu tunggunya tetap jangan dipotong, karena sambungan yang belum kering gampang bocor atau lepas begitu dialiri air bertekanan.",
+      "textEn": "There is no single figure. It depends on the pipe size, the weather, and the cement: large pipe and humid air take longer. The exact time is on the tin and in the Pralon solvent cement data sheet.\n\nIf you are in a hurry, use **quick dry** for sizes up to 3\". Still, do not cut the waiting time short, because a joint that has not cured leaks or comes apart once pressurised.",
+      "source": "Snouty Product Knowledge Master §18.2, §19 (quick dry / slow dry; waktu mengikuti lembar data)",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "tambal sementara",
+      "text": "Untuk sementara bisa, misalnya dililit karet ban dalam lalu diikat klem, sambil menunggu diperbaiki. Matikan airnya dulu dan keringkan bagian yang bocor.\n\nItu cuma penahan. Pipa bertekanan yang retak akan bocor lagi, jadi tetap perlu dipotong di bagian yang rusak lalu disambung ulang. Yang dipotong cukup beberapa sentimeter, tidak perlu ganti satu batang.",
+      "textEn": "For the time being, yes: wrap it in inner-tube rubber and tighten a clamp over it until it can be repaired. Turn the water off and dry the spot first.\n\nThat only holds it. A cracked pressure pipe will leak again, so the damaged part still has to be cut out and rejoined. Only a few centimetres need to go, not the whole length.",
+      "source": "Praktik umum instalasi pipa; pipe-facts perbaikan bocor (bagian retak dipotong lalu disambung)",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "air keruh",
+      "text": "Pipa PVC tidak berkarat dan tidak luntur, jadi hampir pasti bukan pipanya. Yang lebih sering:\n\n- **PDAM habis perbaikan atau sempat mati:** endapan di jaringan ikut terbawa.\n- **Toren jarang dikuras:** lumpur di dasarnya teraduk.\n- **Masih ada pipa besi lama:** airnya kuning atau cokelat karena karat.\n\nCoba buka keran yang paling dekat meteran beberapa menit. Kalau dari situ sudah keruh, sumbernya dari luar rumah.",
+      "textEn": "PVC pipe does not rust or shed colour, so it is almost certainly not the pipe. More often it is:\n\n- **The water utility after repairs or an outage:** sediment in the network comes along.\n- **A tank that is rarely cleaned:** mud at the bottom gets stirred up.\n- **Old iron pipe still in the line:** the water is yellow or brown from rust.\n\nOpen the tap nearest the meter for a few minutes. If it is already cloudy there, the cause is outside the house.",
+      "source": "uPVC tidak berkarat (Snouty Product Knowledge Master §4); Praktik umum instalasi pipa; penyebab air keruh di instalasi rumah",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "air mati nyala",
+      "text": "Aliran yang putus-putus biasanya dari sumbernya, bukan dari pipanya. Urutan ceknya:\n\n1. Kalau pakai PDAM, tanya tetangga. Kalau sama, gangguannya di jaringan.\n2. Kalau pakai pompa, perhatikan apakah pompanya hidup-mati sendiri. Itu tanda ada kebocoran atau saklar otomatisnya bermasalah.\n3. Kalau pakai toren, pastikan isinya tidak habis dan pelampungnya jalan.\n4. Kalau semua itu aman, ada kemungkinan udara terjebak di pipa. Buka keran paling atas sampai alirannya rata.\n\nAirnya dari PDAM, sumur, atau toren?",
+      "textEn": "Flow that cuts in and out usually comes from the source, not the pipe. Check in this order:\n\n1. On mains water, ask a neighbour. If theirs is the same, the fault is in the network.\n2. With a pump, see whether it switches on and off by itself. That points to a leak or a faulty pressure switch.\n3. With a tank, make sure it is not running empty and the float works.\n4. If all of that is fine, air may be trapped in the pipe. Open the highest tap until the flow is steady.\n\nIs the water from the mains, a well, or a tank?",
+      "source": "Praktik umum instalasi pipa; urutan pemeriksaan aliran terputus di instalasi rumah",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "jarak septic tank",
+      "text": "Patokan yang umum dipakai di Indonesia: resapan septic tank ke sumur air bersih minimal **10 meter**, merujuk SNI 2398. Kalau tanahnya berpasir atau posisi sumurnya lebih rendah, lebih jauh lebih aman.\n\nAturan daerah bisa berbeda, jadi cek juga ke dinas setempat. Untuk pipa dari kloset ke septic tank, saya bisa bantu ukuran dan kemiringannya.\n\nAngka itu belum divalidasi tim teknis Pralon.",
+      "textEn": "The usual guideline in Indonesia is at least **10 metres** from the septic soakaway to a clean-water well, following SNI 2398. If the soil is sandy or the well sits lower, further is safer.\n\nLocal rules may differ, so check with your local office too. I can help with the size and slope of the pipe from the toilet to the septic tank.\n\nThat figure is not yet validated by the Pralon technical team.",
+      "source": "SNI 2398:2017 sebagaimana dikutip media dan jurnal (jarak minimum 10 m ke sumur); teks SNI belum diperiksa langsung — REQUIRES_DOMAIN_VALIDATION",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "wc mampet",
+      "text": "WC yang sering mampet biasanya karena salah satu dari ini:\n\n- **Pipanya kekecilan.** Sambungan kloset minimum 4\". Kalau yang terpasang 3\", gampang tersangkut.\n- **Kurang miring.** Pipanya perlu turun sekitar 2 cm tiap meter.\n- **Tidak ada pipa ventilasi,** jadi airnya tersendat.\n- **Belokannya tajam,** apalagi siku 90 derajat berturut-turut.\n\nUntuk sekarang, keluarkan sumbatannya lewat lubang pembersih di ujung jalur. Jangan dituang soda api.\n\nUkuran dan kemiringan itu acuan International Plumbing Code dan belum divalidasi tim teknis Pralon.",
+      "textEn": "A toilet that keeps clogging usually has one of these:\n\n- **The pipe is too small.** A toilet connection needs at least 4\". A 3\" pipe catches waste easily.\n- **Too little slope.** The pipe should fall about 2 cm per metre.\n- **No vent pipe,** so the flow stalls.\n- **Sharp turns,** especially one 90 degree elbow after another.\n\nFor now, take the blockage out through the clean-out at the end of the line. Do not pour in caustic soda.\n\nThe size and slope are International Plumbing Code reference figures not yet validated by the Pralon technical team.",
+      "source": "pipe-facts pipa pembuangan, kemiringan buangan, bau saluran, membersihkan pipa (IPC Tabel 709.1 dan 710.1(1)) — REQUIRES_DOMAIN_VALIDATION",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "keaslian produk",
+      "text": "Cek tulisan yang tercetak di badan pipanya: mereknya, kelasnya (misalnya AW atau D), ukurannya, dan standarnya. Pipa yang tulisannya hilang, kabur, atau tidak menyebut kelas patut dicurigai.\n\nPaling aman beli dari distributor resmi dan simpan notanya. Kalau ragu dengan barang yang sudah di tangan, foto tulisan di pipanya dan kirim ke tim Pralon untuk dipastikan.",
+      "textEn": "Check the marking printed on the pipe: the brand, the class (AW or D, for example), the size, and the standard. Be wary of pipe whose marking is missing, blurred, or does not name a class.\n\nThe safest route is an official distributor, and keep the receipt. If you doubt pipe you already have, photograph the marking and send it to the Pralon team to confirm.",
+      "source": "pipe-facts warna pipa (kelas tercetak di badan pipa); proses marking di Snouty Product Knowledge Master; ciri pembeda resmi dari Pralon belum ada",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "sambung pipa lama",
+      "text": "Bisa, asal ukurannya memang sama. Warna tidak jadi masalah.\n\nYang perlu dicek dulu **diameter luarnya**, diukur dalam mm. Pipa dengan sebutan inci yang sama bisa beda diameter kalau standarnya beda, dan sambungan yang longgar tidak akan rapat walaupun lemnya banyak.\n\nKalau diameternya sama, bersihkan pipa lamanya, lalu sambung pakai socket dan lem PVC. Kalau pipa lamanya besi, pakai sambungan berulir.",
+      "textEn": "Yes, as long as the size really matches. Colour does not matter.\n\nCheck the **outside diameter** first, in millimetres. Pipes with the same inch name can differ in diameter when their standards differ, and a loose joint will not seal however much cement you use.\n\nIf the diameters match, clean the old pipe, then join with a socket and PVC cement. If the old pipe is iron, use a threaded joint.",
+      "source": "pipe-facts ukuran inci, sni vs jis, sambungan transisi, warna pipa",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "tinggi toren",
+      "text": "Menaikkan toren menambah tekanan air: tiap 1 meter lebih tinggi menambah kira-kira 0,1 bar di semua keran. Yang paling terasa di lantai teratas, karena jaraknya ke toren paling dekat.\n\nPastikan dudukannya kuat, sebab 1.000 liter air beratnya 1 ton. Kalau torennya tidak bisa dinaikkan, pompa pendorong di pipa keluar toren hasilnya mirip.",
+      "textEn": "Raising the tank adds pressure: each extra metre adds roughly 0.1 bar at every tap. The top floor feels it most, because it sits closest to the tank.\n\nMake sure the stand is strong, since 1,000 litres of water weighs 1 tonne. If the tank cannot be raised, a booster pump on its outlet does much the same.",
+      "source": "Hidrostatika (1 bar ≈ 10,2 m kolom air; massa jenis air 1 kg/liter)",
+      "complete": true
+    },
+    {
+      "topic": "pralon vs paralon",
+      "text": "**Pralon** itu nama merek, milik PT Pralon. **Paralon** itu sebutan orang untuk pipa PVC pada umumnya, apa pun mereknya.\n\nJadi semua pipa Pralon boleh disebut paralon, tapi paralon di toko belum tentu buatan Pralon. Kalau mau yang Pralon, lihat merek yang tercetak di pipanya.",
+      "textEn": "**Pralon** is a brand, owned by PT Pralon. **Paralon** is what people in Indonesia call PVC pipe in general, whatever the brand.\n\nSo any Pralon pipe can be called paralon, but paralon in a shop is not necessarily made by Pralon. If you want Pralon, check the brand printed on the pipe.",
+      "source": "Merek PRALON milik PT Pralon (company-profile); \"paralon\" sebagai sebutan umum pipa PVC di Indonesia",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "jarak klem",
+      "text": "Patokan umumnya, pipa PVC mendatar disangga tiap sekitar **1,2 meter** dan pipa tegak tiap sekitar **3 meter**. Tambahkan penyangga di dekat belokan dan katup.\n\nJangan dijepit mati, sisakan sedikit ruang supaya pipa bisa memuai.\n\nAngka itu acuan International Plumbing Code dan belum divalidasi tim teknis Pralon.",
+      "textEn": "As a rule of thumb, support horizontal PVC pipe about every **1.2 metres** and vertical pipe about every **3 metres**. Add supports near bends and valves.\n\nDo not clamp it rigidly; leave a little room for the pipe to expand.\n\nThose are International Plumbing Code reference figures not yet validated by the Pralon technical team.",
+      "source": "International Plumbing Code Tabel 308.5 (PVC: 4 ft mendatar, 10 ft tegak) — REQUIRES_DOMAIN_VALIDATION",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "pipa melendut",
+      "text": "Pipa melendut hampir selalu karena penyangganya kurang rapat. Bisa juga karena kena panas, misalnya dekat atap seng, atau dialiri air panas.\n\nTambah klem kira-kira tiap 1,2 meter dan luruskan pelan-pelan. Kalau itu pipa buangan, segera dibetulkan, karena air dan kotoran akan mengendap di bagian yang turun.\n\nJarak klem itu acuan International Plumbing Code dan belum divalidasi tim teknis Pralon.",
+      "textEn": "A sagging pipe almost always has too few supports. Heat can also do it, for example close to a metal roof or when hot water runs through it.\n\nAdd clamps about every 1.2 metres and straighten it gently. If it is a drain, fix it soon, because water and waste settle in the low spot.\n\nThat spacing is an International Plumbing Code reference not yet validated by the Pralon technical team.",
+      "source": "pipe-facts jarak klem, air panas, kemiringan buangan",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "membengkokkan pipa",
+      "text": "Jangan dibengkokkan dengan api. Dinding pipa di tikungannya jadi tipis dan lubangnya mengecil, jadi gampang pecah atau mampet di situ.\n\nPakai fitting: elbow 45 atau 90 derajat. Kalau jalurnya memang banyak melengkung, HDPE lebih cocok karena lentur.",
+      "textEn": "Do not bend it over a flame. The wall thins out at the curve and the bore narrows, so it cracks or clogs there.\n\nUse a fitting: a 45 or 90 degree elbow. If the route really curves a lot, HDPE suits it better because it is flexible.",
+      "source": "Praktik umum instalasi pipa; pipe-facts belokan pipa dan kaku vs lentur; panas melunakkan PVC (air panas)",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "jenis katup",
+      "text": "Dua-duanya untuk membuka dan menutup air, bedanya cara kerjanya:\n\n- **Ball valve:** tuasnya diputar seperempat putaran, langsung terbuka penuh atau tertutup. Cocok untuk keran utama atau penutup darurat.\n- **Stop kran (putar):** diputar beberapa kali, jadi besarnya aliran bisa diatur. Cocok di depan kloset atau wastafel.\n\nKe pipa PVC, katup berulir disambung lewat Valve Socket.",
+      "textEn": "Both open and close the water; they work differently:\n\n- **Ball valve:** the lever turns a quarter turn, fully open or fully shut. Good as a main or emergency shut-off.\n- **Stop valve (screw type):** it turns several times, so you can adjust the flow. Good before a toilet or basin.\n\nA threaded valve connects to PVC pipe through a Valve Socket.",
+      "source": "Praktik umum instalasi pipa; pipe-knowledge jenis fitting (Valve Socket)",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "sambungan drat",
+      "text": "Sambungan drat itu sambungan berulir, jadi bisa dilepas lagi:\n\n- **Sok drat dalam (Faucet Socket):** ulirnya di dalam, untuk memasang keran.\n- **Sok drat luar (Valve Socket):** ulirnya di luar, untuk masuk ke katup, pompa, atau fitting besi.\n- **Double nipple:** pendek dan berulir luar di dua ujung, untuk menghubungkan dua fitting drat dalam.\n\nSisi yang tidak berulir pada sok dilem ke pipa PVC.",
+      "textEn": "Threaded joints screw together, so they can be undone:\n\n- **Female socket (Faucet Socket):** thread inside, for fitting a tap.\n- **Male socket (Valve Socket):** thread outside, to go into a valve, pump, or iron fitting.\n- **Double nipple:** short, with outside threads at both ends, to connect two female fittings.\n\nThe plain side of a socket is glued to the PVC pipe.",
+      "source": "pipe-knowledge jenis fitting dan pipe-facts sambungan transisi; Praktik umum instalasi pipa; double nipple",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "seal tape",
+      "text": "Tidak ada hitungan pasti. Lilitkan sampai ulirnya tertutup rata, lalu kencangkan.\n\n- Lilit **searah putaran** waktu mengencangkan, supaya tidak terkelupas.\n- Tarik sedikit supaya masuk ke alur ulirnya.\n- Kalau masih menetes, buka, bersihkan, lalu lilit ulang. Jangan dipaksa makin kencang karena fitting PVC bisa retak.\n\nSeal tape hanya untuk sambungan berulir. Sambungan lem tidak perlu.",
+      "textEn": "There is no exact count. Wrap until the thread is evenly covered, then tighten.\n\n- Wrap **in the tightening direction** so it does not peel off.\n- Pull it slightly so it settles into the thread.\n- If it still drips, undo it, clean it, and wrap again. Do not force it tighter, because PVC fittings can crack.\n\nThread tape is for threaded joints only. Glued joints do not need it.",
+      "source": "Praktik umum instalasi pipa; pemasangan sambungan berulir",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "lem atau karet",
+      "text": "Tergantung ukuran dan tempatnya:\n\n- **Lem:** untuk pipa kecil di dalam bangunan. Murah dan cepat, tapi tidak bisa dibongkar.\n- **Cincin karet:** untuk pipa besar di luar atau ditanam. Bisa sedikit bergerak mengikuti tanah dan tidak perlu menunggu kering.\n\nUntuk rumah, sambungan lem sudah cukup.",
+      "textEn": "It depends on the size and place:\n\n- **Cement:** for small pipe inside buildings. Cheap and quick, but it cannot be undone.\n- **Rubber ring:** for large pipe outdoors or buried. It allows slight movement with the ground and needs no drying time.\n\nFor a house, cemented joints are enough.",
+      "source": "pipe-facts/pipe-knowledge sambungan lem dan sambungan rubber ring",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "saluran lambat",
+      "text": "Air buangan yang turunnya lambat biasanya karena:\n\n- **Rambut, sabun, atau lemak** menumpuk di leher angsa tepat di bawahnya. Buka dan bersihkan itu dulu.\n- **Tidak ada pipa ventilasi,** cirinya ada bunyi glek-glek.\n- **Pipanya kurang miring** atau ada bagian yang melendut.\n\nKalau hanya satu alat yang lambat, sumbatannya dekat situ. Kalau semuanya lambat, sumbatannya di pipa utama.",
+      "textEn": "A drain that empties slowly usually has one of these:\n\n- **Hair, soap, or grease** in the trap right below it. Open and clean that first.\n- **No vent pipe,** which you can tell from a gurgling sound.\n- **Too little slope,** or a section that sags.\n\nIf only one fixture is slow, the blockage is near it. If all of them are, it is in the main pipe.",
+      "source": "pipe-facts bau saluran, kemiringan buangan, membersihkan pipa; Praktik umum instalasi pipa; letak sumbatan",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "sprinkler taman",
+      "text": "Untuk sprinkler taman, pakai pipa bertekanan:\n\n- **PVC AW** untuk jalur tetap yang ditanam.\n- **HDPE** kalau jalurnya berkelok atau terkena matahari, karena lentur dan tahan UV.\n\nUkurannya tergantung jumlah sprinkler yang menyala bersamaan dan jarak dari sumber airnya. Sebutkan dua hal itu, nanti saya hitung.",
+      "textEn": "For garden sprinklers, use pressure pipe:\n\n- **PVC AW** for a fixed, buried line.\n- **HDPE** if the route curves or sits in the sun, because it is flexible and resists UV.\n\nThe size depends on how many sprinklers run at once and how far the water source is. Tell me those two and I will work it out.",
+      "source": "pipe-facts tekanan kerja, sinar matahari, kaku vs lentur",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "tampung air hujan",
+      "text": "Jalurnya: talang, pipa turun, saringan, lalu toren atau bak penampung.\n\n- Pipa turun dan pipa limpahan cukup **PVC D**, karena airnya mengalir sendiri.\n- Dari bak ke keran siram pakai **PVC AW** kalau didorong pompa.\n- Beri saringan sebelum bak, dan buang air hujan pertama karena membawa debu atap.\n\nAirnya untuk menyiram dan mencuci, bukan untuk diminum. Kalau luas atapnya disebut, ukuran pipa turunnya bisa saya hitung.",
+      "textEn": "The route is gutter, downpipe, filter, then a tank.\n\n- The downpipe and overflow only need **PVC D**, because the water runs down by itself.\n- From the tank to the garden tap use **PVC AW** if a pump pushes it.\n- Put a filter before the tank and discard the first rain, since it carries roof dust.\n\nThe water is for watering and washing, not drinking. Give me the roof area and I can size the downpipe.",
+      "source": "pipe-facts bertekanan vs gravitasi; Praktik umum instalasi pipa; penampungan air hujan",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "perlu toren",
+      "text": "Toren perlu kalau salah satu ini terjadi:\n\n- Airnya sering mati atau kecil di jam ramai.\n- Pakai sumur, supaya pompa tidak hidup-mati terus.\n- Bangunannya 3 lantai atau lebih, karena tekanan PDAM sering tidak sampai atas.\n\nKalau rumahnya 1 sampai 2 lantai dan PDAM-nya kencang sepanjang hari, tanpa toren pun bisa.\n\nCara ceknya: buka keran paling atas di jam sibuk. Kalau masih kencang, aman.",
+      "textEn": "You need a tank if any of these apply:\n\n- The supply often stops or weakens at busy hours.\n- You use a well, so the pump does not keep switching on and off.\n- The building has 3 or more floors, because mains pressure often does not reach the top.\n\nA 1 to 2 floor house with strong mains pressure all day can do without one.\n\nTo check, open the highest tap at a busy hour. If it still runs strongly, you are fine.",
+      "source": "Hidrostatika (±1 bar per 10 m); Praktik umum instalasi pipa; penyimpanan air rumah",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "ukuran cabang",
+      "text": "Untuk satu alat seperti shower, keran, atau wastafel, pipa cabang **1/2\"** cukup.\n\nKalau satu cabang melayani beberapa alat sekaligus, misalnya satu kamar mandi penuh, naikkan ke **3/4\"**. Yang jangan dikecilkan pipa utamanya.\n\nItu acuan umum dan belum divalidasi tim teknis Pralon. Sebutkan jumlah kamar mandinya kalau mau dihitung.",
+      "textEn": "For one fixture such as a shower, tap, or basin, a **1/2\"** branch is enough.\n\nIf a branch serves several fixtures at once, a whole bathroom for example, go up to **3/4\"**. The main pipe is the one not to undersize.\n\nThat is a general guideline not yet validated by the Pralon technical team. Tell me the number of bathrooms if you want it calculated.",
+      "source": "International Plumbing Code Tabel 604.5 (minimum 1/2\" untuk shower dan wastafel); ukuran sambungan alat hasil engine 1/2\" — REQUIRES_DOMAIN_VALIDATION",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "rab",
+      "text": "Daftar kebutuhannya bisa: ukuran pipa, jumlah batang, dan fittingnya. Yang belum bisa saya isi harganya, karena harga dipegang distributor dan tiap daerah beda.\n\nCeritakan bangunannya (lantai, kamar mandi, sumber air), saya buatkan daftarnya. Setelah itu tim Pralon bisa menawarkan harganya.",
+      "textEn": "I can give you the quantities: pipe sizes, number of lengths, and fittings. What I cannot fill in is the price, because distributors hold it and it differs by region.\n\nTell me about the building (floors, bathrooms, water source) and I will make the list. The Pralon team can then quote on it.",
+      "source": "Kebijakan harga (OQ-03) dan keluaran BOM SNOUTY",
+      "complete": true,
+      "answerFirst": "always"
+    },
+    {
+      "topic": "katalog pdf",
+      "text": "File katalog PDF belum bisa saya kirim dari sini. Tim Pralon bisa mengirimkannya, tinggal tulis lewat tombol di bawah atau email ke info@pralon.com.\n\nKalau yang dicari ukuran atau jenis tertentu, tanya saja langsung, isi katalognya ada di saya.",
+      "textEn": "I cannot send the catalogue PDF from here. The Pralon team can; write through the button below or email info@pralon.com.\n\nIf you are after a particular size or type, just ask, since I have the catalogue contents.",
+      "source": "company-profile (kontak); katalog aktif Pralon",
+      "complete": true,
+      "contact": true,
+      "answerFirst": "always"
+    },
+    {
+      "topic": "kerja sama pralon",
+      "text": "Urusan itu ditangani langsung tim Pralon: jadi distributor, kerja sama proyek, magang, atau lowongan kerja.\n\nKirim email ke info@pralon.com, sebutkan keperluan dan kota Anda, atau tinggalkan nomor lewat tombol di bawah.",
+      "textEn": "The Pralon team handles that directly: becoming a distributor, project partnerships, internships, or job openings.\n\nEmail info@pralon.com with what you need and your city, or leave your number through the button below.",
+      "source": "company-profile (kontak)",
+      "complete": true,
+      "contact": true,
+      "answerFirst": "always"
+    },
+    {
+      "topic": "jam kantor",
+      "text": "Jam buka kantornya belum saya pegang, jadi lebih aman tanya dulu sebelum datang. Kantor pusatnya di Synergy Building, Alam Sutera, dan emailnya info@pralon.com.",
+      "textEn": "I do not have the office hours, so it is safer to ask before visiting. The head office is at Synergy Building, Alam Sutera, and the email is info@pralon.com.",
+      "source": "company-profile (kontak); jam kerja belum ada di data",
+      "complete": true,
+      "contact": true,
+      "answerFirst": "always"
+    },
+    {
+      "topic": "privasi data",
+      "text": "Yang disimpan: isi obrolan ini, data bangunan yang Anda sebut, serta nama dan kontak kalau Anda mendaftar.\n\n- Tim Pralon menghubungi Anda hanya kalau Anda mengizinkan atau memintanya.\n- Perkiraan provinsi dicatat tanpa nama, untuk melihat kebutuhan pasar. Kota hanya dicatat kalau Anda mengizinkan lokasi.\n\nUntuk bertanya, Anda tidak perlu menulis data pribadi.",
+      "textEn": "What is stored: this chat, the building details you mention, and your name and contact if you register.\n\n- The Pralon team contacts you only if you allow it or ask for it.\n- An approximate province is recorded without your name, to understand market demand. Your city is recorded only if you allow location.\n\nYou do not need to give personal data to ask questions.",
+      "source": "docs/PRIVACY.md §2–§3",
+      "complete": true,
+      "answerFirst": "always"
+    },
+    {
+      "topic": "tanggung jawab hitungan",
+      "text": "Hitungan di sini panduan perencanaan, bukan sertifikasi teknis. Jadi sebelum beli banyak atau mulai pasang, minta dicek dulu oleh perencana atau tim teknis Pralon, terutama untuk gedung.\n\nSetiap angka ada dasar perhitungannya di layar solusi, jadi mudah diperiksa.",
+      "textEn": "The calculation here is planning guidance, not a technical certification. Before buying in bulk or starting work, have it checked by a designer or the Pralon technical team, especially for larger buildings.\n\nEvery figure shows its basis on the solution screen, so it is easy to check.",
+      "source": "Label laporan \"PANDUAN PERENCANAAN — BUKAN SERTIFIKASI TEKNIS\"",
+      "complete": true,
+      "answerFirst": "always"
+    },
+    {
+      "topic": "pipa transparan",
+      "text": "Pipa transparan tidak ada di katalog Pralon. Yang ada pipa uPVC dan HDPE yang tidak tembus pandang.\n\nKalau tujuannya melihat aliran atau tinggi air, biasanya cukup dipasang kaca pengintip atau selang bening pendek di satu titik, pipanya tetap uPVC.",
+      "textEn": "There is no transparent pipe in the Pralon catalogue. It has uPVC and HDPE pipe, which are opaque.\n\nIf you want to see the flow or water level, a sight glass or a short clear hose at one point usually does it, with uPVC for the rest.",
+      "source": "Katalog aktif Pralon (tidak memuat pipa transparan); Praktik umum instalasi pipa; kaca pengintip",
+      "complete": true,
+      "answerFirst": "always"
+    },
+    {
+      "topic": "alasan pilih pralon",
+      "text": "Ini alasan orang memilih Pralon:\n\n- **Mutunya diperiksa:** ukuran dan tebal dindingnya dicek, lalu diuji di laboratorium, termasuk uji tekanan dan benturan.\n- **Bersertifikat:** ISO 9001, SNI, dan TKDN. Bahannya memakai formulasi bebas timbal.\n- **Lengkap:** pipa, fitting, dan lemnya ada dari satu merek, untuk air bersih maupun pembuangan.\n\nKalau mau membandingkan dengan merek lain, lihat kelas, standar, dan tebal dinding yang tercetak di pipanya, jangan harganya saja.\n\nMau dipakai untuk apa? Nanti saya bilang tipe yang cocok.",
+      "textEn": "This is why people choose Pralon:\n\n- **Quality is checked:** dimensions and wall thickness are measured, then tested in the laboratory, including pressure and impact tests.\n- **Certified:** ISO 9001, SNI, and TKDN. The material uses a lead-free formulation.\n- **Complete:** pipe, fittings, and cement come from one brand, for clean water and drainage.\n\nWhen comparing with other brands, look at the class, standard, and wall thickness printed on the pipe, not just the price.\n\nWhat will you use it for? I can tell you which type fits.",
+      "source": "company-profile: quality, certifications, business_focus (data/company/Snouty_Product_Knowledge_Master.md)",
+      "complete": true,
+      "answerFirst": "always"
     }
   ]
 }

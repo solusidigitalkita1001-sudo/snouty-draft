@@ -13,6 +13,7 @@
  *   - tidak ada hasil → dikatakan, TIDAK diganti kategori lain.
  * Pengetahuan umum (cara sambung bahan) diberi label "secara umum", terpisah dari data katalog.
  */
+import { parseSizes } from '../domain/size-parser.js';
 import { PipeSize, specHasValue, type Locale, type Product } from '@snouty/shared-types';
 import type { CategoryCount } from '../../product-catalog/domain/catalog.repository.js';
 import type { PublicProductListQuery } from '../../product-catalog/application/catalog-query.service.js';
@@ -273,7 +274,15 @@ async function fittingLookup(
     };
   }
 
-  const shown = (size !== null ? bySizeFit(found, size) : found).slice(0, SHOWN);
+  // "tee 4 inch ke 2 inch": yang dicari fitting beda ukuran, jadi kedua ukurannya harus ada di
+  // nama produknya. Tidak ada yang cocok → daftar ukuran pertama seperti biasa.
+  const second = parseSizes(query.message)[1];
+  const reducing =
+    second === undefined
+      ? []
+      : found.filter((p) => p.name.replace(/"/g, '').includes(`x ${second.replace(' mm', '')}`));
+  const candidates = reducing.length > 0 ? reducing : found;
+  const shown = (size !== null ? bySizeFit(candidates, size) : candidates).slice(0, SHOWN);
   const lines = shown.map((p) => {
     const pn = specHasValue(p.pressureClass)
       ? en

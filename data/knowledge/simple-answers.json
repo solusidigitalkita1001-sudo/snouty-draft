@@ -2,6 +2,216 @@
   "$comment": "Penjelasan versi gampang (audit live 2026-12-25): dipakai ketika pengguna bilang tidak paham sesudah sebuah jawaban. Satu entri = satu pokok bahasan, dicocokkan lewat topik `knowledge-topic` atau keluarga produk pertanyaan sebelumnya. Isinya hanya menyederhanakan fakta yang sudah ada di pipe-facts.json atau pipe-knowledge.ts — tidak menambah klaim atau angka baru. Entri paling khusus ditulis lebih dulu.",
   "answers": [
     {
+      "topics": ["alasan pilih pralon"],
+      "text": "Gampangnya, pipa Pralon diuji dulu sebelum dijual, punya sertifikat SNI dan ISO, dan fitting serta lemnya tersedia dari merek yang sama.",
+      "textEn": "Put simply, Pralon pipe is tested before it is sold, holds SNI and ISO certificates, and has fittings and cement from the same brand.",
+      "source": "pipe-facts: alasan pilih pralon"
+    },
+    {
+      "topics": ["pipa transparan"],
+      "text": "Gampangnya, Pralon tidak punya pipa bening. Kalau mau lihat airnya, pasang selang bening pendek di satu titik.",
+      "textEn": "Put simply, Pralon has no clear pipe. To see the water, fit a short clear hose at one point.",
+      "source": "pipe-facts: pipa transparan"
+    },
+    {
+      "topics": ["tanggung jawab hitungan"],
+      "text": "Gampangnya, ini panduan untuk merencanakan. Sebelum dipasang, minta dicek lagi oleh ahlinya.",
+      "textEn": "Put simply, this is guidance for planning. Have a professional check it before installing.",
+      "source": "pipe-facts: tanggung jawab hitungan"
+    },
+    {
+      "topics": ["privasi data"],
+      "text": "Gampangnya, yang disimpan cuma obrolan dan kontak yang Anda isi sendiri. Tidak perlu menulis data pribadi untuk bertanya.",
+      "textEn": "Put simply, only the chat and the contact you enter are stored. You need not write personal data to ask questions.",
+      "source": "pipe-facts: privasi data"
+    },
+    {
+      "topics": ["jam kantor"],
+      "text": "Gampangnya, jam bukanya belum saya tahu. Tanya dulu lewat info@pralon.com sebelum datang.",
+      "textEn": "Put simply, I do not know the hours. Ask at info@pralon.com before you go.",
+      "source": "pipe-facts: jam kantor"
+    },
+    {
+      "topics": ["kerja sama pralon"],
+      "text": "Gampangnya, hubungi tim Pralon lewat email info@pralon.com, sebutkan keperluan dan kotanya.",
+      "textEn": "Put simply, contact the Pralon team at info@pralon.com with what you need and your city.",
+      "source": "pipe-facts: kerja sama pralon"
+    },
+    {
+      "topics": ["katalog pdf"],
+      "text": "Gampangnya, file PDF-nya minta ke tim Pralon, tapi isi katalognya bisa langsung ditanya ke saya.",
+      "textEn": "Put simply, ask the Pralon team for the PDF, but you can ask me about anything in the catalogue.",
+      "source": "pipe-facts: katalog pdf"
+    },
+    {
+      "topics": ["rab"],
+      "text": "Gampangnya, saya bisa buatkan daftar barang dan jumlahnya, tapi harganya dari tim Pralon.",
+      "textEn": "Put simply, I can list the items and quantities, but the prices come from the Pralon team.",
+      "source": "pipe-facts: rab"
+    },
+    {
+      "topics": ["ukuran cabang"],
+      "text": "Gampangnya, untuk satu shower atau satu keran, pipa 1/2 inci cukup. Untuk satu kamar mandi penuh pakai 3/4 inci.",
+      "textEn": "Put simply, 1/2 inch is enough for one shower or tap. Use 3/4 inch for a whole bathroom.",
+      "source": "pipe-facts: ukuran cabang"
+    },
+    {
+      "topics": ["perlu toren"],
+      "text": "Gampangnya, toren perlu kalau airnya sering mati, pakai sumur, atau bangunannya tinggi.",
+      "textEn": "Put simply, you need a tank if the supply often stops, you use a well, or the building is tall.",
+      "source": "pipe-facts: perlu toren"
+    },
+    {
+      "topics": ["tampung air hujan"],
+      "text": "Gampangnya, air hujan dari talang disaring, masuk bak lewat PVC D, lalu dipakai menyiram.",
+      "textEn": "Put simply, rain from the gutter is filtered, goes into a tank through PVC D, and is then used for watering.",
+      "source": "pipe-facts: tampung air hujan"
+    },
+    {
+      "topics": ["sprinkler taman"],
+      "text": "Gampangnya, pakai PVC AW yang ditanam, atau HDPE kalau pipanya kena matahari.",
+      "textEn": "Put simply, use buried PVC AW, or HDPE if the pipe sits in the sun.",
+      "source": "pipe-facts: sprinkler taman"
+    },
+    {
+      "topics": ["saluran lambat"],
+      "text": "Gampangnya, biasanya ada rambut atau lemak di leher angsa di bawah wastafel. Buka dan bersihkan itu dulu.",
+      "textEn": "Put simply, there is usually hair or grease in the trap under the basin. Open and clean that first.",
+      "source": "pipe-facts: saluran lambat"
+    },
+    {
+      "topics": ["lem atau karet"],
+      "text": "Gampangnya, di dalam rumah pakai lem, untuk pipa besar yang ditanam pakai cincin karet.",
+      "textEn": "Put simply, use cement inside a house and rubber rings for large buried pipe.",
+      "source": "pipe-facts: lem atau karet"
+    },
+    {
+      "topics": ["seal tape"],
+      "text": "Gampangnya, lilit seal tape sampai ulirnya tertutup rata, searah dengan arah mengencangkan.",
+      "textEn": "Put simply, wrap the tape until the thread is evenly covered, in the direction you tighten.",
+      "source": "pipe-facts: seal tape"
+    },
+    {
+      "topics": ["sambungan drat"],
+      "text": "Gampangnya, sok drat dipakai supaya pipa bisa disambung ke keran atau katup dengan diputar, bukan dilem.",
+      "textEn": "Put simply, threaded sockets let you screw the pipe onto a tap or valve instead of gluing it.",
+      "source": "pipe-facts: sambungan drat"
+    },
+    {
+      "topics": ["jenis katup"],
+      "text": "Gampangnya, ball valve untuk buka-tutup cepat, stop kran putar untuk mengatur besar kecilnya air.",
+      "textEn": "Put simply, a ball valve opens and shuts quickly, a stop valve lets you adjust the flow.",
+      "source": "pipe-facts: jenis katup"
+    },
+    {
+      "topics": ["membengkokkan pipa"],
+      "text": "Gampangnya, jangan dipanasi. Untuk belok pakai elbow supaya pipanya tetap kuat.",
+      "textEn": "Put simply, do not heat it. Use an elbow for turns so the pipe stays strong.",
+      "source": "pipe-facts: membengkokkan pipa"
+    },
+    {
+      "topics": ["pipa melendut"],
+      "text": "Gampangnya, penyangganya kurang. Tambah klem kira-kira tiap 1,2 meter supaya pipanya lurus lagi.",
+      "textEn": "Put simply, it has too few supports. Add clamps about every 1.2 metres to bring it straight.",
+      "source": "pipe-facts: pipa melendut"
+    },
+    {
+      "topics": ["jarak klem"],
+      "text": "Gampangnya, pasang klem kira-kira tiap 1,2 meter untuk pipa mendatar dan tiap 3 meter untuk pipa tegak.",
+      "textEn": "Put simply, put a clamp about every 1.2 metres on horizontal pipe and every 3 metres on vertical pipe.",
+      "source": "pipe-facts: jarak klem"
+    },
+    {
+      "topics": ["pralon vs paralon"],
+      "text": "Gampangnya, Pralon itu merek, paralon itu sebutan umum untuk pipa PVC.",
+      "textEn": "Put simply, Pralon is a brand, paralon is the everyday word for PVC pipe.",
+      "source": "pipe-facts: pralon vs paralon"
+    },
+    {
+      "topics": ["tinggi toren"],
+      "text": "Gampangnya, makin tinggi torennya, makin kencang airnya. Naik 1 meter menambah sekitar 0,1 bar.",
+      "textEn": "Put simply, the higher the tank, the stronger the water. One metre up adds about 0.1 bar.",
+      "source": "pipe-facts: tinggi toren"
+    },
+    {
+      "topics": ["sambung pipa lama"],
+      "text": "Gampangnya, bisa disambung kalau diameter luarnya sama. Warna beda tidak apa-apa.",
+      "textEn": "Put simply, they can be joined if the outside diameter is the same. A different colour is fine.",
+      "source": "pipe-facts: sambung pipa lama"
+    },
+    {
+      "topics": ["keaslian produk"],
+      "text": "Gampangnya, baca tulisan di badan pipanya dan beli dari distributor resmi. Kalau ragu, kirim fotonya ke tim Pralon.",
+      "textEn": "Put simply, read the marking on the pipe and buy from an official distributor. If in doubt, send a photo to the Pralon team.",
+      "source": "pipe-facts: keaslian produk"
+    },
+    {
+      "topics": ["wc mampet"],
+      "text": "Gampangnya, WC sering mampet biasanya karena pipanya kekecilan atau kurang miring. Kloset perlu pipa 4 inci yang turun terus ke arah septic tank.",
+      "textEn": "Put simply, a toilet usually clogs because the pipe is too small or too flat. It needs a 4 inch pipe that keeps sloping down to the septic tank.",
+      "source": "pipe-facts: wc mampet"
+    },
+    {
+      "topics": ["jarak septic tank"],
+      "text": "Gampangnya, septic tank dan sumur harus berjauhan, minimal 10 meter, supaya air sumurnya tidak tercemar.",
+      "textEn": "Put simply, keep the septic tank and the well at least 10 metres apart so the well water stays clean.",
+      "source": "pipe-facts: jarak septic tank"
+    },
+    {
+      "topics": ["air mati nyala"],
+      "text": "Gampangnya, biasanya masalahnya di sumber air: PDAM, pompa, atau toren. Cek itu dulu sebelum menyalahkan pipanya.",
+      "textEn": "Put simply, the problem is usually the source: the mains, the pump, or the tank. Check those before blaming the pipe.",
+      "source": "pipe-facts: air mati nyala"
+    },
+    {
+      "topics": ["air keruh"],
+      "text": "Gampangnya, bukan dari pipa PVC, karena PVC tidak berkarat. Biasanya dari endapan PDAM, toren yang kotor, atau pipa besi lama.",
+      "textEn": "Put simply, it is not the PVC pipe, because PVC does not rust. It is usually utility sediment, a dirty tank, or old iron pipe.",
+      "source": "pipe-facts: air keruh"
+    },
+    {
+      "topics": ["tambal sementara"],
+      "text": "Gampangnya, bisa dililit karet dan diklem dulu, tapi itu sementara. Pipanya tetap harus dipotong di bagian yang rusak lalu disambung.",
+      "textEn": "Put simply, you can wrap it with rubber and clamp it for now, but it is temporary. The damaged part still has to be cut out and rejoined.",
+      "source": "pipe-facts: tambal sementara"
+    },
+    {
+      "topics": ["waktu kering lem"],
+      "text": "Gampangnya, tunggu sesuai waktu di kaleng lemnya. Pipa kecil lebih cepat kering daripada pipa besar, dan jangan dialiri air sebelum kering.",
+      "textEn": "Put simply, wait for the time printed on the tin. Small pipe dries faster than large pipe, and do not run water before it is dry.",
+      "source": "pipe-facts: waktu kering lem"
+    },
+    {
+      "topics": ["lem pengganti"],
+      "text": "Gampangnya, jangan diganti. Lem lain cuma menempel, sedangkan lem PVC bikin pipa dan sambungannya menyatu.",
+      "textEn": "Put simply, do not swap it. Other glues only stick, while PVC cement makes the pipe and fitting one piece.",
+      "source": "pipe-facts: lem pengganti"
+    },
+    {
+      "topics": ["pipa untuk rangka"],
+      "text": "Gampangnya, boleh untuk rak ringan, tapi jangan untuk menahan beban berat atau orang.",
+      "textEn": "Put simply, fine for a light rack, but not for holding heavy loads or people.",
+      "source": "pipe-facts: pipa untuk rangka"
+    },
+    {
+      "topics": ["udara tekan"],
+      "text": "Gampangnya, pipa PVC jangan dipakai untuk angin kompresor karena kalau pecah serpihannya bisa melukai orang.",
+      "textEn": "Put simply, do not use PVC pipe for compressor air, because if it bursts the pieces can hurt people.",
+      "source": "pipe-facts: udara tekan"
+    },
+    {
+      "topics": ["tee atau y"],
+      "text": "Gampangnya, untuk WC pakai cabang Y atau TY supaya kotoran meluncur searah aliran. Tee biasa untuk air bersih.",
+      "textEn": "Put simply, use a Y or TY for a toilet so the waste slides along with the flow. A plain tee is for clean water.",
+      "source": "pipe-facts: tee atau y"
+    },
+    {
+      "topics": ["belokan pipa"],
+      "text": "Gampangnya, elbow dan knee itu sama, penyambung untuk belok. Pakai 90 derajat untuk belok siku dan 45 derajat untuk belok landai, terutama di pipa pembuangan.",
+      "textEn": "Put simply, elbow and knee are the same, a fitting for turning. Use 90 degrees for a square turn and 45 degrees for a gentle one, especially on drains.",
+      "source": "pipe-facts: belokan pipa"
+    },
+    {
       "topics": ["sni vs jis"],
       "text": "Gampangnya, SNI itu aturan Indonesia dan JIS itu aturan Jepang. Isinya ukuran dan tebal pipa, jadi yang beda ukurannya, bukan bagus atau jeleknya.\n\n- **Proyek minta SNI:** ambil yang SNI.\n- **Proyek minta JIS:** ambil yang JIS.\n- **Rumah biasa tanpa syarat apa-apa:** pipa AW untuk air bersih dan D untuk pembuangan sudah lazim dipakai.",
       "textEn": "Put simply, SNI is the Indonesian rulebook and JIS is the Japanese one. They set pipe sizes and wall thickness, so the difference is the dimensions, not which one is better.\n\n- **Project asks for SNI:** take SNI pipe.\n- **Project asks for JIS:** take JIS pipe.\n- **An ordinary house with no such requirement:** AW for clean water and D for drainage are the usual choice.",

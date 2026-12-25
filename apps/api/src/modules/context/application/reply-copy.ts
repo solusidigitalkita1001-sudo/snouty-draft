@@ -296,3 +296,17 @@ export function tankLocationQuestion(locale: Locale = DEFAULT_LOCALE): string {
     ? 'Is the tank on the roof or on the ground? That decides the pressure at the outlets.'
     : 'Torennya di atap atau di bawah? Dari situ tekanan di titik airnya saya hitung.';
 }
+
+/** "Lu robot ya?" — dijawab jujur, lalu apa yang bisa dikerjakan dan jalan ke orangnya. */
+export function identityReply(locale: Locale = DEFAULT_LOCALE): string {
+  return locale === 'en'
+    ? "Yes, I am SNOUTY, Pralon's digital assistant, not a person. I can answer pipe questions and work out what your building needs.\n\nIf you would rather talk to someone, say so and I will connect you with the Pralon team."
+    : 'Iya, saya SNOUTY, asisten digital Pralon, bukan orang. Saya bisa jawab soal pipa dan menghitung kebutuhan bangunan Anda.\n\nKalau lebih enak ngobrol dengan orang, bilang saja, nanti saya hubungkan ke tim Pralon.';
+}
+
+/** "Bisa ngomong sama orang?" — kartunya yang menghubungkan. */
+export function humanContactReply(locale: Locale = DEFAULT_LOCALE): string {
+  return locale === 'en'
+    ? 'Sure. Press the button below and leave your number, and someone from the Pralon team will contact you.\n\nYou can also email info@pralon.com.'
+    : 'Bisa. Tekan tombol di bawah dan tinggalkan nomor Anda, nanti orang dari tim Pralon yang menghubungi.\n\nBisa juga lewat email ke info@pralon.com.';
+}

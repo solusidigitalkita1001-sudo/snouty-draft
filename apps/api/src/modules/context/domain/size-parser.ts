@@ -50,6 +50,13 @@ export function parseSize(text: string): string | null {
   return value > MAX_BARE_INCH ? `${tidy(bare[1]!)} mm` : tidy(bare[1]!);
 }
 
+/** Semua ukuran bersatuan di pesan, urut: "tee 4 inch ke 2 inch" → ["4", "2"]. */
+export function parseSizes(text: string): readonly string[] {
+  return [...text.matchAll(new RegExp(SIZED.source, 'gi'))].map(
+    (m) => `${tidy(m[1]!)}${m[2]!.toLowerCase() === 'mm' ? ' mm' : ''}`,
+  );
+}
+
 function tidy(value: string): string {
   return value
     .replace(/\s*\/\s*/g, '/')

@@ -110,6 +110,8 @@ describe('wantedVideoTopics — tabel label → topik video', () => {
       'price_question',
       'commercial_question',
       'where_to_buy',
+      'identity_question',
+      'human_contact',
       'requirement_building',
       'requirement_irrigation',
       'requirement_technical',
