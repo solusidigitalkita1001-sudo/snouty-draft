@@ -919,7 +919,7 @@ describe('runUnderstanding — bentuk event SSE', () => {
     );
     const text = events.find((e) => e.type === 'token') as { text: string };
     expect(text.text).not.toContain('Halo! Saya SNOUTY');
-    expect(text.text).toContain('Silakan, tanyakan saja');
+    expect(text.text).toContain('Boleh, tanyakan saja');
 
     // Sapaan ketiga tepat setelah ajakan itu: kalimat pendek, bukan ajakan yang sama lagi.
     const third = await runUnderstanding(
@@ -943,7 +943,7 @@ describe('runUnderstanding — bentuk event SSE', () => {
       input({ message: 'mau nanya2 dong', decision: extractDecision }),
     );
     const text = events.find((e) => e.type === 'token') as { text: string } | undefined;
-    expect(text?.text).toContain('Silakan, tanyakan saja');
+    expect(text?.text).toContain('Boleh, tanyakan saja');
     expect(events.some((e) => e.type === 'card')).toBe(false);
     expect(events.some((e) => e.type === 'requirement.updated')).toBe(false);
     expect(changed).toBe(false);
@@ -1554,7 +1554,7 @@ describe('giliran yang tidak mengubah kebutuhan (P31-27)', () => {
     );
     const text = (again.events.find((e) => e.type === 'token') as { text: string }).text;
     expect(text).not.toBe(said);
-    expect(text).toContain('Bagian mana yang mau diubah');
+    expect(text).toContain('Ada yang mau diubah');
   });
 
   it('"itungin aja" menghitung di giliran ini, bukan menunjuk tombolnya', async () => {
@@ -1805,7 +1805,7 @@ describe('keterangan satu lantai (P33-05)', () => {
       .join(' ');
     expect(said).toContain('3 kamar mandi untuk seluruh bangunan');
     expect(said).toContain('2 di lantai itu');
-    expect(said).not.toContain('tetap tercatat');
+    expect(said).not.toContain('masih sama seperti di panel');
   });
 });
 
@@ -1847,7 +1847,7 @@ describe('permintaan melanjutkan (P33-11)', () => {
     const first = await spokenFor([]);
     expect(first).toContain('hitung sekarang');
     const again = await spokenFor([{ role: 'assistant', text: first.trim() }]);
-    expect(again).not.toContain('tetap tercatat');
+    expect(again).not.toContain('masih sama seperti di panel');
     expect(again).toContain('hitung sekarang');
     expect(again.trim().length).toBeLessThan(first.trim().length);
   });
@@ -1856,7 +1856,7 @@ describe('permintaan melanjutkan (P33-11)', () => {
 // Probe v7, produksi 2026-12-14: pesan PERTAMA yang tidak menghasilkan satu nilai pun dijawab "Kebutuhan Anda tetap tercatat seperti di panel".
 // Panelnya kosong; yang ditanya ukuran pipa, jadi yang diucapkan apa yang masih diperlukan.
 describe('pesan pertama yang tidak menghasilkan satu nilai pun (probe v7)', () => {
-  it('menyebut data yang diperlukan, bukan "tetap tercatat seperti di panel"', async () => {
+  it('menyebut data yang diperlukan, bukan "masih sama seperti di panel"', async () => {
     const message = 'gw mau psg pipa air bru brp inch';
     // Model mengembalikan angka yang tidak ada di kalimatnya; pagar ekstraksi membuangnya, jadi
     // yang tersisa nol nilai walau ekstraksinya tidak kosong.
@@ -1871,7 +1871,7 @@ describe('pesan pertama yang tidak menghasilkan satu nilai pun (probe v7)', () =
       .filter((e): e is { type: 'token'; text: string } => e.type === 'token')
       .map((e) => e.text)
       .join(' ');
-    expect(said).not.toContain('tetap tercatat');
+    expect(said).not.toContain('masih sama seperti di panel');
     expect(said).toContain('jumlah lantai');
   });
 });

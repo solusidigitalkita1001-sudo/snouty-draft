@@ -35,7 +35,7 @@ for (const greeting of ['oi', 'halo', 'p']) {
     const started = Date.now();
     await field.press('Enter');
     // Kalimat pembuka sapaan pertama (`REPLY_COPY.OUT_OF_SCOPE` di API).
-    const reply = page.getByText('siap bantu merencanakan pipa air bersih');
+    const reply = page.getByText('Mau pasang pipa air bersih atau pembuangan');
     await reply.waitFor({ timeout: 30_000 });
     const elapsed = Date.now() - started;
     assert.ok(elapsed < LIMIT_MS, `balasan "${greeting}" butuh ${elapsed} ms`);

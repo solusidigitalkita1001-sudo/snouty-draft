@@ -78,7 +78,7 @@ describe('toren tanpa letaknya', () => {
     );
     const text = spoken(events);
     expect(text).toContain('di atap atau di bawah');
-    expect(text).not.toContain('tetap tercatat');
+    expect(text).not.toContain('masih sama seperti di panel');
     // Masjid ikut aturan "hitung dulu + anggapan" (pemilik 2026-11-02), tetapi letak toren yang
     // baru disebut tetap tidak ikut dianggap — pertanyaannya ini.
     const updated = first.events.find((e) => e.type === 'requirement.updated') as {

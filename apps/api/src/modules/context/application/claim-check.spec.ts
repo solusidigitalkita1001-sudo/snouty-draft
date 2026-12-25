@@ -164,7 +164,7 @@ describe('klaim ukuran yang diminta dinilai', () => {
       .filter((e) => e.type === 'token')
       .map((e) => (e as { text: string }).text)
       .join('');
-    expect(text).not.toContain('Harga tidak saya tampilkan');
+    expect(text).not.toContain('Soal harga, angkanya tidak saya pegang');
     expect(text).toContain('tidak cukup');
     // Peran 1/2" bukan peran 1": kalimat itu hanya untuk ukuran sambungan ke alat.
     expect(text).not.toContain('Ukuran 1" tempatnya');

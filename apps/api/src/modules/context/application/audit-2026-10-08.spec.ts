@@ -344,7 +344,7 @@ describe('ruas kebutuhan — bangunan vs kasus sumur, harga, toren, di luar topi
       aiFor().ai,
       pipelineInput({ message, understanding: understood(message, { intent: 'price_question' }) }),
     );
-    expect(text(events)).toContain('Harga tidak saya tampilkan');
+    expect(text(events)).toContain('Soal harga, angkanya tidak saya pegang');
     expect(events).toContainEqual({ type: 'card', card: { kind: 'cta', action: 'CONTACT_SALES' } });
   });
 
@@ -384,7 +384,7 @@ describe('ruas kebutuhan — bangunan vs kasus sumur, harga, toren, di luar topi
         understanding: understood(message, { intent: 'out_of_scope' }),
       }),
     );
-    expect(text(events)).toMatch(/^Itu di luar yang bisa saya bantu/);
+    expect(text(events)).toMatch(/^Wah, kalau itu di luar bidang saya/);
   });
 
   it('"mending pvc apa hdpe?" tanpa kebutuhan: nasihat bahan langsung, model ekstraksi tidak dipanggil', async () => {
@@ -396,7 +396,7 @@ describe('ruas kebutuhan — bangunan vs kasus sumur, harga, toren, di luar topi
     );
     expect(calls.extract).toBe(0);
     expect(text(events)).toContain('pilihan bahan');
-    expect(text(events)).not.toContain('Silakan, tanyakan saja');
+    expect(text(events)).not.toContain('Boleh, tanyakan saja');
   });
 });
 

@@ -69,7 +69,7 @@ describe('caseFacts', () => {
 });
 
 describe('balasan percakapan yang nyambung (P16-28)', () => {
-  it('di luar topik di tengah percakapan → "di luar yang bisa saya bantu", bukan ajakan bertanya', async () => {
+  it('di luar topik di tengah percakapan → "di luar bidang saya", bukan ajakan bertanya', async () => {
     const { events } = await runUnderstanding(noModel, {
       ...base,
       message: 'jam siang2 gini enaknya makan apa ?',
@@ -78,7 +78,7 @@ describe('balasan percakapan yang nyambung (P16-28)', () => {
       recentTurns: [...firstTurn],
       understanding: understood('jam siang2 gini enaknya makan apa ?', { intent: null }),
     });
-    expect(token(events)).toMatch(/^Itu di luar yang bisa saya bantu/);
+    expect(token(events)).toMatch(/^Wah, kalau itu di luar bidang saya/);
   });
 
   it('"mana perhitungan teknisnya?" atas kasus yang diserahkan → alasannya + cara menghitung air bersihnya', async () => {

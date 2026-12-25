@@ -7032,6 +7032,13 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       (CPU penuh), jadi separuh giliran 15–17 detik untuk teks tetap. "pipa 3 inch ada?" terbaca
       pertanyaan stok (contoh lama).
 
+- [x] P42-14 Teks tetap yang paling sering muncul ditulis ulang supaya tidak kaku (pemilik 2026-12-25)
+
+      44 dari 46 balasan model 23 Des melewati 15 detik, jadi yang dibaca pengguna hampir selalu teks
+      tetap. 24 kalimat Indonesia (sapaan, pembuka, harga, penawaran, di luar topik, keluhan,
+      pertanyaan lanjutan kasus) ditulis ulang tanpa mengubah fakta atau pagarnya; tes dan eval live
+      yang memeriksa kalimat lama ikut diperbarui, termasuk yang memeriksa kalimat itu TIDAK muncul.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

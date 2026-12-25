@@ -32,7 +32,7 @@ export const PRODUCT_ANSWER_COPY = {
     'Katalog Pralon sedang tidak terjangkau, jadi saya belum bisa memeriksa produknya. Coba lagi sebentar, atau hubungi tim teknis Pralon.',
   /** Harga nonaktif (OQ-03): harga mengikuti daftar distributor; tim Pralon yang memberi penawaran. */
   priceNotShown:
-    'Harga tidak saya tampilkan di sini — harga final mengikuti daftar harga distributor Pralon yang berlaku dan bisa berbeda per wilayah. Tim Pralon bisa mengirimkan penawarannya untuk produk yang Anda butuhkan.',
+    'Soal harga, angkanya tidak saya pegang. Patokannya daftar harga distributor Pralon yang berlaku, dan tiap wilayah bisa beda. Tim Pralon bisa kirimkan penawaran untuk produk yang Anda butuhkan.',
   catalogSupport: 'Contoh produknya di katalog Pralon:',
   familyNext: 'Mau saya rinci ukuran untuk salah satu jenisnya?',
   typeNext: 'Sebutkan jenisnya kalau mau saya tampilkan semua ukurannya.',
@@ -71,7 +71,7 @@ export const PRODUCT_ANSWER_COPY = {
    * jawaban yang tidak ada hubungannya dengan yang ditanya (P30-04).
    */
   noSourcedAnswer:
-    'Soal itu saya belum punya acuan yang bisa saya pegang, jadi saya tidak mau menebak. Tim teknis Pralon bisa menjawabnya.',
+    'Kalau yang itu saya belum punya acuannya, dan saya tidak mau menebak. Coba tanyakan ke tim teknis Pralon, mereka bisa bantu jawab.',
   generalPractice:
     'Angka di atas mengikuti praktik dan standar yang disebut, bukan spesifikasi Pralon; tim teknis Pralon bisa memastikan angka resminya.',
 } as const;

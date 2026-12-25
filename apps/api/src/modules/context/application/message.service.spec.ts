@@ -883,7 +883,10 @@ describe('MessageService — kode yang terbukti didahulukan dari perencana (uji 
     const { service, planner } = setup(
       [
         { role: 'user', text: 'pabrik saya butuh jalur air pendingin mesin' },
-        { role: 'assistant', text: 'Yang ini perlu dihitung oleh tim teknis Pralon.' },
+        {
+          role: 'assistant',
+          text: 'Yang ini perlu tim teknis Pralon yang hitung, saya tidak mau asal kasih ukuran.',
+        },
       ],
       { 'panjang jalurnya 150 meter': { intent: null } },
       factory,
@@ -1012,11 +1015,11 @@ describe('MessageService — bahasa balasan dari kalimat pengguna (P25-01)', () 
 describe('joinBlocks', () => {
   it('memisahkan dua blok teks satu giliran dengan baris kosong', () => {
     const joined = joinBlocks([
-      'Harga tidak saya tampilkan di sini.',
+      'Soal harga, angkanya tidak saya pegang.',
       'Oke, sudah saya catat: rumah tinggal.',
     ]);
     expect(joined).toBe(
-      'Harga tidak saya tampilkan di sini.\n\nOke, sudah saya catat: rumah tinggal.',
+      'Soal harga, angkanya tidak saya pegang.\n\nOke, sudah saya catat: rumah tinggal.',
     );
   });
 

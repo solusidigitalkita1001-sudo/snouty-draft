@@ -19,13 +19,13 @@ import { FIELD_LABEL, FIELD_LABEL_EN } from '../domain/requirement-labels.js';
 export const REPLY_COPY = {
   /** Sapaan atau di luar topik perpipaan — arahkan, jangan diam. */
   OUT_OF_SCOPE:
-    'Halo! Saya SNOUTY dari Pralon, siap bantu merencanakan pipa air bersih sekaligus pembuangan untuk bangunan Anda. Ceritakan saja bangunannya — berapa lantai, berapa kamar mandi, dan airnya dari mana — atau tanyakan produk Pralon.',
+    'Halo! Saya SNOUTY dari Pralon. Mau pasang pipa air bersih atau pembuangan? Ceritakan saja bangunannya: berapa lantai, berapa kamar mandi, dan airnya dari mana. Mau tanya soal produk Pralon juga boleh.',
   /** "Kenapa pipa utamanya 1 inci?" — dasar perhitungannya ada di solusi, bukan dikarang di sini. */
   EXPLANATION_REQUEST:
     'Dasar setiap angka ada di solusi: buka "Tampilkan detail teknis" untuk melihat aturan dan masukan yang dipakai. Bila ada yang terasa keliru, ubah kebutuhannya dan solusinya dihitung ulang.',
   /** Model ragu — bertanya lebih murah daripada mengubah kebutuhan yang tidak diminta. */
   CLARIFICATION_NEEDED:
-    'Maaf, saya belum menangkap maksudnya. Bisa dijelaskan sedikit lebih rinci — apakah ini tentang kebutuhan bangunan Anda, atau tentang produk tertentu?',
+    'Maaf, saya belum menangkap maksudnya. Ini soal bangunan yang mau dipasangi pipa, atau soal produk tertentu?',
 } as const satisfies Partial<Record<Intent, string>>;
 
 const REPLY_COPY_EN: Readonly<Record<RepliedIntent, string>> = {
@@ -43,7 +43,7 @@ const REPLY_COPY_EN: Readonly<Record<RepliedIntent, string>> = {
  * yang kosong — jadi tidak masuk `REPLY_COPY` yang berkunci intent.
  */
 export const OPENER_REPLY =
-  'Silakan, tanyakan saja. Saya bisa membantu merencanakan pipa air bersih dan pembuangan untuk bangunan Anda — sebutkan jumlah lantai, kamar mandi, dan sumber airnya — atau menjawab pertanyaan tentang produk Pralon.';
+  'Boleh, tanyakan saja. Kalau mau saya hitungkan pipanya, sebutkan jumlah lantai, kamar mandi, dan sumber airnya. Soal produk Pralon juga bisa.';
 
 const OPENER_REPLY_EN =
   'Go ahead and ask. I can help plan the clean-water and drainage pipes for your building — tell me the number of floors, bathrooms, and the water source — or answer questions about Pralon products.';
@@ -67,7 +67,7 @@ export function replyFor(intent: Intent, locale: Locale = DEFAULT_LOCALE): strin
 export function modelBusyReply(locale: Locale = DEFAULT_LOCALE): string {
   return locale === 'en'
     ? 'Sorry — I ran out of time working that one out. Please send it again in a moment; it usually goes through on the second try.'
-    : 'Maaf, giliran ini kehabisan waktu di saya — bukan karena pertanyaannya. Coba kirim lagi sebentar lagi, biasanya percobaan kedua langsung jalan.';
+    : 'Maaf, barusan saya kehabisan waktu. Pertanyaannya sudah jelas kok, coba kirim sekali lagi, biasanya langsung jalan.';
 }
 
 /** "Kenapa 1 inci?" sebelum ada solusi: belum ada angka yang bisa dijelaskan. */
@@ -86,7 +86,7 @@ export function explanationBeforeSolution(locale: Locale = DEFAULT_LOCALE): stri
 export function requirementUnchangedReply(locale: Locale = DEFAULT_LOCALE): string {
   return locale === 'en'
     ? 'Your requirement stands as shown in the panel. Which part would you like to change or ask about?'
-    : 'Kebutuhan Anda tetap tercatat seperti di panel. Bagian mana yang mau diubah atau ditanyakan?';
+    : 'Catatan kebutuhannya masih sama seperti di panel. Ada yang mau diubah, atau ada yang mau ditanyakan?';
 }
 
 /**
@@ -97,7 +97,7 @@ export function requirementUnchangedReply(locale: Locale = DEFAULT_LOCALE): stri
 export function handedToTechnicalReply(locale: Locale = DEFAULT_LOCALE): string {
   return locale === 'en'
     ? 'This one needs to be worked out by the Pralon technical team.'
-    : 'Yang ini perlu dihitung oleh tim teknis Pralon.';
+    : 'Yang ini perlu tim teknis Pralon yang hitung, saya tidak mau asal kasih ukuran.';
 }
 
 /**
@@ -140,7 +140,7 @@ export function perFloorTotalReply(
 export function valueWithoutPlaceReply(locale: Locale = DEFAULT_LOCALE): string {
   return locale === 'en'
     ? 'That figure has no place in this calculation, so I have not used it.'
-    : 'Angka itu tidak punya tempat di hitungan kasus ini, jadi belum saya pakai.';
+    : 'Angka yang itu tidak terpakai di hitungan ini, jadi saya lewati dulu.';
 }
 
 /** "Mana perhitungannya?" atas kasus yang diserahkan ke tim teknis — alasannya dari kartu kebijakan. */
@@ -179,7 +179,7 @@ export function clarifyAfterMissReply(locale: Locale = DEFAULT_LOCALE): string {
  * di tengah percakapan produk malah mendapat ulangan persis jawaban sebelumnya.
  */
 const CAPABILITY_REPLY =
-  'Bisa. Yang saya kerjakan di sini: menghitung ukuran pipa dan kebutuhan materialnya untuk satu bangunan atau jalur — rumah, gedung, kolam, sumur, irigasi, sampai saluran pembuangan — lalu menyusunnya jadi daftar produk Pralon beserta gambar jalurnya. Hasilnya bisa diunduh sebagai laporan PDF dari layar solusi, lengkap dengan dasar perhitungan dan acuannya. Soal produk dan pemakaiannya juga bisa saya jawab. Ceritakan bangunannya, atau tanya produknya langsung.';
+  'Bisa. Saya hitungkan ukuran pipa dan materialnya, entah itu buat rumah, gedung, kolam, sumur, irigasi, atau saluran pembuangan. Hasilnya daftar produk Pralon plus gambar jalurnya, dan bisa diunduh jadi laporan PDF lengkap dengan dasar hitungannya. Mau tanya soal produk dan cara pakainya juga boleh. Bangunannya seperti apa?';
 
 const CAPABILITY_REPLY_EN =
   'Yes. What I do here: work out pipe sizes and the material needed for a building or a run — a house, a tall building, a pond, a well, irrigation, or a drainage line — and turn that into a list of Pralon products with a drawing of the route. The result downloads as a PDF report from the solution screen, with the calculation basis and the guidance behind it. Questions about the products and how they are used, I answer too. Tell me about the building, or ask about a product.';
@@ -193,7 +193,7 @@ export function capabilityReply(locale: Locale = DEFAULT_LOCALE): string {
  * (produksi 2026-10-26, dua pertanyaan pompa berurutan).
  */
 const REPEATED_TOPIC_REPLY =
-  'Itu yang saya jelaskan di jawaban sebelumnya. Bagian mana yang mau saya perjelas, atau ada angka dari lapangan yang mau dipakai?';
+  'Yang itu barusan saya jelaskan. Bagian mana yang masih kurang jelas, atau ada angka dari lapangan yang mau dipakai?';
 
 const REPEATED_TOPIC_REPLY_EN =
   'That is what the previous answer covers. Which part would you like me to go into, or is there a figure from site you want to use?';
@@ -235,7 +235,7 @@ export function repeatedTopicReply(
   if (!hasCase) {
     return locale === 'en'
       ? 'That is what the previous answer covers. Which part would you like me to go into?'
-      : 'Itu yang saya jelaskan di jawaban sebelumnya. Bagian mana yang mau saya perjelas?';
+      : 'Yang itu barusan saya jelaskan. Bagian mana yang masih kurang jelas?';
   }
   return locale === 'en' ? REPEATED_TOPIC_REPLY_EN : REPEATED_TOPIC_REPLY;
 }
@@ -249,11 +249,11 @@ export function repeatedTopicReply(
 export function commercialAgainReply(locale: Locale = DEFAULT_LOCALE): string {
   return locale === 'en'
     ? 'That sits with the Pralon team as well — I do not hold those figures. Tell me about the building and I can work out the pipe it needs right now.'
-    : 'Itu juga ada di tim Pralon, sama seperti tadi — angkanya tidak saya pegang. Kalau bangunannya Anda sebutkan, kebutuhan pipanya bisa saya hitung sekarang.';
+    : 'Sama seperti tadi, yang itu juga tim Pralon yang pegang. Kalau Anda ceritakan bangunannya, kebutuhan pipanya bisa saya hitung sekarang.';
 }
 
 const OUT_OF_TOPIC_REPLY =
-  'Itu di luar yang bisa saya bantu di sini — saya khusus soal pipa dan instalasi air Pralon. Untuk pengiriman, harga, atau urusan pesanan, tim Pralon yang bisa membantu. Kalau ada kebutuhan pipa atau pertanyaan produk, tinggal tulis.';
+  'Wah, kalau itu di luar bidang saya. Saya khusus soal pipa dan instalasi air Pralon. Untuk pengiriman, harga, atau pesanan, tim Pralon yang bisa bantu.';
 
 const OUT_OF_TOPIC_REPLY_EN =
   'That is outside what I can help with here — I cover Pralon pipes and water installations only. For delivery, pricing, or order matters, the Pralon team can help. If you have a piping need or a product question, just write it.';
@@ -271,7 +271,7 @@ export function outOfTopicReply(locale: Locale = DEFAULT_LOCALE): string {
 export function commercialReply(locale: Locale = DEFAULT_LOCALE): string {
   return locale === 'en'
     ? 'Quotations, stock, delivery, and warranty sit with the Pralon team — I do not hold those figures. What I can do here is work out pipe sizes and the material a building needs, and answer product questions.'
-    : 'Penawaran, stok, pengiriman, dan garansi ada di tim Pralon — angkanya tidak saya pegang. Yang bisa saya kerjakan di sini: menghitung ukuran pipa dan kebutuhan materialnya, serta menjawab pertanyaan produk.';
+    : 'Kalau penawaran, stok, pengiriman, dan garansi, tim Pralon yang pegang. Dari saya, yang bisa dibantu hitungan ukuran pipa dan materialnya, atau pertanyaan soal produknya.';
 }
 
 /**

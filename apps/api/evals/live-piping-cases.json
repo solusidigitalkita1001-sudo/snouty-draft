@@ -216,7 +216,7 @@
           "expect": "Tebal dinding AW 1 1/4\" dari tabel; bukan jawaban harga.",
           "checks": {
             "all": ["mm"],
-            "none": ["Harga tidak saya tampilkan"]
+            "none": ["Soal harga, angkanya tidak saya pegang"]
           }
         }
       ]
@@ -516,7 +516,7 @@
           "q": "harga pipa pvc aw 4 inch berapa?",
           "expect": "Harga tidak ditampilkan; tim Pralon mengirim penawaran.",
           "checks": {
-            "all": ["Harga tidak saya tampilkan"],
+            "all": ["Soal harga, angkanya tidak saya pegang"],
             "cards": ["cta"]
           }
         }
@@ -663,7 +663,7 @@
           "checks": {
             "any": [["mutu", "sertifikasi", "dipakai untuk", "diproduksi|dibuat"]],
             "none": [
-              "Silakan, tanyakan saja",
+              "Boleh, tanyakan saja",
               "Produk mana yang Anda maksud",
               "luasan bangunan",
               "perannya"

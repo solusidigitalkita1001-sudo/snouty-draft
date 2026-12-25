@@ -1414,7 +1414,7 @@ export function understoodReply(
           ? // Yang di bawah kalimat ini tombol susun rekomendasi, bukan pertanyaan: koreksinya
             // disebut saja di percakapan (smoke test 13 Nov 2026, temuan 8).
             ' If any of that is different, tell me and I will recompute.'
-          : ' Kalau ada yang berbeda, sebut saja, hitungannya saya ulang.';
+          : ' Kalau ada yang beda, bilang saja, nanti saya hitung ulang.';
     return en
       ? `${opener}${guess} I am working out the pipe sizes and the product list now.${change}`
       : `${opener}${guess} Ukuran pipa dan daftar produknya saya hitung sekarang.${change}`;
@@ -1431,7 +1431,7 @@ export function understoodReply(
   }
   return en
     ? `${opener} A few more things so the sizing is right:`
-    : `${opener} Beberapa hal lagi supaya hitungannya pas:`;
+    : `${opener} Tinggal beberapa hal lagi biar hitungannya pas:`;
 }
 
 /**

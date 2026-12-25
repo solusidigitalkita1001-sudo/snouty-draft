@@ -34,7 +34,7 @@ describe('socialKind — pesan tanpa isi: terima kasih, persetujuan, pamit', () 
 
   it('keluhan ("dongo") → minta maaf dan minta diperjelas, bukan perkenalan ulang (2026-10-09)', () => {
     const reply = socialReply(understood('dongo', { intent: 'complaint' }));
-    expect(reply).toMatch(/^Maaf, jawaban saya tadi belum pas\./);
-    expect(reply).not.toContain('Silakan, tanyakan saja');
+    expect(reply).toMatch(/^Maaf, jawaban saya tadi meleset\./);
+    expect(reply).not.toContain('Boleh, tanyakan saja');
   });
 });

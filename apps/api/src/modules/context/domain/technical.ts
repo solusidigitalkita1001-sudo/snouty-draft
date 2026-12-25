@@ -667,10 +667,10 @@ interface GuidanceCopy {
 const GUIDANCE_COPY: Readonly<Record<Locale, GuidanceCopy>> = {
   id: {
     captured: (joined) => `Yang sudah saya catat: ${joined}.`,
-    askIntro: 'Supaya hitungannya pas, tolong jawab beberapa hal ini:',
-    pickIntro: 'Supaya hitungannya pas, pilih jawabannya di bawah, atau ketik angkanya langsung.',
+    askIntro: 'Biar hitungannya pas, saya perlu tahu ini dulu:',
+    pickIntro: 'Biar hitungannya pas, pilih jawabannya di bawah atau ketik saja angkanya.',
     proceedWithDefaults:
-      'Kalau mau langsung lihat hasilnya, tekan **Susun rekomendasi** — yang belum disebut saya pakai angka perkiraan awal dan saya tandai jelas di hasilnya.',
+      'Mau langsung lihat hasilnya juga bisa, tekan **Susun rekomendasi**. Yang belum disebut saya isi angka perkiraan dulu dan saya tandai di hasilnya.',
     readyToCompute:
       'Datanya sudah cukup. Tekan **Susun rekomendasi** untuk melihat ukuran pipa dan daftar produknya.',
     computing:

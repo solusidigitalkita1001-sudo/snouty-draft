@@ -425,7 +425,7 @@ describe('runProductQuestion — KONSEP', () => {
         },
       ),
     );
-    expect(text(events)).toContain('Harga tidak saya tampilkan di sini');
+    expect(text(events)).toContain('Soal harga, angkanya tidak saya pegang');
     expect(text(events)).not.toContain('Produk mana');
     expect(cards(events)).toEqual([{ kind: 'cta', action: 'CONTACT_SALES' }]);
   });
@@ -857,7 +857,7 @@ describe('runProductQuestion — RAGAM produk ("produk Pralon yang terkenal apa?
     );
     const choice = text(accept);
     expect(choice).toMatch(/^Siap\. Mau saya jelaskan yang mana: PVC, HDPE, dan fitting\?/);
-    expect(choice).not.toContain('Silakan, tanyakan saja');
+    expect(choice).not.toContain('Boleh, tanyakan saja');
 
     const pvc = await runProductQuestion(
       ai({ productQuery: 'pvc', aspect: null }),
@@ -1432,7 +1432,7 @@ describe('topik yang baru saja dijawab (P31-17)', () => {
     );
     // Tanpa kebutuhan yang tercatat, tawaran "angka dari lapangan" tidak punya tempat (P32-64).
     expect(text(again)).toBe(
-      'Itu yang saya jelaskan di jawaban sebelumnya. Bagian mana yang mau saya perjelas?',
+      'Yang itu barusan saya jelaskan. Bagian mana yang masih kurang jelas?',
     );
   });
 
@@ -1493,7 +1493,7 @@ describe('topik yang baru saja dijawab (P31-17)', () => {
       ),
     );
     expect(text(again)).toContain('Pompa bukan produk Pralon');
-    expect(text(again)).not.toContain('jawaban sebelumnya');
+    expect(text(again)).not.toContain('barusan saya jelaskan');
   });
 });
 

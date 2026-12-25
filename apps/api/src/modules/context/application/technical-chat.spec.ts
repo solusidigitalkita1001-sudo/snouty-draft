@@ -241,8 +241,8 @@ describe('pertanyaan "bisa apa" (P31-15)', () => {
     );
     expect(write).not.toHaveBeenCalled();
     const token = events.find((e) => e.type === 'token') as { text: string };
-    expect(token.text).toMatch(/^Bisa\. Yang saya kerjakan di sini/);
-    expect(token.text).not.toContain('di luar yang bisa saya bantu');
+    expect(token.text).toMatch(/^Bisa\. Saya hitungkan ukuran pipa/);
+    expect(token.text).not.toContain('di luar bidang saya');
   });
 });
 
@@ -328,7 +328,7 @@ describe('daftar belanja tanpa baris pipa dan balasan yang terulang (P31-21)', (
       ]),
     );
     const token = second.events.find((e) => e.type === 'token') as { text: string };
-    expect(token.text).toMatch(/^Itu yang saya jelaskan di jawaban sebelumnya/);
+    expect(token.text).toMatch(/^Yang itu barusan saya jelaskan/);
     expect(second.events.some((e) => e.type === 'card')).toBe(true);
   });
 });
@@ -446,10 +446,10 @@ describe('angka yang tidak punya parameter di kasus teknis (P31-43)', () => {
     );
     const text = (again.events.find((e) => e.type === 'token') as { text: string }).text;
     expect(text).not.toBe(said);
-    expect(text).toContain('tidak punya tempat di hitungan kasus ini');
+    expect(text).toContain('tidak terpakai di hitungan ini');
   });
 
-  it('pesan tanpa angka tidak dijawab "angka itu tidak punya tempat"', async () => {
+  it('pesan tanpa angka tidak dijawab "angka yang itu tidak terpakai"', async () => {
     const well = applyTechnicalFacts(
       emptyRequirementState(T0),
       'well_distribution',
@@ -468,7 +468,7 @@ describe('angka yang tidak punya parameter di kasus teknis (P31-43)', () => {
       writer().reply,
     );
     const text = (again.events.find((e) => e.type === 'token') as { text: string }).text;
-    expect(text).not.toContain('tidak punya tempat di hitungan kasus ini');
+    expect(text).not.toContain('tidak terpakai di hitungan ini');
   });
 });
 

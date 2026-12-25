@@ -61,7 +61,7 @@ describe('pembuka tanpa DATA (P32-01)', () => {
       const { events } = await runUnderstanding(aiWithoutFacts(), input(message), reply);
       expect(write).not.toHaveBeenCalled();
       const token = events.find((e) => e.type === 'token') as { text: string } | undefined;
-      expect(token?.text).toContain('Silakan, tanyakan saja');
+      expect(token?.text).toContain('Boleh, tanyakan saja');
     }
   });
 
