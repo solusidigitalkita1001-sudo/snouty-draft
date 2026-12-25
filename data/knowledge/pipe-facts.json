@@ -468,6 +468,18 @@
       "text": "Toren, tangki air, dan keran bukan produk Pralon. Pralon membuat pipa, fitting, dan solvent cement.\n\nTapi untuk menyambungkannya ke pipa PVC ada fitting berdratnya:\n\n- **Faucet Socket** untuk ulir dalam.\n- **Valve Socket** untuk menghubungkan pipa ke katup.",
       "textEn": "Water tanks and taps are not Pralon products.\n\nWhat Pralon makes is pipe, fittings, and solvent cement. For connecting them to PVC pipe there are threaded Pralon fittings: the **Faucet Socket** for an internal thread, and the **Valve Socket** for connecting pipe to a valve.",
       "source": "Katalog aktif Pralon erp-2026-10-06 (tidak memuat toren, tangki, atau keran); Snouty Product Knowledge Master §20.2 (Faucet Socket, Valve Socket)"
+    },
+    {
+      "topic": "sni vs jis",
+      "text": "SNI itu Standar Nasional Indonesia, JIS itu standar industri Jepang. Yang beda acuannya: ukuran dan tebal dinding pipa mengikuti tabel standar masing-masing. Bahannya sama-sama uPVC, jadi ini soal kecocokan, bukan soal mana yang lebih bagus.\n\n- **SNI:** seri S untuk air minum, kelas A dan B untuk air buangan. Banyak diminta proyek pemerintah, PDAM, dan gedung.\n- **JIS:** VP untuk air bertekanan, VU untuk pembuangan dan ventilasi. Dipakai kalau spesifikasi proyeknya meminta JIS.\n\nKalau keduanya disambung di satu jalur, pastikan dulu ukurannya memang sama.",
+      "textEn": "SNI is the Indonesian National Standard and JIS is the Japanese industrial standard. What differs is the reference: pipe sizes and wall thickness follow each standard's own table. Both are uPVC, so it is about fit, not about which one is better.\n\n- **SNI:** S series for drinking water, classes A and B for wastewater. Often required by government, water-utility, and building projects.\n- **JIS:** VP for pressurised water, VU for drainage and venting. Used when the project specification asks for JIS.\n\nIf the two are joined in one line, check first that the sizes really match.",
+      "source": "pipe-facts vp vu dan sni (Snouty Product Knowledge Master §6.4–6.5, §6.8–6.9)"
+    },
+    {
+      "topic": "pipa rumah",
+      "text": "Untuk rumah, patokannya begini:\n\n- **Air bersih ke keran, shower, dan kloset:** PVC AW, karena airnya bertekanan.\n- **Pembuangan dan ventilasi:** PVC D, karena airnya mengalir turun sendiri.\n- **Air panas:** jangan pakai PVC.\n\nKalau yang dibutuhkan pipa berstandar air minum, Pralon punya pipa uPVC SNI seri S.\n\nUkurannya tergantung rumahnya. Sebutkan jumlah lantai, kamar mandi, dan sumber airnya, nanti saya hitung.",
+      "textEn": "For a house, the rule of thumb is:\n\n- **Clean water to taps, showers, and toilets:** PVC AW, because the water is under pressure.\n- **Drainage and venting:** PVC D, because the water runs down by itself.\n- **Hot water:** do not use PVC.\n\nIf you need pipe made to a drinking-water standard, Pralon has uPVC SNI pipe in the S series.\n\nThe size depends on the house. Tell me the floors, bathrooms, and water source and I will work it out.",
+      "source": "pipe-facts kelas pvc, bertekanan vs gravitasi, air panas, air minum"
     }
   ]
 }

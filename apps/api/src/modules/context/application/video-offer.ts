@@ -155,6 +155,8 @@ const VIDEO_FOR_KNOWLEDGE_TOPIC: Readonly<Record<KnowledgeTopicLabel, VideoTopic
   'intensitas hujan': null,
   'bau saluran': 'usage',
   'pipa lama cukup': null,
+  'sni vs jis': 'product',
+  'pipa rumah': 'product',
   'pipa casing': null,
   subduct: 'product',
   'proteksi kebakaran': null,

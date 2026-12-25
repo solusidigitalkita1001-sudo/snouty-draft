@@ -65,7 +65,8 @@ import {
   sourcedQuestionOverCase,
   subjectContinuation,
 } from './intent-router.js';
-import { pondSupplyQuestion } from './solution-facts.js';
+import { pondSupplyQuestion, simpleSolutionReason } from './solution-facts.js';
+import { simpleAnswerFor } from '../infrastructure/simple-answers.js';
 import {
   applyTechnicalAnswers,
   technicalAnswerValue,
@@ -308,7 +309,11 @@ export class MessageService {
             (message) => message.role === 'assistant',
           )?.text ?? null)
         : null;
-    const social = socialReply(u, locale, previousReply);
+    const simpler =
+      previousReply === null
+        ? null
+        : await this.simplerAnswer(conversationId, actor, solution, locale, previousReply);
+    const social = simpler ?? socialReply(u, locale, previousReply);
     // Keluhan ("jawab ulang", "dongo"): pertanyaan sebelumnya direncanakan ulang dengan konteks
     // keluhannya — dulu permintaan maaf yang sama diulang (laporan pemilik 2026-10-09). Hanya bila
     // jawabannya BERBEDA dari yang dikeluhkan; selain itu tetap minta diperjelas.
@@ -437,6 +442,9 @@ export class MessageService {
       (isSubjectFollowUp(u) ||
         isFormatFollowUp(u) ||
         isChoiceFollowUp(u) ||
+        // Ujung ukuran ("yang paling gede berapa?") dibaca kode dari katalog keluarga subjeknya;
+        // lewat perencana 3–13 detik dan kadang meleset (audit live 2026-12-25).
+        (u.extreme !== null && !u.mentionsRequirement && state.subject?.kind === 'product') ||
         (u.families.length > 0 && u.productAspect === null));
     if (listFollowUp) {
       planned = {
@@ -845,6 +853,31 @@ export class MessageService {
    * setahun). Katalog tak terbaca → daftar kosong; perencana tetap bisa memilih tindakan non-katalog.
    */
   private familiesCache: { at: number; value: readonly FamilyCount[] } | null = null;
+
+  /**
+   * "Ga paham, jelasin yang gampang dong": pertanyaan yang baru dijawab dijelaskan ulang dengan
+   * bahasa sederhana, dari data atau dari solusinya. `null` bila belum ada versi gampangnya.
+   */
+  private async simplerAnswer(
+    conversationId: string,
+    actor: ConversationOwner,
+    solution: ActiveSolution | null,
+    locale: Locale,
+    previousReply: string,
+  ): Promise<string | null> {
+    // Hanya pertanyaan yang BARU dijawab: sesudah kebingungan kedua, yang ditanya sudah lewat.
+    const asked = (await this.recentTurns(conversationId, actor)).findLast(
+      (turn) => turn.role === 'user',
+    );
+    if (asked === undefined) return null;
+    const question = await this.understand(asked.text);
+    if (socialKind(question) !== null) return null;
+    const simple =
+      question.reasonRequest === 'reason' && solution !== null && !solution.stale
+        ? simpleSolutionReason(solution, locale)
+        : simpleAnswerFor(question, locale);
+    return simple === previousReply ? null : simple;
+  }
 
   /**
    * Jawab ulang pertanyaan terakhir yang bukan keluhan, lewat perencana. `null` bila tidak ada

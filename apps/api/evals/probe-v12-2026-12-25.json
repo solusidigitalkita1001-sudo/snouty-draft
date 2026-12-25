@@ -1,0 +1,63 @@
+{
+  "description": "P42-22: pertanyaan audit live di browser 2026-12-25 dan lanjutannya.",
+  "cases": [
+    {
+      "id": "P12-01",
+      "note": "Baru datang",
+      "turns": [
+        "misi bang",
+        "gw awam soal pipa, mau tanya2 boleh?",
+        "hah maksudnya gimana",
+        "yang buat air minum di rumah pake yang mana"
+      ]
+    },
+    {
+      "id": "P12-02",
+      "note": "Bingung sesudah jawaban",
+      "turns": [
+        "apa bedanya sni sama jis?",
+        "ga paham, jelasin yang gampang dong",
+        "masih ga ngerti",
+        "jadi gw beli yang mana buat rumah"
+      ]
+    },
+    {
+      "id": "P12-03",
+      "note": "Rumah lalu diubah",
+      "turns": [
+        "gw lagi bangun rumah 2 lantai kamar mandinya 3, toren di atas",
+        "eh kamar mandinya jadi 4 deh",
+        "kenapa pipanya segitu?",
+        "ga ngerti",
+        "totalnya butuh berapa batang?",
+        "fitting apa aja yang perlu dibeli",
+        "bangunannya 8 x 12 meter",
+        "jadi butuh berapa batang?"
+      ]
+    },
+    {
+      "id": "P12-04",
+      "note": "Lanjutan ukuran",
+      "turns": [
+        "pipa hdpe ada ukuran apa aja",
+        "yang paling gede berapa?",
+        "kalo yang paling kecil?"
+      ]
+    },
+    {
+      "id": "P12-05",
+      "note": "Versi gampang",
+      "turns": ["beda pipa aw sama d apa?", "ga paham"]
+    },
+    {
+      "id": "P12-06",
+      "note": "Tanpa versi gampang",
+      "turns": ["apa itu grease trap?", "bingung gw"]
+    },
+    {
+      "id": "P12-07",
+      "note": "Inggris",
+      "turns": ["sni or jis, which should i use?", "i do not get it"]
+    }
+  ]
+}

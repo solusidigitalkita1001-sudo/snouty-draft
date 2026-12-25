@@ -596,6 +596,27 @@ export async function runProductQuestion(
     }
   }
 
+  // "kalo yang paling kecil?" tepat sesudah ukuran satu keluarga: ujung ukuran keluarga itu, walau
+  // pesannya tidak menyebut kata ukuran. Audit live 2026-12-25: dijawab "belum punya acuannya".
+  if (
+    u.extreme !== null &&
+    previousRange(lastAssistantText(input)) === 'family' &&
+    u.families.length === 0 &&
+    !u.mentionsRequirement &&
+    subjectFamilies.length === 1
+  ) {
+    const family = await catalogFamily(catalog, subjectFamilies[0]!);
+    const edge =
+      family === null ? null : await familySizeAnswer(catalog, family, null, u.extreme, locale);
+    if (edge !== null) {
+      return [
+        { type: 'message.start', messageId: input.messageId },
+        { type: 'token', text: edge.text },
+        endEvent(input.messageId),
+      ];
+    }
+  }
+
   // Lanjutan atas jawaban JENIS keluarga: "boleh" menerima tawaran rincian ukuran; "yang telkom"
   // memilih satu jenis. Dulu "boleh" dijawab penjelasan bahan HDPE (laporan pemilik 2026-10-09).
   // Pesan yang menyebut produk atau kebutuhan baru membawa topik baru — tidak dicegat di sini.

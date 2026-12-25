@@ -19,7 +19,13 @@ import { withCompleteness } from '../domain/completeness.js';
 import { emptyRequirementState } from '../domain/requirement-state.factory.js';
 import type { ActiveSolution } from '../domain/active-solution.port.js';
 import { runUnderstanding } from './message-pipeline.js';
-import { layoutReply, pressureReply, rodsReply, solutionReasonReply } from './solution-facts.js';
+import {
+  layoutReply,
+  pressureReply,
+  rodsReply,
+  simpleSolutionReason,
+  solutionReasonReply,
+} from './solution-facts.js';
 
 const T0 = '2026-11-02T00:00:00.000Z';
 const REASON =
@@ -100,6 +106,30 @@ describe('solutionReasonReply', () => {
     const text = solutionReasonReply(solution, 'id')!;
     expect(text).toContain('Pipa distribusi utama 1¼"');
     expect(text).toContain('Beban suplai 18 unit');
+  });
+
+  it('artinya dulu, lalu satu kalimat hitungan per poin', () => {
+    const text = solutionReasonReply(solution, 'id')!;
+    expect(text.indexOf('paling kecil yang masih sanggup')).toBeLessThan(text.indexOf('- Beban'));
+    expect(text).toContain('\n- Dicoba 10 ukuran');
+  });
+
+  it('versi gampangnya tanpa angka, dan tidak dikarang untuk jalur tanpa jejak itu', () => {
+    expect(simpleSolutionReason(solution, 'id')).not.toMatch(/\d/);
+    const other = {
+      ...solution,
+      recommendation: {
+        ...solution.recommendation,
+        systemLines: solution.recommendation.systemLines.map((l) => ({ ...l, reason: 'Miring.' })),
+      } as ActiveSolution['recommendation'],
+    };
+    expect(simpleSolutionReason(other, 'id')).toBeNull();
+  });
+
+  it('batang yang belum bisa dihitung dikatakan di kalimat pertama', () => {
+    const text = rodsReply(solution, 'id')!;
+    expect(text).toMatch(/^Jumlah batangnya belum bisa saya hitung/);
+    expect(text).toContain('- Pipa distribusi utama: 1¼"');
   });
 
   it('solusi tanpa jejak tidak dijawab dengan kalimat kosong', () => {

@@ -1,0 +1,73 @@
+{
+  "$comment": "Penjelasan versi gampang (audit live 2026-12-25): dipakai ketika pengguna bilang tidak paham sesudah sebuah jawaban. Satu entri = satu pokok bahasan, dicocokkan lewat topik `knowledge-topic` atau keluarga produk pertanyaan sebelumnya. Isinya hanya menyederhanakan fakta yang sudah ada di pipe-facts.json atau pipe-knowledge.ts — tidak menambah klaim atau angka baru. Entri paling khusus ditulis lebih dulu.",
+  "answers": [
+    {
+      "topics": ["sni vs jis"],
+      "text": "Gampangnya, SNI itu aturan Indonesia dan JIS itu aturan Jepang. Isinya ukuran dan tebal pipa, jadi yang beda ukurannya, bukan bagus atau jeleknya.\n\n- **Proyek minta SNI:** ambil yang SNI.\n- **Proyek minta JIS:** ambil yang JIS.\n- **Rumah biasa tanpa syarat apa-apa:** pipa AW untuk air bersih dan D untuk pembuangan sudah lazim dipakai.",
+      "textEn": "Put simply, SNI is the Indonesian rulebook and JIS is the Japanese one. They set pipe sizes and wall thickness, so the difference is the dimensions, not which one is better.\n\n- **Project asks for SNI:** take SNI pipe.\n- **Project asks for JIS:** take JIS pipe.\n- **An ordinary house with no such requirement:** AW for clean water and D for drainage are the usual choice.",
+      "source": "pipe-facts: sni, vp vu, sni vs jis"
+    },
+    {
+      "topics": ["vp vu"],
+      "text": "Gampangnya, VP dan VU itu pipa ukuran Jepang.\n\n- **VP** untuk air yang didorong pompa atau PDAM, sama tugasnya dengan AW.\n- **VU** untuk air buangan, sama tugasnya dengan D.\n\nAmbil VP/VU kalau proyeknya memang minta standar Jepang. Kalau tidak, AW dan D yang lazim.",
+      "textEn": "Put simply, VP and VU are pipes in Japanese sizes.\n\n- **VP** carries water under pressure, the same job as AW.\n- **VU** carries drainage, the same job as D.\n\nTake VP/VU when the project asks for the Japanese standard. Otherwise AW and D are the usual choice.",
+      "source": "pipe-facts: vp vu"
+    },
+    {
+      "topics": ["kelas pvc", "bertekanan vs gravitasi", "standar pralon", "pipa rumah"],
+      "families": ["pvc aw", "pvc d"],
+      "text": "Gampangnya begini:\n\n- **AW** dindingnya tebal, untuk air yang didorong tekanan. Contohnya pipa ke keran dan shower.\n- **D** dindingnya lebih tipis, untuk air yang mengalir turun sendiri. Contohnya buangan kloset dan wastafel.\n\nJadi air masuk pakai AW, air keluar pakai D. Jangan dibalik.",
+      "textEn": "Put simply:\n\n- **AW** has a thick wall, for water pushed by pressure, such as the pipe to taps and showers.\n- **D** has a thinner wall, for water that runs down by itself, such as toilet and basin waste.\n\nSo water coming in uses AW and water going out uses D. Do not swap them.",
+      "source": "pipe-facts: kelas pvc, bertekanan vs gravitasi"
+    },
+    {
+      "topics": ["kaku vs lentur"],
+      "families": ["hdpe", "pvc"],
+      "text": "Gampangnya, PVC itu kaku dan HDPE itu lentur.\n\n- **PVC** disambung pakai lem, cocok untuk pipa di dalam rumah.\n- **HDPE** disambung dengan dipanaskan sampai menyatu, cocok untuk pipa panjang yang ditanam di tanah.",
+      "textEn": "Put simply, PVC is rigid and HDPE is flexible.\n\n- **PVC** is joined with glue and suits piping inside a house.\n- **HDPE** is joined by heating until it fuses and suits long buried lines.",
+      "source": "pipe-knowledge: kaku vs lentur; pipe-facts: sambungan hdpe"
+    },
+    {
+      "topics": ["air panas"],
+      "text": "Gampangnya, pipa PVC jangan dipakai untuk air panas karena melunak dan sambungannya melemah. Untuk air panas orang biasanya pakai pipa PPR, dan itu bukan produk Pralon.\n\nPipa air dinginnya tetap bisa pakai PVC AW.",
+      "textEn": "Put simply, do not use PVC for hot water because it softens and the joints weaken. PPR is what people usually use for hot water, and Pralon does not make it.\n\nThe cold water side can still use PVC AW.",
+      "source": "pipe-facts: air panas"
+    },
+    {
+      "topics": ["sambungan lem", "solvent cement"],
+      "text": "Gampangnya, menyambung pipa PVC itu:\n\n1. Bersihkan ujung pipa dan bagian dalam sambungannya.\n2. Oleskan lem PVC merata.\n3. Masukkan sampai batas yang sudah ditandai, lalu tahan sebentar.\n4. Tunggu kering dulu sebelum airnya dinyalakan.\n\nYang paling sering bikin bocor adalah pipa yang masih kotor atau lem yang tidak merata.",
+      "textEn": "Put simply, joining PVC pipe goes like this:\n\n1. Clean the pipe end and the inside of the fitting.\n2. Spread the PVC glue evenly.\n3. Push it in up to the marked depth and hold it for a moment.\n4. Let it dry before turning the water on.\n\nLeaks mostly come from a dirty pipe or uneven glue.",
+      "source": "pipe-knowledge: sambungan lem; pipe-facts: perbaikan bocor"
+    },
+    {
+      "topics": ["perbaikan bocor"],
+      "text": "Gampangnya, bagian yang bocor dipotong lalu disambung ulang yang baru. Jangan cuma ditambal dari luar, karena biasanya bocor lagi.\n\nMatikan dulu airnya dan keringkan pipanya sebelum dilem.",
+      "textEn": "Put simply, cut out the leaking part and join in a new piece. Do not just patch it from outside, because it usually leaks again.\n\nTurn the water off and dry the pipe before gluing.",
+      "source": "pipe-facts: perbaikan bocor; pipe-knowledge: sambungan lem"
+    },
+    {
+      "topics": ["tekanan rendah"],
+      "text": "Gampangnya, makin tinggi toren di atas keran, makin deras airnya. Lantai paling atas dekat dengan toren, jadi airnya kecil.\n\nBisa diakali dengan tiga cara: torennya dinaikkan, pipa dari toren dibesarkan, atau dipasangi pompa pendorong.",
+      "textEn": "Put simply, the higher the tank sits above the tap, the stronger the flow. The top floor is close to the tank, so its flow is weak.\n\nThere are three ways out: raise the tank, use a bigger pipe from it, or add a booster pump.",
+      "source": "pipe-facts: tekanan rendah"
+    },
+    {
+      "topics": ["upvc"],
+      "text": "Gampangnya, uPVC itu PVC yang kaku. Pipa PVC yang biasa dipakai di rumah, ya itu.",
+      "textEn": "Put simply, uPVC is rigid PVC, the ordinary PVC pipe used in houses.",
+      "source": "pipe-knowledge: upvc"
+    },
+    {
+      "topics": ["sni"],
+      "text": "Gampangnya, SNI itu tanda bahwa pipanya dibuat dan diuji menurut aturan Indonesia. Biasanya diminta di proyek pemerintah, PDAM, dan gedung.",
+      "textEn": "Put simply, SNI means the pipe is made and tested to the Indonesian standard. Government, water-utility, and building projects usually ask for it.",
+      "source": "pipe-facts: sni"
+    },
+    {
+      "topics": ["sambungan rumah"],
+      "text": "Gampangnya, pipa dari jalan sampai meteran air biasanya HDPE karena lentur dan tahan tanah bergerak. Bagian itu ikut aturan PDAM.\n\nSetelah meteran, di dalam rumah, yang lazim PVC AW.",
+      "textEn": "Put simply, the pipe from the street to the water meter is usually HDPE because it is flexible and copes with ground movement. The water utility sets the rules for that part.\n\nAfter the meter, inside the house, PVC AW is the usual choice.",
+      "source": "pipe-facts: sambungan rumah, kelas pvc"
+    }
+  ]
+}

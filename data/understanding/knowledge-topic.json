@@ -1301,6 +1301,27 @@
       "jual tangki air juga ngga?",
       "do you sell water tanks?",
       "does pralon make taps?"
+    ],
+    "sni vs jis": [
+      "apa bedanya sni dan jis?",
+      "beda pipa sni sama pipa jis",
+      "sni atau jis bagusan mana?",
+      "standar sni dibanding standar jis",
+      "pilih pipa sni atau jis?",
+      "difference between sni and jis pipe?",
+      "sni or jis, which one should i use?"
+    ],
+    "pipa rumah": [
+      "pipa buat rumah pakai yang mana?",
+      "buat rumah beli pipa yang mana?",
+      "pipa apa yang cocok buat di rumah?",
+      "untuk rumah tinggal bagusnya pipa apa?",
+      "air bersih di dalam rumah pakai pipa apa?",
+      "jadi saya beli pipa yang mana untuk rumah saya?",
+      "which pipe should i buy for my house?",
+      "what pipe do i use at home?",
+      "air minum di dalam rumah pakai pipa yang mana?",
+      "yang cocok buat rumah saya yang mana?"
     ]
   },
   "window": 0.015

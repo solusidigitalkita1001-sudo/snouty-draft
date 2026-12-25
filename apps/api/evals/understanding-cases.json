@@ -2700,6 +2700,31 @@
       "text": "mau nanya soal pipa buat kabel",
       "topics": ["conduit"],
       "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "apa bedanya sni sama jis?",
+      "topics": ["sni vs jis"],
+      "source": "audit live 2026-12-25"
+    },
+    {
+      "text": "jadi gw beli yang mana buat rumah",
+      "topics": ["pipa rumah"],
+      "source": "audit live 2026-12-25"
+    },
+    {
+      "text": "yang buat air minum di rumah pake yang mana",
+      "topics": ["pipa rumah"],
+      "source": "audit live 2026-12-25"
+    },
+    {
+      "text": "ga paham, jelasin yang gampang dong",
+      "intent": "confused",
+      "source": "audit live 2026-12-25"
+    },
+    {
+      "text": "kalo yang paling kecil?",
+      "extreme": "smallest",
+      "source": "audit live 2026-12-25"
     }
   ]
 }

@@ -363,7 +363,7 @@ describe('daftar belanja solusi berbahasa Inggris (P31-37)', () => {
       solution: withRods as never,
     });
     const token = events.find((e) => e.type === 'token') as { text: string };
-    expect(token.text).toContain('Pipes: main line 1" 4 rods');
+    expect(token.text).toContain('Pipes:\n\n- main line 1" 4 rods');
     expect(token.text).not.toContain('not counted yet');
   });
 });

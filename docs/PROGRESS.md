@@ -7091,6 +7091,14 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       kalimat lain; "wkwk" tidak lagi dibalas bahasa Inggris (kata tanpa huruf hidup bukan bukti
       bahasa); permintaan resep dikenali di luar bidang tanpa menunggu model 27 detik.
 
+- [x] P42-22 Audit live di browser: empat jawaban gagal dan dua yang terlalu padat (probe v12)
+
+      21 pertanyaan sebagai tamu di ai.pralon.co.id. "Beda SNI sama JIS" dan "pipa buat rumah" kini
+      punya fakta sendiri; "ga paham" dijawab versi gampang dari
+      `data/knowledge/simple-answers.json`; "paling kecil/paling gede" sesudah daftar ukuran dibaca
+      dari katalog tanpa model; alasan ukuran pipa dan jumlah batang ditulis per poin, artinya dulu.
+      Terbuka: tempat beli per kota menunggu daftar distributor dari Pralon.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

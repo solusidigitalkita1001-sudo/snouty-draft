@@ -188,11 +188,9 @@ export function layoutReply(solution: ActiveSolution, locale: Locale): string {
   );
   const fittings = rows.filter((b) => !pipes.includes(b));
   const list = (items: typeof rows) =>
-    items
-      .map(
-        (b) => `${spokenPurpose(b.purpose ?? b.item, en)} ${b.size} ${num(b.quantity)} ${b.unit}`,
-      )
-      .join(', ');
+    items.map(
+      (b) => `${spokenPurpose(b.purpose ?? b.item, en)} ${b.size} ${num(b.quantity)} ${b.unit}`,
+    );
   const stale = solution.stale
     ? en
       ? ' The requirement changed after this calculation; press Compose recommendation again for current figures.'
@@ -208,26 +206,19 @@ export function layoutReply(solution: ActiveSolution, locale: Locale): string {
         ? ' The number of pipe lengths is not counted yet — that needs the size of the building (length × width); the size of each run is above.'
         : ' Jumlah batang pipanya belum dihitung — itu perlu ukuran bangunannya (panjang × lebar); ukuran tiap jalurnya ada di atas.'
       : '';
-  if (en) {
-    return (
-      'The installation section is below.' +
-      (lines.length > 0 ? ` The runs: ${lines.join('; ')}.` : '') +
-      pressure +
-      (pipes.length > 0 ? ` Pipes: ${list(pipes)}.` : '') +
-      (fittings.length > 0 ? ` Fittings: ${list(fittings)}.` : '') +
-      noPipeCount +
-      stale
-    );
-  }
-  return (
-    'Potongan instalasinya di bawah.' +
-    (lines.length > 0 ? ` Jalurnya: ${lines.join('; ')}.` : '') +
-    pressure +
-    (pipes.length > 0 ? ` Pipa: ${list(pipes)}.` : '') +
-    (fittings.length > 0 ? ` Fitting: ${list(fittings)}.` : '') +
-    noPipeCount +
-    stale
-  );
+  const listed = (title: string, items: readonly string[]) =>
+    items.length === 0 ? null : `${title}\n\n${items.map((item) => `- ${item}`).join('\n')}`;
+  return [
+    en ? 'The installation section is below.' : 'Potongan instalasinya di bawah.',
+    listed(en ? 'The runs:' : 'Jalurnya:', lines),
+    pressure.trim(),
+    listed(en ? 'Pipes:' : 'Pipa:', list(pipes)),
+    listed('Fitting' + (en ? 's:' : ':'), list(fittings)),
+    noPipeCount.trim(),
+    stale.trim(),
+  ]
+    .filter((part) => part !== null && part !== '')
+    .join('\n\n');
 }
 
 /**
@@ -262,6 +253,20 @@ export function runsReply(
     : `Jalur di solusi Anda: ${lines.join('; ')}.${pressure} Dasar tiap angka ada di "Tampilkan detail teknis" pada layar solusi.`;
 }
 
+/**
+ * Batang yang belum bisa dihitung: itu dulu yang dikatakan, lalu data yang ditunggu. Audit live
+ * 2026-12-25: jawabannya terkubur di ujung paragraf berisi semua jalur dan belasan fitting.
+ */
+function rodsUnknownReply(solution: ActiveSolution, locale: Locale): string | null {
+  const runs = solution.recommendation.systemLines
+    .filter((l) => !PRESSURE_SIZE.test(l.size))
+    .map((l) => `- ${l.name}: ${l.size}`);
+  if (runs.length === 0) return null;
+  return locale === 'en'
+    ? `I cannot count the pipe lengths yet because I do not have the size of the building. Tell me its length × width in metres and I will work it out.\n\nThe pipe sizes are already set:\n\n${runs.join('\n')}`
+    : `Jumlah batangnya belum bisa saya hitung karena ukuran bangunannya belum ada. Sebutkan panjang × lebarnya dalam meter, nanti langsung saya hitung.\n\nUkuran pipanya sudah ketemu:\n\n${runs.join('\n')}`;
+}
+
 export function rodsReply(solution: ActiveSolution, locale: Locale): string | null {
   const en = locale === 'en';
   const r = solution.recommendation;
@@ -269,7 +274,7 @@ export function rodsReply(solution: ActiveSolution, locale: Locale): string | nu
   const pipes = r.bom.filter(
     (b) => b.quantity > 0 && (/^pipa|^pipe/i.test(b.purpose ?? b.item) || PIPE_UNITS.has(b.unit)),
   );
-  if (pipes.length === 0) return null;
+  if (pipes.length === 0) return rodsUnknownReply(solution, locale);
   const list = pipes
     .map((b) => `${spokenPurpose(b.purpose ?? b.item, en)} ${b.size} ${num(b.quantity)} ${b.unit}`)
     .join(', ');
@@ -405,13 +410,37 @@ export function solutionReasonReply(solution: ActiveSolution, locale: Locale): s
   if (!line || reason === '') return null;
   const en = locale === 'en';
   const head = en ? `${line.name} is ${line.size}.` : `${line.name} ${line.size}.`;
+  // Jejak hitungan engine beberapa kalimat penuh angka; sebagai satu paragraf ia tidak terbaca
+  // orang awam (audit live 2026-12-25). Artinya dulu, lalu satu kalimat hitungan per poin.
+  const steps = reason.split(/(?<=\.)\s+(?=[\p{Lu}\d])/u);
+  const plain = simpleSolutionReason(solution, locale);
+  const basis =
+    steps.length === 1
+      ? ` ${reason}`
+      : `${plain === null ? '' : ` ${plain}`}\n\n${en ? 'How it was worked out:' : 'Hitungannya:'}\n\n${steps.map((s) => `- ${s}`).join('\n')}\n\n`;
   const tail = solution.stale
     ? en
       ? ' The requirement changed after this calculation; press Compose recommendation again for current figures.'
       : ' Kebutuhan sudah berubah setelah hitungan ini; tekan Susun rekomendasi lagi untuk angka terbaru.'
     : '';
-  return `${head} ${reason}${tail}`;
+  return `${head}${basis}${tail.trim() === '' ? '' : ` ${tail.trim()}`}`.trim();
 }
+
+/**
+ * Arti ukuran pipa utama tanpa satu angka pun, untuk orang awam. Hanya untuk jalur air bersih
+ * bertekanan yang ukurannya dipilih dengan mencoba beberapa ukuran — kalimat ini menjelaskan cara
+ * memilih itu, jadi tidak berlaku untuk pembuangan atau kasus lain.
+ */
+export function simpleSolutionReason(solution: ActiveSolution, locale: Locale): string | null {
+  const line = solution.recommendation.systemLines.find((l) => l.role === 'main');
+  if (line === undefined || !TRIED_SIZES.test(line.reason)) return null;
+  return locale === 'en'
+    ? 'It is the smallest size that can still serve every fixture. A smaller pipe makes the water run too fast and lose too much pressure on the way; a bigger one also works, but costs more.'
+    : 'Itu ukuran paling kecil yang masih sanggup melayani semua alat. Kalau lebih kecil, airnya terlalu kencang di dalam pipa dan tekanannya banyak hilang di jalan; kalau lebih besar tetap bisa, tapi pipanya lebih mahal.';
+}
+
+/** Kalimat jejak ENG-501 ("Dicoba 10 ukuran; …"), penanda ukuran yang dipilih dengan mencoba. */
+const TRIED_SIZES = /\b(?:Dicoba|Tried) \d+/;
 
 /**
  * Pertanyaan TEKANAN atas solusi yang sudah dihitung ("berapa bar di keran paling atas?"): baris
