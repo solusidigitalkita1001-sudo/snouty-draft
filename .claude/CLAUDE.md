@@ -105,6 +105,22 @@ Setelah commit + push: `git pull` di `~/snouty` pada `snouty@192.168.1.10`, lalu
 `build → migrate → up → smoke`. Verifikasi di https://ai.pralon.co.id sebelum melapor selesai.
 Prosedur dan batasan server: `docs/DEPLOYMENT.md`.
 
+## Progres di Bagspace
+
+**Setiap ada progres, papan "Project Snouty" di Bagspace ikut diperbarui** (permintaan pemilik
+2026-12-25). Dikerjakan setelah rilis terverifikasi, sebelum melapor selesai.
+
+- Lihat papan: `node scripts/bagspace.mjs show`. Perbarui: `node scripts/bagspace.mjs apply <file.json>`
+  (bentuk berkasnya di kepala skrip; berkasnya di scratchpad, tidak di-commit).
+- Tiap item selesai jadi satu catatan (`log`) di kartu fasenya, dengan ID item. Fase baru dapat kartu
+  baru di Dikerjakan; fase yang tuntas pindah ke Selesai. Kendala dan pekerjaan yang ditemukan masuk
+  Menunggu Pralon atau Berikutnya, dan pindah ke Selesai saat beres. Deskripsi proyek ikut diperbarui
+  bila posisi atau hasil ujinya berubah.
+- Bahasa orang biasa: apa yang berubah bagi pengguna. Tanpa nama mesin model, spesifikasi server,
+  kredensial, atau data pelanggan.
+- Hanya sentuh kartu berawalan `snouty-`. Kartu, kolom, dan komentar buatan orang dibiarkan.
+- Akunnya di `.env.bagspace` (tidak di-commit). Login gagal → laporkan, jangan dipaksa masuk.
+
 ## Batasan teknis
 
 Monolith modular — tidak ada microservices. Tidak ada Python kecuali ada kebutuhan konkret.

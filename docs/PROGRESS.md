@@ -7059,6 +7059,11 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       0.40.26; qwen3.5:2b 11–13 detik tetapi mengaburkan fakta; gemma4:e2b 16–25 detik. Versi
       produksi tidak diubah.
 
+- [x] P42-17 Progres disalin ke "Project Snouty" di Bagspace (permintaan pemilik 2026-12-25)
+
+      `scripts/bagspace.mjs` membuat dan memperbarui kartu dari berkas JSON tanpa menyentuh kartu buatan
+      orang. Aturannya di `.claude/CLAUDE.md`: papan diperbarui setiap ada progres.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.
