@@ -7049,6 +7049,16 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       - 26 dari 27 balasan model melewati batas 15 detik selama audit; hampir setiap jawaban
         pengetahuan menunggu 15–17 detik untuk teks tetap yang sama.
 
+- [x] P42-16 Jawaban pengetahuan instan, teksnya diluweskan (keputusan pemilik 2026-12-25)
+
+      Baku `mode` di API kembali `hemat`: menunggu model 15 detik hampir selalu berakhir di teks yang
+      sama. 31 teks pengetahuan ditulis ulang lebih pendek dan langsung ke jawabannya; himpunan angka
+      tiap teks diperiksa sama sebelum dan sesudah, status "belum divalidasi" dipertahankan.
+
+      Naik versi Ollama diuji di kontainer terpisah: qwen3.5:4b tetap 5–6 token/detik di 0.35.1 maupun
+      0.40.26; qwen3.5:2b 11–13 detik tetapi mengaburkan fakta; gemma4:e2b 16–25 detik. Versi
+      produksi tidak diubah.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.
