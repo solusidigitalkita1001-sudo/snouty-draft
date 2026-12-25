@@ -18,6 +18,7 @@
  * dasar pernyataan apa pun tentang Pralon, dan produknya tidak dipakai sebagai pendukung
  * jawaban konsep.
  */
+import { suggestedQuestions } from './topic-suggestions.js';
 import { DEFAULT_LOCALE, type ConversationSubject, type Locale } from '@snouty/shared-types';
 import {
   FITTING_VS_MATERIAL,
@@ -968,7 +969,14 @@ async function answerConcept(
   if (u.families.length === 0 && u.productAspect === null && parseSize(input.message) !== null) {
     return { text: dimensionAnswer(input.message, [], pipeStandardRows(), locale).text, cards: [] };
   }
-  if (asksGeneralKnowledge(u)) {
+  // Pesan yang tidak terbaca maksudnya dan tidak menyebut produk juga berakhir di sini: dulu
+  // "toren gw luber terus" dijawab ikhtisar seluruh katalog (uji 2026-12-25).
+  const unread =
+    u.intent === null &&
+    u.families.length === 0 &&
+    u.productAspect === null &&
+    u.knowledgeTopics.length === 0;
+  if (asksGeneralKnowledge(u) || unread) {
     // Kasus yang solusinya sudah dihitung bukan "tanpa acuan": jalur solusinya sendiri acuan
     // yang paling dekat dengan pertanyaannya (produksi 2026-10-26).
     const drainageOnly =
@@ -985,6 +993,17 @@ async function answerConcept(
         ? runsReply(input.solution, locale, drainageOnly)
         : null;
     if (runs !== null) return { text: runs, cards: [] };
+    const suggestions = suggestedQuestions(u, locale);
+    if (suggestions.length > 0) {
+      return {
+        text: COPY.didYouMean,
+        cards: [
+          { kind: 'suggestions', questions: suggestions },
+          { kind: 'cta', action: 'CONTACT_TECHNICAL' },
+        ],
+        unanswered: 'no_source',
+      };
+    }
     return {
       text: COPY.noSourcedAnswer,
       cards: [{ kind: 'cta', action: 'CONTACT_TECHNICAL' }],

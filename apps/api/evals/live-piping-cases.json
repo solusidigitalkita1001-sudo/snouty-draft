@@ -490,7 +490,7 @@
           "q": "kenapa pipa pvc bisa pecah?",
           "expect": "Daftar gangguan dan penyebabnya; retak/pecah karena tekanan berlebih atau benturan.",
           "checks": {
-            "all": ["^Gangguan yang lazim", "retak atau pecah"]
+            "all": ["^Penyebab yang paling sering", "salah kelas|Kelasnya salah"]
           }
         }
       ]

@@ -180,14 +180,14 @@ describe('ruas pertanyaan produk menandai jalurnya', () => {
     ).toBe('spec_missing');
   });
 
-  it('pertanyaan yang tidak terbaca lalu dijawab daftar ragam → overview_fallback', async () => {
+  it('pertanyaan yang tidak terbaca tidak dijawab daftar ragam → no_source', async () => {
     const failing = {
       parseProductQuestion: async () => {
         throw new AiOutputInvalidError('product_question', 'rusak');
       },
     } as never;
     expect(await productExit(failing, catalog({}), answering({} as never), '???', {})).toBe(
-      'overview_fallback',
+      'no_source',
     );
   });
 

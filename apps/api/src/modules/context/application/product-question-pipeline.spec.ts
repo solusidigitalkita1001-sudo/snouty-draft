@@ -982,10 +982,9 @@ describe('runProductQuestion — SPESIFIKASI', () => {
     expect(cards(events).map((c) => c.kind)).toEqual(['cta', 'product']);
   });
 
-  it('parse model gagal → ragam produk, tidak bertanya balik, tidak melempar', async () => {
+  it('parse model gagal → dikatakan apa adanya, bukan ikhtisar katalog, tidak melempar', async () => {
     const events = await runProductQuestion(failingAi, catalog({}), noQuestions, input('???'));
-    expect(text(events)).not.toContain('Produk mana yang Anda maksud?');
-    expect(text(events)).toContain('Katalog produk Pralon belum terpasang');
+    expect(text(events)).toBe(PRODUCT_ANSWER_COPY.noSourcedAnswer);
     expect(events.at(-1)?.type).toBe('message.end');
   });
 });

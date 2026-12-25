@@ -2,6 +2,12 @@
   "$comment": "Penjelasan versi gampang (audit live 2026-12-25): dipakai ketika pengguna bilang tidak paham sesudah sebuah jawaban. Satu entri = satu pokok bahasan, dicocokkan lewat topik `knowledge-topic` atau keluarga produk pertanyaan sebelumnya. Isinya hanya menyederhanakan fakta yang sudah ada di pipe-facts.json atau pipe-knowledge.ts — tidak menambah klaim atau angka baru. Entri paling khusus ditulis lebih dulu.",
   "answers": [
     {
+      "topics": ["tkdn"],
+      "text": "Gampangnya, TKDN itu seberapa besar kandungan lokal sebuah produk. Pralon punya sertifikatnya.",
+      "textEn": "Put simply, TKDN is how much of a product is made in Indonesia. Pralon is certified.",
+      "source": "pipe-facts: tkdn"
+    },
+    {
       "topics": ["pipa freon"],
       "text": "Gampangnya, pipa freon harus tembaga. PVC cuma untuk buangan air AC-nya.",
       "textEn": "Put simply, refrigerant lines must be copper. PVC is only for the AC drain water.",

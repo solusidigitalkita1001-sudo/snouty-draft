@@ -82,6 +82,26 @@ function buildingFactsInText(message: string): number {
   ).length;
 }
 
+/** Selisih skor yang masih terhitung seri antara "bertanya" dan "menyatakan kebutuhan". */
+const QUESTION_TIE = 0.03;
+
+/**
+ * Pesan yang maksudnya ragu tetapi sama kuatnya terbaca pertanyaan, dan tidak membawa satu angka
+ * bangunan pun: "air keran bau kaporit", "beda clean out sama floor drain". Menyebut keran atau
+ * rumah bukan cerita tentang bangunan, dan formulir bukan jawaban sebuah pertanyaan (P42-29).
+ */
+function asksRatherThanStates(u: MessageUnderstanding): boolean {
+  if (u.intent !== null || /\d/.test(u.text)) return false;
+  const top = u.intentRanking[0];
+  const question = u.intentRanking.find((r) => PIPING_INTENTS.has(r.label));
+  return (
+    top !== undefined &&
+    question !== undefined &&
+    question.score >= PIPING_HINT_MIN &&
+    top.score - question.score <= QUESTION_TIE
+  );
+}
+
 /**
  * Topik pengetahuan yang pokoknya ALAT SUMBER AIR itu sendiri: pompa, toren, sumur. Kata yang sama
  * dibaca parser nilai sebagai sumber air, jadi di pertanyaan tentang alat itu ia pokok yang
@@ -228,7 +248,11 @@ export function certainIntent(
   // puluhan detik untuk sampai ke kesimpulan yang sama.
   if (fine === undefined) {
     if (u.mentionsCompetitor) return null;
-    if (answersFromKnowledge(u, hasExistingRequirements) || asksGeneralKnowledge(u))
+    if (
+      answersFromKnowledge(u, hasExistingRequirements) ||
+      asksRatherThanStates(u) ||
+      asksGeneralKnowledge(u)
+    )
       return sure('PRODUCT_LOOKUP');
     // Ragu tetapi menyebut sendiri keluarga produknya dan tidak membawa kebutuhan: "Gue butuh
     // fitting elbow 90 derajat buat uPVC 3/4". Ada rekomendasi Pralon?" dijawab ruas pertanyaan
@@ -405,6 +429,7 @@ export function withRequirementPrecedence(
   const renovationStated = u.intent === null && statesRenovation(u.text);
   if (
     knowledge ||
+    asksRatherThanStates(u) ||
     ownTerminalAnswer ||
     (!recommendationAsLookup &&
       !renovationStated &&
@@ -556,7 +581,12 @@ export function asksGeneralKnowledge(u: MessageUnderstanding): boolean {
   // peringkat teratasnya harus benar-benar menunjuk pertanyaan pipa, lengkap dengan lantai
   // skornya — tanpa itu, derau 0,4-an akan menarik pesan apa pun ke jalur ini (P30-07).
   const intent = u.intent?.label ?? null;
-  if (intent === null) return pointsAtPiping(u);
+  // Bahan yang disebut namanya punya penjelasannya sendiri: "pralon jual pipa galvanis?" ragu antara
+  // dua label produk, dan keduanya dijawab jalur bahan (uji 2026-12-25).
+  if (intent === null) {
+    const nearest = u.intentRanking[0]?.label;
+    return pointsAtPiping(u) && (u.families.length === 0 || nearest === 'knowledge_question');
+  }
   if (!MAY_ASK_GENERAL.has(intent)) return false;
   // Bahan yang dikenali punya penjelasan sendiri yang utuh ("apa itu pipa PVC?"); yang tidak
   // dikenali ("apa itu thrust block?") tidak punya apa pun untuk dirakit kode.

@@ -77,6 +77,9 @@ const FactSchema = z
     contact: z.boolean().optional(),
     /** Jawabannya utuh sendirian: topik lain yang ikut terbaca tidak ditempelkan di bawahnya. */
     complete: z.boolean().optional(),
+    /** Pokok ini sebagai pertanyaan baku: ditawarkan saat maksud pengguna mendekati tapi belum pasti. */
+    question: z.string().min(1).optional(),
+    questionEn: z.string().min(1).optional(),
     /**
      * Data resmi yang belum ada untuk topik ini (umur pakai, tabel kimia, tekanan kerja PVC). Jawaban
      * yang memakai fakta ini menawarkan tim teknis dan tercatat di log sebagai data yang dicari.

@@ -1,7 +1,7 @@
 {
   "name": "intent",
   "description": "Apa yang diminta sebuah pesan. Satu label per pesan; perilaku tiap label hidup di kode (labels.ts). Kalimat yang gagal dikenali di produksi ditambahkan ke label yang benar — kalimat serupa berikutnya langsung dikenali.",
-  "threshold": 0.65,
+  "threshold": 0.61,
   "margin": 0.015,
   "labels": {
     "greeting": [
@@ -203,7 +203,9 @@
       "apaan sih ga jelas",
       "jawabannya ga jelas banget",
       "kenapa lu nanya mulu sih",
-      "nanya terus kapan jawabnya"
+      "nanya terus kapan jawabnya",
+      "ah lu mah ga pinter",
+      "payah nih jawabannya"
     ],
     "question_opener": [
       "hi, i want to ask something",
@@ -288,7 +290,9 @@
       "can i download the report as a pdf?",
       "is there a printable report?",
       "hitungin pipa rumah gw dong",
-      "itungin dong pipa gw"
+      "itungin dong pipa gw",
+      "kamu bisa gambarin jalur pipanya ga",
+      "bisa gambar jalurnya?"
     ],
     "out_of_scope": [
       "cuaca hari ini gimana?",
@@ -398,7 +402,16 @@
       "does pralon have job openings?",
       "pralon sudah berdiri lama ya?",
       "pipa pralon buatan mana",
-      "pralon produk indonesia bukan"
+      "pralon produk indonesia bukan",
+      "iso pralon cuma 9001 doang?",
+      "sertifikat iso nya cuma satu?",
+      "pralon punya iso apa lagi",
+      "milestone pralon itu apa aja",
+      "pencapaian pralon apa aja",
+      "sertifikatnya apa aja?",
+      "terus sertifikatnya apa aja?",
+      "pralon udah berapa lama berdiri?",
+      "pabriknya dimana?"
     ],
     "competitor_question": [
       "pralon vs rucika bagusan mana?",
@@ -875,7 +888,8 @@
       "the galvanised pipes at home are rusty, what should i replace them with?",
       "old steel pipe keeps rusting, which pipe should i use instead?",
       "kalau mau yang murah ada ngga",
-      "ada pilihan yang lebih murah ngga?"
+      "ada pilihan yang lebih murah ngga?",
+      "pipa galvanis di kamar mandi sudah karatan, sebaiknya ganti pipa apa"
     ],
     "requirement_building": [
       "renovasi instalasi air rumah, tambah 1 kamar mandi",
@@ -961,7 +975,8 @@
       "irigasi tetes kebun 2 hektar, pipa utamanya ukuran berapa",
       "pipa induk irigasi tetes lahan cabai berapa inci",
       "drip irrigation for 2 hectares, what size main line",
-      "mau bikin peternakan ayam, perlu pipa air minum ternak"
+      "mau bikin peternakan ayam, perlu pipa air minum ternak",
+      "sprinkler kebun 500 m2"
     ],
     "requirement_technical": [
       "perluasan jaringan spam, tambah 200 sr ke pipa induk lama",
@@ -1033,7 +1048,8 @@
       "kampung 60 rumah ambil air bersih dari mata air jarak 1,5 km",
       "hidroponik 100 lubang pipa berapa inch",
       "selokan depan rumah mau pakai pipa",
-      "pipe for swimming pool 8x4"
+      "pipe for swimming pool 8x4",
+      "pipa buat ngalirin air ke kolam renang"
     ],
     "requirement_mutation": [
       "tambah satu kamar mandi",
@@ -1136,7 +1152,13 @@
       "kenapa tekanannya harus 0,3 bar",
       "boleh pakai pipa 1/2 inci aja biar murah",
       "pakai ukuran lebih kecil boleh ngga biar hemat",
-      "kenapa tidak pakai yang lebih kecil saja"
+      "kenapa tidak pakai yang lebih kecil saja",
+      "yakin cukup segitu?",
+      "yakin cukup?",
+      "yakin nih ukurannya bener?",
+      "pipanya kegedean ga tuh?",
+      "apa ngga kekecilan ukurannya?",
+      "are you sure that is enough?"
     ],
     "system_layout_question": [
       "arah jalur pipanya gimana?",
@@ -1426,7 +1448,9 @@
       "bisa kirim ke luar negeri?",
       "garansi pipa hdpe berapa tahun?",
       "bisa cod ga?",
-      "bisa bayar di tempat?"
+      "bisa bayar di tempat?",
+      "bisa nyicil ga",
+      "bisa bayar tempo?"
     ],
     "where_to_buy": [
       "belinya di mana ya?",
@@ -1442,7 +1466,9 @@
       "which shop sells pralon pipe?",
       "is there a pralon distributor near me?",
       "ada toko di jakarta ngga?",
-      "siapa yang jual pipa pralon di bogor?"
+      "siapa yang jual pipa pralon di bogor?",
+      "gw di medan, ada yang jual?",
+      "di makassar ada yang jual ga"
     ],
     "identity_question": [
       "lu robot ya?",
@@ -1457,7 +1483,8 @@
       "anda ini siapa?",
       "lu siapa sih",
       "ini chat sama orang asli apa mesin?",
-      "gue lagi ngobrol sama manusia apa bot"
+      "gue lagi ngobrol sama manusia apa bot",
+      "who are you"
     ],
     "human_contact": [
       "bisa ngomong sama orang ngga?",
@@ -1473,7 +1500,10 @@
       "saya mau ngobrol langsung sama tim pralon",
       "minta nomor wa sales dong",
       "minta nomor sales dong",
-      "nomor sales nya siapa?"
+      "nomor sales nya siapa?",
+      "gw mau komplen produk",
+      "produknya cacat mau lapor",
+      "mau lapor barang rusak"
     ]
   }
 }

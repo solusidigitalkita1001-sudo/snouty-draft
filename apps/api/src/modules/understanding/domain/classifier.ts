@@ -19,6 +19,8 @@ export interface LabelScore {
   readonly score: number;
   /** Contoh yang memberi skor itu — untuk diagnosis "kenapa dikenali begini". */
   readonly example: string;
+  /** Keyakinan hasil belajar (±0–1); kosong bila pesannya sama dengan sebuah contoh. */
+  readonly confidence?: number;
 }
 
 export interface Verdict {
@@ -51,7 +53,10 @@ export function rank(query: Float32Array, examples: readonly EmbeddedExample[]):
 }
 
 export function decide(
-  catalog: Pick<Catalog, 'threshold' | 'margin'> & { readonly window?: number },
+  catalog: Pick<Catalog, 'threshold' | 'margin'> & {
+    readonly window?: number;
+    readonly confidence?: number;
+  },
   ranked: readonly LabelScore[],
 ): Verdict {
   const top = ranked[0];
@@ -59,6 +64,9 @@ export function decide(
   // Contoh negatif (`none`) yang paling mirip berarti pesan ini bukan urusan katalog ini — untuk
   // katalog multi-label pun: label lain yang kalah dari `none` tidak dihitung cocok.
   if (top?.label === NONE_LABEL) return { best: null, matched: [], ranked };
+  // Mirip tetapi hasil belajarnya lemah: lebih baik ragu (ditanyakan balik) daripada menebak.
+  if ((top?.confidence ?? 1) < (catalog.confidence ?? 0))
+    return { best: null, matched: [], ranked };
   // Label lain ikut cocok hanya di dalam jendela di bawah label teratas (katalog multi-label).
   const floor = Math.max(catalog.threshold, (top?.score ?? 0) - (catalog.window ?? 1));
   const matched = ranked.filter((r) => r.label !== NONE_LABEL && r.score >= floor);

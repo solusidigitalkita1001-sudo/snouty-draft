@@ -47,6 +47,8 @@ import {
 } from './extraction-to-updates.js';
 import { conversationTitle } from '../domain/conversation-title.js';
 import { afterFirstClause, isOpenerReply, socialKind, socialReply } from '../domain/social.js';
+import { separateQuestions } from './separate-questions.js';
+import { languageByVocabulary } from '../infrastructure/language-vocabulary.js';
 import { replyLanguageOf } from '../domain/reply-language.js';
 import { LlmUnavailableError } from '../../ai/domain/ai.errors.js';
 import { productFaqSystemPrompt } from '../../ai/application/prompts.js';
@@ -218,6 +220,7 @@ export class MessageService {
     // Bahasa balasan dari kalimat pengguna, bukan tombol bahasa (keputusan pemilik 2026-10-19).
     // Pesan yang tidak jelas bahasanya ("ok", "4 inch") tetap di bahasa percakapan.
     const locale =
+      languageByVocabulary(text) ??
       replyLanguageOf(text, (t) => this.understanding?.entities.withoutNames(t) ?? t) ??
       row.language;
     if (locale !== row.language) {
@@ -342,6 +345,70 @@ export class MessageService {
     // balasan, dan pagar anti-ulang — jadi selalu diambil.
     const history = await this.conversations.messages(conversationId, actor);
     const recentTurns = recentTurnsOf(history);
+    const askProduct = (
+      message: string,
+      understanding: MessageUnderstanding,
+      onUnanswered: (reason: UnansweredReason) => void,
+    ) =>
+      runProductQuestion(
+        ai,
+        this.catalog,
+        this.productQuestions,
+        {
+          messageId,
+          message,
+          recentTurns,
+          locale,
+          understanding,
+          lexicon: this.lexicon(),
+          solution,
+          state,
+          ...(state.subject ? { subject: state.subject } : {}),
+          // Data resmi yang dicari tetapi belum ada (UNAVAILABLE per topik) — terbaca dari log
+          // produksi sebagai bahan OQ-54/55: `grep "data pengetahuan belum ada"`.
+          onGap: (gap) =>
+            this.logger?.info(
+              { conversationId, topic: gap.topic, gap: gap.gap },
+              'data pengetahuan belum ada',
+            ),
+          onUnanswered,
+        },
+        this.reply,
+        // Baku nonaktif: teks deterministiknya utuh; model 7B hampir selalu ditolak pagar
+        // struktur — satu menit untuk hasil yang dibuang (env LLM_FAQ_REWRITE).
+        mode === 'kualitas' || loadEnv().LLM_FAQ_REWRITE ? productFaqSystemPrompt(locale) : null,
+        this.knowledge,
+      );
+
+    const questions = await separateQuestions(text, (part) => this.understand(part));
+    if (questions !== null) {
+      const answers: (readonly AssistantStreamEvent[])[] = [];
+      for (const { understanding, kind } of questions) {
+        answers.push(
+          kind === 'company'
+            ? (
+                await runCompanyQuestion(this.company ?? NO_COMPANY_KNOWLEDGE, {
+                  messageId,
+                  understanding,
+                  subject: undefined,
+                  locale,
+                })
+              ).events
+            : await askProduct(understanding.text, understanding, (reason) =>
+                this.noteUnanswered(understanding.text, reason, understanding),
+              ),
+        );
+      }
+      const reply = answers.map(textOf).join('\n\n');
+      const cards = uniqueCards(answers.flatMap(cardsOf));
+      await this.conversations.appendAssistantMessage(conversationId, reply, cards, null);
+      return [
+        { type: 'message.start', messageId },
+        { type: 'token', text: reply },
+        ...cards.map((card) => ({ type: 'card', card }) as const),
+        endEvent(messageId),
+      ];
+    }
     // Pertanyaan tentang kasus itu sendiri ("kenapa harus pakai pompa transfer?") juga lanjutan:
     // dijawab di atas DATA kasus, bukan lewat perencana ke obrolan umum (uji 2026-10-09: 29 s dan
     // jawaban "kami fokus pada ukuran pipa" padahal pompanya dihitung).
@@ -624,37 +691,9 @@ export class MessageService {
     // Pertanyaan produk: ruas sendiri, nol ekstraksi, jawaban dari katalog.
     if (decision.intent === 'PRODUCT_LOOKUP') {
       let unanswered: UnansweredReason | undefined;
-      const answer = await runProductQuestion(
-        ai,
-        this.catalog,
-        this.productQuestions,
-        {
-          messageId,
-          message: text,
-          recentTurns,
-          locale,
-          understanding: u,
-          lexicon: this.lexicon(),
-          solution,
-          state,
-          ...(state.subject ? { subject: state.subject } : {}),
-          // Data resmi yang dicari tetapi belum ada (UNAVAILABLE per topik) — terbaca dari log
-          // produksi sebagai bahan OQ-54/55: `grep "data pengetahuan belum ada"`.
-          onGap: (gap) =>
-            this.logger?.info(
-              { conversationId, topic: gap.topic, gap: gap.gap },
-              'data pengetahuan belum ada',
-            ),
-          onUnanswered: (reason) => {
-            unanswered = reason;
-          },
-        },
-        this.reply,
-        // Baku nonaktif: teks deterministiknya utuh; model 7B hampir selalu ditolak pagar
-        // struktur — satu menit untuk hasil yang dibuang (env LLM_FAQ_REWRITE).
-        mode === 'kualitas' || loadEnv().LLM_FAQ_REWRITE ? productFaqSystemPrompt(locale) : null,
-        this.knowledge,
-      );
+      const answer = await askProduct(text, u, (reason) => {
+        unanswered = reason;
+      });
       timer.mark('answer');
       this.noteUnanswered(spoken, unanswered, u);
       // Subjek berganti ke produk yang disebut — pergantian topik yang disengaja pengguna.
@@ -1344,3 +1383,8 @@ const CASE_QUESTIONS: ReadonlySet<string> = new Set([
   'use_question',
   'advice_request',
 ]);
+
+/** Dua jawaban bisa membawa tombol yang sama; cukup satu. */
+function uniqueCards(cards: readonly AssistantCard[]): AssistantCard[] {
+  return [...new Map(cards.map((card) => [JSON.stringify(card), card])).values()];
+}

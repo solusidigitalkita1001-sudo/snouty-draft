@@ -2,8 +2,8 @@
  * UnderstandingService — memahami pesan dari CONTOH, bukan dari pola kalimat di kode.
  *
  * Saat boot, semua contoh di katalog data disandikan sekali (vektornya di-cache di berkas,
- * jadi boot berikutnya gratis). Per pesan: satu penyandian, lalu perbandingan kosinus dengan
- * seluruh contoh di setiap katalog. Di CPU server ini puluhan milidetik — bukan puluhan detik
+ * jadi boot berikutnya gratis). Per pesan: satu penyandian, lalu pemeringkat yang belajar dari
+ * seluruh contoh di setiap katalog (`trained-ranker.ts`). Di CPU server ini puluhan milidetik — bukan puluhan detik
  * model generatif — dan hasilnya bisa dijelaskan: "dikenali sebagai X karena mirip contoh Y".
  *
  * Yang tidak yakin dibiarkan `null`; pemanggil (router) yang memutuskan apakah model generatif
@@ -14,7 +14,7 @@ import type { Logger } from 'pino';
 import type { TextEncoder } from '../../ai/domain/text-encoder.port.js';
 import { maskValues } from '../domain/value-mask.js';
 import { examplesOf, type Catalog } from '../domain/catalog.js';
-import { decide, rank, type EmbeddedExample, type Verdict } from '../domain/classifier.js';
+import { decide, type EmbeddedExample, type Verdict } from '../domain/classifier.js';
 import type {
   CatalogName,
   CompanyTopicLabel,
@@ -31,6 +31,7 @@ import type {
   ClaimCheckLabel,
   ComputeRequestLabel,
 } from '../domain/labels.js';
+import { TrainedRanker } from '../domain/trained-ranker.js';
 import type { EntityLexicon } from '../domain/vocabulary.js';
 import type { VectorCache } from '../infrastructure/file-vector.cache.js';
 import { unavailableUnderstanding, type MessageUnderstanding } from './message-understanding.js';
@@ -40,7 +41,7 @@ const QUERY_CACHE_MAX = 500;
 const RETRY_MS = 60_000;
 
 export class UnderstandingService {
-  private readonly embedded = new Map<CatalogName, EmbeddedExample[]>();
+  private readonly rankers = new Map<CatalogName, TrainedRanker>();
   private readonly byName = new Map<CatalogName, Catalog>();
   private readonly queryCache = new Map<string, Float32Array>();
   private readiness: Promise<void>;
@@ -176,9 +177,9 @@ export class UnderstandingService {
 
   private verdict(name: CatalogName, query: Float32Array, masked: Float32Array = query): Verdict {
     const catalog = this.byName.get(name);
-    const examples = this.embedded.get(name);
-    if (!catalog || !examples) return { best: null, matched: [], ranked: [] };
-    return decide(catalog, rank(catalog.maskValues ? masked : query, examples));
+    const ranker = this.rankers.get(name);
+    if (!catalog || !ranker) return { best: null, matched: [], ranked: [] };
+    return decide(catalog, ranker.rank(catalog.maskValues ? masked : query));
   }
 
   private get anyMasked(): boolean {
@@ -210,16 +211,16 @@ export class UnderstandingService {
     this.failedAt = null;
     try {
       let flushed = true;
+      let exampleCount = 0;
       for (const catalog of this.byName.values()) {
-        if (this.embedded.has(catalog.name as CatalogName)) continue; // sudah dari percobaan sebelumnya
+        if (this.rankers.has(catalog.name as CatalogName)) continue; // sudah dari percobaan sebelumnya
         const examples = examplesOf(catalog);
         const vectors = await this.vectorsFor(
           examples.map((e) => (catalog.maskValues ? maskValues(e.text) : e.text.toLowerCase())),
         );
-        this.embedded.set(
-          catalog.name as CatalogName,
-          examples.map((e, i) => ({ ...e, vector: vectors[i]! })),
-        );
+        const embedded: EmbeddedExample[] = examples.map((e, i) => ({ ...e, vector: vectors[i]! }));
+        exampleCount += embedded.length;
+        this.rankers.set(catalog.name as CatalogName, await TrainedRanker.train(embedded));
         // Disimpan per katalog: pemanasan yang gagal di tengah (±7 menit di CPU server) tidak
         // mengulang katalog yang sudah selesai.
         flushed = ((await this.cache?.flush()) ?? true) && flushed;
@@ -237,7 +238,7 @@ export class UnderstandingService {
         {
           encoder: this.encoder.id,
           catalogs: [...this.byName.keys()],
-          examples: [...this.embedded.values()].reduce((n, v) => n + v.length, 0),
+          examples: exampleCount,
           ms: Date.now() - started,
         },
         'contoh pemahaman tersandi',

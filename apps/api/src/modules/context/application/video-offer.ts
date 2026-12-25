@@ -219,6 +219,7 @@ const VIDEO_FOR_KNOWLEDGE_TOPIC: Readonly<Record<KnowledgeTopicLabel, VideoTopic
   'kamar mandi rembes': null,
   'pvc atau hdpe lebih murah': null,
   'pipa freon': null,
+  tkdn: null,
   'sni vs jis': 'product',
   'pipa rumah': 'product',
   'pipa casing': null,

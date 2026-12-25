@@ -1469,6 +1469,7 @@ export function ChatWorkspace() {
                     animate={turn.fresh === true && !reducedMotion}
                     cardsActive={turnIndex === turns.length - 1 && !sending}
                     onAnswers={submitAnswers}
+                    onAsk={(question) => void submitText(question)}
                     onHandoff={handoff}
                     handoffState={handoffState}
                     onSalesContact={() => contactSales('price')}
@@ -2431,6 +2432,8 @@ function AssistantTurn({
   animate: boolean;
   cardsActive: boolean;
   onAnswers: (answers: ReadonlyArray<{ readonly id: string; readonly option: string }>) => void;
+  /** Mengirim pertanyaan yang ditawarkan seolah pengguna mengetiknya. */
+  onAsk: (question: string) => void;
   onHandoff: (reason: string) => void;
   handoffState: 'idle' | 'sending' | 'sent';
   onSalesContact: () => void;
@@ -2474,6 +2477,7 @@ function CardView({
   card,
   active,
   onAnswers,
+  onAsk,
   onHandoff,
   handoffState,
   onSalesContact,
@@ -2489,6 +2493,8 @@ function CardView({
   /** Kartu di giliran terakhir — satu-satunya yang masih bisa dijawab. */
   active: boolean;
   onAnswers: (answers: ReadonlyArray<{ readonly id: string; readonly option: string }>) => void;
+  /** Mengirim pertanyaan yang ditawarkan seolah pengguna mengetiknya. */
+  onAsk: (question: string) => void;
   onHandoff: (reason: string) => void;
   handoffState: 'idle' | 'sending' | 'sent';
   onSalesContact: () => void;
@@ -2508,6 +2514,25 @@ function CardView({
 
   if (card.kind === 'clarification') {
     return <ClarificationCard questions={card.questions} active={active} onSubmit={onAnswers} />;
+  }
+
+  // Maksud yang belum pasti (P42-29): pertanyaan terdekat, ditekan untuk dikirim.
+  if (card.kind === 'suggestions') {
+    return (
+      <div className={styles.chips}>
+        {card.questions.map((question) => (
+          <button
+            key={question}
+            type="button"
+            className={styles.chip}
+            onClick={() => onAsk(question)}
+            disabled={!active}
+          >
+            {question}
+          </button>
+        ))}
+      </div>
+    );
   }
 
   // Potongan instalasi di dalam chat (P22-02) — gambar yang sama dengan tab Denah.

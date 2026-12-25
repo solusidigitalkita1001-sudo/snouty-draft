@@ -1,6 +1,7 @@
 /** P42-26: pertanyaan sehari-hari dari dua putaran uji 2026-12-25 — aturannya, bukan pengenalannya. */
 import { describe, expect, it, vi } from 'vitest';
 import { pipeStandardRows } from '../../product-knowledge/infrastructure/pipe-standards.loader.js';
+import { understandingOf } from '../../understanding/application/message-understanding.js';
 import { understood } from '../../understanding/testing/understood.js';
 import { parseSizes } from '../domain/size-parser.js';
 import { afterFirstClause, isOpenerReply, socialReply } from '../domain/social.js';
@@ -8,7 +9,7 @@ import { knowledgeFacts } from '../infrastructure/knowledge-facts.js';
 import { fittingScope } from './catalog-scope.js';
 import { typesMadeInSize } from './dimension-answer.js';
 import { extractionToUpdates } from './extraction-to-updates.js';
-import { answersFromKnowledge, certainIntent } from './intent-router.js';
+import { answersFromKnowledge, asksGeneralKnowledge, certainIntent } from './intent-router.js';
 import { knowledgeAnswer } from './knowledge-answer.js';
 
 const catalog = { search: vi.fn().mockResolvedValue([]) } as never;
@@ -181,5 +182,34 @@ describe('fitting untuk satu kelas pipa', () => {
     const families = ['PVC AW', 'FITTING PVC', 'FITTING HDPE'];
     expect(fittingScope([], ['elbow'], ['pvc aw'], families)).toEqual(['FITTING PVC']);
     expect(fittingScope([], ['tee'], ['hdpe'], families)).toEqual(['FITTING HDPE']);
+  });
+});
+
+describe('pertanyaan tidak dibalas formulir (P42-29)', () => {
+  const ranking = (...entries: [string, number][]) =>
+    entries.map(([label, score]) => ({ label, score, example: '' }));
+
+  it('keluhan yang ragu dan hanya menyebut keran atau rumah tetap pertanyaan', () => {
+    const u = understandingOf('air keran bau kaporit', {
+      mentionsRequirement: true,
+      intentRanking: ranking(['requirement_building', 0.65], ['knowledge_question', 0.64]),
+    });
+    expect(certainIntent(u, false)?.intent).toBe('PRODUCT_LOOKUP');
+  });
+
+  it('pesan yang membawa angka bangunan tetap kebutuhan', () => {
+    const u = understandingOf('rumah 2 lantai airnya kecil', {
+      mentionsRequirement: true,
+      intentRanking: ranking(['requirement_building', 0.65], ['knowledge_question', 0.64]),
+    });
+    expect(certainIntent(u, false)?.intent).not.toBe('PRODUCT_LOOKUP');
+  });
+
+  it('bahan yang disebut namanya dijawab jalur bahan walau intentnya ragu', () => {
+    const u = understandingOf('pralon jual pipa galvanis?', {
+      families: ['galvanis'],
+      intentRanking: ranking(['product_concept', 0.836], ['product_range', 0.829]),
+    });
+    expect(asksGeneralKnowledge(u)).toBe(false);
   });
 });

@@ -96,7 +96,7 @@ describe('composeCompanyAnswer — bentuk obrolan', () => {
     );
     expect(vm.needsTeam).toBe(true);
     const history = answer({ topic: 'history' });
-    expect(history.text).toMatch(/^PT Pralon adalah produsen/);
+    expect(history.text).toMatch(/^Perjalanan Pralon/);
     expect(history.text).toContain('Perjalanan Pralon mencakup');
   });
 

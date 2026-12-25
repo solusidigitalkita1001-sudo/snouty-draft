@@ -173,6 +173,7 @@ export const KNOWLEDGE_TOPICS = [
   // Audit live 2026-12-25: "apa bedanya sni sama jis?" dijawab profil perusahaan, dan "beli yang
   // mana buat rumah" dijawab ajakan bertanya sesudah 27 detik.
   'sni vs jis',
+  'tkdn',
   'laporan dan akun',
   'lupa password',
   'tagihan air naik',

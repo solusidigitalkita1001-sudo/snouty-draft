@@ -72,6 +72,7 @@ export const PRODUCT_ANSWER_COPY = {
    */
   noSourcedAnswer:
     'Kalau yang itu saya belum punya acuannya, dan saya tidak mau menebak. Coba tanyakan ke tim teknis Pralon, mereka bisa bantu jawab.',
+  didYouMean: 'Biar tidak salah jawab, maksudnya yang mana?',
   generalPractice:
     'Angka di atas mengikuti praktik dan standar yang disebut, bukan spesifikasi Pralon; tim teknis Pralon bisa memastikan angka resminya.',
 } as const;
@@ -113,6 +114,7 @@ export interface ProductAnswerCopy {
   readonly seeDocuments: (titles: readonly string[]) => string;
   readonly insufficient: (label: string, name: string) => string;
   readonly noSourcedAnswer: string;
+  readonly didYouMean: string;
   readonly generalPractice: string;
 }
 
@@ -148,6 +150,7 @@ export const PRODUCT_ANSWER_COPY_EN: ProductAnswerCopy = {
     `${label} for ${name} is not listed in the catalogue yet; Pralon's technical team can confirm it.`,
   noSourcedAnswer:
     'I do not have a reference I can stand behind for that, so I will not guess. The Pralon technical team can answer it.',
+  didYouMean: 'Just so I answer the right thing, which one do you mean?',
   generalPractice:
     'The figures above follow general practice and the standards named, not Pralon specifications; the Pralon technical team can confirm the official figures.',
 };

@@ -22,6 +22,11 @@ export const CatalogSchema = z.object({
    */
   window: z.number().min(0).max(1).default(1),
   /**
+   * Keyakinan minimum hasil belajar label teratas. Topik pengetahuan memakainya: diukur
+   * 2026-12-25, 0,35 memangkas topik yang salah dijawab sekitar 60 % tanpa mengurangi yang benar.
+   */
+  confidence: z.number().min(0).max(1).default(0),
+  /**
    * Angka dan ukuran disamarkan (`value-mask.ts`) di contoh maupun pesan sebelum dibandingkan —
    * untuk katalog yang labelnya tidak bergantung pada ukuran (aspek produk, QA smoke 2026-10-14).
    */

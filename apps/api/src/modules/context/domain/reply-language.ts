@@ -28,10 +28,10 @@ export function replyLanguageOf(
   text: string,
   withoutNames: (text: string) => string = (t) => t,
 ): Locale | null {
-  const signal = withoutNames(maskValues(text).replace(/\bN\b/g, ' '))
-    .split(/\s+/)
-    .filter(isPronounceable)
-    .join(' ');
+  const signal = pronounceable(withoutNames(maskValues(text).replace(/\bN\b/g, ' ')));
+  // "wait..... ISO pralon cuma 9001 doang?": seruan pungutan di depan membuat seluruh pesan terbaca
+  // Inggris (laporan pemilik 2026-12-25). Potongan yang tidak sepakat diputuskan franc.
+  if (clausesDisagree(signal)) return francLocale(signal);
   const [best, second] = detectAll(signal, { only: ['id', 'en'] });
   if (!best || !isLocale(best.lang)) return null;
   if (second && second.accuracy >= best.accuracy) return null;
@@ -73,6 +73,16 @@ export function replyLanguageOf(
  * menebaknya, dan "wkwk" dibalas bahasa Inggris (produksi 2026-12-25).
  */
 const isPronounceable = (word: string) => !/\p{L}/u.test(word) || /[aeiouy]/i.test(word);
+
+const pronounceable = (text: string) => text.split(/\s+/).filter(isPronounceable).join(' ');
+
+function clausesDisagree(signal: string): boolean {
+  const languages = signal
+    .split(/[.,;:!?]+/)
+    .map((clause) => detectAll(clause, { only: ['id', 'en'] })[0]?.lang)
+    .filter((lang) => lang !== undefined);
+  return new Set(languages).size > 1;
+}
 
 /** Jarak akurasi tinyld yang sudah terhitung seri; di bawah ini franc yang memutuskan. */
 const TIED_MARGIN = 0.1;

@@ -139,6 +139,8 @@ export type AssistantCard =
        */
       readonly auto?: boolean;
     }
+  /** Pertanyaan terdekat saat maksud pengguna belum pasti (P42-29); ditekan = dikirim sebagai pesan. */
+  | { readonly kind: 'suggestions'; readonly questions: readonly string[] }
   /**
    * Potongan instalasi di dalam chat (P22-02): kebutuhan bergambar solusi yang sudah dihitung —
    * data yang sama dengan tab Denah, digambar klien. Tidak pernah berisi markup.

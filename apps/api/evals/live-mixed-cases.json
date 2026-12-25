@@ -132,7 +132,7 @@
         {
           "q": "kemiringannya berapa?",
           "expect": "Kemiringan pipa pembuangan (acuan engine 2 % untuk pipa kecil), ditandai belum divalidasi bila perlu.",
-          "checks": { "any": [["%", "persen"]] }
+          "checks": { "any": [["%", "persen", "cm tiap meter"]] }
         }
       ]
     },

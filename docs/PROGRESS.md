@@ -7150,6 +7150,33 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       Angka 6 dari 10 itu tidak naik antar putaran: menambah pokok menutup pertanyaan yang sudah
       ketahuan, bukan yang belum. Kenaikannya butuh cara membaca yang lebih umum, item berikutnya.
 
+- [x] P42-29 Maksud dibaca dari semua contoh, bukan satu yang paling mirip
+
+      Pencocokan lama mengambil satu contoh terdekat, jadi menambah contoh hanya menutup kalimat
+      yang sudah ketahuan. Kini tiap katalog dilatih saat boot (regresi ridge berkernel,
+      `trained-ranker.ts`). Diukur pada contoh yang datang sesudah data latihnya: intent 43 → 71 %,
+      topik 50 → 65 %, jenis kasus 36 → 68 %. Boot lebih lama belasan detik.
+
+- [x] P42-30 Ragu berarti bertanya balik dengan pilihan, bukan menebak
+
+      Topik di bawah keyakinan 0,35 ditawarkan sebagai tombol pertanyaan ("maksudnya yang mana?").
+      Topik yang salah dijawab turun dari 136 ke sekitar 40 pada kumpulan yang sama. Pertanyaan yang
+      hanya menyebut keran atau rumah tidak lagi dibalas formulir, dan pesan yang tidak terbaca
+      tidak lagi dibalas daftar katalog.
+
+- [x] P42-31 Dua pertanyaan dalam satu pesan dijawab dua-duanya
+
+      Laporan pemilik: "milestone pralon apa aja? buktiin kenapa harus pake pralon" hanya dijawab
+      pertanyaan keduanya, dan "ISO pralon cuma 9001 doang?" tidak dikenali.
+
+- [x] P42-32 Bahasa balasan tidak berpindah karena satu kata pungutan
+
+      "wait..... ISO pralon cuma ... doang" dibalas Inggris. Kosakata jawaban dua bahasa milik
+      SNOUTY kini jadi bukti pertama; pada kalimat berlabel tidak ada yang salah.
+
+      Putaran kesembilan (pertanyaan baru, `evals/probe-v17-2026-12-25.json`): 20 dari 33 langsung
+      tepat, 6 ditanya balik dengan pilihan, 7 meleset (sebelumnya sekitar 4 dari 10 meleset).
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

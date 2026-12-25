@@ -71,6 +71,13 @@ describe('decide', () => {
     ).toEqual(['a']);
   });
 
+  it('keyakinan hasil belajar di bawah batas katalog → ragu, walau kemiripannya tinggi', () => {
+    const ranked = [{ label: 'a', score: 0.9, example: 'a', confidence: 0.2 }];
+    const catalog = { threshold: 0.5, margin: 0, confidence: 0.35 };
+    expect(decide(catalog, ranked)).toMatchObject({ best: null, matched: [] });
+    expect(decide(catalog, [{ ...ranked[0]!, confidence: 0.5 }]).best?.label).toBe('a');
+  });
+
   it('tanpa contoh sama sekali → ragu, tanpa lemparan', () => {
     expect(decide({ threshold: 0.5, margin: 0 }, [])).toEqual({
       best: null,

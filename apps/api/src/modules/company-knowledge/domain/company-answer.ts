@@ -124,11 +124,13 @@ export function composeCompanyAnswer(input: CompanyAnswerInput): CompanyAnswer {
   const available = wanted.filter((id) => sectionText(id, facts, locale) !== null);
   const missing = wanted.filter((id) => sectionText(id, facts, locale) === null);
 
-  // Ikhtisar dulu bila ada — tanpa itu "Pralon itu apa?" dimulai dari hal yang bukan intinya.
-  const ordered = [
-    ...available.filter((id) => id === 'overview'),
-    ...available.filter((id) => id !== 'overview'),
-  ];
+  // Ikhtisar dulu untuk profil umum; topik yang ditanya khusus (sejarah) dibuka jawabannya sendiri.
+  const ordered = TOPIC_SECTIONS[input.topic]
+    ? available
+    : [
+        ...available.filter((id) => id === 'overview'),
+        ...available.filter((id) => id !== 'overview'),
+      ];
   const limit = Math.max(DEPTH_LIMIT[depth], 1);
   const from = Math.min(input.alreadyShown ?? 0, ordered.length);
   const shown = ordered.slice(
