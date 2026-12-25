@@ -31,7 +31,7 @@
   height: 16px;
   padding: 0 4px;
   border-radius: var(--snouty-radius-chip);
-  font-size: var(--snouty-text-caption);
+  font-size: var(--snouty-text-label);
   font-weight: 600;
   line-height: 16px;
   text-align: center;

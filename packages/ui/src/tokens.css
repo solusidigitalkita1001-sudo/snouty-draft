@@ -129,25 +129,23 @@
   --snouty-focus-border: var(--snouty-action);
 
   /* ── Tipografi ─────────────────────────────────────────────────────────── */
-  --snouty-font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --snouty-font-sans: var(--font-figtree), system-ui, sans-serif;
   --snouty-font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 
-  --snouty-text-hero: 34px;
-  --snouty-text-onb-title: 27px;
-  --snouty-text-title: 23px;
-  --snouty-text-headline: 19px;
-  --snouty-text-section: 15px;
-  --snouty-text-intro: 14.5px;
-  --snouty-text-body: 14px;
-  --snouty-text-list: 13.5px;
-  --snouty-text-desc: 13px;
-  --snouty-text-helper: 12.5px;
-  --snouty-text-label: 11px;
-  --snouty-text-caption: 10px;
-  --snouty-text-micro: 9.5px;
+  --snouty-text-hero: 32px;
+  --snouty-text-title: 24px;
+  --snouty-text-headline: 20px;
+  --snouty-text-section: 16px;
+  --snouty-text-intro: 15px;
+  --snouty-text-body: 15px;
+  --snouty-text-list: 14px;
+  --snouty-text-desc: 14px;
+  --snouty-text-helper: 13px;
+  --snouty-text-label: 12px;
+  --snouty-text-caption: 11px;
+  --snouty-text-micro: 11px;
 
   --snouty-tracking-hero: -0.025em;
-  --snouty-tracking-onb: -0.028em;
   --snouty-tracking-title: -0.02em;
   --snouty-tracking-headline: -0.012em;
   --snouty-tracking-caption: 0.07em;
@@ -165,10 +163,9 @@
   --snouty-nav-rail-w: 60px;
   --snouty-panel-w: 300px;
   --snouty-panel-rail-w: 44px;
-  --snouty-header-h: 52px;
+  --snouty-header-h: 56px;
+  --snouty-chat-w: 760px;
   --snouty-drawer-max-w: 600px;
-  --snouty-onboarding-w: 860px;
-  --snouty-onboarding-h: 580px;
   --snouty-tap-min: 44px;
 
   /* ── Animasi ───────────────────────────────────────────────────────────── */

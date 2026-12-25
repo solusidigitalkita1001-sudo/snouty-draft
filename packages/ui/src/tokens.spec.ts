@@ -38,7 +38,6 @@ describe('manifest token', () => {
       'snouty-font-sans',
       'snouty-font-mono',
       'snouty-tracking-hero',
-      'snouty-tracking-onb',
       'snouty-tracking-title',
       'snouty-tracking-headline',
       'snouty-tracking-caption',
@@ -54,7 +53,6 @@ describe('manifest token', () => {
       'snouty-pulse',
       'snouty-flow',
       'snouty-progress',
-      'snouty-onboarding-h',
       'snouty-text-intro',
       'snouty-pipe-main',
     ]);

@@ -2,9 +2,9 @@
 import type { Locale } from '@snouty/shared-types';
 
 const ID = {
-  projectsTitle: 'PROYEK',
+  projectsTitle: 'Proyek',
   newProject: 'Proyek baru',
-  pinnedTitle: 'DISEMATKAN',
+  pinnedTitle: 'Disematkan',
   conversations: (n: number) => `${n} konsultasi`,
   menu: (title: string) => `Pilihan untuk ${title}`,
   pin: 'Sematkan',
@@ -14,7 +14,7 @@ const ID = {
   noProjects: 'Belum ada proyek.',
   delete: 'Hapus',
   // Halaman proyek
-  projectKicker: 'PROYEK',
+  projectKicker: 'Proyek',
   nameLabel: 'Nama proyek',
   namePlaceholder: 'Contoh: Rumah Bekasi, SPAM Desa Sukamaju',
   notesLabel: 'Catatan proyek',
@@ -78,9 +78,9 @@ const ID = {
 type LibraryCopy = typeof ID;
 
 const EN: LibraryCopy = {
-  projectsTitle: 'PROJECTS',
+  projectsTitle: 'Projects',
   newProject: 'New project',
-  pinnedTitle: 'PINNED',
+  pinnedTitle: 'Pinned',
   conversations: (n) => `${n} consultation${n === 1 ? '' : 's'}`,
   menu: (title) => `Options for ${title}`,
   pin: 'Pin',
@@ -89,7 +89,7 @@ const EN: LibraryCopy = {
   removeFromProject: 'Remove from project',
   noProjects: 'No projects yet.',
   delete: 'Delete',
-  projectKicker: 'PROJECT',
+  projectKicker: 'Project',
   nameLabel: 'Project name',
   namePlaceholder: 'For example: Bekasi house, Sukamaju village water supply',
   notesLabel: 'Project notes',

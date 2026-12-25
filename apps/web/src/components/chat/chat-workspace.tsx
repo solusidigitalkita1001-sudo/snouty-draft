@@ -41,6 +41,7 @@ import { AssistantMarkdown } from './assistant-markdown';
 import { autoAnalysisStart } from './auto-analysis';
 import { ComposerField } from './composer-field';
 import { useRevealedText } from './assistant-reveal';
+import { PipeFlow, ThinkingRow } from './thinking-row';
 import { useCaseRows } from './use-case-rows';
 import { ProductLookupCards } from './product-lookup-cards';
 import { VideoCards } from './video-cards';
@@ -908,7 +909,7 @@ export function ChatWorkspace() {
   const required = state?.completeness.required ?? 4;
   // Kartu "Yang sudah saya pahami" dan rail menghitung hal yang sama: baris yang terisi — dulu
   // kartu memakai empat field inti sehingga tertulis 4 sementara rail 5 (verifikasi 2026-10-08).
-  const rowsRead = rows.filter((row) => row.display !== 'Belum diisi').length;
+  const rowsRead = rows.filter((row) => row.display !== MISSING).length;
 
   /**
    * "Selesai": kirim hanya field yang benar-benar diubah, nol LLM. Bila solusi sudah
@@ -968,7 +969,7 @@ export function ChatWorkspace() {
   );
   const understoodCard =
     state !== null && useCase === null && filled > 0 ? (
-      <UnderstoodCard rows={rows} filled={rowsRead} />
+      <UnderstoodCard rows={rows.filter((row) => row.display !== MISSING)} filled={rowsRead} />
     ) : useCase !== null && useCaseFilled > 0 ? (
       <UnderstoodCard
         rows={useCase
@@ -979,6 +980,12 @@ export function ChatWorkspace() {
     ) : null;
   const readCount = useCase ? useCaseFilled : rowsRead;
   const inConversation = turns.length > 0;
+  // Kartu di giliran terakhir sudah punya tombolnya; dua tombol sama berdekatan membingungkan.
+  const lastTurn = turns.at(-1);
+  const lastTurnOffersSolution =
+    lastTurn !== undefined &&
+    'cards' in lastTurn &&
+    lastTurn.cards.some((card) => card.kind === 'cta' && card.action !== 'CONTACT_TECHNICAL');
   const activeStatus = solution
     ? COPY.activeStatus.ready
     : reopened
@@ -1325,12 +1332,6 @@ export function ChatWorkspace() {
                   ? projectView.name
                   : COPY.headerWelcomeTitle}
             </span>
-            {/* Badge mono berbingkai "SOLUSI SIAP" setelah solusi tersusun. Badge "LANGKAH n DARI 4"
-                dari prototipe dihapus (pemilik, 2026-10-07): hitungan langkah tidak berarti bagi
-                pengguna — meter kelengkapan di panel sudah menjawab "sudah sejauh mana". */}
-            {!mobile && inConversation && solution !== null && (
-              <span className={styles.headerStatus}>{COPY.solutionReady}</span>
-            )}
           </div>
           <div className={styles.headerActions}>
             {/* Laporan yang disusun di latar mengabari pemiliknya di sini (P27-07). Tamu tidak
@@ -1353,13 +1354,14 @@ export function ChatWorkspace() {
             {!mobile && solution !== null && screen === 'chat' && (
               <button
                 type="button"
-                className={styles.tabAction}
+                className={styles.headerPrimary}
                 onClick={() => setScreen('solution')}
               >
                 {COPY.viewSolution}
               </button>
             )}
-            {!mobile && solution !== null && (
+            {/* Satu aksi utama per layar (DD-02): laporan dibuat dari layar solusinya. */}
+            {!mobile && solution !== null && screen === 'solution' && (
               <button
                 type="button"
                 className={styles.headerPrimary}
@@ -1370,23 +1372,6 @@ export function ChatWorkspace() {
             )}
           </div>
         </header>
-        {/*
-          Ponsel, layar chat: satu baris tipis "Lihat solusi". "Buat laporan" dan "Simpan" ada di
-          bilah bawah layar solusi — dulu tiga lapis tombol (header, baris laporan, baris simpan)
-          memakan hampir separuh layar sebelum isi solusi (laporan pemilik 2026-10-12).
-        */}
-        {mobile && inConversation && solution !== null && screen === 'chat' && (
-          <div className={styles.mobileActions}>
-            <button
-              type="button"
-              className={styles.tabAction}
-              onClick={() => setScreen('solution')}
-            >
-              {COPY.viewSolution}
-            </button>
-          </div>
-        )}
-
         {/*
           Layar sambutan di dalam ruang konsultasi (prototipe, state `isWelcome`): mascot
           dengan gelembung komik, headline besar, lalu composer BERBENTUK KARTU di tengah —
@@ -1492,6 +1477,7 @@ export function ChatWorkspace() {
                     saveState={saveState}
                     onAnalyze={analyze}
                     analyzing={analyzing}
+                    {...(solution !== null ? { onViewSolution: () => setScreen('solution') } : {})}
                     onOpenProduct={(product) => setOpenProduct({ productId: product.productId })}
                   />
                   {turnIndex === lastUnderstoodIndex && understoodCard}
@@ -1500,16 +1486,7 @@ export function ChatWorkspace() {
             )}
             {lastUnderstoodIndex === -1 && understoodCard}
 
-            {sending && (
-              <div className={styles.thinkingRow} role="status" aria-label={COPY.thinking}>
-                <SnoutyAvatar mood="think" size={30} />
-                <div className={styles.dots} aria-hidden="true">
-                  <span className={styles.dot} />
-                  <span className={styles.dot} />
-                  <span className={styles.dot} />
-                </div>
-              </div>
-            )}
+            {sending && <ThinkingRow />}
 
             {Object.keys(stages).length > 0 && (
               <AnalysisOverlay
@@ -1628,6 +1605,7 @@ export function ChatWorkspace() {
             <SolutionView
               recommendation={solution}
               tab={solutionTab}
+              onOpenTab={setSolutionTab}
               onRecompute={() => startAnalysis(true)}
               // Titik air dipindah di skema: letaknya disimpan di kebutuhan, lalu ukuran pipa dan
               // daftar produk dihitung ulang di tab yang sama. Kasus teknis tidak punya lantai.
@@ -1725,6 +1703,16 @@ export function ChatWorkspace() {
                 onClick={() => scrollToBottom(true)}
               >
                 {COPY.newMessagesBelow}
+              </button>
+            )}
+            {/* Ponsel: jalan ke solusi ada di dekat jempol, bukan baris kedua di bawah header. */}
+            {mobile && solution !== null && !lastTurnOffersSolution && (
+              <button
+                type="button"
+                className={styles.solutionShortcut}
+                onClick={() => setScreen('solution')}
+              >
+                {COPY.viewSolution}
               </button>
             )}
             {/* Ponsel: bidang berbentuk pil + tombol kirim bulat 40px (board 13a). */}
@@ -2431,6 +2419,8 @@ function MeasureInputs({
  * Satu giliran asisten: teks diungkap bertahap (giliran baru, tanpa reduced-motion), kartu
  * masuk setelah teksnya selesai. Riwayat (`animate=false`) tampil utuh seketika.
  */
+const CARD_STAGGER_MS = 120;
+
 function AssistantTurn({
   turn,
   animate,
@@ -2449,21 +2439,29 @@ function AssistantTurn({
   saveState: 'idle' | 'saved';
   onAnalyze: () => void;
   analyzing: boolean;
+  /** Ada bila solusinya sudah tersusun: kartu hitungan menawarkan membukanya, bukan menyusun lagi. */
+  onViewSolution?: () => void;
   onOpenProduct: (product: ProductCardDto) => void;
 }) {
   const { shown, done } = useRevealedText(turn.text, animate);
   return (
     <div className={styles.assistantRow}>
-      <SnoutyAvatar mood={moodForCards(turn.cards)} size={30} />
+      <span className={styles.rowAvatar}>
+        <SnoutyAvatar mood={done ? moodForCards(turn.cards) : 'write'} size={36} />
+      </span>
       <div className={styles.assistantCol}>
         {turn.text !== '' && (
           <div className={styles.assistantBubble}>
-            <AssistantMarkdown text={shown} />
+            <AssistantMarkdown text={shown} writing={!done} />
           </div>
         )}
         {done &&
           turn.cards.map((card, index) => (
-            <div key={index} className={animate ? styles.cardEnter : undefined}>
+            <div
+              key={index}
+              className={animate ? styles.cardEnter : undefined}
+              style={animate ? { animationDelay: `${index * CARD_STAGGER_MS}ms` } : undefined}
+            >
               <CardView card={card} active={cardsActive} {...cardProps} />
             </div>
           ))}
@@ -2484,6 +2482,7 @@ function CardView({
   saveState,
   onAnalyze,
   analyzing,
+  onViewSolution,
   onOpenProduct,
 }: {
   card: AssistantCard;
@@ -2498,6 +2497,8 @@ function CardView({
   saveState: 'idle' | 'saved';
   onAnalyze: () => void;
   analyzing: boolean;
+  /** Ada bila solusinya sudah tersusun: kartu hitungan menawarkan membukanya, bukan menyusun lagi. */
+  onViewSolution?: () => void;
   onOpenProduct: (product: ProductCardDto) => void;
 }) {
   const COPY = useChatCopy();
@@ -2539,10 +2540,10 @@ function CardView({
     // Jawaban produk yang menawarkan tim teknis: satu tombol handoff — bukan "Data inti sudah
     // lengkap / Susun rekomendasi" yang tidak ada hubungannya (laporan pemilik 2026-10-06).
     return (
-      <div className={styles.ctaCard}>
+      <div className={styles.chips}>
         <button
           type="button"
-          className={styles.ctaButton}
+          className={styles.chip}
           onClick={() => onHandoff(COPY.contactTechnicalReason)}
           disabled={handoffState !== 'idle'}
         >
@@ -2557,23 +2558,35 @@ function CardView({
   }
 
   if (card.kind === 'cta') {
+    // Hanya giliran terakhir yang punya tombol: tombol mati di giliran lama hanya menambah pilihan.
+    if (!active) return null;
+    if (analyzing)
+      return (
+        <div className={styles.ctaCard} role="status">
+          <span className={styles.ctaText}>{COPY.calculating}</span>
+          <PipeFlow />
+        </div>
+      );
+    if (onViewSolution)
+      return (
+        <div className={styles.ctaCard}>
+          <span className={styles.ctaText}>{COPY.solutionReadyNote}</span>
+          <button type="button" className={styles.ctaButton} onClick={onViewSolution}>
+            {COPY.viewSolution}
+          </button>
+        </div>
+      );
     return (
       <div className={styles.ctaCard}>
-        <span>Data inti sudah lengkap.</span>
-        {/* Tombol di giliran lama nonaktif (review putaran 3, 3b): yang berlaku hanya giliran terakhir. */}
-        <button
-          type="button"
-          className={styles.ctaButton}
-          onClick={onAnalyze}
-          disabled={analyzing || !active}
-        >
-          {analyzing ? 'Menganalisis…' : COPY.analyzeCta}
+        <span className={styles.ctaText}>{COPY.readyToAnalyze}</span>
+        <button type="button" className={styles.ctaButton} onClick={onAnalyze}>
+          {COPY.analyzeCta}
         </button>
         <button
           type="button"
           className={styles.chip}
           onClick={onSave}
-          disabled={saveState === 'saved' || !active}
+          disabled={saveState === 'saved'}
         >
           {saveState === 'saved' ? COPY.saved : COPY.saveSolution}
         </button>
@@ -2637,10 +2650,6 @@ function CardView({
               : handoffState === 'sending'
                 ? COPY.unsupported.sending
                 : COPY.unsupported.sendToTechnical}
-          </button>
-          {/* Unduhan ringkasan kebutuhan (REPORT.md §9) menyusul bersama worker PDF. */}
-          <button type="button" className={styles.chip} disabled>
-            {COPY.unsupported.downloadSummary}
           </button>
         </div>
       </div>

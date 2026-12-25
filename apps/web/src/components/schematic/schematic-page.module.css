@@ -10,13 +10,13 @@
 }
 
 .title {
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.012em;
 }
 
 .error {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--snouty-muted);
 }
 

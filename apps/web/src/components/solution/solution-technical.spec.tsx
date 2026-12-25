@@ -54,23 +54,25 @@ const RECOMMENDATION = {
 } as unknown as Recommendation;
 
 describe('SolutionView — detail teknis', () => {
-  it('langkah bernomor terbuka sejak awal, dengan judul langkah dan tanpa kode aturan', () => {
+  it('cara hitung terlipat, tombolnya menyebut jumlah acuan, dan isinya tanpa kode aturan', () => {
     render(<SolutionView recommendation={RECOMMENDATION} tab="ringkasan" />);
-    // Terbuka tanpa diklik (laporan pemilik 2026-11-03): acuan hitungan hanya ada di dalamnya.
+    // Ringkas dulu (DD-02, menggantikan P33-21).
+    expect(screen.queryByText('Pilih ukuran pipa.')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Lihat cara hitungnya dan 1 acuannya' }));
     expect(screen.getByText('Kebutuhan air harian dan puncak.')).toBeTruthy();
     expect(screen.getByText('Pilih ukuran pipa.')).toBeTruthy();
     expect(document.querySelectorAll('ol li')).toHaveLength(2);
     // Angka dari tabel kode plambing menyebut kodenya (permintaan pemilik 2026-10-27).
     expect(document.body.textContent).toContain('Sumber: IPC Appendix E, Table E103.3(2)');
     expect(document.body.textContent).not.toMatch(/ENG-\d/);
-    // Dan tombolnya kini menyembunyikan, bukan menampilkan.
-    fireEvent.click(screen.getByRole('button', { name: /Sembunyikan detail teknis/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Sembunyikan cara hitungnya/ }));
     expect(screen.queryByText('Pilih ukuran pipa.')).toBeNull();
   });
 
   it('pedoman yang dipakai hitungan disebut satu daftar di bawah rekomendasi', () => {
     render(<SolutionView recommendation={RECOMMENDATION} tab="ringkasan" />);
-    expect(screen.getByText('DASAR & ACUAN')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Lihat cara hitungnya/ }));
+    expect(screen.getByText('Dasar & acuan')).toBeTruthy();
     expect(screen.getByText('IPC Appendix E, Table E103.3(2)')).toBeTruthy();
   });
 

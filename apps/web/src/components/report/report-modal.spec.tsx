@@ -95,7 +95,7 @@ describe('ReportModal', () => {
     expect(screen.getByText('Sistem 2 lantai dengan pipa utama 1".')).toBeTruthy();
     expect(screen.getByText('Pipa PVC AW 1"')).toBeTruthy();
     expect(screen.getByText('6 batang')).toBeTruthy();
-    expect(screen.queryByText('SUBTOTAL')).toBeNull();
+    expect(screen.queryByText('Subtotal')).toBeNull();
     expect(screen.queryByText('Total estimasi')).toBeNull();
   });
 
@@ -125,7 +125,7 @@ describe('ReportModal', () => {
       },
     });
 
-    expect(screen.getByText('SUBTOTAL')).toBeTruthy();
+    expect(screen.getByText('Subtotal')).toBeTruthy();
     expect(screen.getByText('PPN 11%')).toBeTruthy();
     expect(screen.getByText('Total estimasi')).toBeTruthy();
     expect(screen.getAllByText(formatRupiah(1234000)).length).toBeGreaterThan(0);

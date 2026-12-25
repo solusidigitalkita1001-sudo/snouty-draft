@@ -158,6 +158,8 @@ tautan merek memakai `#F4806E`.
 
 ## 4. Tipografi
 
+> Diganti DD-02 (2026-12-25) untuk UI: Figtree, skala 12–32px. Uraian di bawah masih berlaku untuk PDF.
+
 **IBM Plex Sans** (400/500/600/700) untuk semua teks; **IBM Plex Mono** (400/500) untuk label teknis,
 ukuran pipa, tag status, numeral langkah, timestamp, dan caption. Di-host sendiri lewat `next/font`,
 bukan dari Google Fonts.
@@ -186,18 +188,18 @@ bukan dari Google Fonts.
 
 Bila board/README dan prototipe berbeda, prototipe menang (OQ-25):
 
-| Metrik                       | Nilai                                     | Catatan                                      |
-| ---------------------------- | ----------------------------------------- | -------------------------------------------- |
-| Sidebar                      | **236px**                                 | sama di semua sumber                         |
-| Nav rail (sidebar diciutkan) | **60px**                                  | hanya ada di prototipe                       |
-| Panel kanan                  | **300px**                                 | README/board bilang 330px — prototipe menang |
-| Rail panel kanan             | **44px**                                  | README bilang 48px                           |
-| Header                       | **52px**                                  | sama                                         |
-| Drawer produk                | maks **600px**                            |                                              |
-| Modal                        | 580–620px                                 |                                              |
-| Onboarding desktop           | **860 × 580**, kolom hero 300px           | README bilang maks 580px                     |
-| Onboarding sempit            | bottom sheet 88vh, radius `14px 14px 0 0` |                                              |
-| Frame mobile                 | 390 × 844                                 |                                              |
+| Metrik                             | Nilai                                     | Catatan                                      |
+| ---------------------------------- | ----------------------------------------- | -------------------------------------------- |
+| Sidebar                            | **236px**                                 | sama di semua sumber                         |
+| Nav rail (sidebar diciutkan)       | **60px**                                  | hanya ada di prototipe                       |
+| Panel kanan                        | **300px**                                 | README/board bilang 330px — prototipe menang |
+| Rail panel kanan                   | **44px**                                  | README bilang 48px                           |
+| Header                             | **52px**                                  | sama                                         |
+| Drawer produk                      | maks **600px**                            |                                              |
+| Modal                              | 580–620px                                 |                                              |
+| Onboarding desktop (diganti DD-02) | **860 × 580**, kolom hero 300px           | README bilang maks 580px                     |
+| Onboarding sempit                  | bottom sheet 88vh, radius `14px 14px 0 0` |                                              |
+| Frame mobile                       | 390 × 844                                 |                                              |
 
 Radius: 4–5 (pill, tag) · 6 (tombol, input) · 8 (kartu) · 9–12 (modal) · 20 (chip) · 50% (dot, avatar).
 

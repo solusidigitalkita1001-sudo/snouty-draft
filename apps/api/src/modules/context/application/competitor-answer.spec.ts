@@ -16,7 +16,7 @@ describe('competitorAnswer', () => {
   it('topik solvent cement: fakta solvent cement Pralon, bukan profil perusahaan umum', () => {
     const text = competitorAnswer('id', ['solvent cement']);
     expect(text).toMatch(/^Produk merek lain tidak bisa saya nilai/);
-    expect(text).toContain('quick dry');
+    expect(text).toContain('Quick dry');
     expect(text).not.toContain('**Ragam produk**');
     expect(text).not.toMatch(/rucika|wavin|vinilon/i);
   });

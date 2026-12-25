@@ -56,13 +56,13 @@
 }
 
 .title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .number {
-  font-family: var(--snouty-font-mono);
-  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: var(--snouty-muted);
 }
 
@@ -118,9 +118,8 @@
 }
 
 .needsDesign {
-  font-family: var(--snouty-font-mono);
-  font-size: var(--snouty-text-micro);
-  letter-spacing: 0.06em;
+  font-size: var(--snouty-text-label);
+  font-weight: 500;
   color: var(--snouty-assumed-text);
   background: var(--snouty-assumed-bg);
   border: 1px solid var(--snouty-assumed-border);
@@ -168,8 +167,8 @@
 }
 
 .estimateTag {
-  font-family: var(--snouty-font-mono);
-  font-size: var(--snouty-text-caption);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--snouty-text-label);
   color: var(--snouty-assumed-text);
   border: 1px solid var(--snouty-assumed-border-strong);
   border-radius: 4px;
@@ -191,10 +190,9 @@
 }
 
 .kicker {
-  font-family: var(--snouty-font-mono);
-  font-size: var(--snouty-text-caption);
+  font-size: var(--snouty-text-label);
+  font-weight: 500;
   color: var(--snouty-caption);
-  letter-spacing: 0.07em;
 }
 
 .headline {
@@ -249,10 +247,9 @@
 .tableHead > * {
   padding-top: 9px;
   padding-bottom: 9px;
-  font-family: var(--snouty-font-mono);
-  font-size: var(--snouty-text-caption);
+  font-size: var(--snouty-text-label);
+  font-weight: 500;
   color: var(--snouty-muted);
-  letter-spacing: 0.06em;
 }
 
 .cellItem {
@@ -260,7 +257,7 @@
 }
 
 .cellMono {
-  font-family: var(--snouty-font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .cellQty {

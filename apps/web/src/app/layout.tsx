@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { APP_CANVAS } from '@snouty/ui/tokens';
-import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Figtree, IBM_Plex_Mono } from 'next/font/google';
 import { THEME_INIT_SCRIPT } from '../components/theme-toggle';
 import { LOCALE_INIT_SCRIPT, LocaleProvider } from '../components/locale';
 import { IllustrationSprite } from '../components/illustration/illustration';
@@ -10,11 +10,12 @@ import './globals.css';
  * Font di-host sendiri (SPEC §16). `next/font/google` mengunduh berkasnya saat
  * build dan menyajikannya dari domain kita — nol permintaan ke Google saat
  * runtime, sehingga CSP bisa dibuat ketat tanpa pengecualian.
+ *
+ * Figtree untuk seluruh antarmuka (DD-02); mono hanya untuk gambar teknik dan back-office.
  */
-const sans = IBM_Plex_Sans({
+const sans = Figtree({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-ibm-plex-sans',
+  variable: '--font-figtree',
   display: 'swap',
 });
 

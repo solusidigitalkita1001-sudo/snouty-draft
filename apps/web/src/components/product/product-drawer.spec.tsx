@@ -92,7 +92,7 @@ describe('ProductDrawer', () => {
     const current = await screen.findByText('3/4"', { selector: 'li' });
     expect(current.getAttribute('aria-current')).toBe('true');
     expect(screen.getByText('1"', { selector: 'li' }).getAttribute('aria-current')).toBeNull();
-    expect(screen.getByText('DIPAKAI DI SOLUSI INI · 3/4"')).toBeTruthy();
+    expect(screen.getByText('Dipakai di solusi ini · 3/4"')).toBeTruthy();
   });
 
   it('menampilkan fitting dari tabel kompatibilitas', async () => {

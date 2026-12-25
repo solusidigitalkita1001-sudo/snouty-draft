@@ -1,4 +1,4 @@
-/** Layar masuk. **Belum didesain (OQ-21)** — lihat `auth-copy.ts`. */
+/** Layar masuk (DD-02). */
 import { AuthForm } from '../../components/auth/auth-form';
 
 export default function MasukPage() {

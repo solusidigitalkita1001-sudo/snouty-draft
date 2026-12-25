@@ -11,9 +11,9 @@ import type { Locale } from '@snouty/shared-types';
 import { pickCopy, type CopyShape } from '../copy';
 
 export const CHAT_COPY = {
-  brand: { name: 'SNOUTY', kicker: 'PRALON ASSISTANT' },
+  brand: { name: 'SNOUTY', kicker: 'Pralon Assistant' },
   newConversation: 'Konsultasi Baru',
-  historyTitle: 'RIWAYAT',
+  historyTitle: 'Riwayat',
   collapsePanel: 'Ciutkan panel',
   expandPanel: 'Buka panel kebutuhan & solusi',
   /** Tamu tidak melihat riwayat — ajakan, bukan daftar kosong. */
@@ -23,7 +23,7 @@ export const CHAT_COPY = {
   deleted: 'Percakapan dihapus.',
   undo: 'Urungkan',
   deleteFailed: 'Percakapan belum bisa dihapus. Coba lagi sebentar lagi.',
-  saveSolution: 'Simpan hasil konsultasi',
+  saveSolution: 'Simpan',
   saveShort: 'Simpan',
   saved: 'Tersimpan',
   saveFailed: 'Konsultasi belum bisa disimpan. Coba lagi sebentar lagi.',
@@ -40,15 +40,23 @@ export const CHAT_COPY = {
     body: 'Tim Pralon menghubungi lewat email atau nomor HP di akun Anda. Percakapan ini ikut pindah, jadi tidak perlu cerita ulang.',
   },
   salesContact: {
-    solution: 'Minta dihubungi tim Pralon',
-    solutionShort: 'Hubungi Pralon',
+    solution: 'Hubungi Pralon',
+    solutionShort: 'Hubungi',
     price: 'Minta penawaran tim Pralon',
     sending: 'Mengirim…',
     sent: 'Tim Pralon akan menghubungi Anda',
     failed: 'Belum terkirim, coba lagi',
   },
-  /** Label aksesibel titik berpikir — tidak ada teksnya di prototipe. */
-  thinking: 'SNOUTY sedang berpikir',
+  /** Teks di samping maskot selama jawaban ditunggu — lihat `thinking-phase.ts`. */
+  thinkingPhase: {
+    reading: 'Membaca pesan Anda',
+    thinking: 'Sedang memikirkannya',
+    writing: 'Menulis jawaban',
+    almost: 'Sebentar lagi selesai',
+  },
+  calculating: 'Menghitung ukuran pipa',
+  solutionReadyNote: 'Hitungannya sudah jadi.',
+  readyToAnalyze: 'Datanya sudah cukup untuk dihitung.',
   toast: {
     title: 'Solusi tersimpan',
     sub: 'Terima kasih! Buka lagi kapan saja dari Riwayat.',
@@ -93,7 +101,7 @@ export const CHAT_COPY = {
     remaining: (missing: number) =>
       `${missing} kelompok data lagi sebelum SNOUTY dapat menyusun rekomendasi.`,
   },
-  solutionReady: 'SOLUSI SIAP',
+  solutionReady: 'Solusi siap',
   /** Judul percakapan aktif, diturunkan dari kebutuhan (prototipe `titleFrom`). */
   titleFor: (building: string | null, floors: number | null) => {
     if (building === 'industrial') return 'Pabrik — jalur air proses';
@@ -122,13 +130,13 @@ export const CHAT_COPY = {
   expandSidebar: 'Buka sidebar',
   newShort: 'Baru',
   menu: 'Riwayat',
-  menuTitle: 'RIWAYAT KONSULTASI',
+  menuTitle: 'Riwayat konsultasi',
   /** Tombol tutup drawer sidebar di layar sempit (OQ-51). */
   closeDrawer: 'Tutup menu',
   activeStatus: {
-    inProgress: 'SEDANG BERLANGSUNG',
-    ready: 'SOLUSI SIAP',
-    reopened: 'DIBUKA KEMBALI',
+    inProgress: 'Sedang berlangsung',
+    ready: 'Solusi siap',
+    reopened: 'Dibuka kembali',
   },
   footer: {
     guestName: 'Tamu',
@@ -144,7 +152,7 @@ export const CHAT_COPY = {
   closePanel: 'Tutup panel',
   analyzeCta: 'Susun rekomendasi',
   followUps: {
-    title: 'LANJUTKAN PERCAKAPAN',
+    title: 'Lanjutkan percakapan',
     items: (mainSize: string) => [
       'Kalau kamar mandi saya tambah satu?',
       `Kenapa pakai ukuran ${mainSize} di jalur utama?`,
@@ -162,16 +170,16 @@ export const CHAT_COPY = {
   /** Kartu "Yang sudah saya pahami" — grid 3 kolom, badge hijau jumlah data. */
   understood: {
     title: 'Yang sudah saya pahami',
-    readCount: (n: number) => `${n} DATA TERBACA`,
+    readCount: (n: number) => `${n} data terbaca`,
   },
 
   /** Rail panel terciut: teks vertikal. */
-  railLabel: 'KEBUTUHAN & SOLUSI',
-  railUnit: 'DATA',
+  railLabel: 'Kebutuhan & solusi',
+  railUnit: 'Data',
   send: 'Kirim',
   panelTitle: 'Panel Solusi',
-  requirementsLabel: 'KEBUTUHAN ANDA',
-  completenessLabel: 'KELENGKAPAN DATA',
+  requirementsLabel: 'Kebutuhan Anda',
+  completenessLabel: 'Kelengkapan data',
   boundaryTitle: 'Batas rekomendasi',
   // Janji kebijakan — jangan diparafrase.
   boundaryBody:
@@ -193,12 +201,12 @@ export const CHAT_COPY = {
   emptyState: 'Ceritakan kebutuhan Anda seperti berbicara dengan konsultan. Tanpa istilah teknis.',
 
   /** Layar 08 — kriteria netral saat pertanyaan kompetitor ditolak dibandingkan. */
-  criteriaTitle: 'KRITERIA YANG SEBAIKNYA DIPERIKSA',
+  criteriaTitle: 'Kriteria yang sebaiknya diperiksa',
 
   /** Layar 11 — validasi teknis / belum didukung. */
   /** Kartu produk dari jawaban pengetahuan produk — belum ada di desain (OQ-21). */
   productCards: {
-    title: 'PRODUK PRALON TERKAIT',
+    title: 'Produk Pralon terkait',
     open: 'Lihat detail',
   },
   /**
@@ -206,7 +214,7 @@ export const CHAT_COPY = {
    * dipakai bila caption videonya tidak layak jadi judul.
    */
   videoCards: {
-    title: 'VIDEO DARI PRALON',
+    title: 'Video dari Pralon',
     topic: { product: 'Kenal produk', installation: 'Cara pasang', usage: 'Cara pakai' },
     untitled: {
       product: 'Video produk Pralon',
@@ -221,16 +229,15 @@ export const CHAT_COPY = {
   contactTechnicalReason: 'Pertanyaan produk Pralon dari percakapan',
   unsupported: {
     title: 'Kebutuhan ini membutuhkan pengecekan teknis lebih lanjut',
-    capturedLabel: 'YANG SUDAH SAYA CATAT',
+    capturedLabel: 'Yang sudah saya catat',
     sendToTechnical: 'Kirim ke tim teknis Pralon',
     sending: 'Mengirim…',
     sent: 'Sudah dikirim ke tim teknis',
-    downloadSummary: 'Unduh ringkasan kebutuhan',
     slaNote: (hours: number) => `Tim teknis Pralon biasanya menanggapi dalam ${hours} jam kerja.`,
   },
 
   /** Layar 03 — kartu klarifikasi bernomor. */
-  clarificationTitle: 'AGAR SAYA TIDAK MENEBAK',
+  clarificationTitle: 'Agar saya tidak menebak',
   /** Label chip "belum tahu"; nilai yang dikirim ke API tetap 'Belum tahu' (protokol). */
   unknownOption: 'Belum tahu',
   skipToDefaults: 'Lewati dan gunakan asumsi standar',
@@ -278,9 +285,9 @@ export function stageLabel(stage: AnalysisStage, locale: Locale = 'id'): string 
 
 /** English twin of `CHAT_COPY` — same keys, same shape (enforced by `CopyShape`). */
 export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
-  brand: { name: 'SNOUTY', kicker: 'PRALON ASSISTANT' },
+  brand: { name: 'SNOUTY', kicker: 'Pralon Assistant' },
   newConversation: 'New Consultation',
-  historyTitle: 'HISTORY',
+  historyTitle: 'History',
   collapsePanel: 'Collapse panel',
   expandPanel: 'Open needs & solution panel',
   historyGuest: 'Sign up to save and reopen your consultations.',
@@ -289,7 +296,7 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
   deleted: 'Conversation deleted.',
   undo: 'Undo',
   deleteFailed: "The conversation couldn't be deleted. Try again in a moment.",
-  saveSolution: 'Save consultation result',
+  saveSolution: 'Save',
   saveShort: 'Save',
   saved: 'Saved',
   saveFailed: "The consultation couldn't be saved. Try again in a moment.",
@@ -306,13 +313,21 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
   },
   salesContact: {
     solution: 'Ask the Pralon team to contact me',
-    solutionShort: 'Contact Pralon',
+    solutionShort: 'Contact',
     price: 'Ask the Pralon team for a quote',
     sending: 'Sending…',
     sent: 'The Pralon team will contact you',
     failed: 'Not sent, try again',
   },
-  thinking: 'SNOUTY is thinking',
+  thinkingPhase: {
+    reading: 'Reading your message',
+    thinking: 'Thinking it through',
+    writing: 'Writing the answer',
+    almost: 'Almost done',
+  },
+  calculating: 'Calculating pipe sizes',
+  solutionReadyNote: 'The calculation is ready.',
+  readyToAnalyze: 'There is enough data to calculate.',
   toast: {
     title: 'Solution saved',
     sub: 'Thank you! Reopen it any time from History.',
@@ -349,7 +364,7 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
     remaining: (missing: number) =>
       `${missing} more data group${missing > 1 ? 's' : ''} before SNOUTY can draft a recommendation.`,
   },
-  solutionReady: 'SOLUTION READY',
+  solutionReady: 'Solution ready',
   titleFor: (building: string | null, floors: number | null) => {
     if (building === 'industrial') return 'Factory — process water line';
     if (building === 'boarding_house') return 'Boarding house — clean water installation';
@@ -373,12 +388,12 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
   expandSidebar: 'Open sidebar',
   newShort: 'New',
   menu: 'History',
-  menuTitle: 'CONSULTATION HISTORY',
+  menuTitle: 'Consultation history',
   closeDrawer: 'Close menu',
   activeStatus: {
-    inProgress: 'IN PROGRESS',
-    ready: 'SOLUTION READY',
-    reopened: 'REOPENED',
+    inProgress: 'In progress',
+    ready: 'Solution ready',
+    reopened: 'Reopened',
   },
   footer: {
     guestName: 'Guest',
@@ -394,7 +409,7 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
   closePanel: 'Close panel',
   analyzeCta: 'Compose recommendation',
   followUps: {
-    title: 'CONTINUE THE CONVERSATION',
+    title: 'Continue the conversation',
     items: (mainSize: string) => [
       'What if I add one more bathroom?',
       `Why use ${mainSize} on the main line?`,
@@ -411,15 +426,15 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
 
   understood: {
     title: "What I've understood so far",
-    readCount: (n: number) => `${n} DATA READ`,
+    readCount: (n: number) => `${n} data read`,
   },
 
-  railLabel: 'NEEDS & SOLUTION',
-  railUnit: 'DATA',
+  railLabel: 'Needs & solution',
+  railUnit: 'Data',
   send: 'Send',
   panelTitle: 'Solution Panel',
-  requirementsLabel: 'YOUR NEEDS',
-  completenessLabel: 'DATA COMPLETENESS',
+  requirementsLabel: 'Your needs',
+  completenessLabel: 'Data completeness',
   boundaryTitle: 'Recommendation boundary',
   boundaryBody:
     'This solution is planning guidance, not a technical certification. For implementation, the final plan should be reviewed with an installer or the Pralon technical team.',
@@ -437,14 +452,14 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
     'I could not read that message. Try again with the number of floors, bathrooms, and the water source.',
   emptyState: 'Describe your needs as if talking to a consultant. No technical terms needed.',
 
-  criteriaTitle: 'CRITERIA WORTH CHECKING',
+  criteriaTitle: 'Criteria worth checking',
 
   productCards: {
-    title: 'RELATED PRALON PRODUCTS',
+    title: 'Related Pralon products',
     open: 'View details',
   },
   videoCards: {
-    title: 'VIDEOS FROM PRALON',
+    title: 'Videos from Pralon',
     topic: { product: 'About the product', installation: 'How to install', usage: 'How to use' },
     untitled: {
       product: 'Pralon product video',
@@ -462,7 +477,6 @@ export const CHAT_COPY_EN: CopyShape<typeof CHAT_COPY> = {
     sendToTechnical: 'Send to the Pralon technical team',
     sending: 'Sending…',
     sent: 'Sent to the technical team',
-    downloadSummary: 'Download needs summary',
     slaNote: (hours: number) =>
       `The Pralon technical team usually responds within ${hours} working hours.`,
   },

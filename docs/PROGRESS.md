@@ -7070,6 +7070,13 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       angka dari dokumen Prosedur dan target 13 November; kolom Testing tim memuat lima kartu uji untuk
       empat anggota. `scripts/bagspace.mjs` menerima Sections, target, penugasan, dan urutan kartu.
 
+- [x] P42-19 Tampilan ditata ulang supaya nyaman (permintaan pemilik 2026-12-25, DD-02)
+
+      Huruf Figtree dengan skala yang lebih besar, percakapan satu kolom, animasi membaca/berpikir/
+      menulis, jawaban berpoin dan berlangkah (61 teks pengetahuan ditata ulang, angkanya tidak
+      berubah), layar solusi ringkas dengan cara hitung terlipat, pop-up pertama langsung formulir
+      daftar, serta layar daftar dan masuk baru.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

@@ -50,12 +50,12 @@
 }
 
 .title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .subtitle {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--snouty-muted);
 }
 
@@ -110,7 +110,7 @@
 }
 
 .label {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--snouty-muted);
 }
 
@@ -118,7 +118,7 @@
   border: 1px solid var(--snouty-border);
   border-radius: 6px;
   padding: 9px 11px;
-  font-size: 14px;
+  font-size: 15px;
   font-family: inherit;
   color: var(--snouty-ink);
   background: var(--snouty-surface);
@@ -132,7 +132,7 @@
 }
 
 .readonly {
-  font-size: 14px;
+  font-size: 15px;
   padding: 9px 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -154,28 +154,28 @@
 }
 
 .sectionTitle {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .hint,
 .muted {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--snouty-caption);
 }
 
 .muted {
-  font-size: 13px;
+  font-size: 14px;
   padding: 0 24px;
 }
 
 .ok {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--snouty-verified-text);
 }
 
 .error {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--snouty-assumed-text);
 }
@@ -197,7 +197,7 @@
 .secondary {
   border-radius: 6px;
   padding: 9px 18px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
@@ -232,7 +232,7 @@
   background: none;
   padding: 8px 0;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--snouty-muted);
   cursor: pointer;
   border-radius: 4px;
@@ -255,7 +255,7 @@
   background: var(--snouty-surface);
   color: var(--snouty-ink);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -288,7 +288,7 @@
   align-items: flex-start;
   gap: 10px;
   min-height: 44px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--snouty-ink);
   cursor: pointer;

@@ -1,0 +1,98 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: var(--snouty-chat-w);
+  margin-inline: auto;
+  flex: none;
+  animation: enter var(--snouty-enter) both;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Kilau berjalan di atas huruf: kalimatnya hidup tanpa harus berganti-ganti cepat. */
+.label {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: transparent;
+  background: linear-gradient(
+      100deg,
+      var(--snouty-muted) 35%,
+      var(--snouty-ink) 50%,
+      var(--snouty-muted) 65%
+    )
+    0 0 / 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation:
+    enter var(--snouty-enter) both,
+    shine 2.2s linear infinite;
+}
+
+.pipe {
+  position: relative;
+  display: block;
+  width: 132px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--snouty-action-soft-bg);
+  border: 1px solid var(--snouty-action-soft-border);
+  overflow: hidden;
+}
+
+.water {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, var(--snouty-action));
+  animation: flow 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -25% 0;
+  }
+}
+
+@keyframes flow {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(225%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .water {
+    animation: none;
+  }
+
+  .label {
+    animation: none;
+    color: var(--snouty-muted);
+    background: none;
+  }
+}

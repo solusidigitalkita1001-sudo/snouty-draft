@@ -1,9 +1,6 @@
 /*
- * Layar masuk/register — **BELUM DIDESAIN (OQ-21)**.
- *
- * Sengaja sederhana: satu kartu terpusat, token yang sama seperti layar lain, tanpa hero,
- * ilustrasi, atau tata letak yang mengaku final. Tujuannya berfungsi dan jelas-jelas
- * sementara, bukan tampak selesai.
+ * Layar daftar dan masuk (DD-02): panel merah bermaskot + formulir. Isian 16px dan tinggi 48px —
+ * di bawah 16px iPhone memperbesar halaman begitu kolomnya disentuh.
  */
 
 .page {
@@ -12,85 +9,167 @@
   color: var(--snouty-ink);
   font-family: var(--snouty-font-sans);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
   padding: 24px;
-}
-
-/* Amber: ini keadaan "belum lengkap", bukan aksi dan bukan fakta terverifikasi. */
-.needsDesign {
-  font-family: var(--snouty-font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.07em;
-  color: var(--snouty-assumed-text);
-  background: var(--snouty-assumed-bg);
-  border: 1px solid var(--snouty-assumed-border);
-  border-radius: 3px;
-  padding: 5px 9px;
 }
 
 .card {
   width: 100%;
-  max-width: 380px;
+  max-width: 880px;
   background: var(--snouty-surface);
   border: 1px solid var(--snouty-border);
-  border-radius: 10px;
-  padding: 24px 26px;
+  border-radius: 16px;
+  box-shadow: var(--snouty-shadow-menu);
+  overflow: hidden;
+}
+
+.shell {
+  display: flex;
+  min-height: 0;
+}
+
+/* ---------- panel kiri ---------- */
+
+.hero {
+  flex: none;
+  width: 300px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--snouty-action);
+  background-image: radial-gradient(rgb(255 255 255 / 0.16) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  color: var(--snouty-action-on);
+  padding: 28px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.heroBubble {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  background: var(--snouty-surface);
+  color: var(--snouty-ink);
+  border: 2px solid var(--snouty-ink-border);
+  border-radius: 14px 14px 14px 3px;
+  box-shadow: 3px 3px 0 var(--snouty-ink-border);
+  padding: 11px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.benefits {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.benefits li {
+  display: flex;
+  gap: 10px;
+}
+
+.benefits li::before {
+  content: '✓';
+  font-weight: 700;
+}
+
+.heroDisc {
+  position: absolute;
+  left: 50%;
+  bottom: -46px;
+  width: 250px;
+  height: 250px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--snouty-action-hover);
+}
+
+.heroMascot {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- isi ---------- */
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 36px 28px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--snouty-muted);
+  margin: 8px 0 22px;
+  text-wrap: pretty;
+}
+
+.form {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.brandName {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.brandKicker {
-  font-family: var(--snouty-font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  color: var(--snouty-muted);
-  margin-top: 2px;
-}
-
-.title {
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -0.018em;
-}
-
-.subtitle {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--snouty-muted);
-  margin-top: 4px;
-  text-wrap: pretty;
-}
-
 .field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
+  min-width: 0;
 }
 
 .label {
-  font-size: 12px;
-  color: var(--snouty-muted);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--snouty-ink);
 }
 
 .input {
+  width: 100%;
+  height: 48px;
   border: 1px solid var(--snouty-border);
-  border-radius: 6px;
-  padding: 9px 11px;
-  font-size: 14px;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 16px;
   font-family: inherit;
   color: var(--snouty-ink);
   background: var(--snouty-surface);
   outline: none;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.input::placeholder {
+  color: var(--snouty-caption);
+}
+
+.input:hover {
+  border-color: var(--snouty-muted-2);
 }
 
 .input:focus-visible {
@@ -98,70 +177,52 @@
   box-shadow: var(--snouty-focus-ring);
 }
 
-.hint {
-  font-size: 11.5px;
-  color: var(--snouty-caption);
+.input[aria-invalid='true'] {
+  border-color: var(--snouty-assumed-strong);
+  background: var(--snouty-assumed-bg-soft);
 }
 
-.resumeNote {
-  font-size: 12.5px;
-  line-height: 1.55;
+.hint,
+.hintDone,
+.fieldError {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.hint {
   color: var(--snouty-muted);
-  background: var(--snouty-surface-subtle);
-  border-radius: 6px;
-  padding: 10px 12px;
+}
+
+.hintDone {
+  color: var(--snouty-verified-text);
+}
+
+.fieldError {
+  color: var(--snouty-assumed-text);
+  font-weight: 500;
 }
 
 .error {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--snouty-assumed-text);
-}
-
-.submit {
-  background: var(--snouty-action);
-  color: var(--snouty-action-on);
-  border: none;
-  border-radius: 6px;
-  padding: 10px 16px;
   font-size: 14px;
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--snouty-assumed-text);
+  background: var(--snouty-assumed-bg);
+  border: 1px solid var(--snouty-assumed-border);
+  border-radius: 10px;
+  padding: 11px 14px;
 }
 
-.submit:hover:not(:disabled) {
-  background: var(--snouty-action-hover);
+.resumeNote {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--snouty-muted);
+  background: var(--snouty-surface-subtle);
+  border-radius: 10px;
+  padding: 11px 14px;
 }
-
-.submit:disabled {
-  background: var(--snouty-disabled);
-  cursor: not-allowed;
-}
-
-.submit:focus-visible {
-  outline: none;
-  box-shadow: var(--snouty-focus-ring);
-}
-
-.switch {
-  font-size: 12.5px;
-  color: var(--snouty-action-text);
-  text-align: center;
-  text-decoration: none;
-}
-
-.switch:hover {
-  text-decoration: underline;
-}
-
-.switch:focus-visible {
-  outline: none;
-  border-radius: 4px;
-  box-shadow: var(--snouty-focus-ring);
-}
-
-/* ---------- toggle lihat kata sandi ---------- */
 
 .passwordWrap {
   position: relative;
@@ -170,24 +231,22 @@
 
 /* Ruang untuk tombol di kanan, supaya teks panjang tidak tertutup ikonnya. */
 .passwordInput {
-  flex: 1;
-  padding-right: 40px;
+  padding-right: 52px;
 }
 
 .passwordToggle {
   position: absolute;
-  top: 50%;
-  right: 6px;
-  transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: none;
   background: none;
   padding: 0;
-  border-radius: 5px;
+  border-radius: 8px;
   color: var(--snouty-muted);
   cursor: pointer;
 }
@@ -196,28 +255,193 @@
   color: var(--snouty-action-text);
 }
 
-.passwordToggle:focus-visible {
-  outline: none;
-  box-shadow: var(--snouty-focus-ring);
+.checkBlock {
+  display: flex;
+  flex-direction: column;
 }
 
-/* Opt-in dihubungi tim Pralon (P26-04): kotak centang + teks, target sentuh ≥ 44px. */
+.checkBlock > .hint {
+  padding-left: 32px;
+}
+
 .check {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  min-height: 44px;
-  padding-top: 4px;
-  font-size: 13px;
-  line-height: 1.5;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 15px;
+  line-height: 1.45;
   color: var(--snouty-ink);
   cursor: pointer;
 }
 
 .check input {
-  width: 18px;
-  height: 18px;
-  margin-top: 1px;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
   flex: none;
   accent-color: var(--snouty-action);
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 50px;
+  background: var(--snouty-action);
+  color: var(--snouty-action-on);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--snouty-action-hover);
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-top-color: var(--snouty-action-on);
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.switch,
+.quiet {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.switch {
+  font-weight: 500;
+  color: var(--snouty-action-text);
+}
+
+.quiet {
+  margin-top: -8px;
+  color: var(--snouty-muted);
+}
+
+.switch:hover,
+.quiet:hover {
+  text-decoration: underline;
+}
+
+.submit:focus-visible,
+.passwordToggle:focus-visible,
+.switch:focus-visible,
+.quiet:focus-visible {
+  outline: none;
+  border-radius: 8px;
+  box-shadow: var(--snouty-focus-ring);
+}
+
+/* Nama dan nomor HP berdampingan bila lebarnya cukup. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 719px) {
+  .page {
+    padding: 0;
+    align-items: stretch;
+    background: var(--snouty-surface);
+  }
+
+  .card {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .shell {
+    flex-direction: column;
+  }
+
+  .hero {
+    width: auto;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 14px 18px 0;
+    height: 104px;
+  }
+
+  .heroBubble {
+    align-self: center;
+    margin-bottom: 14px;
+    font-size: 14px;
+    border-radius: 14px 14px 14px 3px;
+  }
+
+  .benefits,
+  .heroDisc {
+    display: none;
+  }
+
+  /* Maskot 190px diperkecil lewat skala, supaya geraknya tetap satu ukuran gambar. */
+  .heroMascot {
+    flex: none;
+    width: 84px;
+    height: 84px;
+    margin: 0;
+    display: block;
+  }
+
+  .heroMascot > * {
+    transform: scale(0.44);
+    transform-origin: 0 0;
+  }
+
+  .content {
+    padding: 22px 18px 28px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    margin-bottom: 18px;
+  }
+
+  .switch,
+  .quiet {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
 }

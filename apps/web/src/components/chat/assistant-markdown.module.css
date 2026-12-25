@@ -4,8 +4,8 @@
  * sini, bukan di seluruh aplikasi. Ukuran huruf dan line-height mengikuti `.assistantBubble`.
  */
 .md {
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--snouty-ink);
   text-wrap: pretty;
 }
@@ -18,8 +18,16 @@
   margin-bottom: 0;
 }
 
+/* Ganti baris tunggal dari penulis jawaban ikut tampil; Markdown sendiri menelannya. */
 .md p {
-  margin: 0 0 10px;
+  margin: 0 0 14px;
+  white-space: pre-line;
+}
+
+/* Kalimat pengantar menempel ke daftarnya. */
+.md p:has(+ ul),
+.md p:has(+ ol) {
+  margin-bottom: 6px;
 }
 
 .md strong {
@@ -32,8 +40,8 @@
 
 .md ul,
 .md ol {
-  margin: 4px 0 10px;
-  padding-left: 22px;
+  margin: 0 0 16px;
+  padding-left: 24px;
 }
 
 .md ul {
@@ -45,8 +53,44 @@
 }
 
 .md li {
-  margin: 3px 0;
-  padding-left: 2px;
+  margin: 7px 0;
+  padding-left: 4px;
+}
+
+.md li::marker {
+  color: var(--snouty-action-text);
+  font-weight: 600;
+}
+
+/* Kursor tulis di ujung blok terakhir selama teksnya masih muncul. */
+.writing > p:last-child::after,
+.writing > ul:last-child > li:last-child::after,
+.writing > ol:last-child > li:last-child::after {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.16em;
+  border-radius: 2px;
+  background: var(--snouty-action);
+  animation: caret 900ms steps(2, jump-none) infinite;
+}
+
+@keyframes caret {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing > :last-child::after,
+  .writing > :last-child > li:last-child::after {
+    animation: none;
+  }
 }
 
 .md li > p {
@@ -55,7 +99,7 @@
 
 /* Label bagian: kecil, tebal, bukan judul artikel. */
 .label {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
   margin: 12px 0 4px;
@@ -64,7 +108,7 @@
 
 .code {
   font-family: var(--snouty-font-mono);
-  font-size: 13px;
+  font-size: 14px;
   padding: 1px 5px;
   border-radius: 4px;
   background: var(--snouty-canvas);
@@ -87,24 +131,30 @@
 /* Tabel perbandingan: menggulir ke samping di layar sempit, garis tipis, header tebal. */
 .tableWrap {
   overflow-x: auto;
-  margin: 6px 0 10px;
+  margin: 4px 0 16px;
+  border: 1px solid var(--snouty-border);
+  border-radius: 10px;
   -webkit-overflow-scrolling: touch;
 }
 
 .table {
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.45;
   min-width: 100%;
 }
 
 .table th,
 .table td {
-  border: 1px solid var(--snouty-border);
-  padding: 7px 10px;
+  border-bottom: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
+  padding: 9px 14px;
   text-align: left;
   vertical-align: top;
   min-width: 120px;
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
 }
 
 .table th {
@@ -133,7 +183,7 @@
   }
 
   .table {
-    font-size: 12.5px;
+    font-size: 13px;
   }
 
   .table th,

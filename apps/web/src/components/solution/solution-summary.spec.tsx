@@ -51,7 +51,9 @@ describe('Ringkasan bergambar', () => {
     // Bangunan tidak diulang sebagai kartu kebutuhan.
     expect(first.querySelectorAll('[class*="needCount"]')).toHaveLength(2);
     const sections = [...container.querySelectorAll('section')];
-    expect(sections[1]!.textContent).toContain('Alur air');
+    // Ukuran pipa langsung sesudah ringkasan (DD-02); alur air menyusul di kartunya sendiri.
+    expect(sections[1]!.textContent).toContain('Rekomendasi Sistem');
+    expect(sections[2]!.textContent).toContain('Alur air');
     expect(first.querySelector('section')).toBeNull();
   });
 
@@ -74,7 +76,7 @@ describe('banner data di luar kewajaran (review putaran 4, 6b)', () => {
     } as unknown as Recommendation;
     const { container } = render(<SolutionView recommendation={rec} tab="ringkasan" />);
     const first = container.querySelector('section')!;
-    expect(first.firstElementChild!.textContent).toBe(text);
-    expect(first.firstElementChild!.getAttribute('role')).toBe('status');
+    expect(first.textContent).toContain(text);
+    expect(first.getAttribute('role')).toBe('status');
   });
 });

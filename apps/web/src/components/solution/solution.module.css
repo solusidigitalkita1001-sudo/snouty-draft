@@ -10,12 +10,13 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1040px);
   grid-auto-rows: max-content;
   align-content: start;
-  gap: 18px;
-  padding: 22px 24px 28px;
+  gap: 20px;
+  padding: 28px 32px 36px;
   overflow: auto;
+  justify-content: center;
 }
 
 /* Tab Skema: gambar + panel samping, tata letak yang sama dengan halaman /schematic. */
@@ -35,31 +36,30 @@
 .card {
   background: var(--snouty-surface);
   border: 1px solid var(--snouty-border-soft);
-  border-radius: 8px;
-  padding: 22px 24px;
+  border-radius: 14px;
+  padding: 24px 26px;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 16px;
 }
 
 .kicker {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.07em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--snouty-muted);
 }
 
 .headline {
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
   letter-spacing: -0.012em;
   max-width: 760px;
   text-wrap: pretty;
 }
 
 .body {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--snouty-muted);
   max-width: 780px;
@@ -81,23 +81,22 @@
 }
 
 .statLabel {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--snouty-muted);
 }
 
 .statValue {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
 }
 
 .mono {
-  font-family: var(--snouty-font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .disclaimer {
-  font-family: var(--snouty-font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.07em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--snouty-assumed-text);
 }
 
@@ -109,7 +108,7 @@
 }
 
 .cardTitle {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
 }
 
@@ -118,7 +117,7 @@
   background: none;
   padding: 0;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--snouty-action-text);
   cursor: pointer;
   flex: none;
@@ -128,13 +127,91 @@
   text-decoration: underline;
 }
 
+.checkCard {
+  background: var(--snouty-assumed-bg-soft);
+  border: 1px solid var(--snouty-assumed-border);
+  border-radius: 14px;
+  padding: 18px 26px;
+}
+
+.checkList {
+  list-style: disc;
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--snouty-assumed-body);
+}
+
+.technicalToggle {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--snouty-border);
+  border-radius: 10px;
+  background: var(--snouty-surface);
+  color: var(--snouty-action-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.technicalToggle:hover {
+  border-color: var(--snouty-action);
+}
+
+.technicalToggle:focus-visible {
+  outline: none;
+  border-color: var(--snouty-focus-border);
+  box-shadow: var(--snouty-focus-ring);
+}
+
+.shoppingList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shoppingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
+  font-size: 16px;
+}
+
+.shoppingName {
+  min-width: 0;
+}
+
+.shoppingSize {
+  margin-left: 10px;
+  font-size: 14px;
+  color: var(--snouty-muted);
+}
+
+.shoppingPending {
+  flex: none;
+  font-size: 14px;
+  color: var(--snouty-assumed-text);
+}
+
+.shoppingQuantity {
+  flex: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- tabel rekomendasi sistem ---------- */
 
 .systemRow {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 14px 0;
+  padding: 4px 0 18px;
   border-bottom: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
   flex-wrap: wrap;
 }
@@ -159,37 +236,29 @@
 }
 
 .systemName {
-  width: 190px;
-  flex: none;
+  width: auto;
+  flex: 1 1 220px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
 .systemNameText {
-  font-size: 13.5px;
+  font-size: 16px;
   font-weight: 500;
 }
 
 .systemPath {
-  font-size: 11.5px;
+  font-size: 14px;
   color: var(--snouty-muted);
 }
 
 .systemSize {
-  font-family: var(--snouty-font-mono);
-  font-size: 13px;
-  font-weight: 500;
-  width: 64px;
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 600;
+  width: auto;
   flex: none;
-}
-
-.systemReason {
-  flex: 1;
-  min-width: 200px;
-  font-size: 13px;
-  color: var(--snouty-muted);
-  line-height: 1.5;
 }
 
 .technicalBlock {
@@ -202,7 +271,7 @@
 }
 
 .technicalLine {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--snouty-muted);
   line-height: 1.6;
   max-width: 760px;
@@ -221,13 +290,13 @@
 }
 
 .technicalGroupTitle {
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--snouty-ink);
 }
 
 .technicalGroupSize {
-  font-family: var(--snouty-font-mono);
+  font-variant-numeric: tabular-nums;
   font-weight: 500;
   color: var(--snouty-action-text);
 }
@@ -242,7 +311,7 @@
 }
 
 .stepItem {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--snouty-muted);
 }
@@ -256,9 +325,8 @@
 .stepSource {
   display: block;
   margin-top: 2px;
-  font-family: var(--snouty-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: var(--snouty-muted);
   opacity: 0.75;
 }
@@ -266,9 +334,8 @@
 /* ---------- tag provenance ---------- */
 
 .tag {
-  font-family: var(--snouty-font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: 500;
   flex: none;
   border-radius: 3px;
   padding: 3px 6px;
@@ -291,14 +358,14 @@
 }
 
 .specValue {
-  font-size: 13px;
+  font-size: 14px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
 }
 
 .specMissing {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--snouty-caption);
 }
 
@@ -317,18 +384,17 @@
   align-items: center;
   padding: 11px 0;
   border-bottom: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .bomHeadRow {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.07em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--snouty-muted);
 }
 
 .bomBasis {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--snouty-muted);
   line-height: 1.5;
   display: inline-flex;
@@ -365,8 +431,8 @@
 }
 
 .heroMeta {
-  font-family: var(--snouty-font-mono);
-  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
   color: var(--snouty-muted);
 }
 
@@ -422,18 +488,18 @@
 }
 
 .needCount {
-  font-family: var(--snouty-font-mono);
-  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
   font-weight: 600;
 }
 
 .needLabel {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
 .needCaption {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--snouty-caption);
   line-height: 1.4;
 }
@@ -492,7 +558,7 @@
   border: 1px solid var(--snouty-border);
   border-radius: 8px;
   background: var(--snouty-surface-subtle);
-  font: 500 13px var(--snouty-font-sans);
+  font: 500 14px var(--snouty-font-sans);
   color: var(--snouty-ink);
   text-align: center;
   cursor: pointer;
@@ -594,7 +660,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--snouty-muted);
 }
 
@@ -611,7 +677,7 @@
 }
 
 .drawingNote {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--snouty-caption);
   margin: 0;
 }
@@ -630,7 +696,7 @@
 }
 
 .plan figcaption {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -650,21 +716,19 @@
 .tableWrap {
   overflow-x: auto;
   border: 1px solid var(--snouty-border);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .boqTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .boqTable th {
   text-align: left;
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--snouty-muted);
   background: var(--snouty-surface-subtle);
@@ -681,7 +745,6 @@
 
 .boqTable .num {
   text-align: right;
-  font-family: var(--snouty-font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -691,23 +754,22 @@
 }
 
 .boqGroup td {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.07em;
+  font-size: 12px;
+  font-weight: 500;
   text-transform: uppercase;
   color: var(--snouty-caption);
   padding-block: 5px;
 }
 
 .basisSubtitle {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   margin: 4px 0 0;
 }
 
 .boqProduct {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--snouty-muted);
 }
 
@@ -733,7 +795,7 @@
 }
 
 .assumptionText {
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--snouty-ink);
 }
@@ -749,7 +811,7 @@
 }
 
 .originTag {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   padding: 1px 7px;
   border-radius: 4px;
@@ -787,8 +849,8 @@
   border-radius: 6px;
   background: var(--snouty-surface);
   color: var(--snouty-ink);
-  font-family: var(--snouty-font-mono);
-  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
 }
 
 .assumptionInput:focus-visible {
@@ -797,8 +859,8 @@
 }
 
 .assumptionUnit {
-  font-family: var(--snouty-font-mono);
-  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
   color: var(--snouty-muted);
 }
 
@@ -809,7 +871,7 @@
   background: var(--snouty-action);
   color: var(--snouty-action-on);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -820,7 +882,7 @@
 }
 
 .assumptionError {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--snouty-action-text);
 }
 
@@ -885,14 +947,14 @@
 }
 
 .productGroupTitle {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   margin: 0;
 }
 
 .productName {
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -904,43 +966,41 @@
   gap: 8px;
   border-top: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
   padding-top: 7px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--snouty-muted);
 }
 
 .productNeed b {
   color: var(--snouty-ink);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .productRows {
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .productRole {
-  font-family: var(--snouty-font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.07em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--snouty-muted);
 }
 
 .productSize {
-  font-family: var(--snouty-font-mono);
-  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
   font-weight: 600;
 }
 
 .productReason {
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--snouty-muted);
 }
 
 .productState {
   align-self: flex-start;
-  font-family: var(--snouty-font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: 500;
   border-radius: 3px;
   padding: 3px 6px;
   color: var(--snouty-caption);
@@ -1042,6 +1102,7 @@
 
   .systemRow > * {
     grid-column: 2;
+    justify-self: start;
   }
 
   .roleBar {
@@ -1086,7 +1147,7 @@
   align-items: center;
   padding: 11px 0;
   border-bottom: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .optionTags {
@@ -1134,8 +1195,7 @@
 }
 
 .sourceItem {
-  font-family: var(--snouty-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: var(--snouty-muted);
 }

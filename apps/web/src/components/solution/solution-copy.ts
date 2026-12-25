@@ -9,7 +9,7 @@ import type { Locale } from '@snouty/shared-types';
 import { pickCopy, type CopyShape } from '../copy';
 
 export const SOLUTION_COPY = {
-  summaryKicker: 'RINGKASAN',
+  summaryKicker: 'Ringkasan',
   /** Ringkasan bergambar (DD-01 #1); angka dari `Recommendation.needs`. */
   needs: {
     title: 'Kebutuhan',
@@ -106,9 +106,13 @@ export const SOLUTION_COPY = {
     pumpNo: 'Gravitasi',
   },
   systemTitle: 'Rekomendasi Sistem',
-  showTechnical: 'Tampilkan detail teknis',
-  hideTechnical: 'Sembunyikan detail teknis',
-  technicalKicker: 'DETAIL TEKNIS',
+  showTechnical: (sources: number) =>
+    sources > 0 ? `Lihat cara hitungnya dan ${sources} acuannya` : 'Lihat cara hitungnya',
+  hideTechnical: 'Sembunyikan cara hitungnya',
+  toCheckTitle: 'Perlu dicek',
+  shoppingTitle: 'Daftar belanja',
+  shoppingAll: (n: number) => `Lihat semua ${n} material`,
+  technicalKicker: 'Detail teknis',
   stepSource: 'Sumber',
   /** BOQ (DD-01 #8, #9): satu tabel per sistem; dasar perhitungan di tabel terpisah. */
   boq: {
@@ -175,7 +179,7 @@ export const SOLUTION_COPY = {
 
   // Janji produk — jangan diparafrase.
   planningDisclaimer: 'PANDUAN PERENCANAAN — BUKAN SERTIFIKASI TEKNIS',
-  sourcesKicker: 'DASAR & ACUAN',
+  sourcesKicker: 'Dasar & acuan',
   outdated: 'Hasil ini dihitung dengan versi aturan lama.',
   recompute: 'Hitung ulang dengan aturan terbaru',
   schematicDisclaimer: 'SKEMATIK · BUKAN GAMBAR KERJA',
@@ -243,7 +247,7 @@ export const SOLUTION_COPY = {
     pumpNotNeeded: 'Tidak perlu',
     noTank: 'Tidak ada',
   },
-  schematicKicker: 'SKEMA',
+  schematicKicker: 'Skema',
   schematicLoading: 'Menyiapkan skema…',
   schematicUnavailable: 'Skema belum tersedia untuk konsultasi ini.',
   schematicOpen: 'Lihat skema instalasi →',
@@ -256,20 +260,20 @@ export const SOLUTION_COPY = {
   composition: {
     optionsTitle: 'Opsi ukuran yang dipertimbangkan',
     optionsHint: 'Ukuran lain yang ikut dicoba, dengan kecepatan dan kehilangan tekanannya.',
-    optionRecommended: 'DIREKOMENDASIKAN',
-    optionAlternative: 'ALTERNATIF',
+    optionRecommended: 'Direkomendasikan',
+    optionAlternative: 'Alternatif',
     optionStatus: {
-      ok: 'MEMENUHI',
-      too_fast: 'TERLALU CEPAT',
-      too_slow: 'TERLALU LAMBAT',
-      high_loss: 'KERUGIAN TINGGI',
-      too_small: 'KAPASITAS KURANG',
+      ok: 'Memenuhi',
+      too_fast: 'Terlalu cepat',
+      too_slow: 'Terlalu lambat',
+      high_loss: 'Kerugian tinggi',
+      too_small: 'Kapasitas kurang',
     },
     readinessTitle: 'Kesiapan hasil',
     readinessLabel: {
-      ready: 'SIAP',
-      partial: 'SEBAGIAN',
-      missing_data: 'DATA KURANG',
+      ready: 'Siap',
+      partial: 'Sebagian',
+      missing_data: 'Data kurang',
     },
     readinessMissing: 'Masih kurang:',
     readinessImprovable: 'Lebih akurat bila ada:',
@@ -280,9 +284,9 @@ export const SOLUTION_COPY = {
   },
 
   matchStateLabel: {
-    VERIFIED_SELECTED: 'DIPAKAI DI SOLUSI INI',
-    SIZE_NEEDS_VALIDATION: 'UKURAN PERLU DIKONFIRMASI',
-    INFORMATION_UNAVAILABLE: 'DATA BELUM LENGKAP',
+    VERIFIED_SELECTED: 'Dipakai di solusi ini',
+    SIZE_NEEDS_VALIDATION: 'Ukuran perlu dikonfirmasi',
+    INFORMATION_UNAVAILABLE: 'Data belum lengkap',
   },
   /** Label peran bila produk tidak membawa peruntukan sendiri (TC-H-06). */
   roleLabel: {
@@ -295,7 +299,7 @@ export const SOLUTION_COPY = {
 } as const;
 
 export const SOLUTION_COPY_EN: CopyShape<typeof SOLUTION_COPY> = {
-  summaryKicker: 'SUMMARY',
+  summaryKicker: 'Summary',
   needs: {
     title: 'What this serves',
     floors: 'Floors',
@@ -389,9 +393,15 @@ export const SOLUTION_COPY_EN: CopyShape<typeof SOLUTION_COPY> = {
     pumpNo: 'Gravity',
   },
   systemTitle: 'System Recommendation',
-  showTechnical: 'Show technical details',
-  hideTechnical: 'Hide technical details',
-  technicalKicker: 'TECHNICAL DETAILS',
+  showTechnical: (sources: number) =>
+    sources > 0
+      ? `See the working and its ${sources} ${sources === 1 ? 'reference' : 'references'}`
+      : 'See the working',
+  hideTechnical: 'Hide the working',
+  toCheckTitle: 'Worth checking',
+  shoppingTitle: 'Shopping list',
+  shoppingAll: (n: number) => `See all ${n} materials`,
+  technicalKicker: 'Technical details',
   stepSource: 'Source',
   boq: {
     title: 'Bill of quantities',
@@ -454,7 +464,7 @@ export const SOLUTION_COPY_EN: CopyShape<typeof SOLUTION_COPY> = {
   productPending: 'Quantity to follow',
 
   planningDisclaimer: 'PLANNING GUIDANCE — NOT A TECHNICAL CERTIFICATION',
-  sourcesKicker: 'BASIS & REFERENCES',
+  sourcesKicker: 'Basis & references',
   outdated: 'This result was calculated with an older version of the rules.',
   recompute: 'Recalculate with the latest rules',
   schematicDisclaimer: 'SCHEMATIC · NOT A WORKING DRAWING',
@@ -519,7 +529,7 @@ export const SOLUTION_COPY_EN: CopyShape<typeof SOLUTION_COPY> = {
     pumpNotNeeded: 'Not needed',
     noTank: 'None',
   },
-  schematicKicker: 'SCHEMATIC',
+  schematicKicker: 'Schematic',
   schematicLoading: 'Preparing the schematic…',
   schematicUnavailable: 'A schematic is not available for this consultation yet.',
   schematicOpen: 'Open the installation schematic →',
@@ -528,20 +538,20 @@ export const SOLUTION_COPY_EN: CopyShape<typeof SOLUTION_COPY> = {
   composition: {
     optionsTitle: 'Size options considered',
     optionsHint: 'Other sizes that were tried, with their speed and pressure loss.',
-    optionRecommended: 'RECOMMENDED',
-    optionAlternative: 'ALTERNATIVE',
+    optionRecommended: 'Recommended',
+    optionAlternative: 'Alternative',
     optionStatus: {
-      ok: 'MEETS REQUIREMENTS',
-      too_fast: 'TOO FAST',
-      too_slow: 'TOO SLOW',
-      high_loss: 'HIGH LOSS',
-      too_small: 'INSUFFICIENT CAPACITY',
+      ok: 'Meets requirements',
+      too_fast: 'Too fast',
+      too_slow: 'Too slow',
+      high_loss: 'High loss',
+      too_small: 'Insufficient capacity',
     },
     readinessTitle: 'Result readiness',
     readinessLabel: {
-      ready: 'READY',
-      partial: 'PARTIAL',
-      missing_data: 'MISSING DATA',
+      ready: 'Ready',
+      partial: 'Partial',
+      missing_data: 'Missing data',
     },
     readinessMissing: 'Still missing:',
     readinessImprovable: 'More accurate with:',
@@ -552,9 +562,9 @@ export const SOLUTION_COPY_EN: CopyShape<typeof SOLUTION_COPY> = {
   },
 
   matchStateLabel: {
-    VERIFIED_SELECTED: 'USED IN THIS SOLUTION',
-    SIZE_NEEDS_VALIDATION: 'SIZE NEEDS CONFIRMATION',
-    INFORMATION_UNAVAILABLE: 'DATA INCOMPLETE',
+    VERIFIED_SELECTED: 'Used in this solution',
+    SIZE_NEEDS_VALIDATION: 'Size needs confirmation',
+    INFORMATION_UNAVAILABLE: 'Data incomplete',
   },
   roleLabel: {
     main: 'Main line',

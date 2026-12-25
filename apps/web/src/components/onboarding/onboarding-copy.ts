@@ -1,6 +1,5 @@
 /**
- * Seluruh teks onboarding, apa adanya dari desain (layar 14, prototipe baru) —
- * satu modul siap i18n, bukan literal yang tersebar (docs/DESIGN_IMPLEMENTATION.md §10).
+ * Teks pop-up kunjungan pertama (DD-02); kolom isiannya ada di `auth-copy.ts`.
  *
  * Empat butir penjelas lokasi TIDAK BOLEH diparafrase: kalimatnya membawa janji
  * kebijakan (docs/PRIVACY.md §4), bukan sekadar redaksi.
@@ -10,84 +9,18 @@ import type { Locale } from '@snouty/shared-types';
 import { pickCopy, type CopyShape } from '../copy';
 
 export const ONBOARDING_COPY = {
-  brand: { name: 'SNOUTY', kicker: 'PRALON ASSISTANT' },
-
-  steps: [
-    {
-      kicker: 'KENALAN',
-      bubble: 'Halo! Aku Snouty, konsultan pipa kamu.',
-      title: 'Kenalan dengan SNOUTY',
-      body: 'Asisten pintar Pralon yang membantu Anda mencari informasi produk dan solusi perpipaan sesuai kebutuhan.',
-    },
-    {
-      kicker: 'CERITA',
-      bubble: 'Cerita saja, aku yang terjemahkan ke ukuran pipa.',
-      title: 'Ceritakan kebutuhan Anda dengan cara biasa',
-      body: 'Anda tidak perlu memahami istilah teknis perpipaan. Ceritakan kondisi rumah atau bangunan Anda seperti sedang berbicara dengan konsultan.',
-    },
-    {
-      kicker: 'PRODUK',
-      bubble: 'Semua saranku dari katalog Pralon, lengkap dengan alasannya.',
-      title: 'Temukan produk Pralon yang sesuai',
-      body: 'SNOUTY akan membantu memahami kebutuhan Anda dan mencocokkannya dengan produk Pralon yang relevan.',
-    },
-    {
-      kicker: 'LOKASI',
-      bubble: 'Opsional kok. Tanpa lokasi aku tetap bekerja penuh.',
-      title: 'Bantu kami memahami kebutuhan di wilayah Anda',
-      body: 'Dengan mengaktifkan lokasi, SNOUTY dapat membantu Pralon memahami pola kebutuhan produk berdasarkan wilayah dan meningkatkan analisis pasar.',
-    },
-    {
-      kicker: 'AKUN',
-      bubble: 'Simpan konsultasimu biar bisa dilanjut kapan saja.',
-      title: 'Ingin pengalaman yang lebih lengkap?',
-      body: 'Daftar akun untuk menyimpan percakapan, melihat kembali konsultasi, dan mencoba analisis studi kasus yang lebih lengkap.',
-    },
-  ],
-
-  step1Capabilities: [
-    { n: '01', title: 'Pahami kebutuhan', detail: 'Dari cerita Anda, bukan formulir.' },
-    { n: '02', title: 'Rekomendasi Pralon', detail: 'Produk, ukuran, dan alasannya.' },
-    { n: '03', title: 'Skema & estimasi', detail: 'Gambaran jalur dan material.' },
-  ],
-
-  step2: {
-    chatTitle: 'Konsultasi · contoh',
-    chatTag: 'TANPA ISTILAH TEKNIS',
-    userMessage: 'Rumah 2 lantai, 3 kamar mandi, 4 wastafel. Pipa apa yang saya butuhkan?',
-    assistantMessage: 'Siap! Satu hal dulu, sumber airnya dari mana?',
-    chips: ['Toren', 'Pompa', 'PDAM', 'Belum tahu'],
-    points: [
-      { n: '01', label: 'Tulis bebas' },
-      { n: '02', label: 'Jawab dengan satu klik' },
-      { n: '03', label: 'Lampirkan denah bila ada' },
-    ],
+  register: {
+    title: 'Buat akun, lalu ceritakan bangunan Anda',
+    subtitle: 'Konsultasi dan hasil hitungannya tersimpan, bisa dibuka lagi kapan saja.',
+  },
+  location: {
+    title: 'Akun Anda sudah jadi',
+    subtitle:
+      'Dengan mengaktifkan lokasi, SNOUTY dapat membantu Pralon memahami pola kebutuhan produk berdasarkan wilayah dan meningkatkan analisis pasar.',
   },
 
-  step3: {
-    columns: [
-      {
-        kicker: '01 · CERITA ANDA',
-        title: 'Kebutuhan',
-        detail: 'Rumah 2 lantai, 3 kamar mandi, toren atap.',
-      },
-      {
-        kicker: '02 · SNOUTY',
-        title: 'Analisis',
-        detail: 'Titik air, jalur utama, cabang, dan ukuran pipa.',
-      },
-      {
-        kicker: '03 · HASIL',
-        title: 'Produk Pralon',
-        detail: 'PVC AW 1" & 3/4", fitting sepadan, alasannya jelas.',
-      },
-    ],
-    footer:
-      'Rekomendasi hanya diambil dari katalog Pralon, dan setiap saran disertai alasan teknisnya.',
-  },
-
-  step4: {
-    knowTitle: 'YANG PERLU ANDA TAHU',
+  locationNote: {
+    knowTitle: 'Yang perlu Anda tahu',
     // Janji kebijakan — jangan diparafrase.
     points: [
       'Berbagi lokasi bersifat opsional.',
@@ -109,104 +42,29 @@ export const ONBOARDING_COPY = {
     },
   },
 
-  step5: {
-    footer:
-      'Analisis studi kasus dan pembuatan skema tersedia pada pengalaman terdaftar. Tanpa akun, Anda tetap bisa berkonsultasi dan melihat rekomendasi produk.',
-  },
-
   actions: {
-    skip: 'Lewati',
-    skipLast: 'Lewati untuk sekarang',
-    back: 'Kembali',
-    next: 'Lanjut',
-    enableLocation: 'Aktifkan Lokasi',
+    enableLocation: 'Aktifkan lokasi',
     requesting: 'Meminta izin…',
-    later: 'Nanti Saja',
-    register: 'Daftar Akun',
-    continueAsGuest: 'Lanjut sebagai Tamu',
-    close: 'Tutup onboarding',
+    later: 'Nanti saja',
+    start: 'Mulai konsultasi',
+    continueAsGuest: 'Lanjut sebagai tamu',
+    close: 'Tutup',
   },
 } as const;
 
 export const ONBOARDING_COPY_EN: CopyShape<typeof ONBOARDING_COPY> = {
-  brand: { name: 'SNOUTY', kicker: 'PRALON ASSISTANT' },
-
-  steps: [
-    {
-      kicker: 'MEET',
-      bubble: "Hi! I'm Snouty, your piping consultant.",
-      title: 'Meet SNOUTY',
-      body: "Pralon's smart assistant that helps you find product information and piping solutions for your needs.",
-    },
-    {
-      kicker: 'STORY',
-      bubble: "Just tell me your story, and I'll turn it into pipe sizes.",
-      title: 'Describe your needs in your own words',
-      body: "You don't need to know any piping jargon. Describe your home or building as if you were talking to a consultant.",
-    },
-    {
-      kicker: 'PRODUCTS',
-      bubble: 'Every suggestion comes from the Pralon catalog, with the reasons included.',
-      title: 'Find the right Pralon products',
-      body: 'SNOUTY helps understand your needs and matches them with the relevant Pralon products.',
-    },
-    {
-      kicker: 'LOCATION',
-      bubble: "It's optional. Without location, I still work fully.",
-      title: 'Help us understand demand in your area',
-      body: 'By enabling location, SNOUTY can help Pralon understand product demand patterns by region and improve market analysis.',
-    },
-    {
-      kicker: 'ACCOUNT',
-      bubble: 'Save your consultation so you can continue anytime.',
-      title: 'Want a fuller experience?',
-      body: 'Sign up to save conversations, revisit consultations, and try more complete case-study analysis.',
-    },
-  ],
-
-  step1Capabilities: [
-    { n: '01', title: 'Understand your needs', detail: 'From your story, not a form.' },
-    { n: '02', title: 'Pralon recommendations', detail: 'Products, sizes, and the reasons.' },
-    { n: '03', title: 'Schematic & estimate', detail: 'An overview of routes and materials.' },
-  ],
-
-  step2: {
-    chatTitle: 'Consultation · example',
-    chatTag: 'NO TECHNICAL TERMS',
-    userMessage: 'A 2-storey house, 3 bathrooms, 4 sinks. What pipes do I need?',
-    assistantMessage: 'Sure! One thing first: where does the water come from?',
-    chips: ['Rooftop tank', 'Pump', 'Municipal supply', 'Not sure'],
-    points: [
-      { n: '01', label: 'Write freely' },
-      { n: '02', label: 'Answer with one click' },
-      { n: '03', label: 'Attach a floor plan if you have one' },
-    ],
+  register: {
+    title: 'Create an account, then tell us about your building',
+    subtitle: 'Your consultations and calculations are saved, ready to reopen any time.',
+  },
+  location: {
+    title: 'Your account is ready',
+    subtitle:
+      'With location enabled, SNOUTY can help Pralon understand product demand by region and improve market analysis.',
   },
 
-  step3: {
-    columns: [
-      {
-        kicker: '01 · YOUR STORY',
-        title: 'Requirements',
-        detail: '2-storey house, 3 bathrooms, rooftop tank.',
-      },
-      {
-        kicker: '02 · SNOUTY',
-        title: 'Analysis',
-        detail: 'Outlets, main route, branches, and pipe sizes.',
-      },
-      {
-        kicker: '03 · RESULT',
-        title: 'Pralon products',
-        detail: 'PVC AW 1" & 3/4", matching fittings, clear reasons.',
-      },
-    ],
-    footer:
-      'Recommendations come only from the Pralon catalog, and every suggestion comes with its technical reasons.',
-  },
-
-  step4: {
-    knowTitle: 'WHAT YOU SHOULD KNOW',
+  locationNote: {
+    knowTitle: 'What you should know',
     points: [
       'Sharing your location is optional.',
       'SNOUTY can still be used without location.',
@@ -227,22 +85,13 @@ export const ONBOARDING_COPY_EN: CopyShape<typeof ONBOARDING_COPY> = {
     },
   },
 
-  step5: {
-    footer:
-      'Case-study analysis and schematic generation are available in the registered experience. Without an account, you can still consult and view product recommendations.',
-  },
-
   actions: {
-    skip: 'Skip',
-    skipLast: 'Skip for now',
-    back: 'Back',
-    next: 'Next',
-    enableLocation: 'Enable Location',
+    enableLocation: 'Enable location',
     requesting: 'Requesting permission…',
-    later: 'Maybe Later',
-    register: 'Sign Up',
-    continueAsGuest: 'Continue as Guest',
-    close: 'Close onboarding',
+    later: 'Maybe later',
+    start: 'Start the consultation',
+    continueAsGuest: 'Continue as a guest',
+    close: 'Close',
   },
 };
 

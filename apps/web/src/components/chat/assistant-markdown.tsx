@@ -60,9 +60,16 @@ const COMPONENTS: Components = {
   ),
 };
 
-export function AssistantMarkdown({ text }: { readonly text: string }) {
+export function AssistantMarkdown({
+  text,
+  writing = false,
+}: {
+  readonly text: string;
+  /** Teks masih diungkap: kursor berkedip di ujungnya. */
+  readonly writing?: boolean;
+}) {
   return (
-    <div className={styles.md}>
+    <div className={[styles.md, writing ? styles.writing : ''].join(' ')}>
       <Markdown
         remarkPlugins={[remarkGfm]}
         allowedElements={ALLOWED}

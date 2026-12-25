@@ -53,6 +53,7 @@ export function SolutionView({
   onRecompute,
   onPlaceFixtures,
   tab,
+  onOpenTab,
   shared,
 }: {
   recommendation: Recommendation;
@@ -72,11 +73,14 @@ export function SolutionView({
   /** Titik air dipindah ke lantai lain di skema: simpan letaknya lalu hitung ulang. */
   onPlaceFixtures?: (kind: FloorPlacementKind, perFloor: readonly number[]) => Promise<boolean>;
   tab?: SolutionTab;
+  /** Pindah tab dari dalam ringkasan ("Lihat semua material"). */
+  onOpenTab?: (tab: SolutionTab) => void;
 }) {
   const COPY = useSolutionCopy();
-  // Terbuka sejak awal: acuan tiap langkah hanya ada di dalamnya, dan tertutup ia tidak
-  // memberi tanda bahwa hitungannya punya rujukan sama sekali (laporan pemilik 2026-11-03).
-  const [showTechnical, setShowTechnical] = useState(true);
+  // Ringkas dulu (DD-02, menggantikan P33-21): tertutup sejak awal, tetapi tombolnya menyebut
+  // berapa acuan yang ada di dalamnya, supaya tetap terlihat bahwa hitungannya bersumber.
+  const [showTechnical, setShowTechnical] = useState(false);
+  const toCheck = recommendation.assumptions.filter((a) => a.needsVerification);
   const sources = citedSources(recommendation);
   const [openProduct, setOpenProduct] = useState<DrawerSelection | null>(null);
   // Satu daftar untuk tab Produk dan material (TC-H-05, DD-01 #4).
@@ -112,16 +116,20 @@ export function SolutionView({
         />
       )}
 
+      {/* Masukan di luar kewajaran: dulu hanya di tabel Asumsi tab Estimasi (putaran 4, 6b). */}
+      {on('ringkasan') && toCheck.length > 0 && (
+        <section className={styles.checkCard} role="status">
+          <h3 className={styles.cardTitle}>{COPY.toCheckTitle}</h3>
+          <ul className={styles.checkList}>
+            {toCheck.map((a) => (
+              <li key={a.text}>{a.text}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {on('ringkasan') && (
         <section className={styles.card}>
-          {/* Masukan di luar kewajaran: dulu hanya di tabel Asumsi tab Estimasi (putaran 4, 6b). */}
-          {recommendation.assumptions
-            .filter((a) => a.needsVerification)
-            .map((a) => (
-              <p key={a.text} className={styles.disclaimer} role="status">
-                {a.text}
-              </p>
-            ))}
           {needs.length > 0 ? (
             <>
               <SummaryHero
@@ -212,26 +220,9 @@ export function SolutionView({
         </section>
       )}
 
-      {on('ringkasan') && needs.length > 0 && (
-        <WaterFlowCard needs={needs} outletCount={stats.outletCount} />
-      )}
-      {on('ringkasan') && recommendation.tankStand && (
-        <TankStandCard view={recommendation.tankStand} />
-      )}
-
       {on('ringkasan') && (
         <section className={styles.card}>
-          <div className={styles.cardHead}>
-            <h3 className={styles.cardTitle}>{COPY.systemTitle}</h3>
-            <button
-              type="button"
-              className={styles.linkButton}
-              onClick={() => setShowTechnical((open) => !open)}
-              aria-expanded={showTechnical}
-            >
-              {showTechnical ? COPY.hideTechnical : COPY.showTechnical}
-            </button>
-          </div>
+          <h3 className={styles.cardTitle}>{COPY.systemTitle}</h3>
 
           {recommendation.systemLines.map((line) => (
             <div key={line.name} className={styles.systemRow}>
@@ -242,12 +233,20 @@ export function SolutionView({
               </div>
               {/* Inci + milimeter (temuan 9 smoke test 13 Nov 2026): pipa di rak toko bertanda mm. */}
               <span className={styles.systemSize}>{sizeWithMm(line.size)}</span>
-              <span className={styles.systemReason}>{line.reason}</span>
               <ProvenanceTag provenance={line.provenance} />
             </div>
           ))}
 
-          {sources.length > 0 && (
+          <button
+            type="button"
+            className={styles.technicalToggle}
+            onClick={() => setShowTechnical((open) => !open)}
+            aria-expanded={showTechnical}
+          >
+            {showTechnical ? COPY.hideTechnical : COPY.showTechnical(sources.length)}
+          </button>
+
+          {showTechnical && sources.length > 0 && (
             <div className={styles.sourcesBlock}>
               <div className={styles.kicker}>{COPY.sourcesKicker}</div>
               <ul className={styles.sourceList}>
@@ -292,6 +291,20 @@ export function SolutionView({
             </div>
           )}
         </section>
+      )}
+
+      {on('ringkasan') && tab !== undefined && boq.sections.length > 0 && (
+        <ShoppingList
+          boq={boq}
+          {...(onOpenTab ? { onOpenAll: () => onOpenTab('material') } : {})}
+        />
+      )}
+
+      {on('ringkasan') && needs.length > 0 && (
+        <WaterFlowCard needs={needs} outletCount={stats.outletCount} />
+      )}
+      {on('ringkasan') && recommendation.tankStand && (
+        <TankStandCard view={recommendation.tankStand} />
       )}
 
       {on('ringkasan') && recommendation.composition && (
@@ -377,6 +390,52 @@ export function SolutionView({
         <ProductDrawer selection={openProduct} onClose={() => setOpenProduct(null)} />
       )}
     </div>
+  );
+}
+
+const SHOPPING_ROWS = 6;
+
+/**
+ * Belanja singkat di Ringkasan (DD-02): pipa dulu, termasuk yang panjangnya belum diketahui —
+ * daftar yang hanya memuat fitting terbaca seolah pipanya tidak perlu dibeli.
+ */
+function ShoppingList({ boq, onOpenAll }: { boq: Boq; onOpenAll?: () => void }) {
+  const COPY = useSolutionCopy();
+  const all = boq.sections.flatMap((s) => s.rows);
+  const rows = [
+    ...all.filter((row) => row.kind === 'pipe'),
+    ...all.filter((row) => row.kind !== 'pipe'),
+  ];
+  if (rows.length === 0) return null;
+  return (
+    <section className={styles.card}>
+      <h3 className={styles.cardTitle}>{COPY.shoppingTitle}</h3>
+      <ul className={styles.shoppingList}>
+        {rows.slice(0, SHOPPING_ROWS).map((row, index) => (
+          <li key={`${row.no}-${index}`} className={styles.shoppingRow}>
+            <span className={styles.shoppingName}>
+              {row.purpose ?? row.item}
+              <span className={styles.shoppingSize}>{sizeWithMm(row.size)}</span>
+            </span>
+            {row.quantity === null ? (
+              <span className={styles.shoppingPending}>
+                {row.pendingNote ??
+                  (row.kind === 'pipe' ? COPY.boq.pendingPipe : COPY.boq.pendingFitting)}
+              </span>
+            ) : (
+              <span className={styles.shoppingQuantity}>
+                {row.quantity} {row.unit}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {onOpenAll && (
+        <button type="button" className={styles.technicalToggle} onClick={onOpenAll}>
+          {COPY.shoppingAll(rows.length)}
+        </button>
+      )}
+    </section>
   );
 }
 

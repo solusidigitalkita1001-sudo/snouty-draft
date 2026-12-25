@@ -47,8 +47,9 @@ Kode, identifier, enum, SQL, dan pesan commit tetap Inggris.
 
 **Tidak pernah ada metatext dan AI slop.** SNOUTY tampil sebagai teknisi Pralon, bukan bot.
 
-- Balasan chat: prosa mengalir atau pertanyaan poin biasa. Tanpa judul bagian tebal, tanpa
-  bagian bernomor "data/asumsi", tanpa kalimat tentang data, asumsi, model, atau AI sebagai
+- Balasan chat ditata supaya enak dipindai (keputusan pemilik 2026-12-25): jawabannya dulu, satu
+  gagasan per paragraf pendek, daftar poin untuk hal sejajar, langkah bernomor untuk urutan kerja,
+  tebal hanya untuk istilah kunci. Tanpa judul bagian, tanpa bagian "data/asumsi", tanpa kalimat tentang data, asumsi, model, atau AI sebagai
   konsep, tanpa pembuka basa-basi ("Tentu!", "Berikut adalah…"), tanpa penutup ringkasan.
 - UI: tanpa label internal (versi katalog, ID impor, nama aturan, "langkah n dari m"), tanpa
   tautan atau tombol yang tidak punya layar di baliknya, tanpa placeholder yang berpura-pura.

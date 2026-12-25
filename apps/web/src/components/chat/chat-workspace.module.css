@@ -31,15 +31,14 @@
 
 /* "SNOUTY" 14/600 ls .02em, "PRALON ASSISTANT" mono 9px — nilai prototipe. */
 .brandName {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .brandKicker {
-  font-family: var(--snouty-font-mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--snouty-caption);
   margin-top: 2px;
 }
@@ -53,7 +52,7 @@
   border: 1px solid var(--snouty-border);
   background: var(--snouty-surface);
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--snouty-ink-4);
   cursor: pointer;
   display: inline-flex;
@@ -67,9 +66,8 @@
 }
 
 .sidebarSection {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.07em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--snouty-muted);
 }
 
@@ -123,8 +121,8 @@
 }
 
 .headerTitle {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -141,13 +139,13 @@
 
 .headerPrimary {
   font: inherit;
-  font-size: var(--snouty-text-helper);
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--snouty-action-on);
   background: var(--snouty-action);
   border: none;
-  border-radius: 5px;
-  padding: 6px 12px;
+  border-radius: 9px;
+  padding: 9px 16px;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -159,18 +157,6 @@
 .headerPrimary:focus-visible {
   outline: none;
   box-shadow: var(--snouty-focus-ring);
-}
-
-/* Badge status: mono 10px, berbingkai, radius 4px — nilai prototipe. */
-.headerStatus {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
-  color: var(--snouty-muted);
-  border: 1px solid var(--snouty-border-soft);
-  border-radius: 4px;
-  padding: 3px 6px;
-  flex: none;
-  white-space: nowrap;
 }
 
 .panelToggle,
@@ -188,7 +174,7 @@
   background: var(--snouty-surface);
   border-radius: 6px;
   color: var(--snouty-ink-muted, var(--snouty-muted));
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
 }
 
@@ -202,10 +188,10 @@
   min-height: 0;
   overflow: auto;
   /* 24px 32px dan jarak 20px antar giliran — nilai prototipe. */
-  padding: 24px 32px;
+  padding: 32px 32px 24px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 28px;
 }
 
 /*
@@ -240,8 +226,8 @@
 }
 
 .tab {
-  padding: 12px 12px 10px;
-  font-size: 13px;
+  padding: 15px 14px 13px;
+  font-size: 15px;
   white-space: nowrap;
   color: var(--snouty-muted);
   border: 0;
@@ -264,7 +250,7 @@
 /* Jalan kembali ke percakapan — tidak ada di prototipe (lanjutan di sana dirender di layar solusi); minimal. */
 .tabBack {
   padding: 12px 8px 10px 4px;
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
   color: var(--snouty-muted);
   border: 0;
@@ -285,12 +271,12 @@
 }
 
 .tabAction {
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--snouty-ink);
   border: 1px solid var(--snouty-border);
   background: var(--snouty-surface);
-  border-radius: 5px;
-  padding: 5px 11px;
+  border-radius: 9px;
+  padding: 8px 14px;
   white-space: nowrap;
   font-family: inherit;
   cursor: pointer;
@@ -307,7 +293,7 @@
 }
 
 .empty {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--snouty-muted);
   line-height: 1.6;
   max-width: 460px;
@@ -321,6 +307,10 @@
   display: flex;
   justify-content: flex-end;
   animation: snoutyIn var(--snouty-enter) both;
+  width: 100%;
+  max-width: var(--snouty-chat-w);
+  margin-inline: auto;
+  flex: none;
 }
 
 .userBubble {
@@ -329,63 +319,40 @@
    * 10/10/2/10. Sebelumnya saya memakai gaya gelembung ONBOARDING (360px, 14px radius) —
    * dua komponen berbeda yang kebetulan sama-sama gelembung.
    */
-  max-width: 520px;
+  max-width: 80%;
   background: var(--snouty-ink-fill);
   color: var(--snouty-action-on);
-  font-size: 14px;
-  line-height: 1.55;
-  padding: 13px 16px;
-  border-radius: 10px 10px 2px 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 12px 18px;
+  border-radius: 18px 18px 4px 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .assistantRow {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: flex-start;
   animation: snoutyIn var(--snouty-enter) both;
-}
-
-/* Titik berpikir: avatar 30px + tiga titik 6px merah merek berdenyut bergiliran. */
-.thinkingRow {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  animation: snoutyIn var(--snouty-enter) both;
-}
-
-.dots {
-  display: flex;
-  gap: 5px;
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--snouty-action);
-  animation: snoutyPulse var(--snouty-pulse) infinite;
-}
-
-.dot:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.dot:nth-child(3) {
-  animation-delay: 0.4s;
+  width: 100%;
+  max-width: var(--snouty-chat-w);
+  margin-inline: auto;
+  flex: none;
 }
 
 .assistantCol {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 16px;
   min-width: 0;
-  max-width: 660px;
   width: 100%;
+  padding-top: 5px;
 }
 
 .assistantBubble {
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--snouty-ink);
   text-wrap: pretty;
 }
@@ -395,40 +362,45 @@
 .clarificationCard {
   border: 1px solid var(--snouty-border);
   background: var(--snouty-surface);
-  border-radius: 10px;
-  padding: 14px 15px;
+  border-radius: 14px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 22px;
 }
 
 .question {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 11px;
 }
 
 .questionText {
-  font-size: 13.5px;
+  font-size: 16px;
   line-height: 1.5;
+  font-weight: 500;
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .chip {
   border: 1px solid var(--snouty-border);
   background: var(--snouty-surface);
   border-radius: 20px;
-  padding: 7px 14px;
-  font-size: 13px;
+  padding: 9px 16px;
+  font-size: 15px;
   color: var(--snouty-ink);
+  min-height: 42px;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
 }
 
-.chip:hover {
+.chip:hover:not(:disabled) {
   border-color: var(--snouty-action);
   color: var(--snouty-action-text);
 }
@@ -448,7 +420,7 @@
   border-radius: 8px;
   padding: 8px 6px 9px;
   background: var(--snouty-surface-subtle);
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.3;
   text-align: center;
 }
@@ -464,7 +436,8 @@
 .chipSelected:disabled {
   border-color: var(--snouty-action);
   color: var(--snouty-action-text);
-  font-weight: 500;
+  background: var(--snouty-action-soft-bg);
+  font-weight: 600;
   box-shadow: 0 0 0 1px var(--snouty-action);
   opacity: 1;
 }
@@ -495,21 +468,31 @@
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  border: 1px solid var(--snouty-verified-soft-border);
-  background: var(--snouty-verified-soft-bg);
-  border-radius: 10px;
-  padding: 13px 15px;
-  font-size: 13px;
+  border: 1px solid var(--snouty-border);
+  background: var(--snouty-surface);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 15px;
 }
 
 .ctaButton {
   background: var(--snouty-action);
   color: var(--snouty-action-on);
   border: none;
-  border-radius: 6px;
-  padding: 8px 16px;
-  font-size: 12.5px;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ctaText {
+  margin-right: auto;
   font-weight: 500;
+}
+
+.ctaButton:hover:not(:disabled) {
+  background: var(--snouty-action-hover);
 }
 
 .ctaButton:disabled {
@@ -538,11 +521,11 @@
 .stageCard {
   border: 1px solid var(--snouty-border);
   background: var(--snouty-surface);
-  border-radius: 12px;
-  padding: 26px 28px;
+  border-radius: 16px;
+  padding: 30px 32px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
   max-width: 470px;
   box-shadow: var(--snouty-shadow-modal);
@@ -562,7 +545,7 @@
   background: var(--snouty-surface);
   color: var(--snouty-ink);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   padding: 9px 16px;
   border-radius: 6px;
   cursor: pointer;
@@ -603,14 +586,14 @@
 }
 
 .stageTitle {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.01em;
   margin: 0;
 }
 
 .stageSub {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--snouty-muted);
   line-height: 1.5;
   text-wrap: pretty;
@@ -624,16 +607,38 @@
 }
 
 .stageDot {
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
   flex: none;
   border-radius: 50%;
   border: 2px solid var(--snouty-border);
   background: var(--snouty-surface);
+  position: relative;
 }
 
 .stageDotActive {
-  border-color: var(--snouty-action);
+  border-color: var(--snouty-action-soft-border);
+  border-top-color: var(--snouty-action);
+  animation: stageSpin 800ms linear infinite;
+}
+
+/* Centang digambar di dalam lingkaran yang sudah selesai. */
+.stageDotDone::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--snouty-surface);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+@keyframes stageSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .stageDotDone {
@@ -647,12 +652,12 @@
 }
 
 .stageLabel {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--snouty-muted);
 }
 
 .stageLabelOn {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--snouty-ink);
   font-weight: 500;
 }
@@ -660,7 +665,7 @@
 .stageFooter {
   border-top: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
   padding-top: 12px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--snouty-caption);
   line-height: 1.5;
 }
@@ -690,12 +695,12 @@
 }
 
 .toastTitle {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .toastSub {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--snouty-muted);
 }
 
@@ -711,16 +716,6 @@
   }
 }
 
-@keyframes snoutyPulse {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 @keyframes snFlow {
   from {
     background-position: 0 0;
@@ -730,20 +725,15 @@
   }
 }
 
-/* SPEC §33c: titik berpikir jadi indikator statis, bar berhenti bergaris, masuk langsung. */
+/* SPEC §33c: bar berhenti bergaris, masuk langsung. */
 @media (prefers-reduced-motion: reduce) {
   .userRow,
   .assistantRow,
-  .thinkingRow,
   .stageCard,
   .toast,
+  .stageDotActive,
   .progressFill {
     animation: none;
-  }
-
-  .dot {
-    animation: none;
-    opacity: 1;
   }
 
   .progressFill {
@@ -757,9 +747,12 @@
   color: var(--snouty-assumed-body);
   border-radius: 10px;
   padding: 12px 14px;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.55;
-  max-width: 470px;
+  max-width: var(--snouty-chat-w);
+  width: 100%;
+  margin-inline: auto;
+  flex: none;
 }
 
 /* ---------- composer ---------- */
@@ -771,7 +764,7 @@
  */
 .composerWrap {
   flex: none;
-  padding: 0 32px 22px;
+  padding: 8px 32px 22px;
   /* Jangkar tombol "Pesan baru ↓" yang melayang tepat di atas composer. */
   position: relative;
 }
@@ -793,7 +786,7 @@
   background: var(--snouty-surface);
   color: var(--snouty-action-text);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
@@ -814,7 +807,7 @@
 .composerCard {
   background: var(--snouty-surface);
   border: 1px solid var(--snouty-border);
-  border-radius: 14px;
+  border-radius: 18px;
   padding: 10px 10px 10px 16px;
   display: flex;
   align-items: flex-end;
@@ -824,6 +817,8 @@
   transition:
     border-color 140ms ease,
     box-shadow 140ms ease;
+  max-width: var(--snouty-chat-w);
+  margin-inline: auto;
 }
 
 .composerCard:hover {
@@ -837,6 +832,8 @@
 
 /* Di layar sambutan kartunya menumpuk: input di atas, baris aksi di bawah. */
 .welcome .composerCard {
+  width: 100%;
+  max-width: none;
   flex-direction: column;
   align-items: stretch;
   padding: 16px 16px 12px;
@@ -850,7 +847,7 @@
   outline: none;
   background: transparent;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--snouty-ink);
   padding: 7px 0;
@@ -860,8 +857,8 @@
   width: 100%;
   max-height: 168px;
   overflow-y: hidden;
-  /* Padding tombol bulat/ponsel tidak memengaruhi tinggi baris pertama. */
-  box-sizing: content-box;
+  /* `ComposerField` memakai scrollHeight, yang sudah termasuk padding. */
+  box-sizing: border-box;
 }
 
 .welcome .composerCardInput {
@@ -897,11 +894,11 @@
   background: var(--snouty-action);
   color: var(--snouty-action-on);
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 0 18px;
-  height: 38px;
-  font-size: 13.5px;
-  font-weight: 500;
+  height: 42px;
+  font-size: 15px;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
   transition: background 120ms ease;
@@ -921,7 +918,7 @@
 }
 
 .composerPill .composerCardInput {
-  font-size: 15px;
+  font-size: 16px;
   padding: 9px 0;
 }
 
@@ -961,7 +958,7 @@
   display: flex;
   align-items: center;
   padding: 0 16px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -986,9 +983,8 @@
 }
 
 .panelKicker {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.07em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--snouty-muted);
 }
 
@@ -997,7 +993,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .reqLabel {
@@ -1042,7 +1038,7 @@
   border: none;
   background: none;
   font: inherit;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--snouty-action-text);
   cursor: pointer;
   padding: 2px 0;
@@ -1060,7 +1056,7 @@
   border-radius: 5px;
   padding: 4px 8px;
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   text-align: right;
   color: var(--snouty-ink);
   background: var(--snouty-surface);
@@ -1073,7 +1069,7 @@
 }
 
 .editError {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--snouty-assumed-text);
   margin: 0;
 }
@@ -1091,7 +1087,7 @@
   border-radius: 6px;
   padding: 9px 12px;
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--snouty-ink-3);
   text-align: left;
   cursor: pointer;
@@ -1139,7 +1135,7 @@
   border-radius: 6px;
   padding: 6px 11px;
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   flex: none;
@@ -1160,7 +1156,7 @@
   border-radius: 5px;
   padding: 6px 10px;
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--snouty-ink-4);
   cursor: pointer;
 }
@@ -1188,9 +1184,8 @@
 }
 
 .menuTitle {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.07em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--snouty-caption);
   padding: 6px 8px;
 }
@@ -1221,7 +1216,7 @@
 
 .menuLink {
   padding: 7px 8px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--snouty-ink-4);
 }
 
@@ -1230,7 +1225,7 @@
   border: none;
   background: none;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--snouty-action-text);
   cursor: pointer;
@@ -1254,18 +1249,18 @@
 }
 
 .meterNote {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--snouty-muted);
   line-height: 1.5;
 }
 
 .boundaryTitle {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .boundaryBody {
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--snouty-muted);
   text-wrap: pretty;
@@ -1288,9 +1283,8 @@
 /* ---------- kartu kebijakan: klarifikasi bernomor (03), kriteria (08), validasi teknis (11) ---------- */
 
 .cardKicker {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.07em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--snouty-muted);
 }
 
@@ -1302,20 +1296,21 @@
 
 .questionNum,
 .criteriaNum {
-  font-family: var(--snouty-font-mono);
-  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: var(--snouty-action-text);
   margin-top: 3px;
   flex: none;
 }
 
 .skipDefaults {
-  align-self: flex-start;
+  align-self: center;
   border: none;
   background: none;
-  padding: 0;
+  min-height: 44px;
+  padding: 0 6px;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--snouty-muted);
   text-decoration: underline;
   cursor: pointer;
@@ -1343,7 +1338,7 @@
 }
 
 .criteriaDetail {
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--snouty-muted);
 }
@@ -1356,9 +1351,8 @@
 }
 
 .lookupTitle {
-  font-family: var(--snouty-font-mono);
-  font-size: var(--snouty-text-caption);
-  letter-spacing: 0.07em;
+  font-size: var(--snouty-text-label);
+  font-weight: 500;
   color: var(--snouty-caption);
 }
 
@@ -1395,9 +1389,8 @@
 }
 
 .lookupSku {
-  font-family: var(--snouty-font-mono);
-  font-size: var(--snouty-text-micro);
-  letter-spacing: 0.07em;
+  font-size: var(--snouty-text-label);
+  font-weight: 500;
   color: var(--snouty-caption);
 }
 
@@ -1438,13 +1431,13 @@
 }
 
 .unsupportedTitle {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .unsupportedReason {
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--snouty-ink);
   text-wrap: pretty;
@@ -1469,11 +1462,11 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .capturedLabel {
-  font-family: var(--snouty-font-mono);
+  font-variant-numeric: tabular-nums;
   color: var(--snouty-muted);
 }
 
@@ -1482,7 +1475,7 @@
 }
 
 .slaNote {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--snouty-muted);
   line-height: 1.5;
 }
@@ -1496,7 +1489,7 @@
 /* ---------- riwayat sidebar (layar 12) ---------- */
 
 .historyGuest {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--snouty-muted);
   padding: 0 9px;
@@ -1534,27 +1527,27 @@
 }
 
 .historyActiveTitle {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.35;
   color: var(--snouty-ink);
 }
 
 .historyActiveStatus {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: var(--snouty-action-text);
 }
 
 .historyTitleText {
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.35;
   color: var(--snouty-ink-4);
 }
 
 .historyMeta {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: var(--snouty-disabled);
 }
 
@@ -1570,7 +1563,7 @@
   gap: 8px;
   padding: 7px 9px;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--snouty-ink-4);
 }
 
@@ -1581,7 +1574,7 @@
   gap: 8px;
   padding: 7px 9px;
   border-radius: 5px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--snouty-ink-4);
   background: none;
   border: 0;
@@ -1617,7 +1610,7 @@
   border-radius: 50%;
   background: var(--snouty-action-soft-bg);
   color: var(--snouty-action-text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -1675,7 +1668,7 @@
 }
 
 .footerName {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -1683,7 +1676,7 @@
 }
 
 .footerRole {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--snouty-caption);
 }
 
@@ -1699,7 +1692,7 @@
 .sendButton:focus-visible,
 .ctaButton:focus-visible,
 .skipDefaults:focus-visible,
-.dot:focus-visible {
+.solutionShortcut:focus-visible {
   outline: none;
   border-radius: 4px;
   box-shadow: var(--snouty-focus-ring);
@@ -1742,7 +1735,7 @@
   border: 2px solid var(--snouty-ink-border);
   border-radius: 14px 14px 14px 3px;
   padding: 9px 13px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   box-shadow: 3px 3px 0 var(--snouty-ink-border);
   margin-bottom: 58px;
@@ -1755,7 +1748,7 @@
 }
 
 .welcomeHeadline {
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -1798,7 +1791,7 @@
   border: none;
   border-radius: 6px;
   padding: 9px 12px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
@@ -1809,7 +1802,7 @@
 }
 
 .newPlus {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
 }
 
@@ -1902,7 +1895,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--snouty-muted);
   line-height: 1;
 }
@@ -1911,8 +1904,8 @@
 .railVertical {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   letter-spacing: 0.1em;
   color: var(--snouty-muted);
   white-space: nowrap;
@@ -1929,15 +1922,14 @@
 }
 
 .railCountValue {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--snouty-ink);
 }
 
 .railCountUnit {
-  font-family: var(--snouty-font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.05em;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--snouty-caption);
 }
 
@@ -1946,9 +1938,14 @@
 .understoodCard {
   border: 1px solid var(--snouty-border-soft);
   background: var(--snouty-surface);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  max-width: 660px;
+  max-width: calc(var(--snouty-chat-w) - 50px);
+  width: 100%;
+  margin-inline: auto;
+  flex: none;
+  position: relative;
+  left: 25px;
 }
 
 .understoodHead {
@@ -1961,14 +1958,14 @@
 }
 
 .understoodTitle {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 /* Hijau: fakta yang DINYATAKAN pengguna, bukan asumsi sistem. */
 .understoodBadge {
-  font-family: var(--snouty-font-mono);
-  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: var(--snouty-verified-text);
   background: var(--snouty-verified-bg);
   border-radius: 4px;
@@ -1986,26 +1983,17 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  border-right: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
-  border-bottom: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
-}
-
-/* Kolom terakhir tiap baris tanpa garis kanan; baris terakhir tanpa garis bawah. */
-.understoodCell:nth-child(3n) {
-  border-right: none;
-}
-
-.understoodCell:nth-last-child(-n + 3) {
-  border-bottom: none;
+  /* Garis lewat bayangan: benar untuk berapa pun jumlah selnya; tepinya dipotong kartu. */
+  box-shadow: 1px 1px 0 var(--snouty-hairline, var(--snouty-border-soft));
 }
 
 .understoodLabel {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--snouty-caption);
 }
 
 .understoodValue {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -2024,7 +2012,7 @@
   }
 
   .welcomeHeadline {
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .welcomeBubble {
@@ -2032,11 +2020,30 @@
   }
 
   .composerWrap {
-    padding: 0 16px 16px;
+    padding: 6px 16px calc(14px + env(safe-area-inset-bottom));
   }
 
   .stream {
-    padding: 18px 16px;
+    padding: 20px 16px;
+    gap: 24px;
+  }
+
+  /* Teks jawaban mendapat lebar penuh; maskotnya tetap tampil saat berpikir. */
+  .rowAvatar {
+    display: none;
+  }
+
+  .understoodCard {
+    max-width: none;
+    left: 0;
+  }
+
+  .clarificationCard {
+    padding: 16px;
+  }
+
+  .ctaCard .ctaButton {
+    flex: 1 1 auto;
   }
 
   .understoodGrid {
@@ -2047,7 +2054,7 @@
   .chip {
     border-radius: 18px;
     padding: 8px 13px;
-    font-size: 12.5px;
+    font-size: 15px;
     min-height: 44px;
   }
 
@@ -2094,7 +2101,7 @@
   .headerTitle {
     flex: 1;
     min-width: 96px;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .headerActions {
@@ -2102,22 +2109,7 @@
   }
 
   .headerNeeds {
-    font-size: 13px;
-  }
-
-  /* Baris aksi solusi di bawah header (pindahan "Lihat solusi" dan "Buat laporan"). */
-  .mobileActions {
-    flex: none;
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    padding: 6px 16px;
-    border-bottom: 1px solid var(--snouty-border);
-    background: var(--snouty-surface);
-  }
-
-  .mobileActions > button {
-    min-height: 36px;
+    font-size: 14px;
   }
 
   .solutionTabs {
@@ -2139,8 +2131,8 @@
   .mobileSolutionBar {
     flex: none;
     display: grid;
-    /* Simpan · Bagikan (P24-03) · Buat laporan — satu baris, aksi utama tetap paling lebar. */
-    grid-template-columns: 1fr 1fr 1.5fr;
+    /* Hubungi · Simpan · Bagikan · Buat laporan: satu baris, aksi utama paling lebar. */
+    grid-template-columns: 1fr 1fr 1fr 1.4fr;
     gap: 8px;
     padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--snouty-border);
@@ -2148,8 +2140,11 @@
   }
 
   .mobileSolutionBar > button {
-    min-height: 44px;
+    min-height: 46px;
+    padding: 4px;
     font-size: 14px;
+    line-height: 1.2;
+    white-space: normal;
   }
 
   /* Tutup panel layar penuh: 44×44, bukan "»" 28 px. */
@@ -2161,50 +2156,29 @@
   }
 
   .panelKicker {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .brandKicker {
-    font-size: 11px;
-  }
-
-  .headerStatus {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   /* Grid 2 kolom: aturan garis 3 kolom di atas salah untuk 2 kolom — sel tengah kehilangan garis. */
-  .understoodCell:nth-child(3n) {
-    border-right: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
-  }
-
-  .understoodCell:nth-last-child(-n + 3) {
-    border-bottom: 1px solid var(--snouty-hairline, var(--snouty-border-soft));
-  }
-
-  .understoodCell:nth-child(2n) {
-    border-right: none;
-  }
-
-  .understoodCell:nth-last-child(-n + 2):nth-child(odd),
-  .understoodCell:last-child {
-    border-bottom: none;
-  }
-
   .understoodHead,
   .understoodCell {
     padding: 9px 12px;
   }
 
   .understoodLabel {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .understoodBadge {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   .understoodValue {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   /* Tab menggulir ke samping: tepi kanan memudar agar terlihat ada tab lain di luar layar. */
@@ -2246,11 +2220,30 @@
     padding: 0 8px;
   }
 
-  .mobileActions > button,
   .headerPrimary,
   .tabAction {
     min-height: 44px;
   }
+}
+
+/* "Lihat solusi" di ponsel, tepat di atas kotak ketik. */
+.solutionShortcut {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 8px;
+  border: 1px solid var(--snouty-action);
+  border-radius: 12px;
+  background: var(--snouty-action-soft-bg);
+  color: var(--snouty-action-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rowAvatar {
+  flex: none;
 }
 
 /* Kartu jawaban masuk setelah teksnya selesai diungkap (animasi transisi, 2026-10-07). */
@@ -2305,7 +2298,7 @@
 /* Layar sentuh: "Masuk · Daftar" di kaki drawer 10.5 px — area tekannya diperluas, hurufnya naik. */
 @media (pointer: coarse) {
   .footerRole {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .footerRole a,
@@ -2327,18 +2320,21 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 640px;
+  max-width: var(--snouty-chat-w);
+  width: 100%;
+  margin-inline: auto;
+  flex: none;
 }
 
 .gateTitle {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--snouty-ink);
 }
 
 .gateBody {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--snouty-ink-muted, var(--snouty-muted));
 }
@@ -2362,7 +2358,7 @@
   background: none;
   padding: 7px 4px;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--snouty-ink-muted, var(--snouty-muted));
   cursor: pointer;
 }
@@ -2442,7 +2438,7 @@
   border-radius: 8px;
   background: var(--snouty-ink);
   color: var(--snouty-surface);
-  font-size: 13px;
+  font-size: 14px;
   box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
   max-width: calc(100vw - 32px);
 }
@@ -2471,7 +2467,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* Label kelompok di barisnya sendiri: di ponsel "Tanah (boleh dikosongkan)" tidak mematahkan isian. */
@@ -2498,7 +2494,7 @@
   border-radius: 8px;
   padding: 7px 10px;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--snouty-ink);
   background: var(--snouty-surface);
 }

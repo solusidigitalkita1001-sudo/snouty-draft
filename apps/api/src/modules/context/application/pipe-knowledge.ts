@@ -212,15 +212,15 @@ export const CONCEPTS: readonly ConceptKnowledge[] = [
   },
   {
     topic: 'sambungan rubber ring',
-    text: 'Sambungan rubber ring (Bell End): spigot dan socket harus lurus, pipa bersih, cincin karet tidak terbalik dan tidak melipat, lalu dorong dengan pelumas khusus pipa. Jangan memakai oli, gemuk, minyak, atau sabun sebagai pengganti pelumas — merusak karet dan mengganggu kedapnya sambungan.',
+    text: 'Untuk sambungan rubber ring (Bell End):\n\n- Spigot dan socket harus lurus.\n- Pipanya bersih.\n- Cincin karet tidak terbalik dan tidak melipat.\n- Dorong dengan pelumas khusus pipa.\n\nJangan memakai oli, gemuk, minyak, atau sabun sebagai pengganti pelumas — merusak karet dan mengganggu kedapnya sambungan.',
     textEn:
-      'Rubber-ring (Bell End) joints: spigot and socket aligned straight, pipe clean, the ring neither reversed nor folded, then push home with pipe lubricant. Never substitute oil, grease, or soap for the lubricant — they damage the rubber and compromise the seal.',
+      'For rubber-ring (Bell End) joints:\n\n- Spigot and socket aligned straight.\n- Pipe clean.\n- The ring neither reversed nor folded.\n- Push home with pipe lubricant.\n\nNever substitute oil, grease, or soap for the lubricant — they damage the rubber and compromise the seal.',
   },
   {
     topic: 'jenis fitting',
-    text: 'Jenis fitting uPVC dan fungsinya: tee membagi aliran; socket menyambung dua pipa berdiameter sama; elbow dan bend membelokkan arah; reducer menyambung diameter berbeda; cap menutup ujung; faucet socket sambungan dengan ulir dalam (ke keran); valve socket menghubungkan pipa dengan katup. Fitting Pralon dibuat dengan injection moulding dari uPVC, sama bahannya dengan pipanya.',
+    text: 'Jenis fitting uPVC dan fungsinya:\n\n- **Tee** membagi aliran\n- **Socket** menyambung dua pipa berdiameter sama\n- **Elbow dan bend** membelokkan arah\n- **Reducer** menyambung diameter berbeda\n- **Cap** menutup ujung\n- **Faucet socket** sambungan dengan ulir dalam (ke keran)\n- **Valve socket** menghubungkan pipa dengan katup\n\nFitting Pralon dibuat dengan injection moulding dari uPVC, sama bahannya dengan pipanya.',
     textEn:
-      'uPVC fitting types and roles: tee splits the flow; socket joins two pipes of the same diameter; elbow and bend change direction; reducer joins different diameters; cap closes an end; faucet socket has a female thread (for taps); valve socket connects pipe to a valve. Pralon fittings are injection-moulded from uPVC, the same material as the pipe.',
+      'uPVC fitting types and roles:\n\n- **Tee** splits the flow\n- **Socket** joins two pipes of the same diameter\n- **Elbow and bend** change direction\n- **Reducer** joins different diameters\n- **Cap** closes an end\n- **Faucet socket** has a female thread (for taps)\n- **Valve socket** connects pipe to a valve\n\nPralon fittings are injection-moulded from uPVC, the same material as the pipe.',
   },
   {
     topic: 'penyimpanan',
@@ -242,7 +242,7 @@ export const CONCEPTS: readonly ConceptKnowledge[] = [
   },
   {
     topic: 'uji mutu',
-    text: 'Pengendalian mutu pipa uPVC Pralon: setiap produk diperiksa visual (permukaan halus, tidak bergelombang, tidak cacat, warna seragam, pipa lurus) dan dimensinya (diameter luar, ovalitas, tebal dinding, panjang). Uji laboratorium: hidrostatik dan burst, ketahanan methylene chloride, longitudinal reversion, tensile dan elongation, flattening, impact, serta Vicat softening point. Tekanan uji laboratorium bukan tekanan kerja produk — tekanan kerja mengikuti kelas pipanya.',
+    text: 'Setiap pipa uPVC Pralon diperiksa lewat:\n\n- **Visual:** permukaan halus, tidak bergelombang, tidak cacat, warna seragam, pipa lurus.\n- **Dimensi:** diameter luar, ovalitas, tebal dinding, panjang.\n- **Uji laboratorium:** hidrostatik dan burst, ketahanan methylene chloride, longitudinal reversion, tensile dan elongation, flattening, impact, serta Vicat softening point.\n\nTekanan uji laboratorium bukan tekanan kerja produk — tekanan kerja mengikuti kelas pipanya.',
     textEn:
       'Quality control of Pralon uPVC pipe: every product is checked visually (smooth surface, no waviness or defects, even colour, straight) and dimensionally (outside diameter, ovality, wall thickness, length). Laboratory tests: hydrostatic and burst, methylene-chloride resistance, longitudinal reversion, tensile and elongation, flattening, impact, and Vicat softening point. Laboratory test pressure is not the working pressure — that follows the pipe class.',
   },
@@ -260,7 +260,7 @@ export const CONCEPTS: readonly ConceptKnowledge[] = [
   },
   {
     topic: 'air panas',
-    text: 'Untuk air panas, bahan yang lazim adalah **PPR**: tahan suhu tinggi dan sambungannya dilas panas sehingga menyatu. PVC tidak untuk air panas — melunak dan sambungan lemnya melemah; HDPE pun dirancang untuk air dingin. Jalur air panas di dalam bangunan: PPR untuk pipa dan fitting-nya.',
+    text: 'Untuk air panas, bahan yang lazim adalah **PPR**: tahan suhu tinggi dan sambungannya dilas panas sehingga menyatu.\n\nPVC tidak untuk air panas — melunak dan sambungan lemnya melemah; HDPE pun dirancang untuk air dingin.\n\nJalur air panas di dalam bangunan: PPR untuk pipa dan fitting-nya.',
     textEn:
       'For hot water the usual material is **PPR**: it withstands high temperature and its joints are heat-fused into one piece. PVC is not for hot water — it softens and its glued joints weaken; HDPE is designed for cold water too. Hot-water runs inside a building: PPR for both pipe and fittings.',
     whenLed: {
@@ -272,7 +272,7 @@ export const CONCEPTS: readonly ConceptKnowledge[] = [
   {
     topic: 'kelas pvc',
     families: ['pvc aw', 'pvc d', 'pvc c'],
-    text: 'AW, D, dan C adalah kelas pipa PVC Pralon, bahannya sama; bedanya di tebal dinding dan tekanan yang ditahan. AW untuk air bersih bertekanan dan dindingnya paling tebal. D untuk pembuangan dan ventilasi yang mengalir karena gravitasi, dindingnya lebih tipis, jadi tidak dipakai di jalur bertekanan. C tidak punya tekanan kerja, dipakai untuk pelindung dan saluran tak bertekanan. Angka tekanan kerja tiap kelas mengikuti spesifikasi produk Pralon.',
+    text: 'AW, D, dan C adalah kelas pipa PVC Pralon, bahannya sama; bedanya di tebal dinding dan tekanan yang ditahan.\n\n- **AW** untuk air bersih bertekanan dan dindingnya paling tebal.\n- **D** untuk pembuangan dan ventilasi yang mengalir karena gravitasi, dindingnya lebih tipis, jadi tidak dipakai di jalur bertekanan.\n- **C** tidak punya tekanan kerja, dipakai untuk pelindung dan saluran tak bertekanan.\n\nAngka tekanan kerja tiap kelas mengikuti spesifikasi produk Pralon.',
     textEn:
       'AW, D, and C are classes of Pralon PVC pipe made of the same material; they differ in wall thickness and the pressure they hold. AW is for pressurised clean water and has the thickest wall. D is for drainage and venting that flow by gravity; its wall is thinner, so it is not used on pressure lines. C has no working pressure and is used for sleeves and non-pressure runs. Working pressure per class follows the Pralon product specification.',
   },

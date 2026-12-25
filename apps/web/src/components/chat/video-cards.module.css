@@ -6,9 +6,8 @@
 }
 
 .title {
-  font-family: var(--snouty-font-mono);
-  font-size: var(--snouty-text-caption);
-  letter-spacing: 0.07em;
+  font-size: var(--snouty-text-label);
+  font-weight: 500;
   color: var(--snouty-caption);
 }
 

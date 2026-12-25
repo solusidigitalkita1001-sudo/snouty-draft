@@ -1,4 +1,4 @@
-/** Layar daftar akun. **Belum didesain (OQ-21)** — lihat `auth-copy.ts`. */
+/** Layar daftar akun (DD-02). */
 import { AuthForm } from '../../components/auth/auth-form';
 
 export default function DaftarPage() {

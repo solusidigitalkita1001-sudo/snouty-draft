@@ -65,18 +65,19 @@ describe('ReplyWriter', () => {
   });
 
   // P27-03 — pemilik 2026-10-23: "format deliver answer di snouty terlalu text book".
-  it('struktur yang tidak ada di DATA ditolak: judul, tabel, butir, dan baris tebal', async () => {
+  it('struktur yang tidak ada di DATA ditolak: judul, tabel, dan baris tebal; daftar butir boleh', async () => {
     const plain = { ...base, facts: 'uPVC kaku dan dipasok batangan.' };
     const rejected = [
       '## Ringkasan\n\nuPVC kaku.',
       '| Aspek | uPVC |\n| --- | --- |\n| Bentuk | kaku |',
-      '- uPVC kaku\n- dipasok batangan',
       '**Kesimpulan:**\nuPVC kaku.',
     ];
     for (const text of rejected) {
       const writer = new ReplyWriter(ai({ text }), 'sys');
       expect((await writer.write(plain)).source, text).toBe('fallback');
     }
+    const listed = new ReplyWriter(ai({ text: '- uPVC kaku\n- dipasok batangan' }), 'sys');
+    expect((await listed.write(plain)).source).toBe('llm');
     const prose = new ReplyWriter(ai({ text: 'uPVC kaku dan dipasok batangan.' }), 'sys');
     expect((await prose.write(plain)).source).toBe('llm');
   });

@@ -31,7 +31,7 @@ describe('VideoCards', () => {
     expect(screen.getByText(/Tonton di Instagram/)).toBeTruthy();
     // Nama aksesibel menyebut bahwa tautannya membuka tab baru.
     expect(screen.getByRole('link').getAttribute('aria-label')).toContain('dibuka di tab baru');
-    expect(screen.getByRole('region', { name: 'VIDEO DARI PRALON' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Video dari Pralon' })).toBeTruthy();
   });
 
   it('tanpa judul dari caption → judul umum per topik, bukan kartu kosong', () => {

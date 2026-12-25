@@ -46,10 +46,8 @@
 .kicker,
 .category,
 .sectionTitle {
-  font-family: var(--snouty-font-mono);
-  font-size: var(--snouty-text-caption);
+  font-size: var(--snouty-text-label);
   color: var(--snouty-caption);
-  letter-spacing: 0.07em;
   font-weight: 400;
   margin: 0;
 }
@@ -69,7 +67,7 @@
   margin-right: -12px;
   border: none;
   background: none;
-  font-size: 17px;
+  font-size: 18px;
   color: var(--snouty-muted);
   cursor: pointer;
   border-radius: 6px;
@@ -117,8 +115,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--snouty-font-mono);
-  font-size: 8.5px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   color: var(--snouty-caption);
 }
 
@@ -147,8 +145,8 @@
 }
 
 .usedTag {
-  font-family: var(--snouty-font-mono);
-  font-size: var(--snouty-text-caption);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--snouty-text-label);
   color: var(--snouty-action-text);
   background: var(--snouty-action-soft-bg);
   border-radius: 4px;
@@ -172,8 +170,8 @@
 }
 
 .size {
-  font-family: var(--snouty-font-mono);
-  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
   border-radius: 5px;
   padding: 6px 11px;
   border: 1px solid var(--snouty-border-soft);
@@ -240,9 +238,8 @@
 }
 
 .needsDesign {
-  font-family: var(--snouty-font-mono);
-  font-size: var(--snouty-text-micro);
-  letter-spacing: 0.06em;
+  font-size: var(--snouty-text-label);
+  font-weight: 500;
   color: var(--snouty-assumed-text);
   background: var(--snouty-assumed-bg);
   border: 1px solid var(--snouty-assumed-border);
@@ -308,7 +305,7 @@
 }
 
 .fittingName {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--snouty-ink);
 }
@@ -324,7 +321,7 @@
 }
 
 .sourceLabel {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--snouty-muted);
 }
 

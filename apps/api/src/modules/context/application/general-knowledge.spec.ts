@@ -68,10 +68,10 @@ describe('pengetahuan umum pipa — pagar keluaran', () => {
     ).toBeNull();
   });
 
-  it('menolak judul, tabel, dan daftar butir — jawabannya prosa', () => {
+  it('menolak judul dan tabel; daftar butir boleh (pemilik 2026-12-25)', () => {
     expect(acceptedAnswer({ text: '## Thrust block\n\nBlok beton penahan dorongan.' })).toBeNull();
     expect(acceptedAnswer({ text: '| Jenis | Fungsi |\n| --- | --- |\n| A | B |' })).toBeNull();
-    expect(acceptedAnswer({ text: '- menahan dorongan\n- menahan belokan' })).toBeNull();
+    expect(acceptedAnswer({ text: '- menahan dorongan\n- menahan belokan' })).not.toBeNull();
     expect(acceptedAnswer({ text: '**Fungsi utama**' })).toBeNull();
   });
 

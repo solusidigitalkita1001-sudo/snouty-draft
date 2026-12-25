@@ -11,12 +11,12 @@ export const REPORT_COPY = {
   /** "NO. SNTY-2026-09-0148 · ESTIMASI PERENCANAAN" di prototipe. */
   number: (reportNumber: string) => `NO. ${reportNumber} · ESTIMASI PERENCANAAN`,
   close: 'Tutup',
-  estimateTag: 'ESTIMASI',
+  estimateTag: 'Estimasi',
   /** Kalimat kebijakan — tidak boleh diparafrase (DESIGN_IMPLEMENTATION §10). */
   estimateNote:
     'Perkiraan perencanaan, bukan penawaran resmi. Harga final mengikuti daftar harga distributor Pralon.',
-  summaryTitle: 'RINGKASAN',
-  columns: { item: 'MATERIAL', size: 'UKURAN', quantity: 'QTY', subtotal: 'SUBTOTAL' },
+  summaryTitle: 'Ringkasan',
+  columns: { item: 'Material', size: 'Ukuran', quantity: 'QTY', subtotal: 'Subtotal' },
   subtotal: 'Subtotal material',
   tax: (percent: number) => `PPN ${percent}%`,
   total: 'Total estimasi',
@@ -60,11 +60,11 @@ export const REPORT_COPY_EN: CopyShape<typeof REPORT_COPY> = {
   title: 'Recommendation & Material Estimate Report',
   number: (reportNumber: string) => `NO. ${reportNumber} · PLANNING ESTIMATE`,
   close: 'Close',
-  estimateTag: 'ESTIMATE',
+  estimateTag: 'Estimate',
   estimateNote:
     'A planning estimate, not an official quotation. Final prices follow the Pralon distributor price list.',
-  summaryTitle: 'SUMMARY',
-  columns: { item: 'MATERIAL', size: 'SIZE', quantity: 'QTY', subtotal: 'SUBTOTAL' },
+  summaryTitle: 'Summary',
+  columns: { item: 'Material', size: 'Size', quantity: 'QTY', subtotal: 'Subtotal' },
   subtotal: 'Material subtotal',
   tax: (percent: number) => `VAT ${percent}%`,
   total: 'Estimated total',

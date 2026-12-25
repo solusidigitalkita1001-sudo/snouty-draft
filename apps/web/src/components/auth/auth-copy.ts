@@ -1,31 +1,29 @@
-/**
- * Teks layar masuk dan daftar.
- *
- * **LAYAR INI BELUM DIDESAIN (OQ-21).** Yang dibangun di sini sengaja minimal: token warna
- * dan tipografi yang sama seperti layar lain, tanpa tata letak yang mengaku final. Skill
- * desain memerintahkan tepat ini — bangun minimal, pakai token yang sama, dan **tandai
- * sebagai "needs design"** — karena membuatnya tampak selesai akan menyulitkan desainer nanti
- * (docs/DESIGN_IMPLEMENTATION.md §11).
- *
- * Teksnya sendiri bukan dari desain; ia ditulis sebagai penampung yang jujur dan akan diganti.
- */
+/** Teks layar masuk dan daftar (DD-02), dipakai juga oleh pop-up kunjungan pertama. */
 
 import type { Locale } from '@snouty/shared-types';
 import { pickCopy, type CopyShape } from '../copy';
 
 export const AUTH_COPY = {
-  brand: { name: 'SNOUTY', kicker: 'PRALON ASSISTANT' },
+  /** Gelembung maskot di panel kiri. */
+  bubble: {
+    register: 'Halo! Kenalan dulu, yuk.',
+    login: 'Senang ketemu lagi!',
+    location: 'Sebentar lagi selesai.',
+  },
+  backToChat: 'Kembali ke percakapan',
 
   login: {
     title: 'Masuk',
     subtitle: 'Lanjutkan konsultasi yang sudah Anda simpan.',
     submit: 'Masuk',
+    busy: 'Sedang masuk…',
     toRegister: 'Belum punya akun? Daftar',
   },
   register: {
-    title: 'Daftar akun',
-    subtitle: 'Simpan konsultasi, buka kembali kapan saja, dan akses analisis lanjutan.',
-    submit: 'Daftar',
+    title: 'Buat akun Anda',
+    subtitle: 'Konsultasi dan hasil hitungannya tersimpan, bisa dibuka lagi kapan saja.',
+    submit: 'Buat akun',
+    busy: 'Membuat akun…',
     toLogin: 'Sudah punya akun? Masuk',
     /** Dari janji onboarding — tamu yang mendaftar tidak kehilangan percakapannya (G-1). */
     resumeNote:
@@ -37,6 +35,8 @@ export const AUTH_COPY = {
     email: 'Email',
     password: 'Kata sandi',
     passwordHint: 'Minimal 12 karakter.',
+    passwordMissing: (n: number) => `Kurang ${n} karakter lagi.`,
+    passwordEnough: '✓ Panjangnya sudah cukup.',
     phone: 'Nomor HP (WhatsApp)',
     phonePlaceholder: '0812 3456 7890',
     phoneHint: 'Supaya tim Pralon bisa menghubungi Anda soal kebutuhan pipanya.',
@@ -48,7 +48,7 @@ export const AUTH_COPY = {
 
   errors: {
     invalid: 'Email atau kata sandi tidak cocok.',
-    emailTaken: 'Email ini sudah terdaftar.',
+    emailTaken: 'Email ini sudah terdaftar. Coba masuk dengan email itu.',
     weakPassword: 'Kata sandi minimal 12 karakter.',
     phoneInvalid: 'Nomor HP belum sesuai. Pakai nomor seluler Indonesia, misalnya 0812 3456 7890.',
     rateLimited: 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.',
@@ -57,18 +57,25 @@ export const AUTH_COPY = {
 } as const;
 
 export const AUTH_COPY_EN: CopyShape<typeof AUTH_COPY> = {
-  brand: { name: 'SNOUTY', kicker: 'PRALON ASSISTANT' },
+  bubble: {
+    register: "Hi! Let's get acquainted.",
+    login: 'Good to see you again!',
+    location: 'Almost there.',
+  },
+  backToChat: 'Back to the conversation',
 
   login: {
     title: 'Sign in',
     subtitle: 'Pick up the consultations you saved.',
     submit: 'Sign in',
+    busy: 'Signing in…',
     toRegister: "Don't have an account? Sign up",
   },
   register: {
-    title: 'Create an account',
-    subtitle: 'Save consultations, reopen them any time, and access advanced analysis.',
-    submit: 'Sign up',
+    title: 'Create your account',
+    subtitle: 'Your consultations and calculations are saved, ready to reopen any time.',
+    submit: 'Create account',
+    busy: 'Creating account…',
     toLogin: 'Already have an account? Sign in',
     resumeNote:
       'Your current conversation will move to your account, so you will not have to start over.',
@@ -79,6 +86,8 @@ export const AUTH_COPY_EN: CopyShape<typeof AUTH_COPY> = {
     email: 'Email',
     password: 'Password',
     passwordHint: 'At least 12 characters.',
+    passwordMissing: (n: number) => `${n} more ${n === 1 ? 'character' : 'characters'} to go.`,
+    passwordEnough: '✓ Long enough.',
     phone: 'Mobile number (WhatsApp)',
     phonePlaceholder: '0812 3456 7890',
     phoneHint: 'So the Pralon team can contact you about your piping needs.',
@@ -90,7 +99,7 @@ export const AUTH_COPY_EN: CopyShape<typeof AUTH_COPY> = {
 
   errors: {
     invalid: 'Email or password does not match.',
-    emailTaken: 'This email is already registered.',
+    emailTaken: 'This email is already registered. Try signing in with it.',
     weakPassword: 'Password must be at least 12 characters.',
     phoneInvalid:
       'That mobile number is not valid. Use an Indonesian mobile number, e.g. 0812 3456 7890.',

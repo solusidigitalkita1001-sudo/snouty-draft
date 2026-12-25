@@ -8,17 +8,17 @@ import type { Locale } from '@snouty/shared-types';
 import { pickCopy, type CopyShape } from '../copy';
 
 export const PRODUCT_COPY = {
-  kicker: 'PENGETAHUAN PRODUK',
+  kicker: 'Pengetahuan produk',
   subline: 'Snouty menjelaskan produk ini',
   close: 'Tutup',
-  sizesTitle: 'UKURAN TERSEDIA',
-  fittingsTitle: 'FITTING YANG SEPADAN',
+  sizesTitle: 'Ukuran tersedia',
+  fittingsTitle: 'Fitting yang sepadan',
   imagePlaceholder: 'product shot',
   /**
    * Bagian dokumen teknis tidak ada di prototipe — yang ada hanya janji
    * "Buka dokumen teknis" di docs/PRODUCT_KNOWLEDGE.md §4. Dibangun minimal (OQ-21).
    */
-  documentsTitle: 'DOKUMEN TEKNIS',
+  documentsTitle: 'Dokumen teknis',
   openDocument: 'Buka dokumen teknis',
   sourceLabel: 'Sumber data',
   back: 'Kembali ke solusi',
@@ -37,13 +37,13 @@ export const PRODUCT_COPY = {
 } as const;
 
 export const PRODUCT_COPY_EN: CopyShape<typeof PRODUCT_COPY> = {
-  kicker: 'PRODUCT KNOWLEDGE',
+  kicker: 'Product knowledge',
   subline: 'Snouty explains this product',
   close: 'Close',
-  sizesTitle: 'AVAILABLE SIZES',
-  fittingsTitle: 'MATCHING FITTINGS',
+  sizesTitle: 'Available sizes',
+  fittingsTitle: 'Matching fittings',
   imagePlaceholder: 'product shot',
-  documentsTitle: 'TECHNICAL DOCUMENTS',
+  documentsTitle: 'Technical documents',
   openDocument: 'Open technical document',
   sourceLabel: 'Data source',
   back: 'Back to solution',

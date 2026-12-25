@@ -194,7 +194,7 @@ describe('audit 2026-10-19 — pengetahuan bersumber', () => {
       ['hdpe'],
     );
     expect(a!.text).toContain('Pipa HDPE tidak dilem');
-    expect(a!.text).toContain('electrofusion');
+    expect(a!.text).toContain('Electrofusion');
     expect(a!.text).toContain('stub end dengan flange');
   });
 

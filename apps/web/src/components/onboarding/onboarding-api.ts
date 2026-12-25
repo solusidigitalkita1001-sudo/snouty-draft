@@ -5,6 +5,8 @@
  * `httpOnly`, dan permintaan tanpa cookie adalah tamu baru setiap kali.
  */
 
+import { authHeaders } from '../auth/session';
+
 export type OnboardingState = 'done' | 'guest' | 'skip' | 'pending';
 export type OnboardingOutcome = Exclude<OnboardingState, 'pending'>;
 
@@ -26,8 +28,10 @@ export async function fetchOnboardingState(): Promise<OnboardingState> {
 export async function completeOnboarding(outcome: OnboardingOutcome): Promise<void> {
   await fetch(`${BASE}/onboarding/complete`, {
     method: 'POST',
+    // Halaman langsung berpindah sesudahnya; tanpa ini browser membatalkan pencatatannya.
+    keepalive: true,
     credentials: 'include',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...authHeaders() },
     body: JSON.stringify({ outcome }),
   });
 }
@@ -42,8 +46,10 @@ export async function fetchBenefits(): Promise<readonly OnboardingBenefit[]> {
 export async function recordLocationConsent(granted: boolean): Promise<void> {
   await fetch(`${BASE}/consents`, {
     method: 'POST',
+    // Halaman langsung berpindah sesudahnya; tanpa ini browser membatalkan pencatatannya.
+    keepalive: true,
     credentials: 'include',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...authHeaders() },
     body: JSON.stringify({ kind: 'LOCATION', granted }),
   });
 }

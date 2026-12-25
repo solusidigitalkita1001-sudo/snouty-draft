@@ -587,7 +587,7 @@ describe('tes FAQ sales 2026-10-12', () => {
       'id',
       ['pvc aw'],
     );
-    expect(a!.text).toContain('AW untuk air bersih bertekanan');
+    expect(a!.text).toContain('**AW** untuk air bersih bertekanan');
     expect(a!.gaps.map((g) => g.gap)).toContain('tekanan kerja resmi tiap kelas PVC');
   });
 

@@ -159,7 +159,7 @@ export const TOKEN_GROUPS: readonly TokenGroup[] = [
       { name: 'snouty-panel-rail-w', use: 'rail panel kanan (README bilang 48px)' },
       { name: 'snouty-header-h', use: 'header' },
       { name: 'snouty-drawer-max-w', use: 'drawer produk' },
-      { name: 'snouty-onboarding-w', use: 'onboarding desktop' },
+      { name: 'snouty-chat-w', use: 'kolom percakapan' },
       { name: 'snouty-tap-min', use: 'target sentuh minimum' },
     ],
   },
@@ -168,7 +168,6 @@ export const TOKEN_GROUPS: readonly TokenGroup[] = [
     kind: 'type',
     tokens: [
       { name: 'snouty-text-hero', use: 'headline welcome' },
-      { name: 'snouty-text-onb-title', use: 'judul langkah onboarding' },
       { name: 'snouty-text-title', use: 'judul modal & produk' },
       { name: 'snouty-text-headline', use: 'headline solusi' },
       { name: 'snouty-text-section', use: 'judul seksi' },
@@ -177,8 +176,8 @@ export const TOKEN_GROUPS: readonly TokenGroup[] = [
       { name: 'snouty-text-desc', use: 'deskripsi' },
       { name: 'snouty-text-helper', use: 'teks bantu' },
       { name: 'snouty-text-label', use: 'label field' },
-      { name: 'snouty-text-caption', use: 'caption mono kapital' },
-      { name: 'snouty-text-micro', use: 'mikro tag mono' },
+      { name: 'snouty-text-caption', use: 'caption back-office' },
+      { name: 'snouty-text-micro', use: 'tag kecil back-office' },
     ],
   },
 ];

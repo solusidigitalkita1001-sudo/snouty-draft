@@ -3,7 +3,7 @@
  * website nya tolong wizardnya jangan tampilin lagi"). Server yang memutuskan, tetapi browser yang
  * sudah pernah melihatnya tidak ditampilkan lagi walau subjeknya baru di server.
  */
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Onboarding } from './onboarding';
 
@@ -100,5 +100,41 @@ describe('Onboarding — keputusan lokasi ikut menempel', () => {
     render(<Onboarding />);
     await waitFor(() => expect(localStorage.getItem(KEY)).toBe('done'));
     expect(api.recordLocationConsent).not.toHaveBeenCalled();
+  });
+});
+
+/** DD-02 — pemilik 2026-12-25: "ketika masuk ke pop up mukadimah langsung disuruh untuk register". */
+describe('Onboarding — langsung ke daftar', () => {
+  it('yang pertama terlihat formulir daftar, bukan perkenalan', async () => {
+    api.fetchOnboardingState.mockResolvedValueOnce('pending');
+    render(<Onboarding />);
+    await screen.findByRole('dialog');
+    expect(screen.getByLabelText('Email')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Buat akun' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Lanjut' })).toBeNull();
+  });
+
+  it('tamu tetap bisa lanjut tanpa akun', async () => {
+    api.fetchOnboardingState.mockResolvedValueOnce('pending');
+    render(<Onboarding />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Lanjut sebagai tamu' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(api.completeOnboarding).toHaveBeenCalledWith('guest');
+  });
+
+  it('"Sudah punya akun" mengganti isinya di tempat', async () => {
+    api.fetchOnboardingState.mockResolvedValueOnce('pending');
+    render(<Onboarding />);
+    fireEvent.click(await screen.findByText(/Sudah punya akun/));
+    expect(screen.getByRole('button', { name: 'Masuk' })).toBeTruthy();
+    expect(screen.queryByLabelText('Nama')).toBeNull();
+  });
+
+  it('browser yang pernah masuk tidak diajak daftar lagi', async () => {
+    localStorage.setItem('snouty.session', '1');
+    api.fetchOnboardingState.mockResolvedValueOnce('pending');
+    render(<Onboarding />);
+    await waitFor(() => expect(api.completeOnboarding).toHaveBeenCalledWith('done'));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

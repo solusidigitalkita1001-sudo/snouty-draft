@@ -1,11 +1,4 @@
-/**
- * Layar auth minimal (OQ-21): yang diuji **bukan** tampilannya — itu akan diganti desainer —
- * melainkan dua hal yang harus tetap benar apa pun desainnya:
- *
- *   1. Banner "menunggu desain" tidak bisa disembunyikan. Layar sementara yang tampak final
- *      adalah layar yang akan dikira selesai, lalu menyulitkan desainer.
- *   2. Kode galat API dipetakan ke teks Indonesia, bukan ditampilkan mentah.
- */
+/** Layar daftar dan masuk (DD-02): kolom, petunjuk, galat, dan izin dihubungi. */
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { AUTH_COPY } from './auth-copy';
@@ -199,7 +192,9 @@ describe('nomor HP saat daftar (permintaan pemilik 2026-10-12)', () => {
     fireEvent.submit(screen.getByLabelText(AUTH_COPY.fields.phone).closest('form')!);
     expect(await screen.findByText(AUTH_COPY.errors.phoneInvalid)).toBeDefined();
     const body = JSON.parse(
-      (fetchMock.mock.calls[0] as unknown as [string, { body: string }])[1].body,
+      (fetchMock.mock.calls as unknown as [string, { body: string }][]).find(([url]) =>
+        url.endsWith('/auth/register'),
+      )![1].body,
     );
     expect(body.phone).toBe('021 555 1234');
     vi.unstubAllGlobals();

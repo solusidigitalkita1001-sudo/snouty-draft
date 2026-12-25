@@ -118,8 +118,9 @@ export function withoutOpener(text: string, facts: string | undefined): string {
 
 /**
  * Model tidak boleh MENGARANG struktur (P27-03, pemilik 2026-10-23: "format deliver answer di
- * snouty terlalu text book"). Judul Markdown, tabel, dan daftar butir hanya boleh ada bila DATA
- * memang sudah berbentuk begitu — dan DATA berbentuk begitu hanya kalau pengguna memintanya.
+ * snouty terlalu text book"). Judul tidak pernah boleh, tabel hanya bila DATA memang berbentuk tabel.
+ * Daftar butir dan bernomor BOLEH sejak 2026-12-25: pemilik meminta jawabannya tersusun (ganti
+ * baris, poin per poin); isinya tetap dijaga pagar angka dan merek di bawah.
  *
  * Aturannya hidup di sini, bukan di prompt: aturan yang hanya ada di prompt dianggap tidak ada
  * (CLAUDE.md). Balasan yang tetap "seperti buku teks" jatuh ke teks deterministik.
@@ -130,8 +131,6 @@ export function addsNoStructure(text: string, facts: string | undefined): boolea
   const data = facts ?? '';
   const hasTable = (s: string) => /^\s*\|.*\|\s*$/m.test(s);
   if (hasTable(text) && !hasTable(data)) return false;
-  const hasList = (s: string) => /^\s*(?:[-*]|\d+\.)\s/m.test(s);
-  if (hasList(text) && !hasList(data)) return false;
   // Baris yang seluruhnya tebal adalah judul bagian yang menyamar.
   return !/^\s{0,3}\*\*[^*\n]{1,60}\*\*:?\s*$/m.test(text);
 }
