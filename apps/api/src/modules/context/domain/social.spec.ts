@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { understood } from '../../understanding/testing/understood.js';
+import { certainIntent } from '../application/intent-router.js';
 import { socialKind, socialReply } from './social.js';
 
 describe('socialKind — pesan tanpa isi: terima kasih, persetujuan, pamit', () => {
@@ -36,5 +37,35 @@ describe('socialKind — pesan tanpa isi: terima kasih, persetujuan, pamit', () 
     const reply = socialReply(understood('dongo', { intent: 'complaint' }));
     expect(reply).toMatch(/^Maaf, jawaban saya tadi meleset\./);
     expect(reply).not.toContain('Boleh, tanyakan saja');
+  });
+
+  it('"gw mau nanya2 mengenai pipa" → dipersilakan bertanya, bukan dilempar ke tim teknis (2026-12-25)', () => {
+    const reply = socialReply(
+      understood('gw mau nanya2 mengenai pipa', { intent: 'question_opener' }),
+    );
+    expect(reply).toMatch(/^Boleh, silakan\./);
+    expect(reply).not.toMatch(/tim teknis/);
+  });
+
+  it('"hah ?" → minta maaf dan menawarkan penjelasan ulang, bukan "di luar bidang saya"', () => {
+    const reply = socialReply(understood('hah ?', { intent: 'confused' }));
+    expect(reply).toMatch(/Bagian mana/);
+    expect(reply).not.toMatch(/di luar bidang/);
+    // Kalimat sependek ini kerap mirip aspek produk; tanpa nama produk ia tetap kebingungan.
+    expect(
+      socialKind(understood('maksudnya?', { intent: 'confused', productAspect: 'application' })),
+    ).toBe('confused');
+  });
+
+  it('pembuka yang sudah menyebut topik atau produknya dijawab isinya', () => {
+    const topic = understood('mau nanya soal lem pipa', {
+      intent: 'question_opener',
+      knowledgeTopics: ['solvent cement'],
+    });
+    expect(socialKind(topic)).toBeNull();
+    expect(certainIntent(topic, false)?.intent).toBe('PRODUCT_LOOKUP');
+    expect(
+      socialKind(understood('mau tanya tentang pipa AW', { intent: 'question_opener' })),
+    ).toBeNull();
   });
 });

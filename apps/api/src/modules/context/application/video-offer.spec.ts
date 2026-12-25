@@ -101,6 +101,8 @@ describe('wantedVideoTopics — tabel label → topik video', () => {
       'ack',
       'bye',
       'complaint',
+      'question_opener',
+      'confused',
       'out_of_scope',
       'capability_question',
       'company_question',

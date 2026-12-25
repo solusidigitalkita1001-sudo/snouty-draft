@@ -23,6 +23,7 @@ import type { MessageUnderstanding } from '../../understanding/application/messa
 import {
   isProductQuestion,
   isRequirement,
+  isEmptyHanded,
   isSocial,
   type FineIntent,
 } from '../../understanding/domain/labels.js';
@@ -159,7 +160,10 @@ export function certainIntent(
   u: MessageUnderstanding,
   hasExistingRequirements: boolean,
 ): IntentClassification | null {
-  const fine = u.intent?.label;
+  // Pembuka atau kebingungan yang sampai ke sini membawa isi (tanpa isi ia dijawab `socialReply`):
+  // yang menentukan arah isinya, jadi labelnya dianggap ragu.
+  const label = u.intent?.label;
+  const fine = isEmptyHanded(label) ? undefined : label;
   const sure = (intent: Intent): IntentClassification => ({
     intent,
     confidence: UNDERSTOOD_CONFIDENCE,

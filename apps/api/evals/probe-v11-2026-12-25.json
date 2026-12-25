@@ -1,0 +1,37 @@
+{
+  "$comment": "Probe v11 (laporan pemilik 2026-12-25 sore): pembuka tanpa isi dan kebingungan, di tengah dan di awal percakapan. Probe tidak menilai; jawabannya dibaca manusia.",
+  "cases": [
+    {
+      "id": "P11-01",
+      "note": "percakapan pemilik",
+      "turns": ["hai", "gw mau nanya2 mengenai pipa", "hah ?"]
+    },
+    {
+      "id": "P11-02",
+      "note": "pembuka lalu isi",
+      "turns": ["mau nanya soal pipa dong", "yang buat air panas ada ga?", "maksudnya?"]
+    },
+    {
+      "id": "P11-03",
+      "note": "topik sudah disebut",
+      "turns": ["bang mau nanya soal lem pipa", "ga ngerti cara nyambungnya"]
+    },
+    {
+      "id": "P11-04",
+      "note": "pembuka dengan kebutuhan",
+      "q": "mau nanya pipa buat rumah 2 lantai 2 kamar mandi"
+    },
+    { "id": "P11-05", "note": "bingung di awal", "q": "hah" },
+    {
+      "id": "P11-06",
+      "note": "reaksi pendek",
+      "turns": ["beda pipa aw sama d apa?", "lah", "serius?", "wkwk"]
+    },
+    {
+      "id": "P11-07",
+      "note": "inggris",
+      "turns": ["hi, i have some questions about pipes", "what?"]
+    },
+    { "id": "P11-08", "note": "di luar bidang tetap", "turns": ["hai", "resep rendang dong"] }
+  ]
+}

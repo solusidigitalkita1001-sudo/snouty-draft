@@ -115,7 +115,11 @@ import {
   type KeptTotal,
 } from './extraction-to-updates.js';
 import { existingPipeReply } from './existing-pipe-answer.js';
-import { asksSolutionQuantity, isCaseStatement } from './intent-router.js';
+import {
+  asksSolutionQuantity,
+  INTENT_CONFIDENCE_THRESHOLD,
+  isCaseStatement,
+} from './intent-router.js';
 import { mentionsPressureQuantity } from './knowledge-answer.js';
 import type { RoutingDecision } from './intent-router.js';
 import { adviseMaterials, materialsFor } from './pipe-knowledge.js';
@@ -280,6 +284,7 @@ export async function runUnderstanding(
       (input.decision.intent === 'EXPLANATION_REQUEST' &&
         !!input.solution &&
         !input.solution.stale);
+    const notUnderstood = replyFor('CLARIFICATION_NEEDED', input.locale);
     const fallback =
       pondAnswer !== null
         ? pondAnswer
@@ -331,7 +336,12 @@ export async function runUnderstanding(
                             // dulu keduanya mendapat ajakan bertanya (laporan pemilik 2026-10-09).
                             label === 'greeting'
                             ? greetingAgain(input.recentTurns ?? [], input.locale)
-                            : outOfTopicReply(input.locale)
+                            : label === undefined &&
+                                input.decision.confidence <= INTENT_CONFIDENCE_THRESHOLD
+                              ? // Hanya tebakan cadangan setelah model kehabisan waktu: itu belum paham,
+                                // bukan bukti pesannya di luar bidang ("hah ?", produksi 2026-12-25).
+                                notUnderstood
+                              : outOfTopicReply(input.locale)
                           : input.decision.modelUnavailable === true
                             ? // Giliran yang kehabisan waktu, bukan pertanyaan yang tidak terbaca (P28-02).
                               modelBusyReply(input.locale)
@@ -348,7 +358,7 @@ export async function runUnderstanding(
             : null
           : fallback === modelBusyReply(input.locale)
             ? 'timed_out'
-            : fallback === replyFor('CLARIFICATION_NEEDED', input.locale)
+            : fallback === notUnderstood
               ? 'not_understood'
               : null;
     if (fallback !== null) {
@@ -382,6 +392,7 @@ export async function runUnderstanding(
         // balik menanyakan sumber air yang baru saja disebut pengguna (produksi 2026-10-26).
         fallback === beforeSolution ||
         fallback === outOfTopicReply(input.locale) ||
+        (fallback === notUnderstood && input.decision.intent === 'OUT_OF_SCOPE') ||
         fallback === commercialReply(input.locale);
       const written =
         reply && loadEnv().LLM_CHAT_REPLY && !fixedIsEnough

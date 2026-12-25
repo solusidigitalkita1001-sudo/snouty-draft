@@ -7077,6 +7077,14 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       berubah), layar solusi ringkas dengan cara hitung terlipat, pop-up pertama langsung formulir
       daftar, serta layar daftar dan masuk baru.
 
+- [x] P42-20 Pembuka dan kebingungan dipahami (laporan pemilik 2026-12-25)
+
+      "gw mau nanya2 mengenai pipa" dijawab "saya belum punya acuannya", dan "hah ?" dijawab "di luar
+      bidang saya" setelah 27 detik. Dua label pemahaman baru (`question_opener`, `confused`) dari
+      contoh data: yang pertama dipersilakan bertanya, yang kedua dimintai maaf dan ditawari penjelasan
+      ulang; bila topiknya sudah disebut, isinya yang dijawab. Pesan yang tidak terbaca dan modelnya
+      kehabisan waktu kini mengaku belum menangkap, bukan "di luar bidang".
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

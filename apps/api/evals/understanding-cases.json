@@ -210,7 +210,7 @@
     },
     {
       "text": "hi, I want to ask something",
-      "intent": "greeting",
+      "intent": "question_opener",
       "source": "checkpoint Fase 15"
     },
     {
@@ -219,7 +219,7 @@
     },
     {
       "text": "halo, boleh nanya?",
-      "intent": "greeting"
+      "intent": "question_opener"
     },
     {
       "text": "oi kak",
@@ -1727,7 +1727,7 @@
     },
     {
       "text": "nanya nih",
-      "intent": "greeting",
+      "intent": "question_opener",
       "source": "P31-19 — pembuka, bukan bahan perencana"
     },
     {
@@ -2608,6 +2608,72 @@
       "text": "kenapa ngga dibesarin aja pipanya jadi 2 inch biar airnya kencang?",
       "topics": ["ukuran lebih besar"],
       "source": "audit live 2026-12-23 sore"
+    },
+    {
+      "text": "gw mau nanya2 mengenai pipa",
+      "intent": "question_opener",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "bang mau nanya dikit tentang pipa",
+      "intent": "question_opener",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "some questions about pipes please",
+      "intent": "question_opener",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "hah ?",
+      "intent": "confused",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "hah gimana maksudnya",
+      "intent": "confused",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "gue kurang ngerti nih",
+      "intent": "confused",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "lem pipa pralon ada apa aja?",
+      "intent": "product_range",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "kenapa pipa utamanya segitu?",
+      "intent": "explanation_request",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "gue mau nanya harga pipa nih",
+      "intent": "price_question",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "mau nanya soal garansi",
+      "intent": "commercial_question",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "mau nanya cara nyambungin pipa",
+      "intent": "knowledge_question",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "loh kok gitu",
+      "intent": "confused",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "gua pengen tanya2 tentang pipa pralon",
+      "intent": "question_opener",
+      "topics": [],
+      "source": "laporan pemilik 2026-12-25"
     }
   ]
 }

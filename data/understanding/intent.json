@@ -34,11 +34,6 @@
       "good afternoon",
       "good evening",
       "hello, is anyone there?",
-      "hi, i want to ask something",
-      "halo, mau tanya dong",
-      "permisi mau nanya",
-      "boleh tanya?",
-      "mau tanya",
       "bisa bantu saya?",
       "can you help me?",
       "oi",
@@ -125,7 +120,10 @@
       "i see",
       "alright",
       "sudah jelas",
-      "oh oke"
+      "oh oke",
+      "wkwk",
+      "haha",
+      "hahaha"
     ],
     "bye": [
       "bye",
@@ -193,6 +191,61 @@
       "masih belum terjawab pertanyaan saya",
       "that still does not answer my question",
       "you still have not answered it"
+    ],
+    "question_opener": [
+      "hi, i want to ask something",
+      "halo, mau tanya dong",
+      "permisi mau nanya",
+      "boleh tanya?",
+      "mau tanya",
+      "mau nanya-nanya dong",
+      "gw mau nanya soal pipa",
+      "mau tanya-tanya tentang pipa",
+      "saya ingin bertanya mengenai pipa",
+      "pengen nanya soal pipa pralon",
+      "ada yang mau saya tanyakan soal pipa",
+      "boleh nanya soal pipa ga?",
+      "mau konsultasi soal pipa",
+      "mau diskusi soal pipa dulu",
+      "mau cari tau tentang pipa",
+      "gue ada pertanyaan nih",
+      "ada pertanyaan soal pipa air",
+      "mau nanya produk pralon dong",
+      "i have a question about pipes",
+      "i want to ask about pipes",
+      "can i ask you something about pipes?",
+      "got a few questions about piping"
+    ],
+    "confused": [
+      "hah?",
+      "hah",
+      "ha?",
+      "hah gimana?",
+      "loh kok?",
+      "lah?",
+      "maksudnya?",
+      "maksudnya apa?",
+      "maksudnya gimana?",
+      "apa maksudnya?",
+      "apa sih maksudnya",
+      "apaan sih",
+      "apaan tuh",
+      "ga ngerti",
+      "gw ga ngerti",
+      "ngga paham",
+      "saya kurang paham",
+      "bingung",
+      "bingung gw",
+      "jadi bingung",
+      "huh?",
+      "what?",
+      "what do you mean?",
+      "i do not get it",
+      "i am confused",
+      "kok gitu?",
+      "kok gitu",
+      "serius?",
+      "masa sih?"
     ],
     "capability_question": [
       "lu bisa ngitung ga sih",
@@ -374,7 +427,8 @@
       "pralon ada produk pipa ppr?",
       "pralon bikin pipa ppr juga?",
       "does pralon make ppr pipe?",
-      "do you have ppr pipe?"
+      "do you have ppr pipe?",
+      "mau nanya tentang pipa hdpe"
     ],
     "product_comparison": [
       "apa bedanya pvc dan hdpe?",
@@ -482,7 +536,8 @@
       "do you have 2 inch pipe for clean water?",
       "do you sell hdpe pipe?",
       "jual pipa hdpe buat jaringan pipa induk?",
-      "do you sell pvc pipe for buried water lines?"
+      "do you sell pvc pipe for buried water lines?",
+      "mau nanya ukuran pipa yang ada"
     ],
     "product_range": [
       "produk pralon apa aja?",
@@ -576,7 +631,9 @@
       "minta penawaran dong",
       "any discount for a bulk order?",
       "minta harga diskon untuk kontraktor",
-      "ada harga khusus kontraktor?"
+      "ada harga khusus kontraktor?",
+      "mau nanya harga pipa dong",
+      "mau tanya harga pipa aw"
     ],
     "use_question": [
       "pipa buat air panas pake apa?",
@@ -712,7 +769,9 @@
       "air keran lantai atas ngga deras, penyebabnya apa?",
       "kloset mampet terus, apa pipanya kekecilan?",
       "toilet sering mampet, ukuran pipanya salah ya?",
-      "berapa meter jarak aman sumur dari septic tank?"
+      "berapa meter jarak aman sumur dari septic tank?",
+      "ga ngerti cara nyambung pipanya",
+      "mau nanya cara nyambung pipa"
     ],
     "advice_request": [
       "pipanya yang bagus apa",
@@ -1289,7 +1348,10 @@
       "bisa kirim pipa ke bekasi besok?",
       "stoknya masih ada ngga di gudang?",
       "pipanya ready stock di jakarta ngga?",
-      "pengiriman bisa besok?"
+      "pengiriman bisa besok?",
+      "mau nanya garansi pipanya dong",
+      "mau nanya stok pipa",
+      "mau tanya soal pengiriman pipa"
     ]
   }
 }

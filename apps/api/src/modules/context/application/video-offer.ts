@@ -48,6 +48,8 @@ const VIDEO_FOR_INTENT: Readonly<Record<FineIntent, VideoTopic | typeof BY_SUBJE
   ack: null,
   bye: null,
   complaint: null,
+  question_opener: null,
+  confused: null,
   out_of_scope: null,
   capability_question: null,
   company_question: null,

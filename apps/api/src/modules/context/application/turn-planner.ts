@@ -233,6 +233,8 @@ const FIXED_ANSWER: ReadonlySet<string> = new Set([
   'ack',
   'bye',
   'complaint',
+  'question_opener',
+  'confused',
   'out_of_scope',
   'capability_question',
   // Penawaran, stok, pengiriman, garansi, cara pesan: jawabannya kalimat tetap plus kartu ke tim

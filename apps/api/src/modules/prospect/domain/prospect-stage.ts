@@ -42,6 +42,8 @@ const INTENT_STAGE: Readonly<Record<FineIntent, Stage | null>> = {
   ack: null,
   bye: null,
   complaint: null,
+  question_opener: null,
+  confused: null,
   out_of_scope: null,
   // Bertanya apa yang bisa dikerjakan di sini belum menunjukkan minat pada produknya.
   capability_question: null,

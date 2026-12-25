@@ -16,6 +16,11 @@ export const FINE_INTENTS = [
   'bye',
   // keluhan atas jawaban sebelumnya ("dongo", "ga nyambung") — minta maaf, minta diperjelas
   'complaint',
+  // "Gw mau nanya-nanya soal pipa": mengumumkan pertanyaan, belum menanyakannya. Bukan pencarian
+  // produk — di produksi 2026-12-25 dijawab "saya belum punya acuannya" (laporan pemilik).
+  'question_opener',
+  // "Hah?", "maksudnya?": jawaban tadi tidak dimengerti. Bukan di luar topik.
+  'confused',
   'out_of_scope',
   // "lu bisa ngitung ga sih", "kamu bisa apa aja?": pertanyaan tentang APA YANG BISA dikerjakan
   // SNOUTY. Di luar topik hanya mirip bentuknya — jawabannya kebalikannya, yaitu apa yang memang
@@ -334,10 +339,23 @@ export function isConceptual(intent: FineIntent | null | undefined): boolean {
   return intent === 'product_concept' || intent === 'product_comparison';
 }
 
+/** Pesan yang mengantar atau menanggapi percakapan tanpa menyebut apa yang ditanyakan. */
+export function isEmptyHanded(
+  intent: FineIntent | null | undefined,
+): intent is 'question_opener' | 'confused' {
+  return intent === 'question_opener' || intent === 'confused';
+}
+
 export function isSocial(
   intent: FineIntent | null | undefined,
-): intent is 'thanks' | 'ack' | 'bye' | 'complaint' {
-  return intent === 'thanks' || intent === 'ack' || intent === 'bye' || intent === 'complaint';
+): intent is 'thanks' | 'ack' | 'bye' | 'complaint' | 'question_opener' | 'confused' {
+  return (
+    intent === 'thanks' ||
+    intent === 'ack' ||
+    intent === 'bye' ||
+    intent === 'complaint' ||
+    isEmptyHanded(intent)
+  );
 }
 
 /** Lanjutan yang hanya mengubah BENTUK/KEDALAMAN jawaban — bukan memilih di antara pilihan. */
