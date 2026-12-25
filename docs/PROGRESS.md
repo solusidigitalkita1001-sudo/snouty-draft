@@ -7064,6 +7064,12 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       `scripts/bagspace.mjs` membuat dan memperbarui kartu dari berkas JSON tanpa menyentuh kartu buatan
       orang. Aturannya di `.claude/CLAUDE.md`: papan diperbarui setiap ada progres.
 
+- [x] P42-18 Papan Bagspace berisi rekap lengkap, target, dan penugasan (permintaan pemilik 2026-12-25)
+
+      Sections tiap kartu memuat seluruh item yang selesai per fase, urut nomor. Kolom Target memakai
+      angka dari dokumen Prosedur dan target 13 November; kolom Testing tim memuat lima kartu uji untuk
+      empat anggota. `scripts/bagspace.mjs` menerima Sections, target, penugasan, dan urutan kartu.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

@@ -3,9 +3,12 @@
 //   node scripts/bagspace.mjs show             lihat papannya
 //   node scripts/bagspace.mjs apply <file>     buat atau perbarui kartu dari berkas JSON
 //
-// Berkasnya: { description?, columns?: [{ id, title }], tasks?: [{ id, column, title, description,
-// labels, priority, log?: [{ id, text, progress }] }] }. Kartu dikenali dari `id`: yang sudah ada
-// hanya berubah di ruas yang disebut, dan kartu, kolom, atau komentar buatan orang tidak disentuh.
+// Berkasnya: { description?, columns?: [{ id, title, before? }], tasks?: [{ id, column, title,
+// description, labels, priority, members, due, before?, log?: [{ id, text, progress }],
+// subPages?: [{ id, name, startDate, endDate, functionals: [{ id, name, done, assignee }] }],
+// needsQty, planQty, qtyUnit, needsCost, costType, planAmount, actual: { qty, amount, remark } }] }.
+// `before` menaruh kartu atau kolom di atas yang ber-id itu. Kartu, bagian, dan langkah dikenali dari
+// `id`: yang sudah ada hanya berubah di ruas yang disebut, dan buatan orang tidak disentuh.
 //
 // Akunnya dibaca dari `.env.bagspace` (diabaikan git): BAGSPACE_URL, _EMAIL, _PASSWORD.
 import { readFileSync } from 'node:fs';
@@ -44,14 +47,34 @@ async function call(method, path, body) {
   }
 }
 
+/** Menimpa ruas yang disebut pada butir ber-id sama; butir lain tetap, butir baru di belakang. */
+function mergeById(current = [], changes = [], nested) {
+  const merged = [...(current ?? [])];
+  for (const change of changes) {
+    const at = merged.findIndex((item) => item.id === change.id);
+    const old = at < 0 ? {} : merged[at];
+    const item = { ...old, ...change };
+    if (nested && change[nested]) item[nested] = mergeById(old[nested], change[nested]);
+    if (at < 0) merged.push(item);
+    else merged[at] = item;
+  }
+  return merged;
+}
+
+/** Menaruh `item` di atas butir `before`, atau di ujung bila tidak disebut. */
+function place(list, item, before) {
+  const at = list.findIndex((other) => other.id === before);
+  list.splice(at < 0 ? list.length : at, 0, item);
+}
+
 /** Papan lama + berkas progres = papan baru. Hanya menambah dan memperbarui, tidak pernah menghapus. */
 function merge(current, change, author) {
   const now = new Date().toISOString();
   const columns = structuredClone(current ?? []).map((c) => ({ ...c, tasks: c.tasks ?? [] }));
-  for (const column of change.columns ?? []) {
-    if (!columns.some((c) => c.id === column.id)) columns.push({ ...column, tasks: [] });
+  for (const { before, ...column } of change.columns ?? []) {
+    if (!columns.some((c) => c.id === column.id)) place(columns, { ...column, tasks: [] }, before);
   }
-  for (const { column, log = [], ...fields } of change.tasks ?? []) {
+  for (const { column, before, log = [], subPages, ...fields } of change.tasks ?? []) {
     const from = columns.find((c) => c.tasks.some((t) => t.id === fields.id));
     const old = from?.tasks.find((t) => t.id === fields.id);
     const target = column ? columns.find((c) => c.id === column) : from;
@@ -61,12 +84,13 @@ function merge(current, change, author) {
       ...(old ?? { labels: [], members: [], due: '', createdBy: author, createdAt: now }),
       ...fields,
       updatedAt: now,
+      subPages: mergeById(old?.subPages, subPages, 'functionals'),
       updates: [...(old?.updates ?? []), ...log.filter((u) => !known.has(u.id))],
     };
-    if (from === target) target.tasks[target.tasks.indexOf(old)] = task;
+    if (from === target && !before) target.tasks[target.tasks.indexOf(old)] = task;
     else {
       if (from) from.tasks.splice(from.tasks.indexOf(old), 1);
-      target.tasks.push(task);
+      place(target.tasks, task, before);
     }
   }
   return columns;
@@ -120,7 +144,11 @@ async function show(id) {
   for (const column of board.columns ?? []) {
     console.log(`\n${column.title} (${(column.tasks ?? []).length})`);
     for (const t of column.tasks ?? []) {
-      console.log(`  ${t.id} — ${t.title} [${(t.updates ?? []).length} catatan]`);
+      const steps = (t.subPages ?? []).flatMap((page) => page.functionals ?? []);
+      const done = steps.filter((step) => step.done).length;
+      const target = t.planQty ? ` · target ${t.actual?.qty ?? 0}/${t.planQty} ${t.qtyUnit}` : '';
+      const people = (t.members ?? []).map((email) => email.split('@')[0]).join(', ') || '-';
+      console.log(`  ${t.id} — ${t.title} [${done}/${steps.length} langkah${target} · ${people}]`);
     }
   }
 }

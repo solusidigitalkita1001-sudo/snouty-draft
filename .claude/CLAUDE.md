@@ -112,10 +112,18 @@ Prosedur dan batasan server: `docs/DEPLOYMENT.md`.
 
 - Lihat papan: `node scripts/bagspace.mjs show`. Perbarui: `node scripts/bagspace.mjs apply <file.json>`
   (bentuk berkasnya di kepala skrip; berkasnya di scratchpad, tidak di-commit).
-- Tiap item selesai jadi satu catatan (`log`) di kartu fasenya, dengan ID item. Fase baru dapat kartu
-  baru di Dikerjakan; fase yang tuntas pindah ke Selesai. Kendala dan pekerjaan yang ditemukan masuk
-  Menunggu Pralon atau Berikutnya, dan pindah ke Selesai saat beres. Deskripsi proyek ikut diperbarui
-  bila posisi atau hasil ujinya berubah.
+- Tiap item selesai masuk dua tempat di kartu fasenya: satu langkah tercentang di Sections
+  (`subPages`, nama diawali ID item, urut nomor) dan satu catatan di Progress log (`log`). Kartu
+  tanpa Sections dianggap belum lengkap.
+- Fase baru dapat kartu baru di Dikerjakan; fase yang tuntas pindah ke Selesai. Kendala dan pekerjaan
+  yang ditemukan masuk Menunggu Pralon atau Berikutnya, dan pindah ke Selesai saat beres. Deskripsi
+  proyek ikut diperbarui bila posisi atau hasil ujinya berubah.
+- Penugasan: development, deployment, dan dokumentasi ke Bagus; testing ke empat anggota lain di
+  proyek itu (kartu di Testing tim). Kartu yang sudah ada tidak ditugaskan ulang.
+- Pekerjaan yang punya target angka dibuat sebagai target (`needsQty`, `planQty`, `qtyUnit`,
+  hasilnya `actual`); yang butuh uang sebagai budget (`needsCost`). Angkanya dari dokumen, data, atau
+  pemilik; tidak ada → dikosongkan, bukan dikira-kira. Satuan persen dibedakan namanya karena
+  Bagspace menjumlahkan satuan yang sama.
 - Bahasa orang biasa: apa yang berubah bagi pengguna. Tanpa nama mesin model, spesifikasi server,
   kredensial, atau data pelanggan.
 - Hanya sentuh kartu berawalan `snouty-`. Kartu, kolom, dan komentar buatan orang dibiarkan.
