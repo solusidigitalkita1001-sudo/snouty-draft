@@ -7039,6 +7039,16 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       pertanyaan lanjutan kasus) ditulis ulang tanpa mengubah fakta atau pagarnya; tes dan eval live
       yang memeriksa kalimat lama ikut diperbarui, termasuk yang memeriksa kalimat itu TIDAK muncul.
 
+- [x] P42-15 Audit live ketiga 2026-12-25 (setelah rilis P42-14; probe v10, 26 percakapan)
+
+      - "kamar mandi 3 dapur 1" tercatat 4 dapur dan kamar mandinya hilang: angka di tengah deret kini
+        milik kata benda di depannya (`separateTrailingCounts`).
+      - "ada kran air? jual toren?" dijawab kuliah pompa dan air panas; topik baru `toren dan keran`.
+      - "wc sering mampet, pipanya 3 inch", hidroponik per baris, jarak septic tank ke sumur, bocor
+        halus, dan cuaca: contoh pemahaman ditambah (parafrase, bukan salinan pertanyaannya).
+      - 26 dari 27 balasan model melewati batas 15 detik selama audit; hampir setiap jawaban
+        pengetahuan menunggu 15–17 detik untuk teks tetap yang sama.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

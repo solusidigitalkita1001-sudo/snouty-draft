@@ -185,6 +185,9 @@ export const KNOWLEDGE_TOPICS = [
   // "Kenapa ngga pakai 3 inch aja biar deras/hemat?" (probe v8/v9 2026-12-23): dulu dijawab
   // sapaan pembuka atau "ukurannya dihitung nanti".
   'ukuran lebih besar',
+  // "Pralon ada kran air ga? sama jual toren juga?" (probe v10 2026-12-25): dulu dijawab kuliah pompa
+  // dan air panas; keduanya memang tidak ada di katalog.
+  'toren dan keran',
 ] as const;
 export type KnowledgeTopicLabel = (typeof KNOWLEDGE_TOPICS)[number];
 

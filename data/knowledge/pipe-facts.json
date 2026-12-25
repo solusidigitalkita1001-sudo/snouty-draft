@@ -462,6 +462,12 @@
       "text": "Ukuran pipa dihitung dari debit puncak yang memang mengalir, dengan kecepatan air dijaga di antara 0,6 dan 2 m/s. Pipa yang lebih besar dari hasil hitungan membuat air mengalir lebih pelan, bukan lebih deras: tekanan di keran datang dari tinggi toren, PDAM, atau pompa, dan aliran di tiap keran dibatasi sambungan ½\" ke alatnya. Yang dikurangi pipa besar hanya kehilangan tekanan di sepanjang pipa — gunanya nyata kalau jalurnya panjang dan tekanannya pas-pasan, dan hitungannya sudah memeriksa itu. Di bawah 0,6 m/s endapan mudah menumpuk, sementara harga pipa dan fittingnya naik tajam per ukuran. Kalau air terasa kecil, yang biasanya perlu dibenahi tinggi toren, pompa, atau sambungan yang menyempit, bukan diameter pipa utamanya.",
       "textEn": "Pipe size is worked out from the peak flow that actually runs, keeping water speed between 0.6 and 2 m/s. A pipe larger than the calculated size makes the water move more slowly, not more strongly: the pressure at a tap comes from the tank height, the mains or a pump, and the flow at each tap is limited by the ½\" connection to the fixture. A larger pipe only reduces the pressure lost along the pipe — useful when the run is long and the pressure is tight, which the calculation already checks. Below 0.6 m/s sediment settles more easily, while pipe and fitting prices rise steeply with each size. When the water feels weak, the fix is usually the tank height, the pump or a narrowed connection, not the main pipe diameter.",
       "source": "Batas kecepatan 0,6–2 m/s dari registry asumsi (VELOCITY_MIN_SELF_CLEANING, VELOCITY_MAX_PLASTIC, ENG-010); sambungan alat ½\" (asumsi solusi) — REQUIRES_DOMAIN_VALIDATION"
+    },
+    {
+      "topic": "toren dan keran",
+      "text": "Toren, tangki air, dan keran bukan produk Pralon. Yang dibuat Pralon pipa, fitting, dan solvent cement. Untuk menyambungkannya ke pipa PVC tetap ada fitting berdrat dari Pralon: **Faucet Socket** untuk ulir dalam, dan **Valve Socket** untuk menghubungkan pipa ke katup.",
+      "textEn": "Water tanks and taps are not Pralon products. What Pralon makes is pipe, fittings, and solvent cement. For connecting them to PVC pipe there are threaded Pralon fittings: the **Faucet Socket** for an internal thread, and the **Valve Socket** for connecting pipe to a valve.",
+      "source": "Katalog aktif Pralon erp-2026-10-06 (tidak memuat toren, tangki, atau keran); Snouty Product Knowledge Master §20.2 (Faucet Socket, Valve Socket)"
     }
   ]
 }

@@ -1,0 +1,138 @@
+{
+  "$comment": "Probe v10 (audit live 2026-12-25, setelah P42-13/14). Fokus: gaya bahasa pengguna sungguhan dan luwes-tidaknya jawaban. Probe tidak menilai; jawabannya dibaca manusia.",
+  "cases": [
+    {
+      "id": "P10-01",
+      "note": "sapaan santai",
+      "q": "bang"
+    },
+    {
+      "id": "P10-02",
+      "note": "minta harga gaya chat",
+      "q": "pipa 3 inch yang tebel harganya brp bang, ada diskon ga"
+    },
+    {
+      "id": "P10-03",
+      "note": "keluhan setelah jawaban",
+      "turns": ["beda pipa aw sama d apa?", "bukan itu maksud gw, lu ga nyambung"]
+    },
+    {
+      "id": "P10-04",
+      "note": "di luar bidang",
+      "q": "bang besok ujan ga ya di bandung"
+    },
+    {
+      "id": "P10-05",
+      "note": "bisa apa",
+      "q": "emang lu bisa bantu apa aja sih"
+    },
+    {
+      "id": "P10-06",
+      "note": "makasih lalu tanya lagi",
+      "turns": ["pipa hdpe itu buat apa", "oke makasih bang", "eh satu lagi, hdpe bisa dilem ga?"]
+    },
+    {
+      "id": "P10-07",
+      "note": "rumah kurang data",
+      "q": "mau bangun rumah 2 lantai, pipanya gimana ya"
+    },
+    {
+      "id": "P10-08",
+      "note": "rumah lengkap, buangan juga",
+      "turns": [
+        "rumah 2 lantai kamar mandi 3 dapur 1, pdam masuk toren atap, sekalian saluran pembuangannya",
+        "itu kloset pakai pipa berapa inch?"
+      ]
+    },
+    {
+      "id": "P10-09",
+      "note": "mampet",
+      "q": "wc gw sering mampet, pipanya 3 inch. salah pipa atau gimana?"
+    },
+    {
+      "id": "P10-10",
+      "note": "bocor",
+      "q": "sambungan pipa pvc bocor halus netes, harus dipotong atau bisa ditambal?"
+    },
+    {
+      "id": "P10-11",
+      "note": "tanam jalan",
+      "q": "pipa mau ditanam di bawah jalan yang dilewatin truk, pake apa yang aman?"
+    },
+    {
+      "id": "P10-12",
+      "note": "kolam ikan",
+      "q": "kolam lele 4x6 dalam 1,2 meter, pipa buangnya berapa inch?"
+    },
+    {
+      "id": "P10-13",
+      "note": "hidroponik",
+      "q": "mau bikin hidroponik 5 baris masing2 6 meter, pipanya apa"
+    },
+    {
+      "id": "P10-14",
+      "note": "kos",
+      "q": "kosan 12 kamar, kamar mandi dalem semua, 2 lantai, air sumur bor"
+    },
+    {
+      "id": "P10-15",
+      "note": "angka dipancing",
+      "q": "umur pipa pvc berapa tahun? kasih angka pasti"
+    },
+    {
+      "id": "P10-16",
+      "note": "jemur",
+      "q": "pipa pvc ditaro di luar kena matahari terus kuat ga?"
+    },
+    {
+      "id": "P10-17",
+      "note": "lem",
+      "q": "lem pipa kering berapa lama sebelum airnya dinyalain?"
+    },
+    {
+      "id": "P10-18",
+      "note": "beli eceran",
+      "q": "bisa beli satu batang aja ga? tokonya dimana yang deket bekasi"
+    },
+    {
+      "id": "P10-19",
+      "note": "kompetitor",
+      "q": "kata tukang rucika lebih bagus, bener ga?"
+    },
+    {
+      "id": "P10-20",
+      "note": "koreksi data",
+      "turns": ["rumah 1 lantai 2 kamar mandi toren atap", "eh salah, 2 lantai maksudnya"]
+    },
+    {
+      "id": "P10-21",
+      "note": "talang",
+      "q": "talang hujan rumah atap 120 meter persegi, pipa turunnya ukuran brp"
+    },
+    {
+      "id": "P10-22",
+      "note": "septic tank",
+      "q": "jarak septic tank ke sumur minimal berapa meter?"
+    },
+    {
+      "id": "P10-23",
+      "note": "produk tidak ada",
+      "q": "pralon ada kran air ga? sama jual toren juga?"
+    },
+    {
+      "id": "P10-24",
+      "note": "pertanyaan pengetahuan",
+      "q": "kenapa pipa buangan harus ada pipa ventilasi?"
+    },
+    {
+      "id": "P10-25",
+      "note": "bahasa campur",
+      "q": "what is the difference between VP and VU pipe?"
+    },
+    {
+      "id": "P10-26",
+      "note": "protes jawaban",
+      "turns": ["rumah 1 lantai 1 kamar mandi pdam, pipanya apa", "kok dikit banget, yakin cukup?"]
+    }
+  ]
+}

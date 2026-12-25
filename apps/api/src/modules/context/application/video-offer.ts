@@ -161,6 +161,7 @@ const VIDEO_FOR_KNOWLEDGE_TOPIC: Readonly<Record<KnowledgeTopicLabel, VideoTopic
   'buangan ac': null,
   'tekanan rendah': null,
   'ukuran lebih besar': null,
+  'toren dan keran': null,
 };
 
 /**

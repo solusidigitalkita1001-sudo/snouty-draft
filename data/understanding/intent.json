@@ -251,7 +251,10 @@
       "borongan plafon gypsum berapa per meter?",
       "bisa bikinin desain rumah?",
       "jasa arsitek buat desain rumah ada?",
-      "tolong buatkan desain interior kamar"
+      "tolong buatkan desain interior kamar",
+      "besok hujan ngga ya di Surabaya?",
+      "nanti sore kira-kira ujan ga",
+      "panas banget ya hari ini di Jakarta"
     ],
     "company_question": [
       "pralon itu apa?",
@@ -526,7 +529,9 @@
       "pralon ada pipa casing?",
       "pipa casing sumur bor pralon ada ngga?",
       "pralon bikin pipa casing ngga?",
-      "does pralon have well casing pipe?"
+      "does pralon have well casing pipe?",
+      "pralon jual keran sama tandon ngga?",
+      "pralon bikin toren ga?"
     ],
     "price_question": [
       "pipa pvs aw ukran 3/4 hrga brp",
@@ -704,7 +709,10 @@
       "kenapa sambungan yang baru dilem masih netes?",
       "kenapa air di lantai atas kecil padahal pakai toren?",
       "shower di lantai 2 alirannya lemah, kenapa?",
-      "air keran lantai atas ngga deras, penyebabnya apa?"
+      "air keran lantai atas ngga deras, penyebabnya apa?",
+      "kloset mampet terus, apa pipanya kekecilan?",
+      "toilet sering mampet, ukuran pipanya salah ya?",
+      "berapa meter jarak aman sumur dari septic tank?"
     ],
     "advice_request": [
       "pipanya yang bagus apa",
@@ -899,7 +907,8 @@
       "nipple drinker pipe size for a layer house with 5000 birds",
       "water pipe for cattle troughs, 60 head",
       "pipa induk jaringan air bersih desa, ukurannya berapa?",
-      "jaringan air kampung untuk 150 rumah pakai pipa hdpe berapa?"
+      "jaringan air kampung untuk 150 rumah pakai pipa hdpe berapa?",
+      "hidroponik 4 baris masing-masing 3 meter, butuh pipa apa"
     ],
     "requirement_mutation": [
       "tambah satu kamar mandi",

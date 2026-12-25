@@ -516,7 +516,9 @@
       "pipa air bersih yang bagus apa?",
       "pipa buat air bersih di rumah pakai apa yang bagus?",
       "pipa yang bagus buat rumah apa?",
-      "what kinds of pipe are there?"
+      "what kinds of pipe are there?",
+      "hidroponik 4 baris masing-masing 3 meter, butuh pipa apa",
+      "berapa meter jarak aman sumur dari septic tank?"
     ],
     "vp vu": [
       "pipa vp itu apa?",
@@ -922,7 +924,9 @@
       "what size drain for a washing machine?",
       "pipa ke sumur resapan pakai apa",
       "saluran air bekas ke sumur resapan pipanya apa",
-      "which pipe runs into a soakaway pit"
+      "which pipe runs into a soakaway pit",
+      "kloset sering mampet, apa ukuran pipanya salah?",
+      "toilet mampet terus padahal pipanya 3 inci"
     ],
     "air minum": [
       "pipa pralon aman buat air minum?",
@@ -993,7 +997,8 @@
       "wc mampet boleh dituang soda api",
       "saluran buntu boleh pakai bahan kimia?",
       "toilet mampet cara bersihinnya apa",
-      "is it safe to pour chemicals down a pvc drain"
+      "is it safe to pour chemicals down a pvc drain",
+      "kloset mampet terus, kenapa ya"
     ],
     "perbaikan bocor": [
       "pipa bocor di sambungan gimana benerinnya",
@@ -1012,7 +1017,9 @@
       "the joint seeps even though it was just glued",
       "sambungan rembes terus padahal sudah dilem",
       "sambungan pipa rembes, apa karena lemnya?",
-      "pipa di kamar mandi rembes di sambungan, kenapa?"
+      "pipa di kamar mandi rembes di sambungan, kenapa?",
+      "sambungan paralon netes, dipotong apa cukup ditambal?",
+      "bocor kecil di sambungan pvc bisa ditambal ngga"
     ],
     "warna pipa": [
       "pipa abu-abu sama coklat bedanya apa",
@@ -1272,6 +1279,14 @@
       "pipa yang lebih gede bukannya lebih bagus?",
       "why not just use a bigger pipe?",
       "would a larger pipe give more flow at the tap?"
+    ],
+    "toren dan keran": [
+      "pralon jual keran sama tandon ngga?",
+      "pralon bikin toren ga?",
+      "ada kran air merek pralon?",
+      "jual tangki air juga ngga?",
+      "do you sell water tanks?",
+      "does pralon make taps?"
     ]
   },
   "window": 0.015

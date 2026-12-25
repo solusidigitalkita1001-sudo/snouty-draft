@@ -359,7 +359,9 @@
       "do you have 6 inch pipe for sewer?",
       "ada pipa 6 inci buat saluran air kotor?",
       "do you have 4 inch pipe for a drain line?",
-      "ada pipa 4 inch buat pembuangan?"
+      "ada pipa 4 inch buat pembuangan?",
+      "berapa meter jarak aman sumur dari septic tank?",
+      "kloset mampet terus, apa pipanya kekecilan?"
     ],
     "swimming_pool": [
       "mau bikin kolam renang 8x4 meter, pipanya apa aja",
@@ -397,7 +399,8 @@
       "hidroponik di teras rumah",
       "pengen bikin hidroponik pakai paralon",
       "bikin hidroponik di halaman belakang",
-      "want to build hydroponics on my balcony"
+      "want to build hydroponics on my balcony",
+      "hidroponik 4 baris masing-masing 3 meter, butuh pipa apa"
     ],
     "livestock_water": [
       "pipa air minum buat 5000 ekor ayam broiler",

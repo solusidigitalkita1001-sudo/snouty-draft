@@ -14,6 +14,7 @@
 
 import type { Extraction } from '../../ai/domain/extraction-schema.js';
 import { restoreClippedWords, spellOutKilometres } from '../domain/clipped-words.js';
+import { separateTrailingCounts } from '../domain/trailing-counts.js';
 import type { FieldUpdate } from '../domain/context-merger.js';
 import {
   PipeSize,
@@ -1179,7 +1180,10 @@ export function drainageJoinsCleanWater(
 
 export function extractionToUpdates(extraction: Extraction, typed = ''): FieldUpdate[] {
   // "rmh 3 lntai" dibaca sebagai "rumah 3 lantai": lihat `restoreClippedWords`.
-  const message = spellOutKilometres(restoreClippedWords(typed));
+  const message = separateTrailingCounts(
+    spellOutKilometres(restoreClippedWords(typed)),
+    Object.values(COUNT_NOUNS),
+  );
   const updates: FieldUpdate[] = [];
   // Jumlah lantai dipakai memeriksa kalimat yang membagi per lantai ("tiap lantai 2 kamar mandi").
   const floorsStated = extraction.building?.floors ?? OBVIOUS.floors(message);
