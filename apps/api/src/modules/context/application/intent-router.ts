@@ -101,7 +101,10 @@ const SOURCE_DEVICE_TOPICS: ReadonlySet<string> = new Set([
  * inti lain dan tetap dihitung.
  */
 function asksAboutSourceDevice(u: MessageUnderstanding): boolean {
-  if (u.intent === null || isRequirement(u.intent.label)) return false;
+  // Jenis pertanyaan yang ragu tidak membatalkan topik alat sumber yang jelas: "sumur bor 40 meter,
+  // pompa satelit, pipa casingnya pakai apa?" ragu di antara tiga jenis tapi topiknya casing 0,90
+  // (audit live 2026-12-23) — dan dulu dijawab dengan membuka hitungan sumur.
+  if (u.intent !== null && isRequirement(u.intent.label)) return false;
   if (!u.knowledgeTopics.some((t) => SOURCE_DEVICE_TOPICS.has(t))) return false;
   const facts = extractionToUpdates({}, u.text).filter(
     (v) =>

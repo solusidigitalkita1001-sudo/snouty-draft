@@ -7004,6 +7004,34 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       cabang = lantai bercabang × panjang bangunan (4 × 70 = 280 m), dibagi ke cabangnya. Rumah
       dengan satu cabang per lantai tidak berubah.
 
+- [x] P42-13 Audit live kedua 23 Des sore (setelah rilis P42-01..12; probe v9, 30 pertanyaan jebakan)
+
+      Suite regresi: piping 48/49 (PP-28: kalimat model tanpa kata "UV"), mixed 16/16, hitung
+      23/23 + 8/8, FAQ 19/19. Tidak ada angka, harga, atau produk yang dikarang. Cacat dari probe
+      v8/v9 yang dibetulkan:
+      - "jaringan air desa 2 km" tercatat **2 kamar mandi**: "km" dibaca kilometer bila kalimatnya
+        mengukur panjang atau angkanya pecahan (`spellOutKilometres`).
+      - Panel kosong dijawab "kebutuhan Anda tetap tercatat seperti di panel" setelah 15 detik
+        menunggu model; kini kalimat pembuka, tanpa model.
+      - "ada pipa pvc 7 inch?" dijawab "belum punya acuan"; kini: tidak dibuat Pralon, ukuran
+        terdekat 6" dan 8", dari tabel ukuran.
+      - Topik alat sumber yang jelas menang walau jenis pertanyaannya ragu (casing sumur, air
+        lemah di bawah toren).
+      - Data pemahaman: air lemah di bawah toren (contoh negatif yang bertentangan dibuang),
+        casing dengan pompa satelit, harga diskon kontraktor, stok/pengiriman, jaringan air desa,
+        perubahan sumber ke toren atap.
+      - Topik baru `ukuran lebih besar`: kenapa pipa lebih besar tidak membuat air lebih deras
+        (batas kecepatan 0,6–2 m/s dari registry).
+
+      Eval pemahaman 254/258 (98,4%); kasus baru yang gagal: "gimana kalau airnya diganti dari toren
+      atap?" terbaca jawaban kartu — tidak ditambal dengan salinan.
+
+      Masih terbuka: gedung di atas 100 WSFU (kantor 18 toilet = 108) diteruskan ke tim teknis
+      karena tabel IPC E103.3(3) di engine berhenti di 100 — baris di atasnya belum bisa
+      diverifikasi dari sumber. Balasan model kehabisan waktu 15 detik di 34 dari 36 panggilan
+      (CPU penuh), jadi separuh giliran 15–17 detik untuk teks tetap. "pipa 3 inch ada?" terbaca
+      pertanyaan stok (contoh lama).
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

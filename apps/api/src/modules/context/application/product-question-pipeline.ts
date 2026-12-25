@@ -43,6 +43,40 @@ import { asksGeneralKnowledge } from './intent-router.js';
 import { pressureReply, runsReply } from './solution-facts.js';
 import { existingPipeReply } from './existing-pipe-answer.js';
 import { tankCoverageReply } from './tank-answer.js';
+/** Nilai inci dari label ukuran: `6"`, `1/2"`, `1 1/4"`, "7". */
+function inchValue(label: string): number | null {
+  const plain = label.replace(/¼/g, ' 1/4').replace(/½/g, ' 1/2').replace(/¾/g, ' 3/4');
+  const m = /^(\d+)?(?:\s*(\d+)\/(\d+))?"?$/.exec(plain.trim());
+  if (!m || (m[1] === undefined && m[2] === undefined)) return null;
+  return Number(m[1] ?? 0) + (m[2] !== undefined ? Number(m[2]) / Number(m[3]) : 0);
+}
+
+/**
+ * Ukuran inci yang tidak ada di tabel ukuran pipa Pralon: kalimatnya menyebut ukuran terdekat di
+ * bawah dan di atasnya, dari tabel yang sama. `null` bila ukurannya ada atau bukan ukuran inci.
+ */
+export function absentInchSize(message: string, locale: Locale): string | null {
+  const size = parseSize(message);
+  if (size === null || size.endsWith('mm')) return null;
+  const asked = inchValue(size);
+  if (asked === null || asked <= 0) return null;
+  const made = new Map<number, string>();
+  for (const row of pipeStandardRows()) {
+    const v = inchValue(row.size);
+    if (v !== null && row.size.endsWith('"')) made.set(v, row.size);
+  }
+  if (made.size === 0 || made.has(asked)) return null;
+  const values = [...made.keys()].sort((x, y) => x - y);
+  const below = values.filter((v) => v < asked).at(-1);
+  const above = values.find((v) => v > asked);
+  const label = `${size.replace(/"$/, '')}"`;
+  const near = [below, above].filter((v): v is number => v !== undefined).map((v) => made.get(v)!);
+  if (locale === 'en') {
+    return `Pralon does not make ${label} pipe; it is not in the Pralon size table.${near.length > 0 ? ` The nearest sizes are ${near.join(' and ')}.` : ''}`;
+  }
+  return `Pipa ${label} tidak dibuat Pralon; ukuran itu tidak ada di tabel ukuran pipa Pralon.${near.length > 0 ? ` Ukuran terdekat ${near.join(' dan ')}.` : ''}`;
+}
+
 /** Topik yang hanya tentang jalur buangan — jawabannya tidak perlu membacakan jalur air bersih. */
 const DRAINAGE_TOPICS: ReadonlySet<string> = new Set(['pipa pembuangan', 'kemiringan buangan']);
 import type { ActiveSolution } from '../domain/active-solution.port.js';
@@ -866,6 +900,10 @@ async function answerConcept(
   // untuk dicari di katalog, dan "belum punya acuan" membuatnya buntu — padahal pertanyaan baliknya
   // jelas: jenis pipa yang mana. Tabel standar yang sama menjawab "110 mm itu berapa inci" juga tahu
   // jenis mana yang dibuat dalam ukuran itu (produksi 2026-11-02).
+  // Ukuran inci yang tidak dibuat sama sekali ("ada pipa pvc 7 inch?"): jawabannya ada di tabel
+  // ukuran — tidak ada, dan yang terdekat ini — bukan "belum punya acuan" (audit live 2026-12-23).
+  const absent = u.productAspect === null ? absentInchSize(input.message, locale) : null;
+  if (absent !== null) return { text: absent, cards: [] };
   if (u.families.length === 0 && u.productAspect === null && parseSize(input.message) !== null) {
     return { text: dimensionAnswer(input.message, [], pipeStandardRows(), locale).text, cards: [] };
   }

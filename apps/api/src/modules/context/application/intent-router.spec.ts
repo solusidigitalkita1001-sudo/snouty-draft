@@ -773,6 +773,30 @@ describe('IntentRouter — kata yang ditanyakan bukan nilai yang dinyatakan (pro
     expect(calls()).toBe(0);
   });
 
+  // Audit live 2026-12-23 sore: jenis pertanyaannya ragu, topiknya jelas.
+  it('topik alat sumber yang jelas menang walau jenis pertanyaannya ragu', async () => {
+    const { ai, calls } = countingAi({ intent: 'REQUIREMENT_STATEMENT', confidence: 0.9 });
+    const casing = await new IntentRouter(ai).route(
+      understood('sumur bor 40 meter, pompa satelit, pipa casingnya pakai apa?', {
+        intent: null,
+        knowledgeTopics: ['pipa casing'],
+        useCase: 'well_distribution',
+      }),
+      false,
+    );
+    expect(casing.intent).toBe('PRODUCT_LOOKUP');
+    const weak = await new IntentRouter(ai).route(
+      understood('shower lantai 3 kecil banget, toren di dak atas, kenapa ya?', {
+        intent: null,
+        knowledgeTopics: ['tekanan rendah'],
+        useCase: 'residential_clean_water',
+      }),
+      false,
+    );
+    expect(weak.intent).toBe('PRODUCT_LOOKUP');
+    expect(calls()).toBe(0);
+  });
+
   it('pertanyaan toren di kasus yang sudah tercatat tetap lanjutan kasus', async () => {
     const d = await router({ intent: 'REQUIREMENT_STATEMENT', confidence: 0.9 }).route(
       understood('toren 1000 liter cukup ngga buat rumah 6 orang?', {

@@ -569,7 +569,9 @@
       "diskon dong",
       "harga grosirnya berapa",
       "minta penawaran dong",
-      "any discount for a bulk order?"
+      "any discount for a bulk order?",
+      "minta harga diskon untuk kontraktor",
+      "ada harga khusus kontraktor?"
     ],
     "use_question": [
       "pipa buat air panas pake apa?",
@@ -699,7 +701,10 @@
       "satu kaleng lem pvc untuk berapa sambungan",
       "how many joints does one can of solvent cement do?",
       "sambungan pvc saya rembes, salah lem kah?",
-      "kenapa sambungan yang baru dilem masih netes?"
+      "kenapa sambungan yang baru dilem masih netes?",
+      "kenapa air di lantai atas kecil padahal pakai toren?",
+      "shower di lantai 2 alirannya lemah, kenapa?",
+      "air keran lantai atas ngga deras, penyebabnya apa?"
     ],
     "advice_request": [
       "pipanya yang bagus apa",
@@ -892,7 +897,9 @@
       "palung minum bebek 500 ekor, pipa dari sumur ke kandang",
       "drinking water line for 3000 broilers",
       "nipple drinker pipe size for a layer house with 5000 birds",
-      "water pipe for cattle troughs, 60 head"
+      "water pipe for cattle troughs, 60 head",
+      "pipa induk jaringan air bersih desa, ukurannya berapa?",
+      "jaringan air kampung untuk 150 rumah pakai pipa hdpe berapa?"
     ],
     "requirement_mutation": [
       "tambah satu kamar mandi",
@@ -920,7 +927,10 @@
       "actually it's 3 floors",
       "kalau airnya dari toren atas aja gimana hasilnya?",
       "coba hitung kalau sumbernya sumur pakai pompa",
-      "what if we use a rooftop tank instead?"
+      "what if we use a rooftop tank instead?",
+      "gimana kalau sumbernya pakai toren di atap?",
+      "kalau ganti ke toren atas, hasilnya beda?",
+      "andai airnya dari tandon atas, gimana?"
     ],
     "clarification_answer": [
       "dari pdam",
@@ -1266,7 +1276,11 @@
       "lead time pengiriman berapa hari?",
       "is hdpe 160 mm in stock? i need it next week",
       "what is the minimum order quantity?",
-      "how long is the delivery lead time?"
+      "how long is the delivery lead time?",
+      "bisa kirim pipa ke bekasi besok?",
+      "stoknya masih ada ngga di gudang?",
+      "pipanya ready stock di jakarta ngga?",
+      "pengiriman bisa besok?"
     ]
   }
 }

@@ -182,6 +182,9 @@ export const KNOWLEDGE_TOPICS = [
   // "Air di lantai 2 kecil padahal toren di atap" (probe v8, keputusan pemilik 2026-12-23): dulu
   // dicatat sebagai kebutuhan toren atap berikut formulir; jawabannya fisika tekanan dari beda tinggi.
   'tekanan rendah',
+  // "Kenapa ngga pakai 3 inch aja biar deras/hemat?" (probe v8/v9 2026-12-23): dulu dijawab
+  // sapaan pembuka atau "ukurannya dihitung nanti".
+  'ukuran lebih besar',
 ] as const;
 export type KnowledgeTopicLabel = (typeof KNOWLEDGE_TOPICS)[number];
 

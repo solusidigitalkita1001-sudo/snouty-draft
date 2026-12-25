@@ -36,3 +36,19 @@ function restore(token: string): string {
 export function restoreClippedWords(message: string): string {
   return message.replace(/\p{L}+/gu, restore);
 }
+
+/**
+ * "km" dua arti: kamar mandi ("rumah 2 lantai 3 km") dan kilometer ("jaringan air desa 2 km").
+ * Satuan panjang menang bila kalimatnya mengukur panjang — kata jarak, jalur, atau jaringan, atau
+ * angkanya pecahan ("1,5 km"). Di probe 2026-12-23 "jaringan air desa 2 km, 300 rumah" tercatat
+ * sebagai rumah dengan 2 kamar mandi: angka di field yang salah lebih buruk daripada tanpa angka.
+ */
+const LENGTH_CONTEXT =
+  /\b(?:jarak(?:nya)?|panjang(?:nya)?|sepanjang|jalur(?:nya)?|jaringan(?:nya)?|transmisi|induk(?:nya)?|distance|length|long|pipeline|network)\b/i;
+
+export function spellOutKilometres(message: string): string {
+  const lengthy = LENGTH_CONTEXT.test(message);
+  return message.replace(/(\d+(?:[.,]\d+)?)\s*km\b/gi, (whole, n: string) =>
+    lengthy || /[.,]/.test(n) ? `${n} kilometer` : whole,
+  );
+}

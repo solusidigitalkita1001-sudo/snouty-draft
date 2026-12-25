@@ -496,7 +496,6 @@
       "jarak support pipa mendatar berapa meter sekali?",
       "pipa pvc tahan sampai suhu berapa?",
       "batas suhu pipa pvc berapa derajat?",
-      "kenapa air keran kecil padahal toren penuh?",
       "pipa hdpe bisa digulung sampai diameter berapa?",
       "ukuran hdpe paling besar yang masih digulung berapa?",
       "up to what diameter does HDPE come in coils?",
@@ -1174,7 +1173,8 @@
       "does pralon have well casing pipe?",
       "which pipe is used for well casing?",
       "what is a well casing pipe?",
-      "is there a casing pipe for a borehole?"
+      "is there a casing pipe for a borehole?",
+      "sumur bor pakai pompa satelit, casingnya pipa apa?"
     ],
     "subduct": [
       "pipa subduct itu apa?",
@@ -1259,7 +1259,19 @@
       "kenapa air kran di lantai 2 ngga deras?",
       "tekanan air di lantai atas kecil, solusinya apa?",
       "water pressure upstairs is weak with a roof tank, why?",
-      "why is the tap on the top floor so weak?"
+      "why is the tap on the top floor so weak?",
+      "kenapa air keran kecil padahal toren penuh?",
+      "aliran air di lantai atas kecil padahal toren di atap",
+      "air keran lantai atas ngga kencang, torennya di dak",
+      "kenapa air shower di lantai 2 pelan?"
+    ],
+    "ukuran lebih besar": [
+      "kenapa ngga pakai pipa yang lebih besar aja?",
+      "pipa utamanya dibesarin jadi 2 inch biar lebih kencang bisa?",
+      "kalau pakai pipa 4 inch airnya jadi lebih deras ngga?",
+      "pipa yang lebih gede bukannya lebih bagus?",
+      "why not just use a bigger pipe?",
+      "would a larger pipe give more flow at the tap?"
     ]
   },
   "window": 0.015

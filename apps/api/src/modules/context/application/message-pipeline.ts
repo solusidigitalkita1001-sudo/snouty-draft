@@ -1116,14 +1116,19 @@ ${sentences}`
   // kasus yang tidak berubah) dulu tampil sebagai "Saya belum bisa membaca pesan itu" di web
   // (laporan pemilik 2026-10-09). Sekarang dijawab di atas DATA kasus; model gagal → teks tetap.
   if (!events.some((e) => e.type === 'token')) {
-    const fallback = keptTotalSaid ?? requirementUnchangedReply(locale);
+    // Panel kosong: "kebutuhan Anda tetap tercatat seperti di panel" menunjuk ke panel yang tidak
+    // berisi apa pun, dan model tidak punya DATA untuk dirangkai (probe 2026-12-23: "pipanya yang
+    // bagus yang mana?" di percakapan baru, 15 detik menunggu model lalu kalimat itu).
+    const nothingOnRecord = capturedFrom(merged).length === 0;
+    const fallback =
+      keptTotalSaid ?? (nothingOnRecord ? openerReply(locale) : requirementUnchangedReply(locale));
     // Model hanya untuk maksud yang memang butuh penjelasan — sama seperti jalur kasus teknis
     // (P16-40). Dorongan dan pilihan ("oke lanjut", "ada yang lebih murah ga") dijawab teks tetap:
     // lewat model keduanya 14 dan 18 detik di CPU, dan yang keluar berbunyi seperti bot ("Saya
     // paham keinginan Anda mencari harga lebih hemat…", produksi 2026-10-26).
     const explains = EXPLAINING_INTENTS.has(input.understanding?.intent?.label ?? '');
     const written =
-      reply && loadEnv().LLM_CHAT_REPLY && explains
+      reply && loadEnv().LLM_CHAT_REPLY && explains && !nothingOnRecord
         ? await reply.write({
             intent: input.decision.intent,
             userMessage: input.message,

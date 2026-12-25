@@ -160,6 +160,7 @@ const VIDEO_FOR_KNOWLEDGE_TOPIC: Readonly<Record<KnowledgeTopicLabel, VideoTopic
   'grease trap': null,
   'buangan ac': null,
   'tekanan rendah': null,
+  'ukuran lebih besar': null,
 };
 
 /**

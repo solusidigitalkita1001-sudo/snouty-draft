@@ -2571,6 +2571,43 @@
       "text": "toren 2000 liter cukup buat 8 orang?",
       "topics": ["ukuran toren"],
       "source": "probe v8 P8-16"
+    },
+    {
+      "text": "kran di lantai dua alirannya lemah, torennya di atas dak, kenapa?",
+      "intent": "knowledge_question",
+      "topics": ["tekanan rendah"],
+      "source": "audit live 2026-12-23 sore"
+    },
+    {
+      "text": "pipa casing buat sumur bor yang pakai pompa submersible apa?",
+      "topics": ["pipa casing"],
+      "source": "audit live 2026-12-23 sore"
+    },
+    {
+      "text": "jaringan air bersih dusun 1,5 km buat 120 rumah, pipa induknya berapa?",
+      "intent": "requirement_technical",
+      "useCase": "water_supply_network",
+      "source": "audit live 2026-12-23 sore"
+    },
+    {
+      "text": "pipa 2 inch stoknya ada di bandung? bisa dikirim lusa?",
+      "intent": "commercial_question",
+      "source": "audit live 2026-12-23 sore"
+    },
+    {
+      "text": "kontraktor dapat harga khusus ngga?",
+      "intent": "price_question",
+      "source": "audit live 2026-12-23 sore"
+    },
+    {
+      "text": "gimana kalau airnya diganti dari toren atap?",
+      "intent": "requirement_mutation",
+      "source": "audit live 2026-12-23 sore"
+    },
+    {
+      "text": "kenapa ngga dibesarin aja pipanya jadi 2 inch biar airnya kencang?",
+      "topics": ["ukuran lebih besar"],
+      "source": "audit live 2026-12-23 sore"
     }
   ]
 }
