@@ -7099,6 +7099,10 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       dari katalog tanpa model; alasan ukuran pipa dan jumlah batang ditulis per poin, artinya dulu.
       Terbuka: tempat beli per kota menunggu daftar distributor dari Pralon.
 
+- [x] P42-23 "Kenapa pipanya segitu?" sebelum hitungannya jadi dijawab langsung (probe v12)
+
+      Dulu 26 detik lalu ikhtisar seluruh katalog; kini dikatakan hitungannya belum ada.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

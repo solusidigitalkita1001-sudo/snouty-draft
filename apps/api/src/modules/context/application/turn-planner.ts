@@ -208,6 +208,9 @@ export function asksBeforeSolution(
   const ranked = u.intentRanking.slice(0, 2);
   const top = ranked[0];
   if (top === undefined || !ABOUT_OWN_CASE.has(top.label)) return false;
+  // Yang ditanya ALASAN ukurannya ("kenapa pipanya segitu?", 0,782): tanpa hitungan tidak ada
+  // alasan yang bisa disebut. Produksi 2026-12-25: 26 detik lalu ikhtisar seluruh katalog.
+  if (u.reasonRequest === 'reason' && u.families.length === 0) return true;
   // Dua label teratas sama-sama tentang kasus pengguna sendiri ("jadi pipa utamanya berapa?":
   // bentuk sistem 0,836 lalu minta penjelasan 0,809): yang diperdebatkan hanya bentuk
   // pertanyaannya, bukan apakah ia tentang kasusnya.
