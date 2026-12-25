@@ -5,6 +5,7 @@ import { understood } from '../../understanding/testing/understood.js';
 import { parseSizes } from '../domain/size-parser.js';
 import { afterFirstClause, isOpenerReply, socialReply } from '../domain/social.js';
 import { knowledgeFacts } from '../infrastructure/knowledge-facts.js';
+import { fittingScope } from './catalog-scope.js';
 import { typesMadeInSize } from './dimension-answer.js';
 import { extractionToUpdates } from './extraction-to-updates.js';
 import { answersFromKnowledge, certainIntent } from './intent-router.js';
@@ -172,5 +173,13 @@ describe('pertanyaan di belakang pembukanya', () => {
     const known = await knowledgeAnswer(['alasan pilih pralon'], '-', catalog, 'id');
     expect(known?.text).toMatch(/^Ini alasan orang memilih Pralon/);
     expect(known?.topics).toEqual(['alasan pilih pralon']);
+  });
+});
+
+describe('fitting untuk satu kelas pipa', () => {
+  it('kelas AW dicari di keluarga fitting PVC', () => {
+    const families = ['PVC AW', 'FITTING PVC', 'FITTING HDPE'];
+    expect(fittingScope([], ['elbow'], ['pvc aw'], families)).toEqual(['FITTING PVC']);
+    expect(fittingScope([], ['tee'], ['hdpe'], families)).toEqual(['FITTING HDPE']);
   });
 });

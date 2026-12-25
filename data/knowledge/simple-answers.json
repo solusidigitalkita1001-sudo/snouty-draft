@@ -2,6 +2,120 @@
   "$comment": "Penjelasan versi gampang (audit live 2026-12-25): dipakai ketika pengguna bilang tidak paham sesudah sebuah jawaban. Satu entri = satu pokok bahasan, dicocokkan lewat topik `knowledge-topic` atau keluarga produk pertanyaan sebelumnya. Isinya hanya menyederhanakan fakta yang sudah ada di pipe-facts.json atau pipe-knowledge.ts — tidak menambah klaim atau angka baru. Entri paling khusus ditulis lebih dulu.",
   "answers": [
     {
+      "topics": ["pipa freon"],
+      "text": "Gampangnya, pipa freon harus tembaga. PVC cuma untuk buangan air AC-nya.",
+      "textEn": "Put simply, refrigerant lines must be copper. PVC is only for the AC drain water.",
+      "source": "pipe-facts: pipa freon"
+    },
+    {
+      "topics": ["pvc atau hdpe lebih murah"],
+      "text": "Gampangnya, untuk di rumah PVC lebih gampang dipasang. Harganya tanya ke tim Pralon.",
+      "textEn": "Put simply, PVC is easier to install at home. Ask the Pralon team for prices.",
+      "source": "pipe-facts: pvc atau hdpe lebih murah"
+    },
+    {
+      "topics": ["kamar mandi rembes"],
+      "text": "Gampangnya, kalau netesnya terus, pipa air bersihnya bocor. Kalau cuma waktu dipakai, pipa buangan atau natnya.",
+      "textEn": "Put simply, constant dripping means the supply pipe leaks; only during use means the drain or grout.",
+      "source": "pipe-facts: kamar mandi rembes"
+    },
+    {
+      "topics": ["tagihan air naik"],
+      "text": "Gampangnya, tutup semua keran lalu lihat meteran. Kalau masih jalan, berarti ada yang bocor.",
+      "textEn": "Put simply, close all taps and watch the meter. If it still moves, something leaks.",
+      "source": "pipe-facts: tagihan air naik"
+    },
+    {
+      "topics": ["lupa password"],
+      "text": "Gampangnya, hubungi info@pralon.com untuk minta bantuan. Tanpa masuk pun Anda tetap bisa bertanya.",
+      "textEn": "Put simply, contact info@pralon.com for help. You can still ask questions without signing in.",
+      "source": "pipe-facts: lupa password"
+    },
+    {
+      "topics": ["laporan dan akun"],
+      "text": "Gampangnya, daftar dulu, buka hasil hitungannya, buat laporan, lalu tekan Unduh PDF.",
+      "textEn": "Put simply, register, open the result, create the report, then press Download PDF.",
+      "source": "pipe-facts: laporan dan akun"
+    },
+    {
+      "topics": ["kandang ternak"],
+      "text": "Gampangnya, pakai PVC AW untuk air minumnya dan PVC D untuk buangannya.",
+      "textEn": "Put simply, use PVC AW for the drinking water and PVC D for the waste.",
+      "source": "pipe-facts: kandang ternak"
+    },
+    {
+      "topics": ["bahasa"],
+      "text": "Gampangnya, pakai Bahasa Indonesia atau Inggris saja.",
+      "textEn": "Put simply, use Indonesian or English.",
+      "source": "pipe-facts: bahasa"
+    },
+    {
+      "topics": ["pipa pdam"],
+      "text": "Gampangnya, sampai meteran ikut aturan PDAM. Setelah meteran, pakai PVC AW.",
+      "textEn": "Put simply, up to the meter follows the water company. After the meter, use PVC AW.",
+      "source": "pipe-facts: pipa pdam"
+    },
+    {
+      "topics": ["tutup pipa"],
+      "text": "Gampangnya, namanya Cap. Pilih yang seukuran pipanya, lalu dilem.",
+      "textEn": "Put simply, it is called a Cap. Pick the same size as your pipe and glue it on.",
+      "source": "pipe-facts: tutup pipa"
+    },
+    {
+      "topics": ["ukuran pipa wc"],
+      "text": "Gampangnya, WC pakai pipa 4 inci. Yang 3 inci lebih gampang mampet.",
+      "textEn": "Put simply, use 4 inch pipe for a toilet. 3 inch clogs more easily.",
+      "source": "pipe-facts: ukuran pipa wc"
+    },
+    {
+      "topics": ["mengecat pipa"],
+      "text": "Gampangnya, boleh dicat asal pakai cat berbahan air.",
+      "textEn": "Put simply, you can paint it as long as the paint is water-based.",
+      "source": "pipe-facts: mengecat pipa"
+    },
+    {
+      "topics": ["pipa pecah"],
+      "text": "Gampangnya, biasanya karena salah kelas, kena hentakan air, atau lama kena matahari.",
+      "textEn": "Put simply, it is usually the wrong class, water hammer, or long sun exposure.",
+      "source": "pipe-facts: pipa pecah"
+    },
+    {
+      "topics": ["ventilasi wc"],
+      "text": "Gampangnya, pipa ventilasi bikin air buangan lancar dan bau keluar lewat atap.",
+      "textEn": "Put simply, a vent pipe keeps the drain flowing and lets smells out above the roof.",
+      "source": "pipe-facts: ventilasi wc"
+    },
+    {
+      "topics": ["sch 40"],
+      "text": "Gampangnya, SCH 40 itu ukuran tebal pipa gaya Amerika. Pralon memakai kelas lain, seperti AW dan D.",
+      "textEn": "Put simply, SCH 40 is an American wall-thickness class. Pralon uses other classes, such as AW and D.",
+      "source": "pipe-facts: sch 40"
+    },
+    {
+      "topics": ["keran netes"],
+      "text": "Gampangnya, ganti karet di dalam kerannya. Itu yang paling sering aus.",
+      "textEn": "Put simply, replace the washer inside the tap; that is what usually wears out.",
+      "source": "pipe-facts: keran netes"
+    },
+    {
+      "topics": ["pipa kena api"],
+      "text": "Gampangnya, pipanya tidak tahan api. Jauhkan dari sumber panas dan ganti kalau sudah gosong.",
+      "textEn": "Put simply, the pipe does not withstand fire. Keep it away from heat and replace it if scorched.",
+      "source": "pipe-facts: pipa kena api"
+    },
+    {
+      "topics": ["bak kontrol"],
+      "text": "Gampangnya, bak kontrol itu lubang untuk membersihkan saluran kalau mampet. Pasang di belokan dan pertemuan pipa.",
+      "textEn": "Put simply, an inspection chamber is an opening to clean the drain. Put one at bends and junctions.",
+      "source": "pipe-facts: bak kontrol"
+    },
+    {
+      "topics": ["pipa kesumbat semen"],
+      "text": "Gampangnya, bagian yang kena semen dipotong, lalu diganti pipa baru.",
+      "textEn": "Put simply, cut out the section with cement and replace it with new pipe.",
+      "source": "pipe-facts: pipa kesumbat semen"
+    },
+    {
       "topics": ["cari tukang"],
       "text": "Gampangnya, tanya ke toko tempat beli pipa, biasanya mereka kenal tukang di daerah situ.",
       "textEn": "Put simply, ask the shop where you buy your pipe; they usually know a local plumber.",

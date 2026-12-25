@@ -762,7 +762,7 @@ const PRODUCT_QUESTION_INTENTS: ReadonlySet<string> = new Set([
 ]);
 
 /** Topik yang faktanya bertanda jawab-dulu (`answerFirst` di data). */
-function asksForAnswerFirst(u: MessageUnderstanding): boolean {
+export function asksForAnswerFirst(u: MessageUnderstanding): boolean {
   const nearest = u.knowledgeTopics[0];
   if (nearest === undefined) return false;
   const rule = knowledgeFacts().find((f) => f.topic === nearest)?.answerFirst;

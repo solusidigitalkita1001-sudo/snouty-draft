@@ -7141,6 +7141,15 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       percobaan pertama; tambahannya: alat dan urutan pemasangan, pasang sendiri, air panas lama
       keluar, semua pipa 1/2", kebutuhan lem, dan mencari tukang.
 
+- [x] P42-28 Dua putaran lagi pertanyaan sehari-hari, dan ukuran jujur ketepatannya
+
+      Putaran keempat dan kelima (`evals/probe-v16-2026-12-25.json`) menjawab tepat sekitar 6 dari
+      10 pada percobaan pertama, sama dengan putaran ketiga. Yang meleset ditutup: keluhan (keran
+      netes, rembes, tagihan air naik, kesumbat semen, pipa pecah), istilah (SCH 40, dop, bak
+      kontrol, ventilasi), akun dan laporan. Fitting untuk pipa AW kini ditemukan di katalog.
+      Angka 6 dari 10 itu tidak naik antar putaran: menambah pokok menutup pertanyaan yang sudah
+      ketahuan, bukan yang belum. Kenaikannya butuh cara membaca yang lebih umum, item berikutnya.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

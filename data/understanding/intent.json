@@ -78,7 +78,9 @@
       "terima kasih kak",
       "oke thanks",
       "udah dulu, makasih",
-      "cukup segini, makasih ya"
+      "cukup segini, makasih ya",
+      "makasih bang mantap",
+      "mantap makasih ya"
     ],
     "ack": [
       "ok",
@@ -199,7 +201,9 @@
       "yang bener dong",
       "jawab yang bener dong",
       "apaan sih ga jelas",
-      "jawabannya ga jelas banget"
+      "jawabannya ga jelas banget",
+      "kenapa lu nanya mulu sih",
+      "nanya terus kapan jawabnya"
     ],
     "question_opener": [
       "hi, i want to ask something",
@@ -226,7 +230,8 @@
       "got a few questions about piping",
       "mau nanya soal toren",
       "pipa",
-      "pralon"
+      "pralon",
+      "baru mau pasang pipa"
     ],
     "confused": [
       "hah?",
@@ -281,7 +286,9 @@
       "laporannya bisa dicetak?",
       "bisa dapat file hitungannya?",
       "can i download the report as a pdf?",
-      "is there a printable report?"
+      "is there a printable report?",
+      "hitungin pipa rumah gw dong",
+      "itungin dong pipa gw"
     ],
     "out_of_scope": [
       "cuaca hari ini gimana?",
@@ -389,7 +396,9 @@
       "mau melamar kerja di pralon lewat mana?",
       "what is pralon local content percentage?",
       "does pralon have job openings?",
-      "pralon sudah berdiri lama ya?"
+      "pralon sudah berdiri lama ya?",
+      "pipa pralon buatan mana",
+      "pralon produk indonesia bukan"
     ],
     "competitor_question": [
       "pralon vs rucika bagusan mana?",
@@ -570,7 +579,10 @@
       "3/4 inch berapa mm",
       "2 inci itu berapa milimeter",
       "pipa jis vu 3 inch ada?",
-      "pipa vu 4 inch ada ngga"
+      "pipa vu 4 inch ada ngga",
+      "sok 1 inch ada?",
+      "elbow 90 aw 1 inch ada ga",
+      "knee 3/4 ada?"
     ],
     "product_range": [
       "produk pralon apa aja?",
@@ -619,7 +631,8 @@
       "pralon bikin pipa casing ngga?",
       "does pralon have well casing pipe?",
       "pralon jual keran sama tandon ngga?",
-      "pralon bikin toren ga?"
+      "pralon bikin toren ga?",
+      "do you sell elbows?"
     ],
     "price_question": [
       "pipa pvs aw ukran 3/4 hrga brp",
@@ -814,7 +827,10 @@
       "pipa pvc bikin air keruh ngga ya?",
       "kenapa wc saya mampet terus ya",
       "aman ga buat air minum",
-      "aman ngga kalau diminum airnya?"
+      "aman ngga kalau diminum airnya?",
+      "pipa hdpe tahan berapa lama?",
+      "berapa lama umur pipa hdpe",
+      "bak kontrol perlu ga"
     ],
     "advice_request": [
       "pipanya yang bagus apa",
@@ -909,7 +925,8 @@
       "mau psg pipa air rumah baru 2 lantai, ukuran brp?",
       "rmh 2 lntai pipa air nya brp inch",
       "bikin rmh br 3 lantai, pipa air brp dim?",
-      "psg instalasi air rumah 3 lantai pake pipa ukuran apa"
+      "psg instalasi air rumah 3 lantai pake pipa ukuran apa",
+      "rumah tipe 36 pipanya ukuran berapa"
     ],
     "requirement_irrigation": [
       "mau pasang pipa buat irigasi sawah 2 hektar",
@@ -1015,7 +1032,8 @@
       "hidroponik 4 baris masing-masing 3 meter, butuh pipa apa",
       "kampung 60 rumah ambil air bersih dari mata air jarak 1,5 km",
       "hidroponik 100 lubang pipa berapa inch",
-      "selokan depan rumah mau pakai pipa"
+      "selokan depan rumah mau pakai pipa",
+      "pipe for swimming pool 8x4"
     ],
     "requirement_mutation": [
       "tambah satu kamar mandi",
@@ -1406,7 +1424,9 @@
       "beli 1 batang bisa ngga?",
       "do you ship to singapore?",
       "bisa kirim ke luar negeri?",
-      "berapa lama garansi pipa hdpe?"
+      "garansi pipa hdpe berapa tahun?",
+      "bisa cod ga?",
+      "bisa bayar di tempat?"
     ],
     "where_to_buy": [
       "belinya di mana ya?",

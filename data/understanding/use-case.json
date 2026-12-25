@@ -46,7 +46,9 @@
       "rumah 7x9 meter dua kamar mandi, pipanya apa aja",
       "mau bikin rumah 10 x 12 m, kamar mandi 2 x 2 m",
       "i want to build a 10 by 12 house with a 2x2 bathroom, what pipe do i need",
-      "house 8 x 15 metres, what pipe for the bathrooms"
+      "house 8 x 15 metres, what pipe for the bathrooms",
+      "rumah tipe 36 pipanya ukuran berapa",
+      "berapa ukuran pipa buat rumah tipe 45"
     ],
     "multistorey_building_water": [
       "renovasi gedung 6 lantai, riser lama diganti",
@@ -373,7 +375,8 @@
       "berapa meter jarak aman sumur dari septic tank?",
       "kloset mampet terus, apa pipanya kekecilan?",
       "aman ngga buat air minum?",
-      "pipa"
+      "pipa",
+      "berapa liter toren buat 5 orang"
     ],
     "swimming_pool": [
       "mau bikin kolam renang 8x4 meter, pipanya apa aja",
@@ -396,7 +399,8 @@
       "mau bikin kolam renang 8x4 di belakang rumah",
       "kolam renang 10x5 kedalaman 1,5 meter",
       "bikin kolam renang 8 x 4 dalam 1,2 meter",
-      "swimming pool 12 x 6, 1.4 m deep"
+      "swimming pool 12 x 6, 1.4 m deep",
+      "pipe for swimming pool 8x4"
     ],
     "hydroponic": [
       "mau bikin hidroponik pakai pipa paralon",

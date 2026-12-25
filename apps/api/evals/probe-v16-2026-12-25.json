@@ -1,0 +1,435 @@
+{
+  "description": "Putaran keempat dan kelima pertanyaan sehari-hari (P42-28)",
+  "cases": [
+    {
+      "id": "E0-01",
+      "note": "-",
+      "turns": ["umur pipa hdpe berapa tahun"]
+    },
+    {
+      "id": "E0-02",
+      "note": "-",
+      "turns": ["bang pipa buat nyalurin air ke sawah enaknya apa"]
+    },
+    {
+      "id": "E0-03",
+      "note": "-",
+      "turns": ["pipa gw kesumbat semen"]
+    },
+    {
+      "id": "E0-04",
+      "note": "-",
+      "turns": ["pompa gw nyala mati nyala mati terus"]
+    },
+    {
+      "id": "E0-05",
+      "note": "-",
+      "turns": ["pipa ditanam di jalan mobil aman ga"]
+    },
+    {
+      "id": "E0-06",
+      "note": "-",
+      "turns": ["berapa ukuran pipa buat rumah tipe 36"]
+    },
+    {
+      "id": "E0-07",
+      "note": "-",
+      "turns": ["beda pipa jis sama sni"]
+    },
+    {
+      "id": "E0-08",
+      "note": "-",
+      "turns": ["fitting hdpe ada apa aja"]
+    },
+    {
+      "id": "E0-09",
+      "note": "-",
+      "turns": ["lem pralon merk apa"]
+    },
+    {
+      "id": "E0-10",
+      "note": "-",
+      "turns": ["bak kontrol perlu ga"]
+    },
+    {
+      "id": "E0-11",
+      "note": "-",
+      "turns": ["aman ga pipa kena api"]
+    },
+    {
+      "id": "E0-12",
+      "note": "-",
+      "turns": ["bisa cod ga"]
+    },
+    {
+      "id": "E0-13",
+      "note": "-",
+      "turns": ["lu bisa apa aja"]
+    },
+    {
+      "id": "E0-14",
+      "note": "-",
+      "turns": ["makasih bang mantap"]
+    },
+    {
+      "id": "E0-15",
+      "note": "-",
+      "turns": ["bikin tabel perbandingan aw sama d"]
+    },
+    {
+      "id": "E0-16",
+      "note": "-",
+      "turns": ["my tap water is brown"]
+    },
+    {
+      "id": "E0-17",
+      "note": "-",
+      "turns": ["can hot water run through pvc"]
+    },
+    {
+      "id": "E1-01",
+      "note": "-",
+      "turns": ["garansi pipa hdpe ada ga"]
+    },
+    {
+      "id": "E1-02",
+      "note": "-",
+      "turns": ["pipa yang dipake pdam apa sih"]
+    },
+    {
+      "id": "E1-03",
+      "note": "-",
+      "turns": ["wastafel gw bau"]
+    },
+    {
+      "id": "E1-04",
+      "note": "-",
+      "turns": ["keran bocor netes"]
+    },
+    {
+      "id": "E1-05",
+      "note": "-",
+      "turns": ["pipa buat pembuangan mesin cuci"]
+    },
+    {
+      "id": "E1-06",
+      "note": "-",
+      "turns": ["rumah subsidi 1 kamar mandi pake pdam"]
+    },
+    {
+      "id": "E1-07",
+      "note": "-",
+      "turns": ["apa itu sch 40"]
+    },
+    {
+      "id": "E1-08",
+      "note": "-",
+      "turns": ["elbow 90 aw 1 inch ada ga"]
+    },
+    {
+      "id": "E1-09",
+      "note": "-",
+      "turns": ["dop pipa 4 inch"]
+    },
+    {
+      "id": "E1-10",
+      "note": "-",
+      "turns": ["pipa ventilasi wc buat apa"]
+    },
+    {
+      "id": "E1-11",
+      "note": "-",
+      "turns": ["pipa pvc bisa buat air panas ga"]
+    },
+    {
+      "id": "E1-12",
+      "note": "-",
+      "turns": ["pengiriman berapa hari"]
+    },
+    {
+      "id": "E1-13",
+      "note": "-",
+      "turns": ["siapa yang bikin lu"]
+    },
+    {
+      "id": "E1-14",
+      "note": "-",
+      "turns": ["gw kurang paham", "maksudnya gimana"]
+    },
+    {
+      "id": "E1-15",
+      "note": "-",
+      "turns": ["what is the best pipe for drainage"]
+    },
+    {
+      "id": "E1-16",
+      "note": "-",
+      "turns": ["how deep should i bury the pipe"]
+    },
+    {
+      "id": "E1-17",
+      "note": "-",
+      "turns": ["thanks, bye"]
+    },
+    {
+      "id": "E2-01",
+      "note": "-",
+      "turns": ["assalamualaikum, mau tanya pipa buat masjid"]
+    },
+    {
+      "id": "E2-02",
+      "note": "-",
+      "turns": ["gimana cara tau pipa aw asli"]
+    },
+    {
+      "id": "E2-03",
+      "note": "-",
+      "turns": ["air di lantai 3 ga nyampe"]
+    },
+    {
+      "id": "E2-04",
+      "note": "-",
+      "turns": ["kenapa pipa paralon bisa pecah"]
+    },
+    {
+      "id": "E2-05",
+      "note": "-",
+      "turns": ["gw butuh pipa buat kandang ayam"]
+    },
+    {
+      "id": "E2-06",
+      "note": "-",
+      "turns": ["mau renov dapur, geser wastafel 3 meter"]
+    },
+    {
+      "id": "E2-07",
+      "note": "-",
+      "turns": ["pipa hdpe pn 16 ada?"]
+    },
+    {
+      "id": "E2-08",
+      "note": "-",
+      "turns": ["reducer 3 ke 2 ada?"]
+    },
+    {
+      "id": "E2-09",
+      "note": "-",
+      "turns": ["pipa 3 inch buat wc boleh ga"]
+    },
+    {
+      "id": "E2-10",
+      "note": "-",
+      "turns": ["pipa boleh dicat ga"]
+    },
+    {
+      "id": "E2-11",
+      "note": "-",
+      "turns": ["gw di surabaya, beli dimana"]
+    },
+    {
+      "id": "E2-12",
+      "note": "-",
+      "turns": ["kalo mau komplain kemana"]
+    },
+    {
+      "id": "E2-13",
+      "note": "-",
+      "turns": ["bisa bahasa jawa ga"]
+    },
+    {
+      "id": "E2-14",
+      "note": "-",
+      "turns": [
+        "itungin dong pipa gw",
+        "rumah 2 lantai",
+        "3 kamar mandi",
+        "dari sumur, toren di atas"
+      ]
+    },
+    {
+      "id": "E2-15",
+      "note": "-",
+      "turns": ["do you sell elbows"]
+    },
+    {
+      "id": "E2-16",
+      "note": "-",
+      "turns": ["i am building a villa with 6 bathrooms on 2 floors, water from a well"]
+    },
+    {
+      "id": "F0-01",
+      "note": "-",
+      "turns": ["selamat siang, saya lagi bangun rumah nih", "baru mau pasang pipa"]
+    },
+    {
+      "id": "F0-02",
+      "note": "-",
+      "turns": ["kenapa tagihan pdam gw naik drastis"]
+    },
+    {
+      "id": "F0-03",
+      "note": "-",
+      "turns": ["pompa 125 watt cukup ga buat 2 lantai"]
+    },
+    {
+      "id": "F0-04",
+      "note": "-",
+      "turns": ["ada pipa warna biru ga"]
+    },
+    {
+      "id": "F0-05",
+      "note": "-",
+      "turns": ["diameter dalam pipa aw 2 inch berapa"]
+    },
+    {
+      "id": "F0-06",
+      "note": "-",
+      "turns": ["sok 1 inch ada?"]
+    },
+    {
+      "id": "F0-07",
+      "note": "-",
+      "turns": ["hotel 3 lantai 30 kamar, tiap kamar 1 kamar mandi"]
+    },
+    {
+      "id": "F0-08",
+      "note": "-",
+      "turns": ["kos kosan 2 lantai 8 kamar mandi luar 2"]
+    },
+    {
+      "id": "F0-09",
+      "note": "-",
+      "turns": ["bedanya hdpe sama ppr"]
+    },
+    {
+      "id": "F0-10",
+      "note": "-",
+      "turns": ["bisa dikirim ke email ga hasilnya"]
+    },
+    {
+      "id": "F0-11",
+      "note": "-",
+      "turns": ["lupa password nih"]
+    },
+    {
+      "id": "F0-12",
+      "note": "-",
+      "turns": ["how many bathrooms can a 1 inch pipe serve"]
+    },
+    {
+      "id": "F1-01",
+      "note": "-",
+      "turns": ["pipa buat shower outdoor deket kolam"]
+    },
+    {
+      "id": "F1-02",
+      "note": "-",
+      "turns": ["air sumur gw bau besi, ngaruh ke pipa ga"]
+    },
+    {
+      "id": "F1-03",
+      "note": "-",
+      "turns": ["pipa ac freon bisa pake pvc ga"]
+    },
+    {
+      "id": "F1-04",
+      "note": "-",
+      "turns": ["pipa pralon buatan mana"]
+    },
+    {
+      "id": "F1-05",
+      "note": "-",
+      "turns": ["berat pipa 6 inch per batang"]
+    },
+    {
+      "id": "F1-06",
+      "note": "-",
+      "turns": ["pipa 10 inch paling panjang berapa meter"]
+    },
+    {
+      "id": "F1-07",
+      "note": "-",
+      "turns": ["klinik 1 lantai 4 toilet, air sumur", "limbahnya kemana?"]
+    },
+    {
+      "id": "F1-08",
+      "note": "-",
+      "turns": ["kalo ganti jadi 3 lantai?"]
+    },
+    {
+      "id": "F1-09",
+      "note": "-",
+      "turns": ["kenapa lu nanya mulu sih"]
+    },
+    {
+      "id": "F1-10",
+      "note": "-",
+      "turns": ["cara download laporannya gimana"]
+    },
+    {
+      "id": "F1-11",
+      "note": "-",
+      "turns": ["stok pipa 4 inch masih ada?"]
+    },
+    {
+      "id": "F1-12",
+      "note": "-",
+      "turns": ["pipe for swimming pool 8x4"]
+    },
+    {
+      "id": "F2-01",
+      "note": "-",
+      "turns": ["kamar mandi lantai 2 rembes ke bawah"]
+    },
+    {
+      "id": "F2-02",
+      "note": "-",
+      "turns": ["berapa liter toren buat 5 orang"]
+    },
+    {
+      "id": "F2-03",
+      "note": "-",
+      "turns": ["pipa buat instalasi hidran"]
+    },
+    {
+      "id": "F2-04",
+      "note": "-",
+      "turns": ["udah ada sni nya kan?"]
+    },
+    {
+      "id": "F2-05",
+      "note": "-",
+      "turns": ["tekanan maksimal pipa d berapa"]
+    },
+    {
+      "id": "F2-06",
+      "note": "-",
+      "turns": ["ruko 4 lantai 8 toilet pdam pake ground tank sama toren"]
+    },
+    {
+      "id": "F2-07",
+      "note": "-",
+      "turns": ["sawah 1 hektar dari sungai 300 meter"]
+    },
+    {
+      "id": "F2-08",
+      "note": "-",
+      "turns": ["gw pengen yang paling bagus deh pokoknya"]
+    },
+    {
+      "id": "F2-09",
+      "note": "-",
+      "turns": ["udah ah capek"]
+    },
+    {
+      "id": "F2-10",
+      "note": "-",
+      "turns": ["harus daftar dulu ya?"]
+    },
+    {
+      "id": "F2-11",
+      "note": "-",
+      "turns": ["which is cheaper, pvc or hdpe"]
+    }
+  ]
+}

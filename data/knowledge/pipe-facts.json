@@ -89,7 +89,7 @@
     },
     {
       "topic": "solvent cement",
-      "text": "Lem PVC (solvent cement) Pralon ada dua:\n\n- **Quick dry** untuk diameter 1/2\" sampai 3\".\n- **Slow dry** untuk 4\" sampai 12\", karena butuh waktu lebih lama untuk diluruskan dan ditahan sebelum lemnya mengeras.\n\nCara kerjanya melarutkan sedikit permukaan pipa dan socket fitting, jadi begitu pelarutnya menguap keduanya menyatu, bukan cuma menempel.\n\nLangkahnya:\n\n1. Potong rata, lalu bersihkan.\n2. Oles di pipa dan socket.\n3. Masukkan sampai batas, tahan sebentar.\n4. Biarkan kering sebelum dialiri.\n\nWaktu tahan dan keringnya ada di lembar data solvent cement Pralon; lembar data dan ukuran kemasannya bisa diminta ke tim teknis Pralon.",
+      "text": "Pralon punya lem PVC sendiri (solvent cement), ada dua:\n\n- **Quick dry** untuk diameter 1/2\" sampai 3\".\n- **Slow dry** untuk 4\" sampai 12\", karena butuh waktu lebih lama untuk diluruskan dan ditahan sebelum lemnya mengeras.\n\nCara kerjanya melarutkan sedikit permukaan pipa dan socket fitting, jadi begitu pelarutnya menguap keduanya menyatu, bukan cuma menempel.\n\nLangkahnya:\n\n1. Potong rata, lalu bersihkan.\n2. Oles di pipa dan socket.\n3. Masukkan sampai batas, tahan sebentar.\n4. Biarkan kering sebelum dialiri.\n\nWaktu tahan dan keringnya ada di lembar data solvent cement Pralon; lembar data dan ukuran kemasannya bisa diminta ke tim teknis Pralon.",
       "textEn": "Pralon solvent cement (PVC glue) comes in two kinds: quick dry for 1/2\" to 3\" and slow dry for 4\" to 12\" — a large joint needs longer to align and hold before the cement sets.\n\nSolvent cement works by softening a thin layer of the pipe and the fitting socket; as the solvent evaporates the two surfaces fuse into one piece — it does not just stick like ordinary glue. Steps: cut square, clean, apply to pipe and socket, push in to the mark, hold briefly, then let it cure before filling; hold and cure times follow the Pralon solvent-cement data sheet.\n\nPack sizes and the solvent-cement data sheet are available from the Pralon technical team.",
       "source": "Snouty Product Knowledge Master §18.2, §19 (PT CLA: quick dry sampai 3\", slow dry di atas 3\"); rentang ukuran dikonfirmasi sales Pralon 2026-11-03",
       "gap": "kemasan dan lembar data solvent cement"
@@ -828,6 +828,161 @@
       "source": "Data tukang belum ada; Praktik umum instalasi pipa; uji aliran sebelum ditutup",
       "complete": true,
       "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "pipa kesumbat semen",
+      "text": "Semen yang sudah keras di dalam pipa hampir tidak bisa dibersihkan. Jangan dituang cairan asam, karena bisa merusak pipa dan berbahaya untuk Anda.\n\n1. Cari titik sumbatannya, misalnya dengan kawat dari lubang terdekat.\n2. Potong bagian itu.\n3. Sambung lagi dengan pipa baru dan dua sok.\n\nKalau semennya masih basah, segera siram air yang banyak.",
+      "textEn": "Cement that has set inside a pipe is almost impossible to clean out. Do not pour in acid, which can damage the pipe and is dangerous for you.\n\n1. Find the blockage, for example with a wire from the nearest opening.\n2. Cut that section out.\n3. Rejoin with new pipe and two sockets.\n\nIf the cement is still wet, flush with plenty of water right away.",
+      "source": "Praktik umum instalasi pipa; pipe-facts membersihkan pipa dan perbaikan bocor",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "bak kontrol",
+      "text": "Perlu, untuk jalur buangan di luar rumah. Gunanya supaya kalau mampet, Anda tinggal buka tutupnya, tidak perlu membongkar pipa.\n\nPasang di:\n\n- Titik belokan dan pertemuan jalur\n- Sebelum masuk septic tank atau saluran kota\n- Jalur yang panjang, supaya bisa dibersihkan dari tengah",
+      "textEn": "Yes, for drains outside the house. If something clogs, you open the lid instead of digging up the pipe.\n\nPut one at:\n\n- Bends and junctions\n- Just before the septic tank or city drain\n- Long runs, so they can be cleaned from the middle",
+      "source": "Praktik umum instalasi pipa; pipe-facts membersihkan pipa (clean out)",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "pipa kena api",
+      "text": "Jangan sampai kena api. PVC melunak oleh panas, dan kalau terbakar asapnya beracun. HDPE bisa meleleh dan ikut terbakar.\n\nJauhkan pipa dari kompor, knalpot genset, dan pipa air panas. Kalau pipanya sudah terlanjur gosong atau berubah bentuk, ganti bagian itu.",
+      "textEn": "Keep it away from fire. PVC softens with heat, and if it burns the smoke is toxic. HDPE can melt and burn.\n\nKeep pipes away from stoves, generator exhausts, and hot-water lines. If a section is already scorched or deformed, replace it.",
+      "source": "Praktik umum instalasi pipa; sifat bahan PVC dan PE; pipe-facts air panas dan proteksi kebakaran",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "keran netes",
+      "text": "Keran yang netes terus biasanya karena karet di dalamnya sudah aus.\n\n1. Matikan airnya.\n2. Buka kepala keran dan ganti karetnya.\n3. Kalau netesnya di ulir sambungan ke dinding, lepas, lilit ulang seal tape, lalu pasang lagi.\n\nKalau setelah ganti karet masih netes, ganti kerannya.",
+      "textEn": "A tap that keeps dripping usually has a worn washer inside.\n\n1. Shut the water off.\n2. Open the tap head and replace the washer.\n3. If it drips at the thread into the wall, remove it, rewrap the thread tape, and refit.\n\nIf it still drips with a new washer, replace the tap.",
+      "source": "Praktik umum instalasi pipa; pipe-facts seal tape",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "sch 40",
+      "text": "SCH 40 (Schedule 40) itu kelas tebal dinding pipa menurut standar Amerika. Pipa Pralon tidak memakai sebutan itu, tapi kelas AW, D, dan C, standar JIS, SNI, serta SDR untuk HDPE.\n\nJangan disamakan begitu saja, karena ukuran luar dan tebalnya beda. Kalau spesifikasi Anda menulis SCH 40, minta tim teknis Pralon mencarikan padanannya.",
+      "textEn": "SCH 40 (Schedule 40) is a pipe wall class from American standards. Pralon pipe does not use that name; it uses AW, D, and C classes, JIS, SNI, and SDR for HDPE.\n\nDo not treat them as equal, since outside diameter and wall thickness differ. If your specification says SCH 40, ask the Pralon technical team for the equivalent.",
+      "source": "Sebutan schedule pada standar pipa Amerika; kelas pipa Pralon di standar PROD/STD dan pipe-facts kelas pvc",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "contact": true
+    },
+    {
+      "topic": "ventilasi wc",
+      "text": "Pipa ventilasi memasukkan udara ke saluran, supaya:\n\n- Air buangan turun lancar, tidak glek-glek.\n- Air di leher angsa tidak ikut tersedot, jadi bau tidak naik.\n- Gas dari septic tank keluar lewat atap, bukan lewat kamar mandi.\n\nPasang tegak sampai di atas atap, dan ujungnya diberi topi supaya air hujan tidak masuk.",
+      "textEn": "A vent pipe lets air into the drain so that:\n\n- Waste water flows smoothly without gurgling.\n- The trap water is not sucked away, so smells stay out.\n- Septic gas leaves above the roof, not through the bathroom.\n\nRun it upright to above the roof with a cap against rain.",
+      "source": "pipe-facts bau saluran; Praktik umum instalasi pipa; ventilasi saluran",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "pipa pecah",
+      "text": "Penyebab yang paling sering:\n\n- Kelasnya salah, misalnya kelas D dipakai untuk air bertekanan\n- Hentakan air waktu keran atau pompa berhenti mendadak\n- Lama kena matahari sampai getas\n- Tertimpa beban atau ditanam terlalu dangkal\n- Dibor atau dipaku tanpa sengaja\n\nPotong bagian yang pecah lalu sambung lagi. Cari dulu penyebabnya, supaya tidak pecah di tempat yang sama.",
+      "textEn": "The usual causes:\n\n- Wrong class, such as class D used for pressurised water\n- Water hammer when a tap or pump stops suddenly\n- Long sun exposure making it brittle\n- Heavy load, or buried too shallow\n- Accidentally drilled or nailed\n\nCut out the broken section and rejoin. Find the cause first so it does not break in the same place.",
+      "source": "pipe-facts kesalahan umum, pukulan air, sinar matahari, penimbunan, perbaikan bocor",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "mengecat pipa",
+      "text": "Boleh, dan malah membantu kalau pipanya kena matahari. Pakai cat berbahan dasar air.\n\n1. Bersihkan pipanya dan amplas tipis.\n2. Cat dua lapis tipis.\n\nHindari cat atau tiner berpelarut keras, karena bisa melemahkan permukaan PVC. Jangan mengecat bagian yang mau dilem.\n\nIni panduan umum, belum divalidasi tim teknis Pralon.",
+      "textEn": "Yes, and it even helps if the pipe is in the sun. Use water-based paint.\n\n1. Clean the pipe and sand it lightly.\n2. Apply two thin coats.\n\nAvoid paints or thinners with strong solvents, which can weaken PVC. Do not paint surfaces you are about to glue.\n\nThis is general guidance, not yet validated by the Pralon technical team.",
+      "source": "Praktik umum instalasi pipa; pengecatan PVC; pipe-facts sinar matahari — REQUIRES_DOMAIN_VALIDATION",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "ukuran pipa wc",
+      "text": "Untuk kloset pakai pipa **4 inci**. Pipa 3 inci lebih gampang mampet, apalagi kalau jalurnya panjang atau banyak belokan.\n\nKalau yang terpasang sudah 3 inci dan lancar, tidak harus dibongkar. Kalau sering mampet, ganti ke 4 inci dengan kemiringan sekitar 2 cm tiap meter.\n\nAngka itu acuan yang dipakai di hitungan dan belum divalidasi tim teknis Pralon.",
+      "textEn": "Use **4 inch** pipe for a toilet. A 3 inch pipe clogs more easily, especially on long runs or with many bends.\n\nIf 3 inch is already installed and works, you need not tear it out. If it often clogs, change to 4 inch with a slope of about 2 cm per metre.\n\nThat figure is the reference used in the calculation and is not yet validated by the Pralon technical team.",
+      "source": "pipe-facts pipa pembuangan (kloset 4\") — REQUIRES_DOMAIN_VALIDATION",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "tutup pipa",
+      "text": "Dop atau cap itu penutup ujung pipa. Di katalog Pralon namanya **Cap**:\n\n- **Cap TS** untuk pipa air bertekanan\n- **Cap DV** untuk pipa buangan\n\nPilih yang ukurannya sama dengan pipanya, lalu dilem. Kalau ujungnya mau dibuka lagi nanti, pakai clean out, jangan cap yang dilem.",
+      "textEn": "An end cap closes the end of a pipe. The Pralon catalogue calls it **Cap**:\n\n- **Cap TS** for pressurised water pipe\n- **Cap DV** for drainage pipe\n\nPick the same size as the pipe and glue it. If you will need to open that end again, use a clean out instead of a glued cap.",
+      "source": "Katalog aktif Pralon (Cap Abu TS, Cap DV); pipe-facts membersihkan pipa",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "pipa pdam",
+      "text": "Dari jaringan sampai meteran, jenis pipanya ditentukan PDAM setempat, jadi tanyakan ke mereka.\n\nSetelah meteran, itu bagian Anda: pakai **PVC AW**, atau pipa uPVC **SNI seri S** kalau mau yang berstandar air minum.",
+      "textEn": "From the network up to the meter, the local water company decides the pipe, so ask them.\n\nAfter the meter is your side: use **PVC AW**, or uPVC **SNI S-series** pipe if you want a drinking-water standard.",
+      "source": "pipe-facts sambungan rumah, pipa rumah, air minum",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "bahasa",
+      "text": "Saya paling lancar pakai Bahasa Indonesia dan Inggris. Bahasa daerah bisa saja tertangkap sebagian, tapi jawabannya tetap dalam dua bahasa itu.",
+      "textEn": "I work best in Indonesian and English, and I answer in whichever of the two you write.",
+      "source": "Dua bahasa SNOUTY (packages/shared-types locales)",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "kandang ternak",
+      "text": "Untuk kandang, ada dua jalur:\n\n- **Air minum ternak:** PVC AW kecil dari toren ke tempat minum.\n- **Buangan kotoran dan air cucian:** PVC D dengan kemiringan yang cukup.\n\nSebutkan jenis dan jumlah ternaknya, serta jarak dari sumber air, nanti saya hitung kebutuhan airnya.",
+      "textEn": "A livestock pen has two lines:\n\n- **Drinking water:** small PVC AW from a tank to the drinkers.\n- **Waste and washing water:** PVC D with enough slope.\n\nTell me the kind and number of animals and the distance to the water source, and I will work out the water needed.",
+      "source": "pipe-facts pipa rumah dan bertekanan vs gravitasi; kasus livestock_water",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "laporan dan akun",
+      "text": "Bertanya dan menghitung bisa langsung, tanpa daftar. Untuk laporan PDF, Anda perlu punya akun:\n\n1. Daftar atau masuk. Obrolan ini tetap tersimpan.\n2. Buka hasil hitungannya, lalu buat laporan.\n3. Kalau PDF-nya sudah siap, tekan **Unduh PDF**.\n\nFile itu bisa Anda kirim sendiri lewat email atau WhatsApp.",
+      "textEn": "You can ask and calculate right away, without registering. For the PDF report you need an account:\n\n1. Register or sign in. This chat stays saved.\n2. Open the calculation result and create a report.\n3. When the PDF is ready, press **Download PDF**.\n\nYou can then send the file yourself by email or WhatsApp.",
+      "source": "Alur laporan SNOUTY (apps/web report-copy)",
+      "complete": true,
+      "answerFirst": "always"
+    },
+    {
+      "topic": "lupa password",
+      "text": "Ganti kata sandi sendiri belum tersedia. Hubungi tim Pralon di info@pralon.com pakai email yang Anda daftarkan, nanti mereka bantu.\n\nSambil menunggu, Anda tetap bisa bertanya dan menghitung tanpa masuk.",
+      "textEn": "Resetting the password yourself is not available yet. Contact the Pralon team at info@pralon.com from the email you registered with and they will help.\n\nMeanwhile you can still ask and calculate without signing in.",
+      "source": "Halaman masuk SNOUTY (belum ada pemulihan kata sandi); company-profile (kontak)",
+      "complete": true,
+      "answerFirst": "always",
+      "contact": true
+    },
+    {
+      "topic": "tagihan air naik",
+      "text": "Kalau pemakaiannya sama tapi tagihannya naik, kemungkinan ada yang bocor. Cara ceknya:\n\n1. Tutup semua keran.\n2. Lihat meteran PDAM. Kalau angkanya masih jalan, ada kebocoran.\n3. Cek kloset dulu, karena sering bocor tanpa suara. Lalu cek toren yang meluap dan tembok yang lembap.\n\nKalau meterannya diam, tanyakan ke PDAM soal tarif atau pencatatannya.",
+      "textEn": "If usage is the same but the bill went up, there may be a leak. To check:\n\n1. Close every tap.\n2. Watch the water meter. If it still moves, there is a leak.\n3. Check the toilet first, since it often leaks silently, then an overflowing tank and damp walls.\n\nIf the meter stays still, ask the water company about the tariff or reading.",
+      "source": "Praktik umum instalasi pipa; pemeriksaan kebocoran lewat meteran",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "kamar mandi rembes",
+      "text": "Cari dulu asal airnya:\n\n- **Menetes terus, walau kamar mandinya tidak dipakai:** pipa air bersihnya yang bocor.\n- **Hanya waktu dipakai:** pipa buangan, floor drain, atau nat keramiknya.\n\nUntuk memastikan, tutup keran utama beberapa jam. Kalau rembesnya berhenti, pipa bertekanannya yang harus diperbaiki.\n\nKalau pipanya tidak apa-apa, yang bermasalah lapisan kedap air lantainya.",
+      "textEn": "First find where the water comes from:\n\n- **It drips all the time, even when the bathroom is unused:** the clean-water pipe leaks.\n- **Only when in use:** the drain pipe, floor drain, or tile grout.\n\nTo confirm, shut the main valve for a few hours. If the seepage stops, the pressurised pipe needs repair.\n\nIf the pipes are fine, the floor waterproofing is the problem.",
+      "source": "Praktik umum instalasi pipa; pemeriksaan rembesan; pipe-facts perbaikan bocor",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "pvc atau hdpe lebih murah",
+      "text": "Harganya tidak saya pegang, jadi angkanya tanya ke tim Pralon. Yang bisa saya bilang, bandingkan biaya terpasangnya, bukan harga pipanya saja:\n\n- **PVC** cukup dilem, tidak perlu alat khusus. Cocok untuk di dalam rumah.\n- **HDPE** perlu alat las, tapi sambungannya sedikit untuk jalur panjang.",
+      "textEn": "I do not hold prices, so ask the Pralon team for figures. What I can say is to compare the installed cost, not just the pipe price:\n\n- **PVC** only needs cement and no special tools. Good inside a house.\n- **HDPE** needs welding equipment, but has few joints on long runs.",
+      "source": "Kebijakan harga (OQ-03); pipe-facts sambungan lem dan sambungan hdpe",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "contact": true
+    },
+    {
+      "topic": "pipa freon",
+      "text": "Tidak bisa. Pipa freon AC harus pipa tembaga khusus pendingin, karena tekanannya tinggi dan suhunya berubah-ubah. Pralon tidak membuatnya.\n\nPVC hanya untuk pipa buangan airnya, cukup kelas D.",
+      "textEn": "No. AC refrigerant lines must be copper made for cooling, because the pressure is high and the temperature swings. Pralon does not make it.\n\nPVC is only for the condensate drain, where class D is enough.",
+      "source": "Praktik umum instalasi pipa; jalur refrigeran AC; pipe-facts buangan ac",
+      "complete": true,
+      "answerFirst": "always"
     }
   ]
 }

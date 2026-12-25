@@ -39,7 +39,7 @@ import {
   mentionsPressureQuantity,
   pressureRange,
 } from './knowledge-answer.js';
-import { asksGeneralKnowledge } from './intent-router.js';
+import { asksGeneralKnowledge, asksForAnswerFirst } from './intent-router.js';
 import { pressureReply, runsReply } from './solution-facts.js';
 import { existingPipeReply } from './existing-pipe-answer.js';
 import { tankCoverageReply } from './tank-answer.js';
@@ -401,11 +401,19 @@ export async function runProductQuestion(
   // "pipa jis vp 50 mm ada?" menanyakan ada-tidaknya satu ukuran; penjelasan VP dan VU bukan
   // jawabannya.
   const sizeAvailable =
-    u.productAspect === 'size_availability' && u.families.length === 0
+    u.productAspect === 'size_availability' && u.families.length === 0 && !asksForAnswerFirst(u)
       ? typesMadeInSize(input.message, pipeStandardRows(), locale)
       : null;
+  // "elbow 90 aw 1 inch ada ga" menanyakan satu fitting; penjelasan kelas AW bukan jawabannya.
+  const asksFitting =
+    (u.intent === null ||
+      u.intent.label === 'product_spec' ||
+      u.intent.label === 'follow_up_reference') &&
+    parseSize(input.message) !== null &&
+    u.families.some((family) => input.lexicon.isFittingFamily(family));
   if (
     !sizeOfSubject &&
+    !asksFitting &&
     sizeAvailable === null &&
     !comparesComponentWithMaterial(u) &&
     knowledgeTopics.some((t) => factTopics().has(t))

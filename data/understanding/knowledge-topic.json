@@ -545,7 +545,17 @@
       "air bersih kampung dari mata air 3 km",
       "1/2",
       "3/4",
-      "ukuran 1/2"
+      "ukuran 1/2",
+      "rumah tipe 36 pipanya ukuran berapa",
+      "elbow 90 aw 1 inch ada ga",
+      "do you sell elbows?",
+      "hitungin pipa rumah gw dong",
+      "makasih bang mantap",
+      "lu bisa apa aja",
+      "sok 1 inch ada?",
+      "pipa pralon buatan mana",
+      "baru mau pasang pipa",
+      "ukuran kolam renang 8x4"
     ],
     "vp vu": [
       "pipa vp itu apa?",
@@ -686,7 +696,9 @@
       "lem pipa 1 kaleng cukup buat berapa sambungan",
       "satu kaleng lem pvc untuk berapa sambungan",
       "lem pvc kemasannya berapa gram",
-      "mau nanya soal lem pipa pralon"
+      "mau nanya soal lem pipa pralon",
+      "lem pralon merk apa?",
+      "lem pvc pralon ada?"
     ],
     "ukuran inci": [
       "ukuran 1/2 inci itu berapa mm?",
@@ -946,7 +958,6 @@
       "kemiringan pipa pembuangan berapa?",
       "pipa air kotor harus miring berapa persen?",
       "pipa buangan rumah dipasang miring berapa?",
-      "pipa wc ukuran berapa?",
       "pipa kloset pakai ukuran berapa inch?",
       "pipa buangan wastafel ukuran berapa?",
       "floor drain pakai pipa berapa inch?",
@@ -973,7 +984,8 @@
       "pipa buangnya ukuran berapa",
       "ukuran pipa buang kamar mandi berapa inci",
       "pipa buat dapur ukuran berapa",
-      "pipa buang bak cuci dapur berapa inci"
+      "pipa buang bak cuci dapur berapa inci",
+      "what is the best pipe for drainage?"
     ],
     "air minum": [
       "pipa pralon aman buat air minum?",
@@ -1088,7 +1100,9 @@
       "pipa abu lebih tebal dari pipa coklat?",
       "saya mau yang paling kuat, warnanya apa",
       "is the grey pipe stronger than the brown one",
-      "warna nentuin kekuatan pipa ngga"
+      "warna nentuin kekuatan pipa ngga",
+      "ada pipa warna biru ga",
+      "pipa warna hitam ada?"
     ],
     "pipa dicor": [
       "pipa boleh dicor di dinding ngga",
@@ -1157,7 +1171,9 @@
       "rumah bau selokan padahal bersih",
       "my bathroom keeps smelling of the drain",
       "pipa dapur bau kecoa",
-      "kecoa naik dari saluran dapur"
+      "kecoa naik dari saluran dapur",
+      "wastafel gw bau",
+      "tempat cuci piring bau got"
     ],
     "pompa": [
       "pompanya apa",
@@ -1325,7 +1341,8 @@
       "tandon airnya sebaiknya berapa kubik",
       "what size water tank do i need?",
       "how many litres should the tank be",
-      "mau nanya soal ukuran toren"
+      "mau nanya soal ukuran toren",
+      "berapa liter toren buat 5 orang"
     ],
     "tekanan rendah": [
       "air di keran lemah padahal tandon penuh kenapa?",
@@ -1506,7 +1523,9 @@
       "ini pralon asli bukan ya",
       "how do I tell genuine Pralon pipe from a fake?",
       "is there counterfeit pralon pipe?",
-      "cek keaslian pipa pralon"
+      "cek keaslian pipa pralon",
+      "gimana cara tau pipa aw asli",
+      "bedain pipa aw asli sama palsu"
     ],
     "sambung pipa lama": [
       "pipa lama abu-abu sama yang baru putih bisa disambung?",
@@ -1783,6 +1802,159 @@
       "can you recommend a plumber?",
       "pralon ada jasa pasang ngga?",
       "butuh tukang buat pasang pipa"
+    ],
+    "pipa kesumbat semen": [
+      "pipa kesumbat semen",
+      "pipa kemasukan adukan semen",
+      "saluran mampet kena sisa semen tukang",
+      "semen mengeras di dalam pipa",
+      "cement got into my drain pipe",
+      "sisa acian masuk pipa buangan"
+    ],
+    "bak kontrol": [
+      "bak kontrol perlu ga?",
+      "bak kontrol dipasang di mana",
+      "fungsi bak kontrol apa",
+      "jarak bak kontrol",
+      "do i need an inspection chamber?",
+      "lubang kontrol saluran air kotor"
+    ],
+    "pipa kena api": [
+      "pipa kena api aman ga?",
+      "pipa pvc gampang kebakar ngga",
+      "pipa paralon tahan api?",
+      "is pvc pipe fireproof?",
+      "pipa dekat kompor bahaya ga",
+      "pipa saya kena bakar sampah"
+    ],
+    "keran netes": [
+      "keran bocor netes",
+      "keran netes terus padahal sudah ditutup",
+      "kran kamar mandi menetes",
+      "my tap keeps dripping",
+      "keran rembes gimana benerinnya",
+      "keran ga bisa nutup rapat"
+    ],
+    "sch 40": [
+      "apa itu sch 40?",
+      "pipa sch 80 ada?",
+      "schedule 40 artinya apa",
+      "sch 40 sama aw beda ga",
+      "what is schedule 40?",
+      "do you have sch 40 pipe?"
+    ],
+    "ventilasi wc": [
+      "pipa ventilasi wc buat apa?",
+      "perlu pipa hawa ga di septic tank",
+      "fungsi pipa udara kamar mandi",
+      "pipa ven itu apa",
+      "what is a vent pipe for?",
+      "septic tank harus ada pipa hawanya?"
+    ],
+    "pipa pecah": [
+      "kenapa pipa paralon bisa pecah?",
+      "pipa pvc retak sendiri kenapa",
+      "pipa pecah penyebabnya apa",
+      "pipa air sering pecah",
+      "why did my pvc pipe crack?",
+      "pipa getas dan pecah"
+    ],
+    "mengecat pipa": [
+      "pipa boleh dicat ga?",
+      "cat buat pipa pvc apa",
+      "pipa di luar mau dicat biar rapi",
+      "can i paint pvc pipe?",
+      "ngecat paralon pakai cat apa",
+      "pipa dicat ngaruh ke kekuatannya ga"
+    ],
+    "ukuran pipa wc": [
+      "pipa 3 inch buat wc boleh ga?",
+      "pipa wc ukuran berapa?",
+      "pipa kloset 3 atau 4 inci",
+      "what size pipe for a toilet?",
+      "is 3 inch enough for a toilet?",
+      "ukuran pipa tinja berapa"
+    ],
+    "tutup pipa": [
+      "dop pipa 4 inch",
+      "tutup ujung pipa namanya apa",
+      "ada dop pvc 3/4 ga",
+      "penutup pipa pvc 2 inci",
+      "do you have end caps?",
+      "ujung pipa mau ditutup pakai apa"
+    ],
+    "pipa pdam": [
+      "pipa yang dipakai pdam apa?",
+      "pipa dari meteran pdam ke rumah pakai apa",
+      "standar pipa pdam",
+      "pdam pakai pipa hdpe atau pvc",
+      "what pipe does the water company use?",
+      "pipa sambungan pdam jenisnya apa"
+    ],
+    "bahasa": [
+      "bisa bahasa jawa ga?",
+      "bisa bahasa sunda?",
+      "can you speak english?",
+      "bahasa apa aja yang bisa dipakai di sini",
+      "do you speak chinese?",
+      "bisa pake bahasa inggris ga"
+    ],
+    "kandang ternak": [
+      "gw butuh pipa buat kandang ayam",
+      "pipa buat kandang sapi apa",
+      "kandang kambing butuh pipa apa",
+      "pipe for a chicken coop",
+      "instalasi air kandang ternak",
+      "pipa minum ayam pakai apa"
+    ],
+    "laporan dan akun": [
+      "cara download laporannya gimana?",
+      "harus daftar dulu ya?",
+      "hasilnya bisa dikirim ke email ga?",
+      "laporan pdf nya di mana",
+      "wajib bikin akun?",
+      "how do i download the report?",
+      "do i need to register?",
+      "bisa disimpan ngga hasil hitungannya",
+      "unduh hasil hitungan"
+    ],
+    "lupa password": [
+      "lupa password nih",
+      "lupa kata sandi",
+      "ga bisa login",
+      "i forgot my password",
+      "akun saya ga bisa masuk",
+      "reset password gimana"
+    ],
+    "tagihan air naik": [
+      "kenapa tagihan pdam gw naik drastis",
+      "tagihan air membengkak",
+      "meteran air jalan terus padahal keran mati",
+      "cara tau ada pipa bocor di dalam tembok",
+      "why is my water bill so high?",
+      "rekening pdam naik padahal pemakaian sama"
+    ],
+    "kamar mandi rembes": [
+      "kamar mandi lantai 2 rembes ke bawah",
+      "plafon basah di bawah kamar mandi",
+      "tembok lembap dekat kamar mandi",
+      "atap bawah kamar mandi netes",
+      "water is seeping from the upstairs bathroom",
+      "dinding rembes kena pipa"
+    ],
+    "pvc atau hdpe lebih murah": [
+      "which is cheaper, pvc or hdpe?",
+      "lebih murah pvc atau hdpe?",
+      "hdpe lebih mahal dari pvc ga",
+      "pvc sama hdpe murahan mana",
+      "biaya pasang hdpe dibanding pvc"
+    ],
+    "pipa freon": [
+      "pipa ac freon bisa pakai pvc ga?",
+      "pipa freon pakai paralon",
+      "pipa tembaga ac diganti pvc bisa?",
+      "can i use pvc for ac refrigerant?",
+      "pipa refrigerant ac jenisnya apa"
     ]
   },
   "window": 0.015
