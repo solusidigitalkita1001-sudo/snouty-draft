@@ -43,4 +43,10 @@ describe('nomor lantai', () => {
     expect(parseSize('pipa 3/4 buat lantai 3 cukup?')).toBe('3/4');
     expect(parseSize('lantai 3 pakai pipa 1 1/2 inch')).toBe('1 1/2');
   });
+
+  it('sudut belokan bukan ukuran, ukuran di sebelahnya tetap terbaca', () => {
+    expect(parseSize('pipa wc boleh belok 90 derajat ga')).toBeNull();
+    expect(parseSize('elbow 90° 4 inch')).toBe('4');
+    expect(parseSize('elbow 45 degree 63')).toBe('63 mm');
+  });
 });

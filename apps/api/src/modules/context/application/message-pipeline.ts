@@ -288,6 +288,10 @@ export async function runUnderstanding(
         !!input.solution &&
         !input.solution.stale);
     const notUnderstood = replyFor('CLARIFICATION_NEEDED', input.locale);
+    // Pertanyaan yang tidak terbaca di giliran pertama pun dikatakan tidak terbaca: "kalo beli 50
+    // batang dapet diskon ga" dulu dibalas perkenalan (produksi 2026-12-25).
+    const unreadGuess =
+      label === undefined && input.decision.confidence <= INTENT_CONFIDENCE_THRESHOLD;
     const fallback =
       pondAnswer !== null
         ? pondAnswer
@@ -339,16 +343,16 @@ export async function runUnderstanding(
                                 // dijawab begitu, dan yang kurang hanya satu hal (jenis instalasinya).
                                 beforeSolution
                               : input.decision.intent === 'OUT_OF_SCOPE' &&
-                                  (input.recentTurns ?? []).some(
+                                  ((input.recentTurns ?? []).some(
                                     (turn) => turn.role === 'assistant',
-                                  )
+                                  ) ||
+                                    unreadGuess)
                                 ? // Perkenalan hanya untuk giliran pertama. Sapaan ulang dijawab ajakan bertanya;
                                   // pesan lain yang di luar topik ("enaknya makan apa?") dijawab di luar topik —
                                   // dulu keduanya mendapat ajakan bertanya (laporan pemilik 2026-10-09).
                                   label === 'greeting'
                                   ? greetingAgain(input.recentTurns ?? [], input.locale)
-                                  : label === undefined &&
-                                      input.decision.confidence <= INTENT_CONFIDENCE_THRESHOLD
+                                  : unreadGuess
                                     ? // Hanya tebakan cadangan setelah model kehabisan waktu: itu belum paham,
                                       // bukan bukti pesannya di luar bidang ("hah ?", produksi 2026-12-25).
                                       notUnderstood

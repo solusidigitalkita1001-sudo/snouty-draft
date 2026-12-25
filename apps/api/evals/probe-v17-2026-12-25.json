@@ -1,5 +1,5 @@
 {
-  "description": "Putaran keenam sampai kesembilan dan chat yang dilaporkan pemilik (P42-29..32)",
+  "description": "Putaran keenam sampai kedua belas dan chat yang dilaporkan pemilik (P42-29..34)",
   "cases": [
     {
       "id": "G0-01",
@@ -640,6 +640,460 @@
       "id": "K2-01",
       "note": "-",
       "turns": ["pipa boleh dicat ga? kalo kena matahari gimana?"]
+    },
+    {
+      "id": "L0-L-01",
+      "note": "-",
+      "turns": ["pipa di rumah gw bunyi dug dug pas keran ditutup"]
+    },
+    {
+      "id": "L0-L-04",
+      "note": "-",
+      "turns": ["pipa aw sama vp bedanya apa"]
+    },
+    {
+      "id": "L0-L-07",
+      "note": "-",
+      "turns": [
+        "kos kosan 10 kamar, tiap kamar ada kamar mandi",
+        "airnya dari sumur bor",
+        "totalnya butuh berapa batang pipa"
+      ]
+    },
+    {
+      "id": "L0-L-10",
+      "note": "-",
+      "turns": ["pralon udah dipake di proyek apa aja"]
+    },
+    {
+      "id": "L0-L-13",
+      "note": "-",
+      "turns": ["berapa lama lem pipa kering"]
+    },
+    {
+      "id": "L0-L-16",
+      "note": "-",
+      "turns": ["ini gratis kan"]
+    },
+    {
+      "id": "L0-L-19",
+      "note": "-",
+      "turns": ["pipa 3/4 itu berapa mm"]
+    },
+    {
+      "id": "L0-L-22",
+      "note": "-",
+      "turns": ["ventilasi pipa toilet wajib ga"]
+    },
+    {
+      "id": "L0-L-25",
+      "note": "-",
+      "turns": ["bisa ngomong sama orang ga"]
+    },
+    {
+      "id": "L0-L-28",
+      "note": "-",
+      "turns": ["do you deliver to bali"]
+    },
+    {
+      "id": "L1-L-02",
+      "note": "-",
+      "turns": ["mau nambah keran di halaman depan caranya gimana"]
+    },
+    {
+      "id": "L1-L-05",
+      "note": "-",
+      "turns": ["toren sebaiknya ditaro setinggi apa"]
+    },
+    {
+      "id": "L1-L-08",
+      "note": "-",
+      "turns": ["pipa buat kabel fiber optik ada ga"]
+    },
+    {
+      "id": "L1-L-11",
+      "note": "-",
+      "turns": ["bak kontrol itu fungsinya apa"]
+    },
+    {
+      "id": "L1-L-14",
+      "note": "-",
+      "turns": ["hdpe bisa dilem ga"]
+    },
+    {
+      "id": "L1-L-17",
+      "note": "-",
+      "turns": ["saya bingung mulai dari mana"]
+    },
+    {
+      "id": "L1-L-20",
+      "note": "-",
+      "turns": ["kran wastafel netes terus"]
+    },
+    {
+      "id": "L1-L-23",
+      "note": "-",
+      "turns": ["sawah 2 hektar mau dialiri dari sungai"]
+    },
+    {
+      "id": "L1-L-26",
+      "note": "-",
+      "turns": ["garansinya berapa tahun"]
+    },
+    {
+      "id": "L1-L-29",
+      "note": "-",
+      "turns": ["my water pressure is low on the second floor"]
+    },
+    {
+      "id": "L2-L-03",
+      "note": "-",
+      "turns": ["kalo beli 50 batang dapet diskon ga"]
+    },
+    {
+      "id": "L2-L-06",
+      "note": "-",
+      "turns": ["air panas dari solar water heater pake pipa apa"]
+    },
+    {
+      "id": "L2-L-09",
+      "note": "-",
+      "turns": ["gimana cara tau pipa pralon asli apa palsu"]
+    },
+    {
+      "id": "L2-L-12",
+      "note": "-",
+      "turns": ["pipa pecah ketanem di lantai, bongkar ga ya"]
+    },
+    {
+      "id": "L2-L-15",
+      "note": "-",
+      "turns": ["warung makan kecil, 1 dapur 1 toilet"]
+    },
+    {
+      "id": "L2-L-18",
+      "note": "-",
+      "turns": ["minta katalog dong"]
+    },
+    {
+      "id": "L2-L-21",
+      "note": "-",
+      "turns": ["apa pipa pralon aman buat bayi"]
+    },
+    {
+      "id": "L2-L-24",
+      "note": "-",
+      "turns": ["kenapa bukan pipa besi aja"]
+    },
+    {
+      "id": "L2-L-27",
+      "note": "-",
+      "turns": ["which pipe should i use for a septic tank"]
+    },
+    {
+      "id": "L2-L-30",
+      "note": "-",
+      "turns": ["does pralon have iso certification"]
+    },
+    {
+      "id": "M0-M-01",
+      "note": "-",
+      "turns": ["pipa ukuran berapa buat shower"]
+    },
+    {
+      "id": "M0-M-04",
+      "note": "-",
+      "turns": ["sumur gw kering, harus gimana"]
+    },
+    {
+      "id": "M0-M-07",
+      "note": "-",
+      "turns": ["instalasi pipa di rumah tipe 36"]
+    },
+    {
+      "id": "M0-M-10",
+      "note": "-",
+      "turns": ["pipa bening ada ga"]
+    },
+    {
+      "id": "M0-M-13",
+      "note": "-",
+      "turns": ["pipa 2 inch cukup buat wc ga"]
+    },
+    {
+      "id": "M0-M-16",
+      "note": "-",
+      "turns": ["jarak klem pipa berapa meter"]
+    },
+    {
+      "id": "M0-M-19",
+      "note": "-",
+      "turns": ["ada aplikasi hp nya ga"]
+    },
+    {
+      "id": "M0-M-22",
+      "note": "-",
+      "turns": ["kantornya buka jam berapa"]
+    },
+    {
+      "id": "M0-M-25",
+      "note": "-",
+      "turns": ["cara baca tulisan di pipa"]
+    },
+    {
+      "id": "M0-M-28",
+      "note": "-",
+      "turns": ["what size pipe for a kitchen sink"]
+    },
+    {
+      "id": "M1-M-02",
+      "note": "-",
+      "turns": ["pralon punya fitting apa aja"]
+    },
+    {
+      "id": "M1-M-05",
+      "note": "-",
+      "turns": ["kenapa pipa gw berlumut"]
+    },
+    {
+      "id": "M1-M-08",
+      "note": "-",
+      "turns": ["rumah tipe 36 1 kamar mandi pake pdam"]
+    },
+    {
+      "id": "M1-M-11",
+      "note": "-",
+      "turns": ["cara potong pipa yang rapi"]
+    },
+    {
+      "id": "M1-M-14",
+      "note": "-",
+      "turns": ["restoran 2 lantai 4 toilet 1 dapur"]
+    },
+    {
+      "id": "M1-M-17",
+      "note": "-",
+      "turns": ["pipa bisa tahan berapa lama kalo dijemur"]
+    },
+    {
+      "id": "M1-M-20",
+      "note": "-",
+      "turns": ["stop kran sama ball valve bedanya apa"]
+    },
+    {
+      "id": "M1-M-23",
+      "note": "-",
+      "turns": ["air sumur bau besi pipanya rusak ga"]
+    },
+    {
+      "id": "M1-M-26",
+      "note": "-",
+      "turns": ["how many pipes do i need for 30 meters"]
+    },
+    {
+      "id": "M1-M-29",
+      "note": "-",
+      "turns": ["who owns pralon"]
+    },
+    {
+      "id": "M2-M-03",
+      "note": "-",
+      "turns": ["ada promo ga bulan ini"]
+    },
+    {
+      "id": "M2-M-06",
+      "note": "-",
+      "turns": ["boleh ga pipa air bersih sama air kotor dideketin"]
+    },
+    {
+      "id": "M2-M-09",
+      "note": "-",
+      "turns": ["tekanan pdam di rumah gw kecil banget"]
+    },
+    {
+      "id": "M2-M-12",
+      "note": "-",
+      "turns": ["beda lem kaleng merah sama biru apa"]
+    },
+    {
+      "id": "M2-M-15",
+      "note": "-",
+      "turns": ["tolong hitungin pipa buat lapangan futsal, drainasenya"]
+    },
+    {
+      "id": "M2-M-18",
+      "note": "-",
+      "turns": ["kalo mau komplain kemana"]
+    },
+    {
+      "id": "M2-M-21",
+      "note": "-",
+      "turns": ["gudang 1000 m2 butuh hydrant"]
+    },
+    {
+      "id": "M2-M-24",
+      "note": "-",
+      "turns": ["gimana biar ga mampet lagi"]
+    },
+    {
+      "id": "M2-M-27",
+      "note": "-",
+      "turns": ["can pvc pipe be used outdoors"]
+    },
+    {
+      "id": "M2-M-30",
+      "note": "-",
+      "turns": ["i want to talk to a person"]
+    },
+    {
+      "id": "N0-N-01",
+      "note": "-",
+      "turns": ["mau ganti pipa lama yang udah bocor, enaknya pake apa"]
+    },
+    {
+      "id": "N0-N-04",
+      "note": "-",
+      "turns": ["pipa pralon yang buat got yang mana"]
+    },
+    {
+      "id": "N0-N-07",
+      "note": "-",
+      "turns": ["beda pipa pralon sama pvc biasa"]
+    },
+    {
+      "id": "N0-N-10",
+      "note": "-",
+      "turns": ["tutup toren hilang bisa beli dimana"]
+    },
+    {
+      "id": "N0-N-13",
+      "note": "-",
+      "turns": ["pipa wc boleh belok 90 derajat ga"]
+    },
+    {
+      "id": "N0-N-16",
+      "note": "-",
+      "turns": ["ngitungnya pake rumus apa"]
+    },
+    {
+      "id": "N0-N-19",
+      "note": "-",
+      "turns": ["hdpe roll itu panjangnya berapa meter"]
+    },
+    {
+      "id": "N0-N-22",
+      "note": "-",
+      "turns": ["sni nomer berapa pipa pralon"]
+    },
+    {
+      "id": "N0-N-25",
+      "note": "-",
+      "turns": ["is it ok to glue wet pipe"]
+    },
+    {
+      "id": "N0-N-28",
+      "note": "-",
+      "turns": ["what sizes do you have in class d"]
+    },
+    {
+      "id": "N1-N-02",
+      "note": "-",
+      "turns": ["apa aja yang harus dibeli buat pasang pipa kamar mandi"]
+    },
+    {
+      "id": "N1-N-05",
+      "note": "-",
+      "turns": ["kalo tanah gw miring pipanya gimana"]
+    },
+    {
+      "id": "N1-N-08",
+      "note": "-",
+      "turns": ["pipa kecil banget buat aquarium"]
+    },
+    {
+      "id": "N1-N-11",
+      "note": "-",
+      "turns": ["kenapa kamar mandi gw bau"]
+    },
+    {
+      "id": "N1-N-14",
+      "note": "-",
+      "turns": ["gw mau komplain pipanya cacat"]
+    },
+    {
+      "id": "N1-N-17",
+      "note": "-",
+      "turns": ["udah bener belum pipa gw 3/4 buat 2 kamar mandi"]
+    },
+    {
+      "id": "N1-N-20",
+      "note": "-",
+      "turns": ["toko bangunan deket sini ada pralon ga"]
+    },
+    {
+      "id": "N1-N-23",
+      "note": "-",
+      "turns": ["gue tukang, mau jadi langganan"]
+    },
+    {
+      "id": "N1-N-26",
+      "note": "-",
+      "turns": ["how deep should i bury the pipe"]
+    },
+    {
+      "id": "N1-N-29",
+      "note": "-",
+      "turns": ["thanks that helped"]
+    },
+    {
+      "id": "N2-N-03",
+      "note": "-",
+      "turns": ["air di shower cuma keluar dikit"]
+    },
+    {
+      "id": "N2-N-06",
+      "note": "-",
+      "turns": ["bisa kirim ke lampung ga"]
+    },
+    {
+      "id": "N2-N-09",
+      "note": "-",
+      "turns": ["kontrakan 5 pintu masing masing 1 kamar mandi"]
+    },
+    {
+      "id": "N2-N-12",
+      "note": "-",
+      "turns": ["ga usah pake pompa bisa ga"]
+    },
+    {
+      "id": "N2-N-15",
+      "note": "-",
+      "turns": ["elbow 3 inch ada ga"]
+    },
+    {
+      "id": "N2-N-18",
+      "note": "-",
+      "turns": ["cuci mobil butuh debit berapa"]
+    },
+    {
+      "id": "N2-N-21",
+      "note": "-",
+      "turns": ["air panas dingin nyatu gimana"]
+    },
+    {
+      "id": "N2-N-24",
+      "note": "-",
+      "turns": ["nambah lantai 3 toren harus dinaikin?"]
+    },
+    {
+      "id": "N2-N-27",
+      "note": "-",
+      "turns": ["i need pipes for a small farm"]
+    },
+    {
+      "id": "N2-N-30",
+      "note": "-",
+      "turns": ["bedanya kamu sama google apa"]
     }
   ]
 }

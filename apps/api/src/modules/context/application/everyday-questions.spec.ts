@@ -9,7 +9,12 @@ import { knowledgeFacts } from '../infrastructure/knowledge-facts.js';
 import { fittingScope } from './catalog-scope.js';
 import { typesMadeInSize } from './dimension-answer.js';
 import { extractionToUpdates } from './extraction-to-updates.js';
-import { answersFromKnowledge, asksGeneralKnowledge, certainIntent } from './intent-router.js';
+import {
+  answersFromKnowledge,
+  asksGeneralKnowledge,
+  certainIntent,
+  withRequirementPrecedence,
+} from './intent-router.js';
 import { knowledgeAnswer } from './knowledge-answer.js';
 
 const catalog = { search: vi.fn().mockResolvedValue([]) } as never;
@@ -203,6 +208,15 @@ describe('pertanyaan tidak dibalas formulir (P42-29)', () => {
       intentRanking: ranking(['requirement_building', 0.65], ['knowledge_question', 0.64]),
     });
     expect(certainIntent(u, false)?.intent).not.toBe('PRODUCT_LOOKUP');
+  });
+
+  it('pertanyaan pasti yang menyebut sumurnya tidak ditarik menjadi formulir', () => {
+    const u = understandingOf('sumur gw kering, harus gimana', {
+      intent: 'knowledge_question',
+      mentionsRequirement: true,
+    });
+    const lookup = { intent: 'PRODUCT_LOOKUP', confidence: 0.9 } as const;
+    expect(withRequirementPrecedence(u, lookup).intent).toBe('PRODUCT_LOOKUP');
   });
 
   it('bahan yang disebut namanya dijawab jalur bahan walau intentnya ragu', () => {

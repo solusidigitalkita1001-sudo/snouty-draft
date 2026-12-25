@@ -7174,8 +7174,23 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       "wait..... ISO pralon cuma ... doang" dibalas Inggris. Kosakata jawaban dua bahasa milik
       SNOUTY kini jadi bukti pertama; pada kalimat berlabel tidak ada yang salah.
 
-      Putaran kesembilan (pertanyaan baru, `evals/probe-v17-2026-12-25.json`): 20 dari 33 langsung
-      tepat, 6 ditanya balik dengan pilihan, 7 meleset (sebelumnya sekitar 4 dari 10 meleset).
+- [x] P42-33 Ragu di antara dua label yang jawabannya sama bukan ragu
+
+      "kalo beli 50 batang dapet diskon ga" dibalas "Halo!": harga dan komersial seri, lalu pesan
+      pertama yang tidak terbaca selalu dijawab perkenalan. Kini label sekelompok (`alike` di data)
+      tidak saling membatalkan, dan yang tidak terbaca dikatakan tidak terbaca. "ventilasi pipa
+      toilet wajib ga" juga tidak lagi dibalas Inggris.
+
+- [x] P42-34 Menyebut sumur atau sudut bukan memberi data
+
+      "sumur gw kering, harus gimana" dibalas formulir, "ada aplikasi hp nya ga" dibalas "Aplikasi
+      berbeda per jenis pipa", dan "belok 90 derajat" dibaca pipa 90 mm. Ketiganya diperbaiki, dan
+      enam pokok baru ditambahkan (PDAM kecil, sumur kering, lumut, jarak air bersih dan kotor,
+      PVC atau besi, referensi proyek). Angkanya acuan umum, belum divalidasi Pralon.
+
+      Ukuran jujurnya (`docs/EVALUATION.md` §4): empat putaran pertanyaan baru, 124 giliran, 72
+      langsung tepat (58 %), 18 ditanya balik, 34 meleset. Belum memenuhi target 95 %, dan tidak
+      naik antar putaran.
 
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data

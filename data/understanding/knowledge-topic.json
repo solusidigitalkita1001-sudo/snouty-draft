@@ -127,7 +127,8 @@
       "what is a faucet socket?",
       "what is a valve socket for?",
       "what is a reducer for?",
-      "fitting apa aja yang dijual?"
+      "fitting apa aja yang dijual?",
+      "pralon punya fitting apa aja"
     ],
     "penyimpanan": [
       "pvc disimpan di luar boleh?",
@@ -1096,7 +1097,9 @@
       "pipa hdpe kena panas matahari terus ngga papa?",
       "is it ok to leave HDPE pipe in the sun?",
       "apakah pipa pvc boleh kena matahari?",
-      "can pvc pipe be left in the sun?"
+      "can pvc pipe be left in the sun?",
+      "pipa bisa tahan berapa lama kalo dijemur",
+      "can pvc pipe be used outdoors"
     ],
     "memotong pipa": [
       "cara motong pipa pvc yang bener gimana",
@@ -1161,7 +1164,8 @@
       "mau nanya soal pipa bocor",
       "bagaimana memperbaiki pipa bocor?",
       "how do i repair a leaking pipe?",
-      "sambungan t bocor dikit dikit"
+      "sambungan t bocor dikit dikit",
+      "pipa pecah ketanem di lantai, bongkar ga ya"
     ],
     "warna pipa": [
       "pipa abu-abu sama coklat bedanya apa",
@@ -1381,7 +1385,8 @@
       "does pralon make subduct pipe?",
       "subduct for fibre optic cable?",
       "apa itu pipa subduct?",
-      "what is subduct pipe?"
+      "what is subduct pipe?",
+      "pipa buat kabel fiber optik ada ga"
     ],
     "proteksi kebakaran": [
       "pipa sprinkler kebakaran pakai apa?",
@@ -1528,7 +1533,8 @@
       "is an elbow the same as a knee?",
       "kni 90 atau kni 45 yang bener",
       "apa beda elbow dan knee?",
-      "what is the difference between an elbow and a knee?"
+      "what is the difference between an elbow and a knee?",
+      "pipa wc boleh belok 90 derajat ga"
     ],
     "tee atau y": [
       "tee sama y bagusan mana buat wc?",
@@ -1615,7 +1621,8 @@
       "why is my tap water cloudy?",
       "is the pvc pipe making my water brown?",
       "kenapa air keran keruh atau berwarna?",
-      "why is my tap water cloudy or coloured?"
+      "why is my tap water cloudy or coloured?",
+      "air sumur bau besi pipanya rusak ga"
     ],
     "air mati nyala": [
       "air suka mati nyala kenapa ya?",
@@ -1664,7 +1671,8 @@
       "gimana cara tau pipa aw asli",
       "bedain pipa aw asli sama palsu",
       "bagaimana mengenali pipa pralon asli?",
-      "how do i recognise genuine pralon pipe?"
+      "how do i recognise genuine pralon pipe?",
+      "cara baca tulisan di pipa"
     ],
     "sambung pipa lama": [
       "pipa lama abu-abu sama yang baru putih bisa disambung?",
@@ -1689,7 +1697,8 @@
       "kalo toren dinaikin?",
       "kalau posisi torennya dinaikkan gimana?",
       "apakah toren yang lebih tinggi menambah tekanan?",
-      "does a higher tank give more pressure?"
+      "does a higher tank give more pressure?",
+      "nambah lantai 3 toren harus dinaikin?"
     ],
     "pralon vs paralon": [
       "bedanya pralon sama paralon apa?",
@@ -1700,7 +1709,8 @@
       "paralon itu merek apa?",
       "pipa paralon tuh apa sih",
       "apa beda pralon dan paralon?",
-      "what is the difference between pralon and paralon?"
+      "what is the difference between pralon and paralon?",
+      "beda pipa pralon sama pvc biasa"
     ],
     "jarak klem": [
       "jarak klem pipa berapa meter?",
@@ -1869,7 +1879,8 @@
       "how do I become a pralon distributor?",
       "is pralon hiring?",
       "daftar jadi toko mitra pralon",
-      "bagaimana menjadi distributor pralon?"
+      "bagaimana menjadi distributor pralon?",
+      "gue tukang, mau jadi langganan"
     ],
     "jam kantor": [
       "kantor pralon buka jam berapa?",
@@ -1911,7 +1922,8 @@
       "pipa akrilik ada?",
       "pipa aquarium transparan",
       "apakah ada pipa transparan?",
-      "is there transparent pipe?"
+      "is there transparent pipe?",
+      "pipa bening ada ga"
     ],
     "alasan pilih pralon": [
       "kenapa harus pakai produk pralon?",
@@ -2087,7 +2099,8 @@
       "is 3 inch enough for a toilet?",
       "ukuran pipa tinja berapa",
       "berapa ukuran pipa untuk wc?",
-      "what size pipe does a toilet need?"
+      "what size pipe does a toilet need?",
+      "pipa 2 inch cukup buat wc ga"
     ],
     "tutup pipa": [
       "dop pipa 4 inch",
@@ -2138,7 +2151,9 @@
       "do i need to register?",
       "bisa disimpan ngga hasil hitungannya",
       "unduh hasil hitungan",
-      "bagaimana mengunduh laporannya?"
+      "bagaimana mengunduh laporannya?",
+      "ini gratis kan",
+      "bayar ga pakai snouty?"
     ],
     "lupa password": [
       "lupa password nih",
@@ -2194,6 +2209,58 @@
       "what is tkdn?",
       "apa itu tkdn?",
       "what is tkdn"
+    ],
+    "referensi proyek": [
+      "pralon udah dipake di proyek apa aja",
+      "proyek apa saja yang pakai pipa pralon?",
+      "ada referensi proyeknya?",
+      "pernah dipakai di gedung mana?",
+      "siapa saja pelanggan pralon?",
+      "which projects have used pralon pipes?",
+      "do you have project references?"
+    ],
+    "pvc vs besi": [
+      "kenapa bukan pipa besi aja",
+      "pipa pvc sama besi mending mana",
+      "bagusan pipa besi atau pvc?",
+      "kelebihan pvc dibanding pipa besi",
+      "apa untungnya pvc daripada galvanis?",
+      "why not just use steel pipe?",
+      "is pvc better than galvanised pipe?"
+    ],
+    "air pdam kecil": [
+      "tekanan pdam di rumah gw kecil banget",
+      "air pdam ngalirnya kecil",
+      "pdam cuma netes kalau pagi",
+      "kenapa air pdam lemah?",
+      "pdam sering kecil airnya gimana solusinya",
+      "my mains water pressure is weak",
+      "the city water supply is weak at my house"
+    ],
+    "sumur kering": [
+      "sumur gw kering, harus gimana",
+      "sumur kering pas kemarau",
+      "air sumur habis",
+      "sumur bor ga keluar air lagi",
+      "my well ran dry",
+      "the borehole has no water"
+    ],
+    "lumut di pipa": [
+      "kenapa pipa gw berlumut",
+      "pipa berlumut di dalam",
+      "toren lumutan",
+      "air ada lumutnya",
+      "cara hilangin lumut di pipa",
+      "why is there algae in my pipe?",
+      "my water tank has algae"
+    ],
+    "jarak air bersih dan kotor": [
+      "boleh ga pipa air bersih sama air kotor dideketin",
+      "jarak pipa air bersih dan air kotor berapa?",
+      "pipa pdam sejajar sama pipa septic tank aman?",
+      "pipa bersih dan kotor satu galian boleh?",
+      "can water and sewer pipes run in the same trench?",
+      "how far apart should water and sewer pipes be?"
     ]
   }
 }

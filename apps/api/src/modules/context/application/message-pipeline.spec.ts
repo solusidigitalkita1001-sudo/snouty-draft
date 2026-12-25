@@ -895,6 +895,19 @@ describe('runUnderstanding — bentuk event SSE', () => {
     expect(events.some((e) => e.type === 'card')).toBe(false);
   });
 
+  it('pesan pertama yang tidak terbaca dikatakan tidak terbaca, bukan dibalas perkenalan', async () => {
+    const decision: RoutingDecision = {
+      intent: 'OUT_OF_SCOPE',
+      confidence: 0.5,
+      shouldExtract: false,
+      mutatesState: false,
+    };
+    const { events } = await runUnderstanding(aiExtracting({}), input({ decision }));
+    const text = events.find((e) => e.type === 'token') as { text: string } | undefined;
+    expect(text?.text).not.toContain('Halo! Saya SNOUTY');
+    expect(text?.text).toContain('belum menangkap');
+  });
+
   it('sapaan kedua ("hai" lalu "gw mau nanya2 nih"): tidak memperkenalkan diri lagi, mengajak bertanya', async () => {
     const decision: RoutingDecision = {
       intent: 'OUT_OF_SCOPE',

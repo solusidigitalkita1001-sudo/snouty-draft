@@ -12,6 +12,7 @@ describe('languageByVocabulary', () => {
   it('kalimat pendek yang salah dikenali pengenal umum', () => {
     expect(languageByVocabulary('my drain smells bad')).toBe('en');
     expect(languageByVocabulary('bisa pake pipa bekas proyek ga')).toBe('id');
+    expect(languageByVocabulary('ventilasi pipa toilet wajib ga')).toBe('id');
   });
 
   it('kata tunggal atau bukti yang bertentangan tidak memutuskan', () => {

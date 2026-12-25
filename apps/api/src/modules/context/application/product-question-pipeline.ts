@@ -879,6 +879,14 @@ export async function runProductQuestion(
     query === null &&
     askedFamilies.length === 0 &&
     u.knowledgeTopics.some((t) => answerableTopics().has(t));
+  // Aspek yang tertangkap dari kalimat yang maksudnya sendiri ragu tidak cukup untuk menanyakan
+  // produknya: "ada aplikasi hp nya ga" dibalas "Aplikasi berbeda per jenis pipa" (uji 2026-12-26).
+  const aspectGuessed =
+    sizeAvailable === null &&
+    u.intent === null &&
+    query === null &&
+    askedFamilies.length === 0 &&
+    !/\d/.test(input.message);
   // Aspek yang ditanya tanpa produk, tanpa keluarga, dan tanpa topik yang bisa menjawab: tidak ada
   // yang bisa dicari di katalog, dan "spesifikasi produk mana" tidak terjawab oleh daftar isinya.
   // Produksi 2026-11-03: "what pressure class?" dan "and the length per stick?" masing-masing
@@ -886,6 +894,7 @@ export async function runProductQuestion(
   if (
     aspect !== null &&
     !topicNotSpec &&
+    !aspectGuessed &&
     query === null &&
     askedFamilies.length === 0 &&
     familiesInRecentTurns(input).length === 0
@@ -905,7 +914,7 @@ export async function runProductQuestion(
   }
 
   const outcome =
-    aspect === null || topicNotSpec
+    aspect === null || topicNotSpec || aspectGuessed
       ? await answerConcept(catalog, input, query, reply, faqPrompt)
       : await answerSpec(
           catalog,
@@ -974,7 +983,7 @@ async function answerConcept(
   const unread =
     u.intent === null &&
     u.families.length === 0 &&
-    u.productAspect === null &&
+    (u.productAspect === null || !/\d/.test(input.message)) &&
     u.knowledgeTopics.length === 0;
   if (asksGeneralKnowledge(u) || unread) {
     // Kasus yang solusinya sudah dihitung bukan "tanpa acuan": jalur solusinya sendiri acuan

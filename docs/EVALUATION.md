@@ -172,6 +172,27 @@ node apps/api/scripts/faq-eval.mjs http://127.0.0.1:3001/api/v1 --only DE-07,MA-
 Skor produksi 2026-10-12 sebelum perbaikan: 6/19. Data yang dicari tetapi belum ada (`gap` fakta) tercatat di log
 API sebagai `data pengetahuan belum ada`, dengan topik dan datanya.
 
+### Pertanyaan yang belum pernah dilihat (P42-29 sampai P42-34)
+
+Golden dataset mengukur kalimat yang sudah dikenal. Yang menentukan layak tidaknya dipakai adalah
+pertanyaan baru, jadi tiap putaran ditulis dulu, dijalankan sekali, dibaca satu per satu, baru
+kemudian yang meleset diperbaiki. Angka sesudah perbaikan tidak dihitung.
+
+| Putaran          | Giliran | Tepat     | Ditanya balik | Meleset   |
+| ---------------- | ------- | --------- | ------------- | --------- |
+| 9                | 32      | 20        | 5             | 7         |
+| 10 (di produksi) | 32      | 23        | 3             | 6         |
+| 11               | 30      | 15        | 5             | 10        |
+| 12               | 30      | 14        | 5             | 11        |
+| Jumlah           | 124     | 72 (58 %) | 18 (15 %)     | 34 (27 %) |
+
+Penilaiannya bacaan satu orang, dan pertanyaannya karangan, bukan dari pelanggan. Naik turun antar
+putaran sebesar ini wajar untuk 30 pertanyaan, jadi satu putaran saja tidak membuktikan apa pun.
+
+Pemilih labelnya (`trained-ranker.ts`) diukur terpisah: dilatih pada contoh dari commit lama, diuji
+pada contoh yang ditambahkan sesudahnya. Dibanding contoh terdekat: intent 43 → 71 %, topik
+50 → 65 %, jenis kasus 36 → 68 %.
+
 ### Di CI
 
 Berjalan bila ada perubahan pada berkas terkait AI: prompt, skema ekstraksi, routing model, intent

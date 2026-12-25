@@ -7,8 +7,13 @@
 import type { Locale } from '@snouty/shared-types';
 import { knowledgeFacts } from './knowledge-facts.js';
 
-/** Satu kata bisa kebetulan pungutan ("wait", "order"); dua yang searah tanpa lawan tidak. */
+/**
+ * Satu kata bisa kebetulan pungutan ("wait", "order"), jadi butuh dua yang searah dan dua kali lipat
+ * lawannya: "toilet" di "ventilasi pipa toilet wajib ga" tidak menjadikannya Inggris.
+ */
 const MIN_WORDS = 2;
+const outweighs = (votes: number, against: number): boolean =>
+  votes >= MIN_WORDS && votes >= 2 * against;
 
 let cached: ReadonlyMap<string, Locale> | null = null;
 
@@ -19,19 +24,32 @@ export function languageByVocabulary(text: string): Locale | null {
     const language = cached.get(word);
     if (language !== undefined) votes[language] += 1;
   }
-  if (votes.en === 0 && votes.id >= MIN_WORDS) return 'id';
-  if (votes.id === 0 && votes.en >= MIN_WORDS) return 'en';
+  if (outweighs(votes.id, votes.en)) return 'id';
+  if (outweighs(votes.en, votes.id)) return 'en';
   return null;
 }
 
+/** Sekali dua kali terkutip di teks bahasa lain ("pipa" di satu fakta Inggris) belum jadi kata bahasa itu. */
+const DOMINANCE = 10;
+
 function exclusiveWords(): ReadonlyMap<string, Locale> {
   const facts = knowledgeFacts();
-  const id = new Set(facts.flatMap((f) => wordsOf(`${f.text} ${f.question ?? ''}`)));
-  const en = new Set(facts.flatMap((f) => wordsOf(`${f.textEn} ${f.questionEn ?? ''}`)));
+  const id = wordCounts(facts.map((f) => `${f.text} ${f.question ?? ''}`));
+  const en = wordCounts(facts.map((f) => `${f.textEn} ${f.questionEn ?? ''}`));
+  const dominant = (own: ReadonlyMap<string, number>, other: ReadonlyMap<string, number>) =>
+    [...own].filter(([word, n]) => n >= DOMINANCE * (other.get(word) ?? 0)).map(([word]) => word);
   return new Map<string, Locale>([
-    ...[...id].filter((w) => !en.has(w)).map((w) => [w, 'id'] as const),
-    ...[...en].filter((w) => !id.has(w)).map((w) => [w, 'en'] as const),
+    ...dominant(id, en).map((w) => [w, 'id'] as const),
+    ...dominant(en, id).map((w) => [w, 'en'] as const),
   ]);
+}
+
+/** Kata → banyaknya teks yang memuatnya. */
+function wordCounts(texts: readonly string[]): ReadonlyMap<string, number> {
+  const counts = new Map<string, number>();
+  for (const text of texts)
+    for (const word of new Set(wordsOf(text))) counts.set(word, (counts.get(word) ?? 0) + 1);
+  return counts;
 }
 
 const wordsOf = (text: string): string[] => text.toLowerCase().match(/\p{L}{2,}/gu) ?? [];

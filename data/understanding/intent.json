@@ -3,6 +3,7 @@
   "description": "Apa yang diminta sebuah pesan. Satu label per pesan; perilaku tiap label hidup di kode (labels.ts). Kalimat yang gagal dikenali di produksi ditambahkan ke label yang benar — kalimat serupa berikutnya langsung dikenali.",
   "threshold": 0.61,
   "margin": 0.015,
+  "alike": [["commercial_question", "price_question", "where_to_buy"]],
   "labels": {
     "greeting": [
       "hai",
@@ -292,7 +293,8 @@
       "hitungin pipa rumah gw dong",
       "itungin dong pipa gw",
       "kamu bisa gambarin jalur pipanya ga",
-      "bisa gambar jalurnya?"
+      "bisa gambar jalurnya?",
+      "saya bingung mulai dari mana"
     ],
     "out_of_scope": [
       "cuaca hari ini gimana?",
@@ -843,7 +845,11 @@
       "aman ngga kalau diminum airnya?",
       "pipa hdpe tahan berapa lama?",
       "berapa lama umur pipa hdpe",
-      "bak kontrol perlu ga"
+      "bak kontrol perlu ga",
+      "pralon udah dipake di proyek apa aja",
+      "kenapa bukan pipa besi aja",
+      "ini gratis kan",
+      "bayar ga pakai snouty?"
     ],
     "advice_request": [
       "pipanya yang bagus apa",
@@ -1484,7 +1490,8 @@
       "lu siapa sih",
       "ini chat sama orang asli apa mesin?",
       "gue lagi ngobrol sama manusia apa bot",
-      "who are you"
+      "who are you",
+      "bedanya kamu sama google apa"
     ],
     "human_contact": [
       "bisa ngomong sama orang ngga?",

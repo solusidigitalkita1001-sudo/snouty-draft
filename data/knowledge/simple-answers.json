@@ -2,6 +2,42 @@
   "$comment": "Penjelasan versi gampang (audit live 2026-12-25): dipakai ketika pengguna bilang tidak paham sesudah sebuah jawaban. Satu entri = satu pokok bahasan, dicocokkan lewat topik `knowledge-topic` atau keluarga produk pertanyaan sebelumnya. Isinya hanya menyederhanakan fakta yang sudah ada di pipe-facts.json atau pipe-knowledge.ts — tidak menambah klaim atau angka baru. Entri paling khusus ditulis lebih dulu.",
   "answers": [
     {
+      "topics": ["jarak air bersih dan kotor"],
+      "text": "Gampangnya, di dalam tanah beri jarak sekitar 1,5 meter, atau pasang pipa air bersih di atas pipa air kotor.",
+      "textEn": "Put simply, underground keep them about 1.5 metres apart, or lay clean water above the sewer.",
+      "source": "pipe-facts: jarak air bersih dan kotor"
+    },
+    {
+      "topics": ["lumut di pipa"],
+      "text": "Gampangnya, lumut biasanya datang dari toren yang kena cahaya, jadi kuras dan tutup rapat torennya.",
+      "textEn": "Put simply, algae usually come from a tank that lets light in, so clean it and close it tightly.",
+      "source": "pipe-facts: lumut di pipa"
+    },
+    {
+      "topics": ["sumur kering"],
+      "text": "Gampangnya, matikan pompanya dulu, lalu minta tukang sumur mengukur kedalaman airnya.",
+      "textEn": "Put simply, switch the pump off first, then have a driller measure the water depth.",
+      "source": "pipe-facts: sumur kering"
+    },
+    {
+      "topics": ["air pdam kecil"],
+      "text": "Gampangnya, cek stop kran dekat meteran dulu; kalau memang alirannya kecil, tampung di tandon lalu pompa ke toren.",
+      "textEn": "Put simply, check the stop valve near the meter first; if the supply is weak, store it in a tank and pump it up.",
+      "source": "pipe-facts: air pdam kecil"
+    },
+    {
+      "topics": ["pvc vs besi"],
+      "text": "Gampangnya, pipa PVC tidak karatan dan lebih gampang dipasang, pipa besi lebih tahan benturan dan panas.",
+      "textEn": "Put simply, PVC does not rust and is easier to install, steel takes knocks and heat better.",
+      "source": "pipe-facts: pvc vs besi"
+    },
+    {
+      "topics": ["referensi proyek"],
+      "text": "Gampangnya, daftar proyeknya ada di tim Pralon, saya tidak memegangnya.",
+      "textEn": "Put simply, the project list is with the Pralon team, I do not hold it.",
+      "source": "pipe-facts: referensi proyek"
+    },
+    {
       "topics": ["tkdn"],
       "text": "Gampangnya, TKDN itu seberapa besar kandungan lokal sebuah produk. Pralon punya sertifikatnya.",
       "textEn": "Put simply, TKDN is how much of a product is made in Indonesia. Pralon is certified.",

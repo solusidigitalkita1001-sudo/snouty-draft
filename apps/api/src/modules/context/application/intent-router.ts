@@ -402,7 +402,10 @@ export function withRequirementPrecedence(
     isProductQuestion(u.intent?.label) &&
     u.intent?.label !== 'advice_request' &&
     !u.mentionsOutOfScopeFluid &&
-    buildingFactsInText(u.text) === 0;
+    // Pertanyaan pengetahuan tanpa satu angka pun yang menyebut sumurnya tetap pertanyaan: "sumur
+    // gw kering, harus gimana" dulu dibalas "sudah saya catat: pompa" (uji 2026-12-26).
+    buildingFactsInText(u.text) <=
+      (u.intent?.label === 'knowledge_question' && !/\d/.test(u.text) ? 1 : 0);
   // Pertanyaan bertopik fakta ("pipa conduit buat kabel listrik rumah", "jalur gas rumah") tetap
   // dijawab dari pengetahuan walau menyebut tempat — "rumah" di sini bukan kebutuhan bangunan.
   const knowledge = classification.intent === 'PRODUCT_LOOKUP' && answersFromKnowledge(u, hasCase);

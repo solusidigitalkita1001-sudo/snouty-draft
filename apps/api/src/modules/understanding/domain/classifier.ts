@@ -56,11 +56,13 @@ export function decide(
   catalog: Pick<Catalog, 'threshold' | 'margin'> & {
     readonly window?: number;
     readonly confidence?: number;
+    readonly alike?: readonly (readonly string[])[];
   },
   ranked: readonly LabelScore[],
 ): Verdict {
   const top = ranked[0];
-  const second = ranked[1];
+  const group = catalog.alike?.find((labels) => top !== undefined && labels.includes(top.label));
+  const rival = ranked.slice(1).find((r) => !group?.includes(r.label));
   // Contoh negatif (`none`) yang paling mirip berarti pesan ini bukan urusan katalog ini — untuk
   // katalog multi-label pun: label lain yang kalah dari `none` tidak dihitung cocok.
   if (top?.label === NONE_LABEL) return { best: null, matched: [], ranked };
@@ -73,6 +75,6 @@ export function decide(
   const certain =
     top !== undefined &&
     top.score >= catalog.threshold &&
-    (second === undefined || top.score - second.score >= catalog.margin);
+    (rival === undefined || top.score - rival.score >= catalog.margin);
   return { best: certain ? top : null, matched, ranked };
 }

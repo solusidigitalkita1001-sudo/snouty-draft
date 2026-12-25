@@ -1899,6 +1899,16 @@ describe('runProductQuestion — PIPA LAMA', () => {
  * padahal urutan menyambung TS End dengan solvent cement ada lengkap di konsep.
  */
 describe('topik konsep tanpa fakta data (P32-58)', () => {
+  it('aspek dari kalimat yang ragu tidak menanyakan jenis pipanya', async () => {
+    const events = await runProductQuestion(
+      ai({ productQuery: null, aspect: 'application' }),
+      brokenCatalog,
+      noQuestions,
+      input('ada aplikasi hp nya ga', { intent: null, productAspect: 'application' }),
+    );
+    expect(text(events)).not.toContain('berbeda per jenis pipa');
+  });
+
   it('"how do i join them?" dijawab urutan menyambungnya, bukan katalog atau di luar topik', async () => {
     const events = await runProductQuestion(
       ai({ productQuery: null, aspect: null }),

@@ -20,6 +20,9 @@ const COUNT_NOUN =
  */
 const FLOOR_ORDINAL = /\b(?:lantai|lt|tingkat|floors?|stor(?:e)?ys?|levels?)\s*-?\s*\d{1,3}\b/gi;
 
+/** Sudut belokan, bukan ukuran: "boleh belok 90 derajat ga" dibaca pipa 90 mm (uji 2026-12-26). */
+const ANGLE = /\d+(?:[.,]\d+)?\s*-?\s*(?:°|º|derajat\b|deg(?:ree)?s?\b)/gi;
+
 const NUMBER = String.raw`(\d+\s+\d+\s*\/\s*\d+|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?)`;
 /** Angka diikuti satuan ukuran; satuan ditangkap supaya milimeter tidak dibaca sebagai inci. */
 const SIZED = new RegExp(`(?<![\\w/])${NUMBER}\\s*(inch|inci|in\\b|"|mm\\b)`, 'i');
@@ -34,7 +37,8 @@ export function parseSize(text: string): string | null {
   const cleaned = text
     .replace(NOT_A_SIZE, ' ')
     .replace(COUNT_NOUN, ' ')
-    .replace(FLOOR_ORDINAL, ' ');
+    .replace(FLOOR_ORDINAL, ' ')
+    .replace(ANGLE, ' ');
   const sized = SIZED.exec(cleaned);
   if (sized) {
     const unit = sized[2]!.toLowerCase() === 'mm' ? ' mm' : '';

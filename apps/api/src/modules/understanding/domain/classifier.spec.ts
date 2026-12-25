@@ -78,6 +78,19 @@ describe('decide', () => {
     expect(decide(catalog, [{ ...ranked[0]!, confidence: 0.5 }]).best?.label).toBe('a');
   });
 
+  it('ragu di antara label yang jawabannya sama bukan ragu', () => {
+    const ranked = ['harga', 'komersial', 'lain'].map((label, i) => ({
+      label,
+      score: 0.7 - i * 0.01,
+      example: '',
+    }));
+    const catalog = { threshold: 0.5, margin: 0.015 };
+    expect(decide(catalog, ranked).best).toBeNull();
+    expect(decide({ ...catalog, alike: [['harga', 'komersial']] }, ranked).best?.label).toBe(
+      'harga',
+    );
+  });
+
   it('tanpa contoh sama sekali → ragu, tanpa lemparan', () => {
     expect(decide({ threshold: 0.5, margin: 0 }, [])).toEqual({
       best: null,

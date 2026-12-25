@@ -1226,6 +1226,67 @@
       "contact": true,
       "question": "Apa itu TKDN?",
       "questionEn": "What is TKDN?"
+    },
+    {
+      "topic": "referensi proyek",
+      "text": "Daftar proyek yang memakai pipa Pralon belum saya pegang, jadi saya tidak mau menyebut nama proyek sembarangan.\n\nTim Pralon bisa mengirimkan referensi proyeknya. Sebutkan jenis bangunan atau kebutuhan Anda, supaya contohnya yang mirip.",
+      "textEn": "I do not hold a list of projects that use Pralon pipe, so I would rather not name any.\n\nThe Pralon team can send project references. Tell them your building type or need so the examples are comparable.",
+      "source": "company-profile: tidak ada bagian referensi proyek; dirujuk ke tim Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Proyek apa saja yang pakai pipa Pralon?",
+      "questionEn": "Which projects use Pralon pipe?",
+      "contact": true
+    },
+    {
+      "topic": "pvc vs besi",
+      "text": "Untuk air bersih dingin di rumah, uPVC biasanya lebih praktis daripada pipa besi:\n\n- **uPVC** tidak berkarat, ringan, dan disambung pakai lem. Kelemahannya tidak tahan panas dan bisa pecah kalau terbentur keras.\n- **Besi atau galvanis** lebih tahan benturan dan panas. Kelemahannya berat, disambung pakai ulir, dan lama-lama bisa berkarat sehingga airnya keruh.\n\nPralon membuat pipa uPVC dan HDPE, tidak membuat pipa besi.",
+      "textEn": "For cold clean water in a house, uPVC is usually more practical than steel pipe:\n\n- **uPVC** does not rust, is light, and is joined with solvent cement. It does not take heat and can crack under a hard knock.\n- **Steel or galvanised** pipe takes knocks and heat better. It is heavy, joined by threads, and can rust over time, which discolours the water.\n\nPralon makes uPVC and HDPE pipe, not steel pipe.",
+      "source": "Praktik umum bahan pipa air bersih; belum divalidasi tim teknis Pralon. Keluarga produk Pralon dari company-profile",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Pipa PVC atau pipa besi, bagus mana?",
+      "questionEn": "PVC or steel pipe, which is better?"
+    },
+    {
+      "topic": "air pdam kecil",
+      "text": "Kalau air PDAM-nya yang kecil, urutannya begini:\n\n1. Bandingkan jam pemakaian. Pagi dan sore tekanan PDAM biasanya memang turun.\n2. Cek stop kran di dekat meteran, sudah terbuka penuh atau belum, lalu bersihkan saringannya.\n3. Kalau tetangga juga kecil, laporkan ke PDAM.\n\nJalan keluar yang lazim: air PDAM ditampung dulu di tandon, lalu dipompa ke toren. Pompanya jangan menyedot langsung dari pipa PDAM.",
+      "textEn": "If it is the mains supply that is weak, check in this order:\n\n1. Compare times of day. Mains pressure usually drops in the morning and evening.\n2. Check that the stop valve near the meter is fully open, then clean the strainer.\n3. If the neighbours have it too, report it to the water company.\n\nThe usual way out is to store mains water in a ground tank first and pump it to a roof tank. Do not let the pump draw straight from the mains pipe.",
+      "source": "Praktik umum instalasi air rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Kenapa air PDAM di rumah kecil?",
+      "questionEn": "Why is my mains water weak?"
+    },
+    {
+      "topic": "sumur kering",
+      "text": "Sumur yang mengering biasanya karena muka air tanahnya turun, dan itu bukan soal pipanya.\n\n1. Matikan pompanya dulu. Pompa yang jalan tanpa air cepat rusak.\n2. Tunggu beberapa jam, lalu cek apakah airnya kembali.\n3. Kalau tetap kering, minta tukang sumur mengukur kedalaman airnya. Pilihannya menurunkan pipa hisap atau memperdalam sumur.\n\nKalau kedalaman barunya sudah ketahuan, pipa dan pompanya bisa saya hitungkan.",
+      "textEn": "A well usually runs dry because the water table has dropped, not because of the pipe.\n\n1. Switch the pump off first. A pump running dry is quickly damaged.\n2. Wait a few hours and see whether the water returns.\n3. If it stays dry, have a well driller measure the water depth. The options are lowering the suction pipe or deepening the well.\n\nOnce the new depth is known I can work out the pipe and pump.",
+      "source": "Praktik umum sumur rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Sumur kering, harus gimana?",
+      "questionEn": "My well ran dry, what now?"
+    },
+    {
+      "topic": "lumut di pipa",
+      "text": "Lumut tumbuh kalau ada cahaya dan air yang diam. Di dalam pipa PVC yang tidak tembus cahaya ia jarang tumbuh, jadi sumbernya biasanya toren atau bagian pipa yang terbuka.\n\n- Kuras dan sikat torennya, lalu tutup rapat.\n- Kalau lumutnya di luar pipa, bersihkan pakai air sabun, lalu cek apakah ada rembesan di dekatnya.\n- Pipa yang kena matahari terus sebaiknya ditutup atau dicat.",
+      "textEn": "Algae grow where there is light and standing water. They rarely grow inside opaque PVC pipe, so the source is usually the tank or an exposed section.\n\n- Drain and scrub the tank, then close it tightly.\n- If it is on the outside, wash it with soapy water and look for a leak nearby.\n- Cover or paint pipe that sits in constant sun.",
+      "source": "Praktik umum instalasi air rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Kenapa pipa atau toren berlumut?",
+      "questionEn": "Why are there algae in my pipe or tank?"
+    },
+    {
+      "topic": "jarak air bersih dan kotor",
+      "text": "Boleh berdekatan di dalam rumah, tapi di dalam tanah sebaiknya dipisah supaya bocoran air kotor tidak masuk ke pipa air bersih.\n\n- Beri jarak sekitar **1,5 meter** ke samping.\n- Kalau terpaksa berdekatan, pasang pipa air bersih **di atas** pipa air kotor, sedikitnya 30 cm lebih tinggi.\n\nAngka ini acuan International Plumbing Code dan belum divalidasi tim teknis Pralon.",
+      "textEn": "Inside a house they may run close together, but underground they should be kept apart so leaking sewage cannot enter the clean water pipe.\n\n- Leave about **1.5 metres** sideways.\n- If they must run close, lay the clean water pipe **above** the sewer pipe, at least 30 cm higher.\n\nThese figures are an International Plumbing Code reference and are not yet validated by the Pralon technical team.",
+      "source": "International Plumbing Code §603.2 (5 ft mendatar, atau 12 inci di atas pipa buangan); belum divalidasi Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Berapa jarak pipa air bersih dan air kotor?",
+      "questionEn": "How far apart should water and sewer pipes be?"
     }
   ]
 }
