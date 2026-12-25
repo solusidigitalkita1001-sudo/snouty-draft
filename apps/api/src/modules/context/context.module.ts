@@ -24,6 +24,7 @@ import { CompanyKnowledgeService } from '../company-knowledge/application/compan
 import { UnderstandingModule } from '../understanding/understanding.module.js';
 import { UnderstandingService } from '../understanding/application/understanding.service.js';
 import { generalKnowledgeSystemPrompt, replySystemPrompt } from '../ai/application/prompts.js';
+import { EXAMPLES_ONLY_AI } from './application/examples-only-ai.js';
 import { IntentRouter } from './application/intent-router.js';
 import { ReplyWriter } from './application/reply-writer.js';
 import { GeneralKnowledgeWriter } from './application/general-knowledge.js';
@@ -62,7 +63,11 @@ const storeProvider = {
 const intentRouterProvider = {
   provide: IntentRouter,
   inject: [AI_SERVICE],
-  useFactory: (ai: AiService) => new IntentRouter(ai, loadEnv().LLM_REPLY_TIMEOUT_MS),
+  useFactory: (ai: AiService) =>
+    new IntentRouter(
+      loadEnv().LLM_IN_CONVERSATION ? ai : EXAMPLES_ONLY_AI,
+      loadEnv().LLM_REPLY_TIMEOUT_MS,
+    ),
 };
 
 /** Balasan percakapan ditulis model bila ada; tanpa model tetap ada teks tetapnya. */
@@ -70,7 +75,9 @@ const replyWriterProvider = {
   provide: ReplyWriter,
   inject: [AI_SERVICE],
   useFactory: (ai: AiService | null): ReplyWriter | null =>
-    ai ? new ReplyWriter(ai, replySystemPrompt, loadEnv().LLM_REPLY_TIMEOUT_MS) : null,
+    ai && loadEnv().LLM_IN_CONVERSATION
+      ? new ReplyWriter(ai, replySystemPrompt, loadEnv().LLM_REPLY_TIMEOUT_MS)
+      : null,
 };
 
 /**
@@ -132,12 +139,15 @@ const messageServiceProvider = {
       catalog,
       productQuestions,
       reply,
-      ai,
+      // Tanpa model pun giliran berjalan penuh; `null` hanya bila AI belum dikonfigurasi sama sekali.
+      ai === null || loadEnv().LLM_IN_CONVERSATION ? ai : EXAMPLES_ONLY_AI,
       logger.child({ module: 'context' }),
       company,
       understanding,
       // Perencana giliran (P16-29): model memilih tindakan untuk pesan yang bergantung konteks.
-      ai && loadEnv().LLM_TURN_PLANNER ? new TurnPlanner(ai, loadEnv().LLM_REPLY_TIMEOUT_MS) : null,
+      ai && loadEnv().LLM_IN_CONVERSATION && loadEnv().LLM_TURN_PLANNER
+        ? new TurnPlanner(ai, loadEnv().LLM_REPLY_TIMEOUT_MS)
+        : null,
       activeSolution,
       knowledge,
       unanswered,

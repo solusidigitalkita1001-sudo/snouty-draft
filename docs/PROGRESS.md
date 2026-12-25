@@ -7110,6 +7110,13 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       `data/knowledge/distributors.json`, yang masih kosong. pralon.com tidak memuat daftar
       distributor (dicek 2026-12-25), jadi isinya menunggu daftar resmi dari Pralon.
 
+- [x] P42-25 Percakapan tidak lagi menunggu model generatif
+
+      Catatan `llm_calls` empat hari: penulis balasan berhasil 6 dari 143, pengenal maksud 0 dari
+      10, sisanya habis waktu di 15–90 detik. Giliran kini diputuskan dari contoh, peringkatnya,
+      dan parser nilai; 64 percakapan baru yang dulu sampai 124 detik selesai di bawah 1 detik
+      dengan isi yang sama. `LLM_IN_CONVERSATION=true` mengembalikannya bila ada GPU.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

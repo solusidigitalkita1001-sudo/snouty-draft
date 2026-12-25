@@ -37,6 +37,7 @@ import type { ReplyTurn } from './reply-writer.js';
 import { CORE_REQUIREMENT_FIELDS } from '@snouty/shared-types';
 import { extractionToUpdates } from './extraction-to-updates.js';
 import { extractTechnicalContext, isCaseId } from '@snouty/engineering';
+import { EXAMPLES_ONLY_AI } from './examples-only-ai.js';
 import { answerableTopics } from './knowledge-answer.js';
 import { mentionsPressure, statesRouteLength } from './knowledge-answer.js';
 
@@ -678,7 +679,8 @@ export class IntentRouter {
         confidence: classification.confidence,
         shouldExtract: false,
         mutatesState: false,
-        ...(fallback === null ? { modelUnavailable: true } : {}),
+        // Tanpa model di percakapan tidak ada yang "kehabisan waktu": pesannya memang tidak terbaca.
+        ...(fallback === null && this.ai !== EXAMPLES_ONLY_AI ? { modelUnavailable: true } : {}),
       };
     }
 

@@ -219,6 +219,15 @@ const EnvSchema = z.object({
    *   langsung fakta tersurat dari teks + klarifikasi).
    * - `LLM_SOLUTION_PROSE`: headline/body solusi bangunan ditulis model (nonaktif: templat).
    */
+  /**
+   * Model generatif di dalam giliran percakapan (P42-25). Nonaktif: pemahaman hanya dari contoh,
+   * tidak ada giliran yang menunggu model. Nyalakan hanya di perangkat keras yang menjawab di
+   * bawah beberapa detik; tugas latar (ringkasan lead) tidak terpengaruh.
+   */
+  LLM_IN_CONVERSATION: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
   LLM_CHAT_REPLY: z
     .enum(['true', 'false'])
     .default('false')
