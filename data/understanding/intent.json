@@ -197,7 +197,9 @@
       "that still does not answer my question",
       "you still have not answered it",
       "yang bener dong",
-      "jawab yang bener dong"
+      "jawab yang bener dong",
+      "apaan sih ga jelas",
+      "jawabannya ga jelas banget"
     ],
     "question_opener": [
       "hi, i want to ask something",
@@ -222,7 +224,9 @@
       "i want to ask about pipes",
       "can i ask you something about pipes?",
       "got a few questions about piping",
-      "mau nanya soal toren"
+      "mau nanya soal toren",
+      "pipa",
+      "pralon"
     ],
     "confused": [
       "hah?",
@@ -368,8 +372,6 @@
       "distributor pralon di mana?",
       "pralon milik siapa?",
       "pralon itu dari mana?",
-      "nomor sales nya siapa?",
-      "minta nomor sales dong",
       "nomor yang bisa dihubungi buat beli",
       "who do i talk to if i want to buy?",
       "pipa pralon udah sni belum?",
@@ -386,7 +388,8 @@
       "pralon buka rekrutmen ngga?",
       "mau melamar kerja di pralon lewat mana?",
       "what is pralon local content percentage?",
-      "does pralon have job openings?"
+      "does pralon have job openings?",
+      "pralon sudah berdiri lama ya?"
     ],
     "competitor_question": [
       "pralon vs rucika bagusan mana?",
@@ -809,7 +812,9 @@
       "ga ngerti cara nyambung pipanya",
       "mau nanya cara nyambung pipa",
       "pipa pvc bikin air keruh ngga ya?",
-      "kenapa wc saya mampet terus ya"
+      "kenapa wc saya mampet terus ya",
+      "aman ga buat air minum",
+      "aman ngga kalau diminum airnya?"
     ],
     "advice_request": [
       "pipanya yang bagus apa",
@@ -1007,7 +1012,10 @@
       "water pipe for cattle troughs, 60 head",
       "pipa induk jaringan air bersih desa, ukurannya berapa?",
       "jaringan air kampung untuk 150 rumah pakai pipa hdpe berapa?",
-      "hidroponik 4 baris masing-masing 3 meter, butuh pipa apa"
+      "hidroponik 4 baris masing-masing 3 meter, butuh pipa apa",
+      "kampung 60 rumah ambil air bersih dari mata air jarak 1,5 km",
+      "hidroponik 100 lubang pipa berapa inch",
+      "selokan depan rumah mau pakai pipa"
     ],
     "requirement_mutation": [
       "tambah satu kamar mandi",
@@ -1397,7 +1405,8 @@
       "pesanan saya kok belum datang",
       "beli 1 batang bisa ngga?",
       "do you ship to singapore?",
-      "bisa kirim ke luar negeri?"
+      "bisa kirim ke luar negeri?",
+      "berapa lama garansi pipa hdpe?"
     ],
     "where_to_buy": [
       "belinya di mana ya?",
@@ -1426,7 +1435,9 @@
       "am I talking to a real person?",
       "is this a bot?",
       "anda ini siapa?",
-      "lu siapa sih"
+      "lu siapa sih",
+      "ini chat sama orang asli apa mesin?",
+      "gue lagi ngobrol sama manusia apa bot"
     ],
     "human_contact": [
       "bisa ngomong sama orang ngga?",
@@ -1439,7 +1450,10 @@
       "can I talk to a human?",
       "connect me to someone from sales",
       "what is your sales phone number?",
-      "saya mau ngobrol langsung sama tim pralon"
+      "saya mau ngobrol langsung sama tim pralon",
+      "minta nomor wa sales dong",
+      "minta nomor sales dong",
+      "nomor sales nya siapa?"
     ]
   }
 }

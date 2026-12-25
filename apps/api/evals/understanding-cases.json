@@ -1755,7 +1755,7 @@
     },
     {
       "text": "nomor sales nya siapa?",
-      "intent": "company_question",
+      "intent": "human_contact",
       "companyTopic": "contact",
       "source": "P31-25 — tawar-menawar harga dan permintaan kontak sales"
     },

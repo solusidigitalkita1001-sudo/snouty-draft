@@ -129,7 +129,7 @@ const ROOM = 'kamar|kamar kos|kamar sewa|kamar tidur|rooms?|bedrooms?';
 // Kamar sewa TANPA ikut menangkap "kamar mandi": "10 kamar mandi" bukan 10 kamar.
 const ROOM_ONLY = 'kamar kos|kamar sewa|kamar tidur|kamar(?![ ]*mandi)|rooms?|bedrooms?';
 const OWN_BATHROOM =
-  /kamar mandi(?:nya)? (?:sendiri|dalam|pribadi|masing-masing)|kamar mandi(?:nya)? di dalam|en-?suite|(?:own|private) bathroom/i;
+  /kamar mandi(?:nya)? (?:sendiri|dalam|pribadi|masing-masing)|kamar mandi(?:nya)? di dalam|(?:tiap|setiap|masing-masing) kamar (?:ada|punya|dapat) kamar mandi|en-?suite|(?:own|private) bathroom/i;
 /** Jumlah unit, lalu kamar mandi untuk TIAP unitnya. */
 const BATHROOMS_PER_UNIT =
   /\b(\d{1,3})\s*(?:pintu|petak|unit|kamar(?!\s*mandi)|units?|rooms?)\b\D{0,25}?\b(?:masing[-\s]*masing|tiap|setiap|each|per)\b\D{0,20}?\b(\d{1,2}|satu|one|a)\s*(?:kamar mandi|km|wc|toilets?|bathrooms?)\b/i;

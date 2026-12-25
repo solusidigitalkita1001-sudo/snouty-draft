@@ -124,7 +124,9 @@
       "pipa induk jaringan air desa sepanjang 3 km",
       "jaringan distribusi air bersih kampung 2 km, 200 sambungan rumah",
       "pipa induk jaringan air bersih desa, ukurannya berapa?",
-      "jaringan air kampung untuk 150 rumah pakai pipa hdpe berapa?"
+      "jaringan air kampung untuk 150 rumah pakai pipa hdpe berapa?",
+      "kampung 60 rumah ambil air dari mata air jarak 1,5 km turun 25 meter",
+      "air bersih desa dari mata air, jarak 3 km"
     ],
     "irrigation": [
       "perluasan jaringan irigasi, tambah 1 hektar ke pipa lama",
@@ -252,7 +254,9 @@
       "downpipe size for a 150 m2 roof",
       "rainwater pipe for a 200 m2 roof",
       "talang rumah bocor mau diganti pipa",
-      "talang air bocor, ganti pakai pipa apa"
+      "talang air bocor, ganti pakai pipa apa",
+      "saluran got depan rumah pakai pipa apa",
+      "selokan depan rumah mau pakai pipa"
     ],
     "culvert": [
       "ganti gorong-gorong lama yang pecah di jalan desa",
@@ -367,7 +371,9 @@
       "do you have 4 inch pipe for a drain line?",
       "ada pipa 4 inch buat pembuangan?",
       "berapa meter jarak aman sumur dari septic tank?",
-      "kloset mampet terus, apa pipanya kekecilan?"
+      "kloset mampet terus, apa pipanya kekecilan?",
+      "aman ngga buat air minum?",
+      "pipa"
     ],
     "swimming_pool": [
       "mau bikin kolam renang 8x4 meter, pipanya apa aja",
@@ -409,7 +415,9 @@
       "pengen bikin hidroponik pakai paralon",
       "bikin hidroponik di halaman belakang",
       "want to build hydroponics on my balcony",
-      "hidroponik 4 baris masing-masing 3 meter, butuh pipa apa"
+      "hidroponik 4 baris masing-masing 3 meter, butuh pipa apa",
+      "hidroponik 80 lubang tanam pipa ukuran berapa",
+      "hidroponik 100 lubang pipa berapa inch"
     ],
     "livestock_water": [
       "pipa air minum buat 5000 ekor ayam broiler",

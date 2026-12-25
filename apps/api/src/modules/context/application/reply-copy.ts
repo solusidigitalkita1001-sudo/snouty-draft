@@ -25,7 +25,7 @@ export const REPLY_COPY = {
     'Dasar setiap angka ada di solusi: buka "Tampilkan detail teknis" untuk melihat aturan dan masukan yang dipakai. Bila ada yang terasa keliru, ubah kebutuhannya dan solusinya dihitung ulang.',
   /** Model ragu — bertanya lebih murah daripada mengubah kebutuhan yang tidak diminta. */
   CLARIFICATION_NEEDED:
-    'Maaf, saya belum menangkap maksudnya. Ini soal bangunan yang mau dipasangi pipa, atau soal produk tertentu?',
+    'Maaf, saya belum menangkap maksudnya. Coba tulis dengan kata lain, misalnya:\n\n- "Pipa buat dapur ukuran berapa?"\n- "Rumah 2 lantai, 3 kamar mandi, airnya dari PDAM"',
 } as const satisfies Partial<Record<Intent, string>>;
 
 const REPLY_COPY_EN: Readonly<Record<RepliedIntent, string>> = {
@@ -34,7 +34,7 @@ const REPLY_COPY_EN: Readonly<Record<RepliedIntent, string>> = {
   EXPLANATION_REQUEST:
     'Every number in the solution has its basis: open "Show technical details" to see the rules and inputs used. If something looks off, change the requirement and the solution is recalculated.',
   CLARIFICATION_NEEDED:
-    'Sorry, I did not quite catch that. Could you explain a little more — is this about your building needs, or about a specific product?',
+    'Sorry, I did not quite catch that. Try putting it another way, for example:\n\n- "What size pipe for a kitchen sink?"\n- "2 floors, 3 bathrooms, city water"',
 };
 
 /**

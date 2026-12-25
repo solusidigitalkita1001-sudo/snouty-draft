@@ -173,6 +173,13 @@ export const KNOWLEDGE_TOPICS = [
   // Audit live 2026-12-25: "apa bedanya sni sama jis?" dijawab profil perusahaan, dan "beli yang
   // mana buat rumah" dijawab ajakan bertanya sesudah 27 detik.
   'sni vs jis',
+  'alat pasang pipa',
+  'pasang sendiri',
+  'urutan pemasangan',
+  'air panas lama',
+  'ukuran lebih kecil',
+  'kebutuhan lem',
+  'cari tukang',
   'alasan pilih pralon',
   'jarak klem',
   'pipa melendut',

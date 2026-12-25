@@ -1,8 +1,9 @@
 /** Laporan pemilik 2026-12-25: pertanyaan yang diawali "gw mau nanya" dibalas ajakan bertanya. */
 import { describe, expect, it, vi } from 'vitest';
-import { scriptedUnderstanding } from '../../understanding/testing/understood.js';
+import { scriptedUnderstanding, understood } from '../../understanding/testing/understood.js';
 import { isOpenerReply } from '../domain/social.js';
 import { EXAMPLES_ONLY_AI } from './examples-only-ai.js';
+import { IntentRouter } from './intent-router.js';
 import { MessageService } from './message.service.js';
 
 vi.mock('../../../config/env.js', () => ({
@@ -35,7 +36,7 @@ function chat(intent = 'PRODUCT_LOOKUP') {
     { route } as never,
     {
       search: vi.fn(async () => []),
-      activeVersion: vi.fn(async () => null),
+      activeVersion: vi.fn(async () => ({ id: 'V', kind: 'demo' })),
       list: vi.fn(async () => ({ items: [], total: 0 })),
     } as never,
     {} as never,
@@ -51,6 +52,9 @@ function chat(intent = 'PRODUCT_LOOKUP') {
         knowledgeTopics: ['alasan pilih pralon'],
       },
       'oi gw kan nanya itu tadi': { intent: 'question_opener' },
+      'atap 100 m2, kenapa harus pake produk pralon': {},
+      'halo kak, kenapa harus pake produk pralon': {},
+      'halo kak,': { intent: 'greeting' },
     }) as never,
   );
   const ask = async (text: string) => {
@@ -65,9 +69,26 @@ describe('pertanyaan yang diawali pembuka', () => {
     expect(await chat().ask('gw mau nanya. kenapa harus pake produk pralon')).toMatch(ANSWER);
   });
 
+  it('sapaan di depannya dilepas, tetapi keterangan berkoma tidak', async () => {
+    expect(await chat().ask('halo kak, kenapa harus pake produk pralon')).toMatch(ANSWER);
+    expect(
+      await chat('OUT_OF_SCOPE').ask('atap 100 m2, kenapa harus pake produk pralon'),
+    ).not.toMatch(ANSWER);
+  });
+
   it('pembuka saja tetap diajak bertanya, tetapi tidak dua kali berturut-turut', async () => {
     const { ask } = chat('OUT_OF_SCOPE');
     expect(isOpenerReply(await ask('gw mau nanya'))).toBe(true);
     expect(isOpenerReply(await ask('oi gw kan nanya itu tadi'))).toBe(false);
+  });
+
+  it('tanda tanya di tengah obrolan tidak dibalas perkenalan', async () => {
+    const router = new IntentRouter(EXAMPLES_ONLY_AI);
+    const alone = await router.route(understood('??'), false);
+    const later = await router.route(understood('??'), false, [
+      { role: 'assistant', text: 'Pipanya kelas AW.' },
+    ]);
+    expect(alone.intent).toBe('OUT_OF_SCOPE');
+    expect(later.intent).toBe('CLARIFICATION_NEEDED');
   });
 });

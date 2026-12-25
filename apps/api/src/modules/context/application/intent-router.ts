@@ -299,8 +299,9 @@ export function certainIntent(
     return sure('PRODUCT_LOOKUP');
   }
   // Lanjutan tanpa subjek (pemanggil sudah mencoba `subjectContinuation`): tidak ada yang
-  // dilanjutkan — jawabannya pembuka, bukan 40 detik model untuk sampai ke kesimpulan yang sama.
-  if ((fine as FineIntent).startsWith('follow_up_')) return sure('OUT_OF_SCOPE');
+  // dilanjutkan, jadi yang jujur adalah meminta maksudnya. Dulu jawabannya sapaan perkenalan, dan
+  // di tengah obrolan itu terbaca tidak mendengarkan (laporan pemilik 2026-12-25).
+  if ((fine as FineIntent).startsWith('follow_up_')) return sure('CLARIFICATION_NEEDED');
   return null;
 }
 
@@ -656,7 +657,15 @@ export class IntentRouter {
     // Pesan tanpa satu huruf atau angka pun ("   ?", "👍") tidak membawa apa pun untuk dipahami
     // model — dijawab pembuka tanpa 28 detik klasifikasi (audit live 2026-10-08).
     if (!/[\p{L}\p{N}]/u.test(u.text)) {
-      return { intent: 'OUT_OF_SCOPE', confidence: 1, shouldExtract: false, mutatesState: false };
+      // Perkenalan hanya pantas sebagai balasan pertama; "??" di tengah obrolan berarti jawaban
+      // tadi tidak dimengerti.
+      const talking = recentTurns.some((turn) => turn.role === 'assistant');
+      return {
+        intent: talking ? 'CLARIFICATION_NEEDED' : 'OUT_OF_SCOPE',
+        confidence: 1,
+        shouldExtract: false,
+        mutatesState: false,
+      };
     }
 
     const continued = subjectContinuation(u, subject);

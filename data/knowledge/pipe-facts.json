@@ -659,7 +659,7 @@
     },
     {
       "topic": "lem atau karet",
-      "text": "Tergantung ukuran dan tempatnya:\n\n- **Lem:** untuk pipa kecil di dalam bangunan. Murah dan cepat, tapi tidak bisa dibongkar.\n- **Cincin karet:** untuk pipa besar di luar atau ditanam. Bisa sedikit bergerak mengikuti tanah dan tidak perlu menunggu kering.\n\nUntuk rumah, sambungan lem sudah cukup.",
+      "text": "Tergantung ukuran dan tempatnya:\n\n- **Lem:** untuk pipa kecil di dalam bangunan. Murah dan cepat, tapi tidak bisa dibongkar.\n- **Cincin karet (rubber ring):** untuk pipa besar di luar atau ditanam. Bisa sedikit bergerak mengikuti tanah dan tidak perlu menunggu kering.\n\nUntuk rumah, sambungan lem sudah cukup.",
       "textEn": "It depends on the size and place:\n\n- **Cement:** for small pipe inside buildings. Cheap and quick, but it cannot be undone.\n- **Rubber ring:** for large pipe outdoors or buried. It allows slight movement with the ground and needs no drying time.\n\nFor a house, cemented joints are enough.",
       "source": "pipe-facts/pipe-knowledge sambungan lem dan sambungan rubber ring",
       "complete": true,
@@ -771,6 +771,63 @@
       "source": "company-profile: quality, certifications, business_focus (data/company/Snouty_Product_Knowledge_Master.md)",
       "complete": true,
       "answerFirst": "always"
+    },
+    {
+      "topic": "alat pasang pipa",
+      "text": "Untuk menyambung pipa PVC pakai lem, siapkan:\n\n- Meteran dan spidol\n- Gergaji besi atau pemotong pipa\n- Kikir atau amplas untuk merapikan bekas potongan\n- Kain bersih\n- Lem PVC dan kuasnya\n- Seal tape untuk sambungan ke keran\n- Klem untuk menahan pipa di dinding\n\nHDPE lain lagi, karena sambungannya butuh alat las khusus.",
+      "textEn": "To join PVC pipe with cement, prepare:\n\n- Tape measure and marker\n- Hacksaw or pipe cutter\n- File or sandpaper to smooth the cut\n- Clean cloth\n- PVC cement and brush\n- Thread tape for tap connections\n- Clamps to hold the pipe on the wall\n\nHDPE is different: it needs special welding equipment.",
+      "source": "Praktik umum instalasi pipa; pipe-facts sambungan lem dan sambungan hdpe",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "pasang sendiri",
+      "text": "Bisa, untuk pekerjaan kecil seperti mengganti keran, menyambung pipa PVC pendek, atau memperbaiki satu sambungan.\n\nPanggil tukang kalau:\n\n- Pipanya ada di dalam tembok atau lantai\n- Menyangkut pipa utama atau pompa\n- Yang disambung HDPE, karena perlu alat las\n\nMatikan airnya dulu, dan coba alirkan air sebelum ditutup rapat.",
+      "textEn": "Yes, for small jobs such as changing a tap, joining a short PVC run, or redoing one joint.\n\nCall a plumber when:\n\n- The pipe is inside a wall or floor\n- It involves the main pipe or a pump\n- You need to join HDPE, which takes welding equipment\n\nShut the water off first, and test with water before closing anything up.",
+      "source": "Praktik umum instalasi pipa; pipe-facts sambungan lem, sambungan hdpe, uji tekanan lapangan",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "urutan pemasangan",
+      "text": "Urutannya begini:\n\n1. Tentukan letak sumber air, toren, kamar mandi, dan dapur.\n2. Hitung ukuran pipa dan jumlah bahannya.\n3. Pasang pipa pembuangan dulu, karena harus miring dan lebih sulit dibelokkan.\n4. Pasang pipa air bersih, lalu beri klem.\n5. Coba alirkan air dan cek setiap sambungan.\n6. Baru tutup dinding dan lantainya, lalu pasang keran dan kloset.\n\nSebutkan jumlah lantai, kamar mandi, dan sumber airnya kalau mau langkah 2 saya hitungkan.",
+      "textEn": "The order is:\n\n1. Decide where the water source, tank, bathrooms, and kitchen go.\n2. Work out pipe sizes and quantities.\n3. Install the drainage first, because it must slope and is harder to reroute.\n4. Install the clean-water pipes and clamp them.\n5. Run water and check every joint.\n6. Only then close the walls and floor, and fit the taps and toilets.\n\nTell me the floors, bathrooms, and water source if you want step 2 calculated.",
+      "source": "Praktik umum instalasi pipa; pipe-facts kemiringan buangan dan uji tekanan lapangan",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "air panas lama",
+      "text": "Itu karena air dingin yang masih ada di pipa harus keluar dulu. Makin jauh kamar mandinya dari pemanas, makin lama.\n\n- Pindahkan pemanasnya lebih dekat ke shower.\n- Jangan pakai pipa yang terlalu besar untuk jalur panasnya, karena isi airnya jadi banyak.\n- Bungkus pipanya dengan isolasi supaya panasnya tidak cepat hilang.\n\nPipa jalur air panas juga jangan PVC. Yang lazim dipakai PPR.",
+      "textEn": "That is because the cold water still sitting in the pipe has to come out first. The farther the bathroom is from the heater, the longer it takes.\n\n- Move the heater closer to the shower.\n- Do not oversize the hot line, because it then holds more water.\n- Insulate the pipe so the heat does not escape.\n\nThe hot line should not be PVC either. PPR is the usual choice.",
+      "source": "Praktik umum instalasi pipa; pipe-facts air panas",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "ukuran lebih kecil",
+      "text": "Jangan disamakan semua pakai yang kecil. Pipa 1/2\" cukup untuk satu keran atau shower, tapi kalau jadi pipa utama airnya akan mengecil begitu dua keran dibuka bersamaan.\n\n- **Pipa utama:** ikuti hasil hitungan.\n- **Cabang ke tiap alat:** 1/2\" boleh.\n\nJadi yang bisa dihemat ada di cabangnya, bukan di pipa utama.",
+      "textEn": "Do not make everything small. A 1/2\" pipe is enough for one tap or shower, but as the main pipe the flow drops as soon as two taps are open.\n\n- **Main pipe:** follow the calculated size.\n- **Branch to each fixture:** 1/2\" is fine.\n\nSo the savings are in the branches, not in the main pipe.",
+      "source": "International Plumbing Code Tabel 604.5 dan pipe-facts ukuran cabang (sizing utama milik engine)",
+      "complete": true,
+      "answerFirst": "unless_requirement"
+    },
+    {
+      "topic": "kebutuhan lem",
+      "text": "Belum ada angka pemakaian lem per sambungan di data Pralon yang saya pegang, jadi saya tidak mau mengira-ngira.\n\nYang menentukan jumlah sambungan dan ukuran pipanya: makin besar pipanya, makin banyak lem per sambungan. Hitung jumlah sambungannya dulu, lalu cocokkan dengan keterangan di kaleng lem atau tanyakan ke tim Pralon.",
+      "textEn": "I have no Pralon figure for cement per joint, so I would rather not guess.\n\nIt depends on the number of joints and the pipe size: the bigger the pipe, the more cement per joint. Count the joints, then check the label on the can or ask the Pralon team.",
+      "source": "pipe-facts solvent cement; pemakaian per sambungan belum ada di data Pralon",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "contact": true
+    },
+    {
+      "topic": "cari tukang",
+      "text": "Saya belum punya daftar tukang yang bisa direkomendasikan. Toko tempat Anda membeli pipa biasanya punya kenalan tukang di daerahnya.\n\nWaktu memilih, tanyakan apakah ia akan mencoba aliran airnya sebelum tembok ditutup. Itu cara paling mudah menghindari bocor tersembunyi.",
+      "textEn": "I do not have a list of plumbers to recommend. The shop where you buy your pipe usually knows someone local.\n\nWhen choosing, ask whether they will test with water before closing the walls. That is the easiest way to avoid hidden leaks.",
+      "source": "Data tukang belum ada; Praktik umum instalasi pipa; uji aliran sebelum ditutup",
+      "complete": true,
+      "answerFirst": "unless_requirement"
     }
   ]
 }

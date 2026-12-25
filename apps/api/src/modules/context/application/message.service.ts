@@ -834,6 +834,13 @@ export class MessageService {
     if (label !== undefined && label !== 'question_opener' && label !== 'greeting') return whole;
     const rest = afterFirstClause(whole.text);
     if (rest === null) return whole;
+    if (label === undefined) {
+      // Koma juga memisahkan nilai ("rainwater downpipe for a 100 m2 roof, rainfall intensity
+      // 120 mm/h"): bagian depannya dilepas hanya bila ia sendiri memang sapaan atau pembuka.
+      const opening = whole.text.slice(0, whole.text.lastIndexOf(rest)).trim();
+      const head = (await this.understand(opening)).intent?.label;
+      if (head !== 'question_opener' && head !== 'greeting') return whole;
+    }
     const inner = await this.understand(rest);
     const empty =
       isUnread(inner) || inner.intent?.label === 'greeting' || socialKind(inner) !== null;

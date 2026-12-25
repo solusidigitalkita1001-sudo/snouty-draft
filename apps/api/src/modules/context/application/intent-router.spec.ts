@@ -129,7 +129,7 @@ describe('IntentRouter — presedensi kebutuhan (intent sadar konteks)', () => {
     expect(product.intent).toBe('PRODUCT_LOOKUP');
     // Tanpa subjek, "boleh" tidak punya apa pun untuk dilanjutkan: pembuka, tanpa model.
     const bare = await r.route(understood('boleh', { intent: 'follow_up_continue' }), false, []);
-    expect(bare.intent).toBe('OUT_OF_SCOPE');
+    expect(bare.intent).toBe('CLARIFICATION_NEEDED');
     // Model hanya ditanya sekali: untuk "ceritain lebih jauh tentang pralon" yang tidak dikenali.
     expect(calls()).toBe(1);
   });

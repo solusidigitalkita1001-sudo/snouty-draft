@@ -7131,6 +7131,16 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       pertanyaan lanjutan mendapat versi gampangnya, bukan "itu barusan saya jelaskan". Angka
       jarak klem, ukuran cabang, dan jarak septic tank belum divalidasi dan jawabannya mengatakannya.
 
+- [x] P42-27 Tidak ada lagi perkenalan diri di tengah obrolan
+
+      Pesan yang tidak terbaca ("jelasin dong yang tadi", "??") dibalas "Halo! Saya SNOUTY". Kini
+      SNOUTY meminta maksudnya dengan dua contoh kalimat, dan perkenalan hanya jadi balasan pertama.
+      Bagian depan kalimat dilepas hanya bila ia sendiri sapaan, supaya nilai berkoma tetap utuh.
+
+      Putaran ketiga (`evals/probe-v15-2026-12-25.json`) menjawab tepat sekitar 6 dari 10 pada
+      percobaan pertama; tambahannya: alat dan urutan pemasangan, pasang sendiri, air panas lama
+      keluar, semua pipa 1/2", kebutuhan lem, dan mencari tukang.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

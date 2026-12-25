@@ -537,7 +537,15 @@
       "bisa ngomong sama orang?",
       "pipa dari pompa ke toren ukuran berapa",
       "pipa dari pompa ke toren tinggi 6 meter pake ukuran apa",
-      "pipa naik ke toren berapa inci"
+      "pipa naik ke toren berapa inci",
+      "saluran got depan rumah pakai pipa apa",
+      "pipa",
+      "pralon",
+      "pralon sudah berdiri lama ya?",
+      "air bersih kampung dari mata air 3 km",
+      "1/2",
+      "3/4",
+      "ukuran 1/2"
     ],
     "vp vu": [
       "pipa vp itu apa?",
@@ -653,7 +661,9 @@
       "how long does pvc pipe last",
       "pipa ditanam awet ngga",
       "kapan pipa harus diganti",
-      "pipa lama 15 tahun masih aman ngga"
+      "pipa lama 15 tahun masih aman ngga",
+      "how long does pralon pipe last?",
+      "pipa apa yang paling awet?"
     ],
     "solvent cement": [
       "lem buat pipa 4 inch pakai yang mana?",
@@ -746,7 +756,9 @@
       "butuh berapa batang pipa 4 meter?",
       "pipa 4 meter butuh berapa batang?",
       "berapa batang kalau pipanya 6 meteran?",
-      "how many 4 metre pipes do i need?"
+      "how many 4 metre pipes do i need?",
+      "tukang minta pipa 3/4 20 batang, kebanyakan ngga?",
+      "30 batang pipa kebanyakan ga buat rumah"
     ],
     "tekanan kerja": [
       "tekanan kerja pipa aw berapa?",
@@ -904,7 +916,9 @@
       "how do I join pvc to a steel pipe?",
       "can pvc pipe connect to galvanized pipe?",
       "which fitting joins pvc to a threaded iron pipe?",
-      "connecting new pvc to an existing galvanised line"
+      "connecting new pvc to an existing galvanised line",
+      "pipa hdpe bisa disambung ke pvc ngga?",
+      "nyambung hdpe ke paralon gimana"
     ],
     "sambungan hdpe": [
       "sambungan pipa hdpe pakai apa?",
@@ -979,7 +993,9 @@
       "pipa pvc buat hidroponik aman ngga buat sayurnya?",
       "hidroponik pakai pipa pvc aman buat tanaman konsumsi?",
       "pipa pvc aman ngga kalau airnya buat tanaman yang dimakan?",
-      "is pvc pipe safe for hydroponic vegetables?"
+      "is pvc pipe safe for hydroponic vegetables?",
+      "aman ngga buat air minum?",
+      "pipanya aman buat diminum airnya?"
     ],
     "sinar matahari": [
       "pipa pvc boleh kena matahari?",
@@ -1297,7 +1313,9 @@
       "what pipe for an air conditioner drain?",
       "ac condensate drain, which pipe?",
       "pipa ac netes ke tembok",
-      "air ac merembes ke dinding, pipanya gimana?"
+      "air ac merembes ke dinding, pipanya gimana?",
+      "pipa buangan ac outdoor ukuran berapa",
+      "selang buangan ac diganti pipa ukuran brp"
     ],
     "ukuran toren": [
       "toren yang berapa liter?",
@@ -1321,7 +1339,10 @@
       "air keran lantai atas ngga kencang, torennya di dak",
       "kenapa air shower di lantai 2 pelan?",
       "lantai atas shower tidak keluar air",
-      "rumah tingkat, air di kamar mandi atas ngga naik"
+      "rumah tingkat, air di kamar mandi atas ngga naik",
+      "istri komplain air shower kecil banget",
+      "sudah pasang pompa tapi airnya tetap kecil",
+      "udah pake pompa kok air masih kecil"
     ],
     "ukuran lebih besar": [
       "kenapa ngga pakai pipa yang lebih besar aja?",
@@ -1358,7 +1379,9 @@
       "which pipe should i buy for my house?",
       "what pipe do i use at home?",
       "air minum di dalam rumah pakai pipa yang mana?",
-      "yang cocok buat rumah saya yang mana?"
+      "yang cocok buat rumah saya yang mana?",
+      "bingung mau pakai pipa apa buat rumah",
+      "aku bingung mau pake pipa apa buat rumah"
     ],
     "belokan pipa": [
       "elbow sama knee bedanya apa?",
@@ -1704,6 +1727,62 @@
       "what makes pralon good?",
       "is pralon pipe any good?",
       "why choose pralon?"
+    ],
+    "alat pasang pipa": [
+      "alat apa aja yang dibutuhkan buat pasang pipa?",
+      "peralatan pasang pipa pvc apa saja",
+      "perlu alat apa buat nyambung paralon",
+      "what tools do i need to install pvc pipe?",
+      "siapin alat apa kalau mau pasang pipa sendiri",
+      "alat tukang pipa apa saja"
+    ],
+    "pasang sendiri": [
+      "bisa ga pasang sendiri tanpa tukang?",
+      "boleh pasang pipa sendiri ngga",
+      "susah ga sih nyambung pipa sendiri",
+      "can i install the pipes myself?",
+      "pasang pipa tanpa tukang bisa?",
+      "is it hard to do my own plumbing?"
+    ],
+    "urutan pemasangan": [
+      "urutan pasang pipa air rumah baru gimana?",
+      "langkah pemasangan pipa rumah dari awal",
+      "pasang pipa dulu atau keramik dulu",
+      "tahapan instalasi pipa rumah",
+      "what is the order for installing house pipes?",
+      "pipa bersih atau buangan dulu yang dipasang"
+    ],
+    "air panas lama": [
+      "air panas dari shower lama keluarnya",
+      "kenapa air panasnya lama banget keluar",
+      "nunggu air panas lama di kamar mandi",
+      "why does hot water take so long to come out?",
+      "water heater jauh dari kamar mandi jadi lama panasnya",
+      "shower panasnya telat"
+    ],
+    "ukuran lebih kecil": [
+      "kalau pakai 1/2 semua aja gimana?",
+      "boleh ga semua pipanya setengah inci",
+      "pakai pipa kecil semua biar murah bisa?",
+      "semua pipa 3/4 aja boleh?",
+      "can i use half inch for everything?",
+      "pipa utamanya dikecilin boleh ngga"
+    ],
+    "kebutuhan lem": [
+      "lemnya butuh berapa?",
+      "sekalian lemnya butuh berapa",
+      "berapa kaleng lem buat pipa rumah",
+      "satu kaleng lem buat berapa sambungan",
+      "how much cement do i need?",
+      "kebutuhan lem pipa per sambungan"
+    ],
+    "cari tukang": [
+      "bisa rekomendasiin tukang pipa?",
+      "ada tukang yang bisa pasang pipa ngga",
+      "cari tukang ledeng di mana",
+      "can you recommend a plumber?",
+      "pralon ada jasa pasang ngga?",
+      "butuh tukang buat pasang pipa"
     ]
   },
   "window": 0.015

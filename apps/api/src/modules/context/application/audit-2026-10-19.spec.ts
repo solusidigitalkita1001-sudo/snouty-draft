@@ -606,7 +606,7 @@ describe('audit campuran 2026-10-20 — lanjutan produk bersubjek', () => {
     expect(certainIntent(u, false)?.intent).toBe('PRODUCT_LOOKUP');
     expect(
       certainIntent(understood('boleh', { intent: 'follow_up_continue' }), false)?.intent,
-    ).toBe('OUT_OF_SCOPE');
+    ).toBe('CLARIFICATION_NEEDED');
   });
 
   it('perencana model dilewati untuk lanjutan terstruktur atas subjek produk', async () => {

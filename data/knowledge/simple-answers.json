@@ -2,6 +2,48 @@
   "$comment": "Penjelasan versi gampang (audit live 2026-12-25): dipakai ketika pengguna bilang tidak paham sesudah sebuah jawaban. Satu entri = satu pokok bahasan, dicocokkan lewat topik `knowledge-topic` atau keluarga produk pertanyaan sebelumnya. Isinya hanya menyederhanakan fakta yang sudah ada di pipe-facts.json atau pipe-knowledge.ts — tidak menambah klaim atau angka baru. Entri paling khusus ditulis lebih dulu.",
   "answers": [
     {
+      "topics": ["cari tukang"],
+      "text": "Gampangnya, tanya ke toko tempat beli pipa, biasanya mereka kenal tukang di daerah situ.",
+      "textEn": "Put simply, ask the shop where you buy your pipe; they usually know a local plumber.",
+      "source": "pipe-facts: cari tukang"
+    },
+    {
+      "topics": ["kebutuhan lem"],
+      "text": "Gampangnya, hitung dulu jumlah sambungannya, lalu lihat keterangan di kaleng lem.",
+      "textEn": "Put simply, count the joints first, then check the label on the cement can.",
+      "source": "pipe-facts: kebutuhan lem"
+    },
+    {
+      "topics": ["ukuran lebih kecil"],
+      "text": "Gampangnya, pipa kecil boleh di cabang ke keran, tapi pipa utamanya harus lebih besar.",
+      "textEn": "Put simply, small pipe is fine for branches to taps, but the main pipe must be bigger.",
+      "source": "pipe-facts: ukuran lebih kecil"
+    },
+    {
+      "topics": ["air panas lama"],
+      "text": "Gampangnya, pemanasnya kejauhan dari shower, jadi air dingin di pipa harus habis dulu.",
+      "textEn": "Put simply, the heater is too far from the shower, so the cold water in the pipe has to run out first.",
+      "source": "pipe-facts: air panas lama"
+    },
+    {
+      "topics": ["urutan pemasangan"],
+      "text": "Gampangnya, pasang pipa buangan dulu, lalu pipa air bersih, coba airnya, baru tutup temboknya.",
+      "textEn": "Put simply, install the drains first, then the clean-water pipes, test with water, and only then close the walls.",
+      "source": "pipe-facts: urutan pemasangan"
+    },
+    {
+      "topics": ["pasang sendiri"],
+      "text": "Gampangnya, pekerjaan kecil bisa sendiri, tapi pipa di dalam tembok sebaiknya dikerjakan tukang.",
+      "textEn": "Put simply, small jobs you can do yourself, but leave pipes inside walls to a plumber.",
+      "source": "pipe-facts: pasang sendiri"
+    },
+    {
+      "topics": ["alat pasang pipa"],
+      "text": "Gampangnya, yang penting ada gergaji, amplas, lap, dan lem PVC.",
+      "textEn": "Put simply, the essentials are a saw, sandpaper, a cloth, and PVC cement.",
+      "source": "pipe-facts: alat pasang pipa"
+    },
+    {
       "topics": ["alasan pilih pralon"],
       "text": "Gampangnya, pipa Pralon diuji dulu sebelum dijual, punya sertifikat SNI dan ISO, dan fitting serta lemnya tersedia dari merek yang sama.",
       "textEn": "Put simply, Pralon pipe is tested before it is sold, holds SNI and ISO certificates, and has fittings and cement from the same brand.",
