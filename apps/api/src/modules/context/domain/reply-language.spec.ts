@@ -17,6 +17,10 @@ const CASES = JSON.parse(
 ) as { id: string[]; en: string[]; neutral: string[] };
 
 describe('replyLanguageOf', () => {
+  it.each(['wkwk', 'hmm'])('%s tanpa huruf hidup tidak memutuskan bahasa', (text) => {
+    expect(replyLanguageOf(text)).toBeNull();
+  });
+
   it.each([
     ...CASES.id.map((text) => [text, 'id'] as const),
     ...CASES.en.map((text) => [text, 'en'] as const),

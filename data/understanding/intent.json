@@ -214,7 +214,8 @@
       "i have a question about pipes",
       "i want to ask about pipes",
       "can i ask you something about pipes?",
-      "got a few questions about piping"
+      "got a few questions about piping",
+      "mau nanya soal toren"
     ],
     "confused": [
       "hah?",
@@ -307,7 +308,13 @@
       "tolong buatkan desain interior kamar",
       "besok hujan ngga ya di Surabaya?",
       "nanti sore kira-kira ujan ga",
-      "panas banget ya hari ini di Jakarta"
+      "panas banget ya hari ini di Jakarta",
+      "resep masakan dong",
+      "minta resep rendang",
+      "bikinin pantun",
+      "lagu yang enak apa",
+      "skor bola semalam berapa",
+      "ada resep masakan ga"
     ],
     "company_question": [
       "pralon itu apa?",

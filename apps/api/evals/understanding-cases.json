@@ -2612,7 +2612,8 @@
     {
       "text": "gw mau nanya2 mengenai pipa",
       "intent": "question_opener",
-      "source": "laporan pemilik 2026-12-25"
+      "source": "laporan pemilik 2026-12-25",
+      "topics": []
     },
     {
       "text": "bang mau nanya dikit tentang pipa",
@@ -2673,6 +2674,31 @@
       "text": "gua pengen tanya2 tentang pipa pralon",
       "intent": "question_opener",
       "topics": [],
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "bang mau nanya soal lem pipa",
+      "topics": ["sambungan lem"],
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "resep rendang dong",
+      "intent": "out_of_scope",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "ada resep soto ga",
+      "intent": "out_of_scope",
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "mau nanya soal pipa buat gas dong",
+      "topics": ["pipa gas"],
+      "source": "laporan pemilik 2026-12-25"
+    },
+    {
+      "text": "mau nanya soal pipa buat kabel",
+      "topics": ["conduit"],
       "source": "laporan pemilik 2026-12-25"
     }
   ]

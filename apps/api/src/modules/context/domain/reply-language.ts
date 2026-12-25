@@ -28,7 +28,10 @@ export function replyLanguageOf(
   text: string,
   withoutNames: (text: string) => string = (t) => t,
 ): Locale | null {
-  const signal = withoutNames(maskValues(text).replace(/\bN\b/g, ' '));
+  const signal = withoutNames(maskValues(text).replace(/\bN\b/g, ' '))
+    .split(/\s+/)
+    .filter(isPronounceable)
+    .join(' ');
   const [best, second] = detectAll(signal, { only: ['id', 'en'] });
   if (!best || !isLocale(best.lang)) return null;
   if (second && second.accuracy >= best.accuracy) return null;
@@ -64,6 +67,12 @@ export function replyLanguageOf(
   const veto = francLocale(signal);
   return veto !== null && veto !== best.lang ? null : best.lang;
 }
+
+/**
+ * Kata tanpa satu pun huruf hidup ("wkwk", "hmm", singkatan) bukan bukti bahasa apa pun; n-gram tetap
+ * menebaknya, dan "wkwk" dibalas bahasa Inggris (produksi 2026-12-25).
+ */
+const isPronounceable = (word: string) => !/\p{L}/u.test(word) || /[aeiouy]/i.test(word);
 
 /** Jarak akurasi tinyld yang sudah terhitung seri; di bawah ini franc yang memutuskan. */
 const TIED_MARGIN = 0.1;

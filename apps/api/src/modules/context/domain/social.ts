@@ -53,11 +53,20 @@ const COPY: Readonly<Record<Locale, Readonly<Record<SocialKind, string>>>> = {
   },
 };
 
+/** Kebingungan kedua berturut-turut: mengulang kalimat yang sama justru menambah bingung. */
+const STILL_CONFUSED: Readonly<Record<Locale, string>> = {
+  id: 'Oke, kita mulai dari yang gampang. Pipanya mau dipakai untuk apa?\n\n- Air bersih\n- Pembuangan\n- Keperluan lain, sebutkan saja',
+  en: 'Alright, let us start simple. What is the pipe for?\n\n- Clean water\n- Drainage\n- Something else, just name it',
+};
+
 /** Teks balasan sosial, atau `null` bila pesan bukan pesan sosial. */
 export function socialReply(
   u: MessageUnderstanding,
   locale: Locale = DEFAULT_LOCALE,
+  previousReply: string | null = null,
 ): string | null {
   const kind = socialKind(u);
-  return kind === null ? null : COPY[locale][kind];
+  if (kind === null) return null;
+  const reply = COPY[locale][kind];
+  return kind === 'confused' && previousReply === reply ? STILL_CONFUSED[locale] : reply;
 }

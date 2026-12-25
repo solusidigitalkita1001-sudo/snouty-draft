@@ -7085,6 +7085,12 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       ulang; bila topiknya sudah disebut, isinya yang dijawab. Pesan yang tidak terbaca dan modelnya
       kehabisan waktu kini mengaku belum menangkap, bukan "di luar bidang".
 
+- [x] P42-21 Sisa dari putaran uji P42-20 (probe v11)
+
+      "Mau nanya soal lem pipa" langsung dijawab soal lemnya; kebingungan kedua berturut-turut mendapat
+      kalimat lain; "wkwk" tidak lagi dibalas bahasa Inggris (kata tanpa huruf hidup bukan bukti
+      bahasa); permintaan resep dikenali di luar bidang tanpa menunggu model 27 detik.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

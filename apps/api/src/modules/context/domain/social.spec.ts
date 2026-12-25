@@ -57,6 +57,13 @@ describe('socialKind — pesan tanpa isi: terima kasih, persetujuan, pamit', () 
     ).toBe('confused');
   });
 
+  it('bingung dua kali berturut-turut → kalimat lain, bukan yang sama diulang', () => {
+    const hah = understood('hah ?', { intent: 'confused' });
+    const first = socialReply(hah);
+    expect(socialReply(hah, 'id', first)).not.toBe(first);
+    expect(socialReply(hah, 'id', 'jawaban lain')).toBe(first);
+  });
+
   it('pembuka yang sudah menyebut topik atau produknya dijawab isinya', () => {
     const topic = understood('mau nanya soal lem pipa', {
       intent: 'question_opener',

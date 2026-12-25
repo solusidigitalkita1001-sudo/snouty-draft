@@ -302,7 +302,13 @@ export class MessageService {
     if (userMessageId !== null && u.intent) this.tagIntent(userMessageId, u.intent.label);
 
     // Pesan sosial ("ok makasih", "sip", "bye"): balasan tetap, nol model, nol state.
-    const social = socialReply(u, locale);
+    const previousReply =
+      socialKind(u) === 'confused'
+        ? ((await this.conversations.messages(conversationId, actor)).findLast(
+            (message) => message.role === 'assistant',
+          )?.text ?? null)
+        : null;
+    const social = socialReply(u, locale, previousReply);
     // Keluhan ("jawab ulang", "dongo"): pertanyaan sebelumnya direncanakan ulang dengan konteks
     // keluhannya — dulu permintaan maaf yang sama diulang (laporan pemilik 2026-10-09). Hanya bila
     // jawabannya BERBEDA dari yang dikeluhkan; selain itu tetap minta diperjelas.
