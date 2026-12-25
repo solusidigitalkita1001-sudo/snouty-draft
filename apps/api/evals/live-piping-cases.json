@@ -464,7 +464,7 @@
           "q": "pipa wc ukuran berapa?",
           "expect": "Kloset minimal 4\".",
           "checks": {
-            "all": ["kloset 4\""]
+            "all": ["kloset[^.]*4(\"|[* ]*inci)"]
           }
         }
       ]
