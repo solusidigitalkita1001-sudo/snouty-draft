@@ -1,0 +1,4 @@
+{
+  "$comment": "Toko dan distributor resmi Pralon untuk pertanyaan \"belinya di mana\" (P42-24). Hanya diisi dari daftar yang diberikan Pralon — jangan dari marketplace atau hasil pencarian. `areas` = nama kota/kabupaten atau provinsi yang dilayani, tanpa kata Kota/Kabupaten (\"Bekasi\", \"Jakarta Timur\", \"Jawa Barat\"). `source` = dari siapa dan tanggal daftarnya. Kosong → jawaban mengarahkan ke tim Pralon.",
+  "distributors": []
+}

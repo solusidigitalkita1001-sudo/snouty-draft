@@ -40,6 +40,8 @@ export const FINE_INTENTS = [
   // taun, garansi gimana" dijawab kuliah umur pakai) atau ke harga ("garansi pipa pralon berapa
   // lama" dijawab bahwa harga tidak ditampilkan) — keduanya bukan jawaban (produksi 2026-11-02).
   'commercial_question',
+  // "Belinya di mana?", "distributor terdekat?": yang dicari tempat, bukan penawaran (P42-24).
+  'where_to_buy',
   'use_question',
   'knowledge_question',
   'advice_request',

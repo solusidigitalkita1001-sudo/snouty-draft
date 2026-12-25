@@ -1340,10 +1340,7 @@
       "how do i place an order?",
       "ada stok di surabaya?",
       "stoknya ready ga?",
-      "belinya di mana ya?",
-      "distributor pralon terdekat di mana?",
       "do you have stock in surabaya?",
-      "where can i buy pralon pipe?",
       "stok pipa hdpe 160 mm ready ngga? butuh minggu depan",
       "stok pipa pvc 4 inch ada ngga sekarang?",
       "barangnya ready stock atau indent?",
@@ -1363,6 +1360,22 @@
       "mau nanya garansi pipanya dong",
       "mau nanya stok pipa",
       "mau tanya soal pengiriman pipa"
+    ],
+    "where_to_buy": [
+      "belinya di mana ya?",
+      "distributor pralon terdekat di mana?",
+      "where can i buy pralon pipe?",
+      "toko yang jual pipa pralon di mana?",
+      "beli pipa pralon di kota saya di mana?",
+      "kalau di surabaya belinya di mana?",
+      "ada agen pralon di bandung?",
+      "toko bangunan mana yang jual pralon?",
+      "alamat distributor pralon di medan",
+      "bisa beli pralon online ngga?",
+      "which shop sells pralon pipe?",
+      "is there a pralon distributor near me?",
+      "ada toko di jakarta ngga?",
+      "siapa yang jual pipa pralon di bogor?"
     ]
   }
 }

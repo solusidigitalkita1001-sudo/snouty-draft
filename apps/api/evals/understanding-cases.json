@@ -2725,6 +2725,26 @@
       "text": "kalo yang paling kecil?",
       "extreme": "smallest",
       "source": "audit live 2026-12-25"
+    },
+    {
+      "text": "belinya dimana kalo di bekasi",
+      "intent": "where_to_buy",
+      "source": "audit live 2026-12-25"
+    },
+    {
+      "text": "di semarang yang jual pralon siapa ya",
+      "intent": "where_to_buy",
+      "source": "audit live 2026-12-25"
+    },
+    {
+      "text": "kirim ke semarang berapa hari",
+      "intent": "commercial_question",
+      "source": "audit live 2026-12-25"
+    },
+    {
+      "text": "ada toko di tangerang ga",
+      "intent": "where_to_buy",
+      "source": "audit live 2026-12-25"
     }
   ]
 }

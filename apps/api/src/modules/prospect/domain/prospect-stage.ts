@@ -60,6 +60,7 @@ const INTENT_STAGE: Readonly<Record<FineIntent, Stage | null>> = {
   // lagi menimbang — setara dengan menekan "hubungi tim" (Act). Pertanyaan garansi dan klaim ikut
   // label yang sama; keduanya juga perlu sampai ke orang, bukan mengendap di papan.
   commercial_question: 'act',
+  where_to_buy: 'act',
   // Menimbang pembelian untuk kebutuhan nyata.
   price_question: 'ask',
   advice_request: 'ask',

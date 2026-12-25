@@ -123,6 +123,7 @@ function asksAboutSourceDevice(u: MessageUnderstanding): boolean {
 const TERMINAL_FINE_INTENTS: ReadonlySet<string> = new Set([
   'out_of_scope',
   'commercial_question',
+  'where_to_buy',
   'capability_question',
 ]);
 
@@ -132,6 +133,7 @@ const TERMINAL_FINE_INTENTS: ReadonlySet<string> = new Set([
  */
 const KEEPS_OUT_OF_SCOPE: ReadonlySet<string> = new Set([
   'commercial_question',
+  'where_to_buy',
   'capability_question',
 ]);
 
@@ -172,7 +174,7 @@ export function certainIntent(
   // cikarang"), jadi ia lolos sebagai pernyataan kasus dan berakhir di ekstraksi yang tidak
   // menemukan apa pun — 42,5 detik lalu ajakan bertanya (produksi 2026-11-02). Yang diminta
   // penawaran, bukan hitungan, jadi labelnya menang atas bentuk kalimatnya.
-  if (fine === 'commercial_question') return sure('OUT_OF_SCOPE');
+  if (fine === 'commercial_question' || fine === 'where_to_buy') return sure('OUT_OF_SCOPE');
   // Klaim ukuran yang diminta dinilai ("tukang saya bilang pipa 1/2 inci cukup buat 3 lantai,
   // bener ga?"): intentnya memang ragu, karena kalimatnya sekaligus berbunyi seperti pertanyaan
   // harga dan permintaan saran. Menilainya butuh hitungan, jadi ia pernyataan kebutuhan — dan

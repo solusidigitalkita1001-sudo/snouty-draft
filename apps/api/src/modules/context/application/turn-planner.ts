@@ -245,6 +245,7 @@ const FIXED_ANSWER: ReadonlySet<string> = new Set([
   // 2026-11-02 "minimal order berapa?" lewat perencana (9 detik) lalu ditulis model (15 detik),
   // dan yang keluar penjelasan ukuran pipa air bersih — tanpa sepatah kata soal pesanan (P32-55).
   'commercial_question',
+  'where_to_buy',
 ]);
 
 export function hasFixedAnswer(u: MessageUnderstanding): boolean {

@@ -68,6 +68,318 @@
       "text": "Gampangnya, pipa dari jalan sampai meteran air biasanya HDPE karena lentur dan tahan tanah bergerak. Bagian itu ikut aturan PDAM.\n\nSetelah meteran, di dalam rumah, yang lazim PVC AW.",
       "textEn": "Put simply, the pipe from the street to the water meter is usually HDPE because it is flexible and copes with ground movement. The water utility sets the rules for that part.\n\nAfter the meter, inside the house, PVC AW is the usual choice.",
       "source": "pipe-facts: sambungan rumah, kelas pvc"
+    },
+    {
+      "topics": ["fitting", "jenis fitting"],
+      "text": "Gampangnya, fitting itu potongan penyambung pipa.\n\n- **Elbow:** untuk belok\n- **Tee:** untuk bercabang\n- **Socket:** untuk menyambung lurus\n- **Reducer:** untuk pindah ke ukuran lain\n- **Cap:** untuk menutup ujung",
+      "textEn": "Put simply, fittings are the pieces that join pipes.\n\n- **Elbow:** to turn\n- **Tee:** to branch\n- **Socket:** to join in a straight line\n- **Reducer:** to change size\n- **Cap:** to close an end",
+      "source": "pipe-knowledge: fitting, jenis fitting"
+    },
+    {
+      "topics": ["injection fitting"],
+      "text": "Gampangnya, injection fitting itu penyambung pipa yang dicetak mesin, jadi ukurannya seragam.\n\n- **TS** untuk pipa air bersih.\n- **DV** untuk pipa pembuangan.",
+      "textEn": "Put simply, an injection fitting is a pipe joint moulded by machine, so the sizes are uniform.\n\n- **TS** is for clean water pipe.\n- **DV** is for drainage pipe.",
+      "source": "pipe-facts: injection fitting"
+    },
+    {
+      "topics": ["istilah dimensi"],
+      "text": "Gampangnya, yang perlu diingat cuma tiga:\n\n- **Diameter luar:** lebar pipa diukur dari luar.\n- **Diameter dalam:** lebar lubang tempat air lewat.\n- **PN:** kekuatan pipa menahan tekanan. Makin besar angkanya, makin kuat.",
+      "textEn": "Put simply, only three terms matter:\n\n- **Outside diameter:** how wide the pipe is from the outside.\n- **Inside diameter:** how wide the hole is where the water flows.\n- **PN:** how much pressure the pipe can take. A bigger number means stronger.",
+      "source": "pipe-knowledge: istilah dimensi; pipe-facts: tekanan kerja"
+    },
+    {
+      "topics": ["sambungan rubber ring"],
+      "text": "Gampangnya, sambungan rubber ring itu disambung pakai cincin karet, bukan lem. Ujung pipa didorong masuk sampai rapat.\n\nBiasanya untuk pipa besar di luar bangunan. Pakai pelumas khusus pipa, jangan oli atau sabun karena karetnya bisa rusak.",
+      "textEn": "Put simply, a rubber-ring joint seals with a rubber ring instead of glue. You push the pipe end in until it sits tight.\n\nIt is mostly used for large pipes outside buildings. Use proper pipe lubricant, not oil or soap, because those damage the rubber.",
+      "source": "pipe-facts: sambungan rubber ring; pipe-knowledge: sambungan rubber ring"
+    },
+    {
+      "topics": ["penyimpanan"],
+      "text": "Gampangnya, simpan pipa di tempat teduh, dialasi, dan jangan ditumpuk terlalu tinggi. Waktu dibawa, diangkat saja, jangan dibanting atau diseret.",
+      "textEn": "Put simply, keep pipe in the shade, on a flat support, and do not stack it too high. When moving it, lift it rather than dropping or dragging it.",
+      "source": "pipe-knowledge: penyimpanan"
+    },
+    {
+      "topics": ["perawatan dan gangguan"],
+      "text": "Gampangnya, cek apa yang terjadi, lalu begini penanganannya:\n\n- **Bocor di sambungan:** sambung ulang.\n- **Pipa pecah:** potong bagian itu, ganti yang baru.\n- **Mampet:** keluarkan sumbatannya.\n- **Pipa melengkung:** tambah penyangga.",
+      "textEn": "Put simply, look at what is happening, then:\n\n- **Leak at a joint:** remake the joint.\n- **Burst pipe:** cut that part out and replace it.\n- **Blocked:** take the blockage out.\n- **Sagging pipe:** add supports.",
+      "source": "pipe-knowledge: perawatan dan gangguan"
+    },
+    {
+      "topics": ["proses produksi"],
+      "text": "Gampangnya, bahan uPVC dilunakkan, didorong lewat cetakan sampai jadi pipa, didinginkan, dipotong, lalu dicek mutunya sebelum masuk gudang.",
+      "textEn": "Put simply, uPVC is softened, pushed through a mould to become a pipe, cooled, cut, and checked before it goes to the warehouse.",
+      "source": "pipe-knowledge: proses produksi"
+    },
+    {
+      "topics": ["uji mutu"],
+      "text": "Gampangnya, setiap pipa dilihat permukaannya, diukur, lalu diuji di laboratorium, misalnya ditekan dan dibenturkan, untuk memastikan kuat.",
+      "textEn": "Put simply, every pipe is looked over, measured, and tested in a laboratory, for example under pressure and impact, to make sure it is strong.",
+      "source": "pipe-knowledge: uji mutu"
+    },
+    {
+      "topics": ["penimbunan"],
+      "text": "Gampangnya, pipa yang ditanam harus cukup dalam dan dialasi pasir. Kalau di atasnya dilewati kendaraan, tanah penutupnya sekitar 1 meter.\n\nAngka itu untuk perencanaan dan belum divalidasi tim teknis Pralon.",
+      "textEn": "Put simply, a buried pipe has to be deep enough and rest on sand. If vehicles pass over it, the soil on top should be about 1 metre.\n\nThat figure is for planning and has not been validated by the Pralon technical team.",
+      "source": "pipe-facts: penimbunan"
+    },
+    {
+      "topics": ["uji tekanan lapangan"],
+      "text": "Gampangnya, setelah pipa terpasang, airnya diisi dan ditekan lebih kuat dari pemakaian biasa selama beberapa waktu. Kalau tidak ada yang bocor, berarti aman.\n\nTunggu lemnya benar-benar kering dulu sebelum diuji.",
+      "textEn": "Put simply, once the pipe is installed, it is filled and pressed harder than in normal use for a while. If nothing leaks, it passes.\n\nLet the glue dry completely before testing.",
+      "source": "pipe-knowledge: uji tekanan lapangan"
+    },
+    {
+      "topics": ["pipa tanam"],
+      "text": "Gampangnya, untuk pipa panjang yang ditanam, HDPE lebih enak karena lentur dan sambungannya menyatu. PVC juga bisa, asal dasar galiannya rapi.",
+      "textEn": "Put simply, for long buried lines HDPE is easier because it is flexible and its joints fuse together. PVC works too, as long as the trench bed is neat.",
+      "source": "pipe-facts: pipa tanam"
+    },
+    {
+      "topics": ["jenis pipa baru", "bahan di luar katalog"],
+      "text": "Gampangnya, tidak ada satu pipa yang paling bagus untuk semua.\n\n- **Air dingin:** PVC dan HDPE masih jadi pilihan utama.\n- **Air panas:** orang memakai bahan lain seperti PPR, dan itu bukan produk Pralon.",
+      "textEn": "Put simply, no single pipe is best for everything.\n\n- **Cold water:** PVC and HDPE are still the main choices.\n- **Hot water:** people use other materials such as PPR, which Pralon does not make.",
+      "source": "pipe-facts: jenis pipa baru, bahan di luar katalog"
+    },
+    {
+      "topics": ["pipa jacking"],
+      "text": "Gampangnya, pipa jacking itu pipa yang didorong di bawah tanah, jadi jalan di atasnya tidak perlu dibongkar.",
+      "textEn": "Put simply, jacking pipe is pushed along underground, so the road above does not have to be dug up.",
+      "source": "pipe-facts: pipa jacking"
+    },
+    {
+      "topics": ["conduit"],
+      "text": "Gampangnya, conduit itu pipa untuk membungkus kabel supaya tidak rusak. Bukan untuk air.",
+      "textEn": "Put simply, conduit is a pipe that wraps around cables so they do not get damaged. It is not for water.",
+      "source": "pipe-facts: conduit"
+    },
+    {
+      "topics": ["subduct"],
+      "text": "Gampangnya, subduct itu pipa pelindung kabel telekomunikasi seperti serat optik. Untuk air, pakai PVC AW atau HDPE.",
+      "textEn": "Put simply, subduct is a protective pipe for telecom cables such as fibre optic. For water, use PVC AW or HDPE.",
+      "source": "pipe-facts: subduct"
+    },
+    {
+      "topics": ["pipa gas"],
+      "text": "Gampangnya, pipa gas itu pipa khusus berwarna kuning yang disambung dengan dipanaskan. Jangan pakai pipa PVC air untuk gas, dan pemasangannya harus oleh orang yang berwenang.",
+      "textEn": "Put simply, gas pipe is a special yellow pipe joined by heating. Do not use PVC water pipe for gas, and have it installed by someone authorised.",
+      "source": "pipe-facts: pipa gas"
+    },
+    {
+      "topics": ["sambungan hdpe"],
+      "text": "Gampangnya, HDPE tidak dilem. Ujung pipanya dipanaskan lalu ditempel sampai menyatu, jadi perlu alat khusus dan tukang yang terlatih.\n\nUkuran kecil bisa pakai fitting kompresi.",
+      "textEn": "Put simply, HDPE is not glued. The pipe ends are heated and pressed together until they fuse, so it needs special equipment and a trained installer.\n\nSmall sizes can use compression fittings.",
+      "source": "pipe-facts: sambungan hdpe"
+    },
+    {
+      "topics": ["ketahanan kimia"],
+      "text": "Gampangnya, pipa PVC tahan karat dan tahan beberapa bahan kimia, tapi tidak semuanya. Sebutkan nama cairannya ke tim teknis Pralon dulu sebelum dipakai.",
+      "textEn": "Put simply, PVC pipe does not rust and copes with some chemicals, but not all. Check the name of your liquid with the Pralon technical team before using it.",
+      "source": "pipe-facts: ketahanan kimia"
+    },
+    {
+      "topics": ["umur pakai"],
+      "text": "Gampangnya, pipa awet kalau dipakai sesuai fungsinya, tidak kena air panas, tidak terus-terusan kena matahari, dan sambungannya rapi. Angka tahunnya perlu ditanyakan ke tim teknis Pralon.",
+      "textEn": "Put simply, pipe lasts when it is used for its purpose, kept away from hot water and constant sun, and joined neatly. For a number of years, ask the Pralon technical team.",
+      "source": "pipe-facts: umur pakai"
+    },
+    {
+      "topics": ["sinar matahari"],
+      "text": "Gampangnya, pipa PVC jangan dibiarkan kena matahari terus karena jadi lemah. Tutup atau lindungi, atau pakai HDPE hitam yang tahan matahari.",
+      "textEn": "Put simply, do not leave PVC pipe in constant sun because it gets weaker. Cover it, or use black HDPE, which copes with sunlight.",
+      "source": "pipe-facts: sinar matahari"
+    },
+    {
+      "topics": ["ukuran inci"],
+      "text": "Gampangnya, ukuran inci di pipa itu cuma nama ukurannya, bukan hasil ukur penggaris. Contohnya pipa 1 inci, kalau diukur dari luar 32 mm.\n\nJadi waktu beli, sebut ukuran yang tertulis di pipanya.",
+      "textEn": "Put simply, the inch size of a pipe is just its name, not what a ruler shows. A 1 inch pipe, for example, measures 32 mm on the outside.\n\nSo when buying, use the size printed on the pipe.",
+      "source": "pipe-facts: ukuran inci"
+    },
+    {
+      "topics": ["panjang batang"],
+      "text": "Gampangnya, angka meter di nama produk itu panjang satu batangnya. Tulisan \"x 6 Meter\" berarti satu batang panjangnya 6 meter.",
+      "textEn": "Put simply, the metres in the product name are the length of one pipe. \"x 6 Meter\" means one length is 6 metres long.",
+      "source": "pipe-facts: panjang batang"
+    },
+    {
+      "topics": ["jumlah batang"],
+      "text": "Gampangnya, ukur panjang jalurnya, lalu bagi dengan panjang satu batang. Contohnya jalur 20 meter dengan pipa 4 meter berarti 5 batang, lalu lebihkan sedikit untuk potongan.",
+      "textEn": "Put simply, measure the route and divide it by the length of one pipe. A 20 metre route with 4 metre pipes needs 5 lengths, plus a little extra for cuts.",
+      "source": "pipe-facts: jumlah batang"
+    },
+    {
+      "topics": ["tekanan kerja"],
+      "text": "Gampangnya, tekanan kerja itu seberapa kuat pipa menahan dorongan air.\n\n- **PVC:** AW untuk air yang didorong, D untuk air yang mengalir turun sendiri.\n- **HDPE:** lihat angka PN. PN 10 berarti sampai 10 bar.",
+      "textEn": "Put simply, working pressure is how hard the water can push before it is too much for the pipe.\n\n- **PVC:** AW for water under pressure, D for water that runs down by itself.\n- **HDPE:** look at the PN number. PN 10 means up to 10 bar.",
+      "source": "pipe-facts: tekanan kerja"
+    },
+    {
+      "topics": ["pippo"],
+      "text": "Gampangnya, PIPPO itu merek kedua Pralon. Sama-sama pipa uPVC, dan kelasnya juga AW dan D.",
+      "textEn": "Put simply, PIPPO is Pralon's second brand. It is uPVC pipe too, and it also comes in classes AW and D.",
+      "source": "pipe-facts: pippo"
+    },
+    {
+      "topics": ["air minum"],
+      "text": "Gampangnya, untuk air minum, pilih pipa yang memang dibuat untuk air minum. Di Pralon itu pipa uPVC SNI seri S.\n\nKalau butuh bukti, minta sertifikatnya ke tim Pralon.",
+      "textEn": "Put simply, for drinking water, choose pipe that is made for drinking water. At Pralon that is uPVC SNI pipe in the S series.\n\nIf you need proof, ask the Pralon team for the certificate.",
+      "source": "pipe-facts: air minum"
+    },
+    {
+      "topics": ["jenis ujung"],
+      "text": "Gampangnya, ujung pipa menentukan cara menyambungnya:\n\n- **Plain end:** polos, disambung pakai fitting.\n- **TS end:** disambung pakai lem.\n- **Bell end:** disambung pakai cincin karet.",
+      "textEn": "Put simply, the pipe end decides how you join it:\n\n- **Plain end:** smooth, joined with a fitting.\n- **TS end:** joined with glue.\n- **Bell end:** joined with a rubber ring.",
+      "source": "pipe-facts: jenis ujung"
+    },
+    {
+      "topics": ["kesalahan umum"],
+      "text": "Gampangnya, yang sering salah itu pipa pembuangan dipakai untuk air bertekanan, pipanya kekecilan, lemnya tidak rata, dan pipanya kurang penyangga.",
+      "textEn": "Put simply, the usual mistakes are using drainage pipe for pressurised water, choosing a pipe that is too small, spreading the glue unevenly, and using too few supports.",
+      "source": "pipe-facts: kesalahan umum"
+    },
+    {
+      "topics": ["aplikasi"],
+      "text": "Gampangnya, pipa PVC dipakai untuk air bersih, pembuangan, air hujan, irigasi, dan pelindung kabel. Yang tidak boleh cuma dua: air panas, dan dibiarkan terus kena matahari.",
+      "textEn": "Put simply, PVC pipe is used for clean water, drainage, rainwater, irrigation, and protecting cables. Two things are off limits: hot water and constant sun.",
+      "source": "pipe-facts: aplikasi"
+    },
+    {
+      "topics": ["fungsi vs bahan"],
+      "text": "Gampangnya, drainase itu kegunaannya, uPVC itu bahannya. Jadi pipa drainase bisa dibuat dari uPVC, misalnya PVC kelas D.",
+      "textEn": "Put simply, drainage is the job, uPVC is the material. So a drainage pipe can be made of uPVC, such as PVC class D.",
+      "source": "pipe-facts: fungsi vs bahan"
+    },
+    {
+      "topics": ["pompa"],
+      "text": "Gampangnya, pompa dipilih dari dua hal: seberapa banyak air yang mau dialirkan, dan setinggi apa air harus dinaikkan.\n\nPompanya dibeli dari toko pompa karena Pralon hanya membuat pipa, fitting, dan lem.",
+      "textEn": "Put simply, a pump is chosen by two things: how much water it has to move and how high the water has to go.\n\nYou buy the pump from a pump supplier, because Pralon only makes pipe, fittings, and glue.",
+      "source": "pipe-facts: pompa"
+    },
+    {
+      "topics": ["sambungan transisi"],
+      "text": "Gampangnya, PVC tidak bisa dilem ke pipa besi. Pakai sambungan berulir: satu sisi diputar ke pipa besi, sisi lainnya dilem ke PVC. Namanya Faucet Socket.",
+      "textEn": "Put simply, PVC cannot be glued to iron pipe. Use a threaded joint: one side screws onto the iron pipe, the other is glued to the PVC. It is called a Faucet Socket.",
+      "source": "pipe-facts: sambungan transisi"
+    },
+    {
+      "topics": ["pipa pembuangan"],
+      "text": "Gampangnya, pipa pembuangan pakai kelas D dan harus dipasang miring supaya airnya turun sendiri, sekitar 2 cm tiap meter.\n\nUntuk kloset pakai 4 inci, untuk lubang air di lantai kamar mandi 2 inci. Angka ini acuan umum dan belum divalidasi tim teknis Pralon.",
+      "textEn": "Put simply, drainage uses class D and has to slope so the water runs down by itself, about 2 cm per metre.\n\nUse 4 inch for a toilet and 2 inch for a bathroom floor drain. These are general reference figures not yet validated by the Pralon technical team.",
+      "source": "pipe-facts: pipa pembuangan"
+    },
+    {
+      "topics": ["kemiringan buangan"],
+      "text": "Gampangnya, pipa buangan harus miring terus sampai ujung, sekitar 2 cm tiap meter. Terlalu landai bikin kotoran mengendap, terlalu curam bikin kotoran tertinggal.\n\nAngka itu acuan umum dan belum divalidasi tim teknis Pralon.",
+      "textEn": "Put simply, a drain has to slope all the way, about 2 cm per metre. Too flat and the waste settles, too steep and the waste is left behind.\n\nThat is a general reference figure not yet validated by the Pralon technical team.",
+      "source": "pipe-facts: kemiringan buangan"
+    },
+    {
+      "topics": ["memotong pipa"],
+      "text": "Gampangnya, potong pipanya lurus, haluskan bekas potongannya, bersihkan, baru disambung.",
+      "textEn": "Put simply, cut the pipe straight, smooth the cut edge, clean it, then join it.",
+      "source": "pipe-facts: memotong pipa"
+    },
+    {
+      "topics": ["membersihkan pipa"],
+      "text": "Gampangnya, keluarkan sumbatannya, jangan dituang soda api karena tidak boleh untuk pipa uPVC. Cari tutup pembersih di ujung jalur buangan, dari situ pipanya bisa dibersihkan.",
+      "textEn": "Put simply, take the blockage out and do not pour in caustic soda, which must not be used on uPVC pipe. Look for the cleaning cap at the end of the drain line and clean it from there.",
+      "source": "pipe-facts: membersihkan pipa"
+    },
+    {
+      "topics": ["warna pipa"],
+      "text": "Gampangnya, jangan pilih pipa dari warnanya. Baca tulisan di badan pipa: AW untuk air bersih, D untuk pembuangan.",
+      "textEn": "Put simply, do not choose pipe by its colour. Read the marking on the pipe: AW for clean water, D for drainage.",
+      "source": "pipe-facts: warna pipa, kelas pvc"
+    },
+    {
+      "topics": ["pipa dicor"],
+      "text": "Gampangnya, sebelum pipa ditutup beton, pastikan sambungannya tidak bocor dan pipanya disangga. Panduan resminya perlu ditanyakan ke tim teknis Pralon.",
+      "textEn": "Put simply, before covering a pipe with concrete, make sure no joint leaks and the pipe is supported. Ask the Pralon technical team for the official guidance.",
+      "source": "pipe-facts: pipa dicor"
+    },
+    {
+      "topics": ["pukulan air"],
+      "text": "Gampangnya, kalau keran besar ditutup mendadak, air yang sedang mengalir menghantam pipa. Itu yang disebut pukulan air. Jadi tutup katupnya pelan-pelan.",
+      "textEn": "Put simply, when a big valve shuts suddenly, the moving water slams into the pipe. That is water hammer. So close valves slowly.",
+      "source": "pipe-facts: pukulan air"
+    },
+    {
+      "topics": ["bau saluran"],
+      "text": "Gampangnya, bau naik karena air di leher angsa kering, atau pipanya tidak punya saluran udara. Coba siram dulu. Kalau masih bau, cek pipa ventilasinya.",
+      "textEn": "Put simply, the smell comes up because the water in the trap has dried out, or the drain has no air vent. Pour in some water first. If it still smells, check the vent pipe.",
+      "source": "pipe-facts: bau saluran"
+    },
+    {
+      "topics": ["intensitas hujan"],
+      "text": "Gampangnya, pipanya dihitung untuk hujan lebat, supaya tidak kekecilan waktu hujan deras. Kalau hujan di tempat Anda lebih besar lagi, hitungannya bisa diulang.",
+      "textEn": "Put simply, the pipe is sized for heavy rain so it is not too small in a downpour. If the rain where you are is heavier still, the calculation can be redone.",
+      "source": "pipe-facts: intensitas hujan"
+    },
+    {
+      "topics": ["pipa casing"],
+      "text": "Gampangnya, casing itu pipa pelindung lubang sumur supaya tanahnya tidak runtuh. Itu urusan tukang bor. Yang bisa saya hitung pipa airnya, dari pompa sampai ke toren.",
+      "textEn": "Put simply, casing is the pipe that keeps the well hole from caving in. That is up to the drilling contractor. What I can work out is the water pipe, from the pump to the tank.",
+      "source": "pipe-facts: pipa casing"
+    },
+    {
+      "topics": ["proteksi kebakaran"],
+      "text": "Gampangnya, pipa PVC dan HDPE jangan dipakai untuk hidran atau sprinkler. Untuk itu ada pipa khusus yang tahan panas, dan Pralon tidak membuatnya.",
+      "textEn": "Put simply, do not use PVC or HDPE for hydrants or sprinklers. Those need special pipe that withstands heat, and Pralon does not make it.",
+      "source": "pipe-facts: proteksi kebakaran"
+    },
+    {
+      "topics": ["air laut"],
+      "text": "Gampangnya, pipa PVC dan HDPE tidak berkarat kena air asin. Kalau airnya dipompa, pilih yang kuat menahan tekanan, yaitu PVC AW atau HDPE.",
+      "textEn": "Put simply, PVC and HDPE do not rust in salt water. If the water is pumped, choose one that holds pressure: PVC AW or HDPE.",
+      "source": "pipe-facts: air laut"
+    },
+    {
+      "topics": ["grease trap"],
+      "text": "Gampangnya, grease trap itu bak penangkap lemak dapur supaya pipa tidak mampet. Pasang sebelum pipa keluar, kuras secara berkala, dan pipa keluarnya pakai PVC kelas D.",
+      "textEn": "Put simply, a grease trap catches kitchen fat so the pipe does not clog. Fit it before the outlet pipe, empty it regularly, and use PVC class D for the outlet.",
+      "source": "pipe-facts: grease trap"
+    },
+    {
+      "topics": ["buangan ac"],
+      "text": "Gampangnya, air AC itu sedikit, jadi cukup pipa PVC D seukuran lubang buang AC-nya. Yang penting pipanya turun terus supaya airnya tidak menggenang.",
+      "textEn": "Put simply, an AC drips very little, so PVC D the size of the AC outlet is enough. What matters is that the pipe keeps sloping down so no water sits in it.",
+      "source": "pipe-facts: buangan ac"
+    },
+    {
+      "topics": ["ukuran lebih besar"],
+      "text": "Gampangnya, pipa besar tidak bikin air lebih deras. Derasnya air dari tinggi toren atau pompa, bukan dari besarnya pipa.",
+      "textEn": "Put simply, a bigger pipe does not make the water stronger. The strength comes from the tank height or the pump, not the pipe size.",
+      "source": "pipe-facts: ukuran lebih besar"
+    },
+    {
+      "topics": ["toren dan keran"],
+      "text": "Gampangnya, Pralon tidak menjual toren dan keran, tapi punya penyambungnya. Untuk memasang keran ke pipa PVC pakai Faucet Socket, untuk katup pakai Valve Socket.",
+      "textEn": "Put simply, Pralon does not sell tanks or taps, but it has the fittings to connect them. Use a Faucet Socket for a tap and a Valve Socket for a valve.",
+      "source": "pipe-facts: toren dan keran"
+    },
+    {
+      "families": ["hdpe"],
+      "text": "Gampangnya, HDPE itu pipa plastik yang lentur dan bisa digulung. Biasanya hitam, disambung dengan dipanaskan, dan cocok untuk pipa panjang yang ditanam di tanah.",
+      "textEn": "Put simply, HDPE is a flexible plastic pipe that can be coiled. It is usually black, joined by heating, and suits long buried lines.",
+      "source": "pipe-knowledge: MATERIALS HDPE"
+    },
+    {
+      "families": ["pvc"],
+      "text": "Gampangnya, PVC itu pipa plastik yang kaku dan disambung pakai lem. Cocok untuk air dingin dan pembuangan di dalam rumah, bukan untuk air panas.",
+      "textEn": "Put simply, PVC is a rigid plastic pipe joined with glue. It suits cold water and drainage inside a house, not hot water.",
+      "source": "pipe-knowledge: MATERIALS PVC"
+    },
+    {
+      "families": ["pvc aw"],
+      "text": "Gampangnya, PVC AW itu pipa dinding tebal untuk air bersih yang didorong tekanan, misalnya pipa ke keran dan shower.",
+      "textEn": "Put simply, PVC AW is thick-walled pipe for clean water under pressure, such as the line to taps and showers.",
+      "source": "pipe-knowledge: PVC_CLASSES"
+    },
+    {
+      "families": ["pvc d"],
+      "text": "Gampangnya, PVC D itu pipa dinding tipis untuk pembuangan, karena airnya mengalir turun sendiri. Jangan dipakai untuk air dari pompa.",
+      "textEn": "Put simply, PVC D is thin-walled pipe for drainage, where water runs down by itself. Do not use it for pumped water.",
+      "source": "pipe-knowledge: PVC_CLASSES"
     }
   ]
 }

@@ -13,15 +13,18 @@ import { findDataDir } from '../../understanding/infrastructure/catalog-files.js
 
 const SimpleAnswerSchema = z
   .object({
-    topics: z.array(z.enum(KNOWLEDGE_TOPICS)).min(1),
-    /** Keluarga yang bila SEMUANYA disebut berarti pokok bahasan ini ("bedanya pvc aw sama d?"). */
-    families: z.array(z.string().min(1)).min(2).optional(),
+    topics: z.array(z.enum(KNOWLEDGE_TOPICS)).min(1).optional(),
+    /** Keluarga yang disebut pertanyaannya, persis: "bedanya pvc aw sama d?" bukan "pvc aw itu apa?". */
+    families: z.array(z.string().min(1)).min(1).optional(),
     text: z.string().min(1),
     textEn: z.string().min(1),
     /** Fakta yang disederhanakan; entri ini tidak boleh membawa klaim yang tidak ada di sana. */
     source: z.string().min(1),
   })
-  .strict();
+  .strict()
+  .refine((a) => a.topics !== undefined || a.families !== undefined, {
+    message: 'entri harus punya topik atau keluarga produk',
+  });
 
 const FileSchema = z.object({
   $comment: z.string().optional(),
@@ -48,10 +51,17 @@ export function simpleAnswerFor(question: MessageUnderstanding, locale: Locale):
   const answers = simpleAnswers();
   // Topik terdekat lebih dulu; keluarga yang disebut hanya bila tidak ada topik yang cocok.
   const byTopic = question.knowledgeTopics
-    .map((topic) => answers.find((a) => (a.topics as readonly string[]).includes(topic)))
+    .map((topic) =>
+      answers.find((a) => (a.topics as readonly string[] | undefined)?.includes(topic)),
+    )
     .find((a) => a !== undefined);
   const match =
-    byTopic ?? answers.find((a) => a.families?.every((f) => question.families.includes(f)));
+    byTopic ??
+    answers.find(
+      (a) =>
+        a.families?.length === question.families.length &&
+        a.families.every((f) => question.families.includes(f)),
+    );
   if (match === undefined) return null;
   return locale === 'en' ? match.textEn : match.text;
 }

@@ -7103,6 +7103,13 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
 
       Dulu 26 detik lalu ikhtisar seluruh katalog; kini dikatakan hitungannya belum ada.
 
+- [x] P42-24 Versi gampang untuk semua topik, dan "belinya di mana" (probe v13)
+
+      "Ga paham" kini punya penjelasan sederhana untuk semua topik pengetahuan, HDPE, dan PVC.
+      Pertanyaan tempat beli punya jawabannya sendiri dan menyebut kotanya; nama toko dibaca dari
+      `data/knowledge/distributors.json`, yang masih kosong. pralon.com tidak memuat daftar
+      distributor (dicek 2026-12-25), jadi isinya menunggu daftar resmi dari Pralon.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

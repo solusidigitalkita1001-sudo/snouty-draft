@@ -60,6 +60,7 @@ const VIDEO_FOR_INTENT: Readonly<Record<FineIntent, VideoTopic | typeof BY_SUBJE
   product_range: 'product',
   price_question: null,
   commercial_question: null,
+  where_to_buy: null,
   use_question: 'usage',
   knowledge_question: BY_SUBJECT,
   advice_request: 'product',

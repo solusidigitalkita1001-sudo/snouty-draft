@@ -1,0 +1,55 @@
+{
+  "description": "P42-24: versi gampang untuk semua topik, dan pertanyaan tempat beli.",
+  "cases": [
+    {
+      "id": "P13-01",
+      "note": "belinya dimana kalo di bekasi",
+      "turns": ["belinya dimana kalo di bekasi"]
+    },
+    {
+      "id": "P13-02",
+      "note": "belinya di mana ya bang?",
+      "turns": ["belinya di mana ya bang?"]
+    },
+    {
+      "id": "P13-03",
+      "note": "where can i buy pralon pipe in surabaya?",
+      "turns": ["where can i buy pralon pipe in surabaya?"]
+    },
+    {
+      "id": "P13-04",
+      "note": "apa itu grease trap?",
+      "turns": ["apa itu grease trap?", "bingung gw"]
+    },
+    {
+      "id": "P13-05",
+      "note": "pipa hdpe itu apa?",
+      "turns": ["pipa hdpe itu apa?", "ga paham"]
+    },
+    {
+      "id": "P13-06",
+      "note": "pipa 1 inci itu berapa mm?",
+      "turns": ["pipa 1 inci itu berapa mm?", "maksudnya?"]
+    },
+    {
+      "id": "P13-07",
+      "note": "kamar mandi gw bau terus kenapa ya",
+      "turns": ["kamar mandi gw bau terus kenapa ya", "ga ngerti"]
+    },
+    {
+      "id": "P13-08",
+      "note": "cara nyambung pipa besi ke pvc gimana",
+      "turns": ["cara nyambung pipa besi ke pvc gimana", "jelasin yang gampang dong"]
+    },
+    {
+      "id": "P13-09",
+      "note": "what is water hammer?",
+      "turns": ["what is water hammer?", "i do not get it"]
+    },
+    {
+      "id": "P13-10",
+      "note": "bisa kirim ke bekasi ga",
+      "turns": ["bisa kirim ke bekasi ga"]
+    }
+  ]
+}
