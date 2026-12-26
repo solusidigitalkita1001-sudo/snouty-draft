@@ -1,35 +1,64 @@
 # SNOUTY — Progress
 
-Last updated: 2026-12-15 · Current phase: **40 — keputusan pemilik dan back-office**
+Last updated: 2026-12-26 · Current phase: **42 — audit produksi dan pertanyaan sehari-hari**
 
 ## Summary
 
-| Phase                                      | Status          | Done / Total |
-| ------------------------------------------ | --------------- | ------------ |
-| 0a Analysis                                | **approved**    | 7/7          |
-| 0b Core docs                               | **disetujui**   | 9/9          |
-| 0c Remaining docs                          | **disetujui**   | 15/15        |
-| 0d Claude Code config                      | menunggu review | 14/14        |
-| 0e Skeleton                                | not started     | 0/8          |
-| 1 Product Catalog                          | not started     | —            |
-| 2 Product Knowledge Assistant              | not started     | —            |
-| 3 Auth / Guest / Conversation / Onboarding | not started     | —            |
-| 4 Context Engine + Intent Router + SSE     | not started     | —            |
-| 5 Policy + Clarification + Scope routing   | not started     | —            |
-| 6 Engineering Rule Engine                  | not started     | —            |
-| 7 Product Matching                         | not started     | —            |
-| 8 Material Estimator / BOM                 | not started     | —            |
-| 9 Schematic Generator                      | not started     | —            |
-| 10 History / Saved / Report / Handoff      | not started     | —            |
-| 11 Email Intelligence                      | not started     | —            |
-| 12 Market Intelligence                     | not started     | —            |
-| 13 Hardening & audit                       | not started     | —            |
+| Phase                                                                 | Status          | Done / Total |
+| --------------------------------------------------------------------- | --------------- | ------------ |
+| 0a Analysis                                                           | **approved**    | 7/7          |
+| 0b Core docs                                                          | **disetujui**   | 9/9          |
+| 0c Remaining docs                                                     | **disetujui**   | 15/15        |
+| 0d Claude Code config                                                 | menunggu review | 14/14        |
+| 0e Skeleton                                                           | live            | 8/8          |
+| 1 Product Catalog                                                     | live            | 12/12        |
+| 2 Product Knowledge Assistant                                         | live            | 8/8          |
+| 3 Auth / Guest / Conversation / Onboarding                            | live            | 13/13        |
+| 4 Context Engine + Intent Router + SSE                                | live            | 28/28        |
+| 5 Policy + Clarification + Scope routing                              | live            | 8/8          |
+| 6 Engineering Rule Engine                                             | live            | 10/10        |
+| 7 Product Matching                                                    | live            | 11/11        |
+| 8 Material Estimator / BOM                                            | live            | 11/11        |
+| 9 Schematic Generator                                                 | live            | 8/8          |
+| 10 History / Saved / Report / Handoff                                 | live            | 6/6          |
+| 11 Email Intelligence                                                 | live            | 6/6          |
+| 12 Market Intelligence                                                | live            | 4/4          |
+| 13 Hardening & audit                                                  | live            | 6/6          |
+| 14 Asisten Teknik Perpipaan Umum                                      | live, ada sisa  | 21/23        |
+| 15 Bilingual                                                          | live            | 13/13        |
+| 16 Routing percakapan: subjek aktif & pengetahuan perusahaan          | live, ada sisa  | 81/83        |
+| 17 Layar solusi & laporan v2                                          | live            | 10/10        |
+| 18 Hitung fitting otomatis                                            | live            | 1/1          |
+| 19 Review laporan SNTY-2026-10-0015                                   | live            | 5/5          |
+| 20 Review putaran 3                                                   | live            | 6/6          |
+| 21 Review putaran 4                                                   | live            | 15/15        |
+| 22 Masukan pengguna awam: rumah subsidi, gambar sistem, SPAM/sewerage | live            | 13/13        |
+| 23 Renovasi untuk semua kasus                                         | live            | 6/6          |
+| 24 Fitur akun: proyek, sematan, tautan bagikan                        | live            | 6/6          |
+| 25 Bahasa balasan mengikuti kalimat pengguna                          | live            | 10/10        |
+| 26 Prospek 5A dan penugasan sales                                     | live            | 16/16        |
+| 27 Masukan pemilik dan Leo atas SNOUTY yang berjalan                  | live            | 13/13        |
+| 28 Yang bisa dikerjakan tanpa menunggu siapa pun                      | live            | 6/6          |
+| 29 Back-office yang akhirnya bisa dipakai                             | live            | 4/4          |
+| 30 Jawaban pengetahuan pipa                                           | live            | 7/7          |
+| 31 Lebih sedikit panggilan model                                      | live            | 90/90        |
+| 32 Jawaban tanpa data                                                 | live            | 63/63        |
+| 33 Masukan sales                                                      | live            | 23/23        |
+| 34 Uji keenam                                                         | live            | 21/21        |
+| 35 Empat laporan pemilik                                              | live            | 5/5          |
+| 36                                                                    | live            | 11/11        |
+| 37                                                                    | live            | 17/17        |
+| 38                                                                    | live            | 5/5          |
+| 39 Putaran internal kedua                                             | live            | 8/8          |
+| 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
+| 41                                                                    | live            | 3/3          |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 38/38        |
 
 ## Blockers
 
 - ~~`[!]` **P0a-04** — read-only MySQL inspection not performed.~~ Resolved 2026-09-30: credentials
   supplied, inspection done. The `snouty` database exists and is **completely empty**.
-- `[!]` **P1 (all)** — cannot start without OQ-07 (catalog source).
+- ~~`[!]` **P1 (all)** — cannot start without OQ-07 (catalog source).~~ Resolved: katalog aktif di produksi.
 - `[!]` **Security, before any deployment** — the only non-system account on the shared server is
   `ict`, which holds `ALL PRIVILEGES ON *.* WITH GRANT OPTION` over seven other databases. SPEC §17
   requires least privilege and forbids the app user holding DROP. Waiting on **OQ-34**.
@@ -7208,6 +7237,32 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       Ikut diperbaiki: "cluster 12 rumah, sumber PDAM, pipa utamanya 16 meter" terbaca sebagai satu
       rumah tinggal, dan nilai asumsi yang diubah pengguna hilang setelah pesan berikutnya.
       Angka awalnya belum divalidasi (OQ-112); jalan yang bercabang belum didukung.
+
+- [x] P42-36 Pertanyaan tentang hasil hitungan dijawab dari hasil itu
+
+      "yakin cukup?", "masa cuma segitu batangnya", "kalo 1 inci aja gimana", "perlu pompa ga", dan
+      "kok banyak banget fittingnya" dulu dibalas ringkasan yang sama, sapaan perpisahan, atau "yang
+      mana?". Kini jenis pertanyaannya dikenali dari contoh (`data/understanding/result-question.json`)
+      dan jawabannya disusun kode dari hasil yang tersimpan: jumlah batang per jalur, alasan ukuran,
+      ukuran yang ditawar, rincian fitting, pompa, tekanan, dan apa yang sudah masuk daftar.
+      "beda tinggi 0" tanpa satuan kini terbaca.
+
+- [x] P42-37 Pertanyaan pertama setelah rilis tidak menunggu
+
+      Contoh baru dihitung ulang sebelum wadah lama diganti (`deploy/deploy.sh warm`), dan hasilnya
+      disimpan, sehingga aplikasi yang baru naik langsung bisa menjawab.
+
+- [x] P42-38 Jawaban panjang diringkas, sembilan belas pokok sehari-hari baru
+
+      Dua belas jawaban terpanjang (1.373 sampai 580 huruf) dipendekkan jadi poin tanpa membuang
+      batas dan statusnya. Pokok baru: pompa nyala terus, sumur resapan, jarak kloset ke septic tank,
+      pipa bekas, pipa kolam ikan, toren panas, lama pemasangan, talang, membongkar sambungan, dua
+      toren, letak meteran, sok dan nepel, kloset goyang, air cucian ke got, mengukur pipa, stop kran
+      macet, pipa membeku, lem kena kulit, air bau besi. Semuanya praktik umum, belum divalidasi Pralon.
+
+      Ukuran jujurnya: pertanyaan umum yang benar-benar baru tetap lemah, 6 dari 18 (v19) dan 10 dari
+      20 (v20) langsung tepat sebelum ditambal. Pertanyaan tentang hasil hitungan 10 dari 13.
+      Target 95 % belum tercapai.
 
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data

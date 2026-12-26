@@ -1,0 +1,189 @@
+{
+  "description": "Putaran ketiga belas: pertanyaan baru, termasuk protes sesudah hasil hitungan (P42-36)",
+  "cases": [
+    {
+      "id": "H01",
+      "turns": [
+        "rumah 2 lantai 3 kamar mandi, 1 dapur, air dari toren atap, ukuran bangunan 10x8, air bersih",
+        "@hitung",
+        "yakin cukup?",
+        "masa cuma segitu batangnya"
+      ]
+    },
+    {
+      "id": "H02",
+      "turns": [
+        "rumah 2 lantai 3 kamar mandi, 1 dapur, air dari toren atap, ukuran bangunan 10x8, air bersih",
+        "@hitung",
+        "kayaknya kekecilan deh pipanya",
+        "kalo 1 inci aja gimana"
+      ]
+    },
+    {
+      "id": "H03",
+      "turns": [
+        "rumah 2 lantai 3 kamar mandi, 1 dapur, air dari toren atap, ukuran bangunan 10x8, air bersih",
+        "@hitung",
+        "kok banyak banget fittingnya",
+        "bisa dikurangin ga"
+      ]
+    },
+    {
+      "id": "H04",
+      "turns": [
+        "rumah 2 lantai 3 kamar mandi, 1 dapur, air dari toren atap, ukuran bangunan 10x8, air bersih",
+        "@hitung",
+        "tukang gw bilang pake 3/4 aja cukup",
+        "terus kalo 2 kamar mandi doang jadi berapa"
+      ]
+    },
+    {
+      "id": "H05",
+      "turns": [
+        "cluster 12 rumah, sumber PDAM, jarak dari pipa PDAM 16 meter, beda tinggi 0",
+        "@hitung",
+        "masa cuma segini",
+        "itu udah termasuk sambungan ke rumahnya belum"
+      ]
+    },
+    {
+      "id": "H06",
+      "turns": [
+        "rumah 2 lantai 3 kamar mandi, 1 dapur, air dari toren atap, ukuran bangunan 10x8, air bersih",
+        "@hitung",
+        "perlu pompa ga",
+        "merk pompa yang bagus apa"
+      ]
+    },
+    {
+      "id": "H07",
+      "turns": [
+        "rumah 2 lantai 3 kamar mandi, 1 dapur, air dari toren atap, ukuran bangunan 10x8, air bersih",
+        "@hitung",
+        "airnya bakal kenceng ga di lantai 2",
+        "salah tuh kayanya"
+      ]
+    },
+    {
+      "id": "H08",
+      "turns": [
+        "house with 3 floors and 4 bathrooms, roof tank, clean water",
+        "@hitung",
+        "are you sure that's enough?",
+        "why so many fittings"
+      ]
+    },
+    {
+      "id": "J09",
+      "turns": ["kenapa air di rumah gw kuning"]
+    },
+    {
+      "id": "J10",
+      "turns": ["pipa bekas masih bisa dipake lagi ga"]
+    },
+    {
+      "id": "J11",
+      "turns": ["berapa lama lem pipa kering"]
+    },
+    {
+      "id": "J12",
+      "turns": ["gw mau renov kamar mandi, mulai dari mana"]
+    },
+    {
+      "id": "J13",
+      "turns": ["pipa pralon tahan berapa tahun"]
+    },
+    {
+      "id": "J14",
+      "turns": ["beda pipa abu abu sama putih apaan sih"]
+    },
+    {
+      "id": "J15",
+      "turns": ["kran wastafel gw netes mulu"]
+    },
+    {
+      "id": "J16",
+      "turns": ["ukuran pipa buat mesin cuci"]
+    },
+    {
+      "id": "J17",
+      "turns": ["boleh ga pipa ditanem di tembok"]
+    },
+    {
+      "id": "J18",
+      "turns": ["pipa buat ac ada?"]
+    },
+    {
+      "id": "J19",
+      "turns": ["kalo mau pesen banyak lewat siapa"]
+    },
+    {
+      "id": "J20",
+      "turns": ["pipa yang paling murah yang mana"]
+    },
+    {
+      "id": "J21",
+      "turns": ["pake pralon aman buat bayi ga"]
+    },
+    {
+      "id": "J22",
+      "turns": ["saluran cucian piring bau"]
+    },
+    {
+      "id": "J23",
+      "turns": ["toren 1000 liter cukup buat berapa orang"]
+    },
+    {
+      "id": "J24",
+      "turns": ["pipa 3 inci itu berapa mm"]
+    },
+    {
+      "id": "J25",
+      "turns": ["gw tukang bangunan, ada harga khusus ga"]
+    },
+    {
+      "id": "J26",
+      "turns": ["bikin sumur resapan gimana"]
+    },
+    {
+      "id": "J27",
+      "turns": ["is pralon pipe safe for drinking water"]
+    },
+    {
+      "id": "J28",
+      "turns": ["my kitchen drain keeps clogging"]
+    },
+    {
+      "id": "J29",
+      "turns": ["pipa kepanasan di atap melengkung"]
+    },
+    {
+      "id": "J30",
+      "turns": ["berapa meter jarak maksimal toilet ke septic tank"]
+    },
+    {
+      "id": "J31",
+      "turns": ["lu bisa bikinin rab ga"]
+    },
+    {
+      "id": "J32",
+      "turns": ["gw bingung mau nanya apa"]
+    },
+    {
+      "id": "J33",
+      "turns": ["pompa nyala terus ga mati mati"]
+    },
+    {
+      "id": "J34",
+      "turns": ["pipa buat kolam ikan yang bagus apa"]
+    },
+    {
+      "id": "J35",
+      "turns": ["wc jongkok pake pipa berapa inci"]
+    },
+    {
+      "id": "J36",
+      "turns": ["cara tau pipa pralon asli"]
+    }
+  ]
+}

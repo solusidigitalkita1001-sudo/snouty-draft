@@ -1,6 +1,6 @@
 // Menyalin progres SNOUTY ke proyek "Project Snouty" di Bagspace.
 //
-//   node scripts/bagspace.mjs show             lihat papannya
+//   node scripts/bagspace.mjs show             lihat papannya beserta langkah yang belum selesai
 //   node scripts/bagspace.mjs apply <file>     buat atau perbarui kartu dari berkas JSON
 //
 // Berkasnya: { description?, columns?: [{ id, title, before? }], tasks?: [{ id, column, title,
@@ -149,6 +149,8 @@ async function show(id) {
       const target = t.planQty ? ` · target ${t.actual?.qty ?? 0}/${t.planQty} ${t.qtyUnit}` : '';
       const people = (t.members ?? []).map((email) => email.split('@')[0]).join(', ') || '-';
       console.log(`  ${t.id} — ${t.title} [${done}/${steps.length} langkah${target} · ${people}]`);
+      for (const step of steps.filter((s) => !s.done))
+        console.log(`      [ ] ${step.id} ${step.name}`);
     }
   }
 }

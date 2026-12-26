@@ -294,7 +294,9 @@
       "itungin dong pipa gw",
       "kamu bisa gambarin jalur pipanya ga",
       "bisa gambar jalurnya?",
-      "saya bingung mulai dari mana"
+      "saya bingung mulai dari mana",
+      "gw bingung mau nanya apa",
+      "saya ga tau harus tanya apa"
     ],
     "out_of_scope": [
       "cuaca hari ini gimana?",
@@ -849,7 +851,13 @@
       "pralon udah dipake di proyek apa aja",
       "kenapa bukan pipa besi aja",
       "ini gratis kan",
-      "bayar ga pakai snouty?"
+      "bayar ga pakai snouty?",
+      "pake pralon aman buat bayi ga",
+      "my kitchen drain keeps clogging",
+      "air toren panas banget siang siang",
+      "sambungan pipa bisa dilepas lagi ga",
+      "buang air cucian piring ke got boleh?",
+      "kloset duduk goyang kenapa"
     ],
     "advice_request": [
       "pipanya yang bagus apa",
@@ -1474,7 +1482,9 @@
       "ada toko di jakarta ngga?",
       "siapa yang jual pipa pralon di bogor?",
       "gw di medan, ada yang jual?",
-      "di makassar ada yang jual ga"
+      "di makassar ada yang jual ga",
+      "kalo mau pesen banyak lewat siapa",
+      "mau order partai besar ke siapa"
     ],
     "identity_question": [
       "lu robot ya?",

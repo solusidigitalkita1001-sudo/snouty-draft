@@ -193,6 +193,11 @@ Pemilih labelnya (`trained-ranker.ts`) diukur terpisah: dilatih pada contoh dari
 pada contoh yang ditambahkan sesudahnya. Dibanding contoh terdekat: intent 43 → 71 %, topik
 50 → 65 %, jenis kasus 36 → 68 %.
 
+Setelah itu dua putaran lagi (P42-36 sampai P42-38, dibaca di mesin pengembangan sebelum ditambal):
+v19 mendapat 6 dari 18 untuk pertanyaan umum dan 10 dari 13 untuk pertanyaan tentang hasil hitungan;
+v20 mendapat 10 dari 20. Yang meleset hampir selalu pokok yang belum punya jawaban, bukan kalimat yang
+salah dibaca.
+
 ### Di CI
 
 Berjalan bila ada perubahan pada berkas terkait AI: prompt, skema ekstraksi, routing model, intent

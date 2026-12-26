@@ -11,6 +11,7 @@
  * tersedia, sambil tetap membiarkan jalur edit deterministik bekerja.
  */
 
+import { resultReply } from './result-replies.js';
 import { confirmOutliers, isOutlierAnswerId, outlierAnswer } from '../domain/plausibility.js';
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import type {
@@ -136,6 +137,9 @@ function sameRequirement(a: RequirementState, b: RequirementState): boolean {
   const requirement = ({ subject: _subject, version: _version, ...rest }: RequirementState) => rest;
   return JSON.stringify(requirement(a)) === JSON.stringify(requirement(b));
 }
+
+/** Pertanyaan hasil yang menyebut sendiri nilainya: "1 inci aja gimana", "perlu pompa ga". */
+const NAMES_ITS_VALUE: ReadonlySet<string> = new Set(['try_size', 'pump']);
 
 @Injectable()
 export class MessageService {
@@ -306,6 +310,20 @@ export class MessageService {
     const u = await this.understandInContext(conversationId, actor, text);
     timer.mark('understand');
     if (userMessageId !== null && u.intent) this.tagIntent(userMessageId, u.intent.label);
+
+    // Pembicaraan tentang hasil hitungan ("yakin cukup?", "masa cuma segini") dijawab dari hasilnya,
+    // sebelum pesan sosial: kalimat seperti itu mirip keluhan dan pamitan (P42-36).
+    const aboutResult = await this.resultAnswer(conversationId, actor, u, text, solution, locale);
+    if (aboutResult !== null) {
+      const events: AssistantStreamEvent[] = [
+        { type: 'message.start', messageId },
+        { type: 'token', text: aboutResult },
+        endEvent(messageId),
+      ];
+      for (const event of events.slice(1)) emit?.(event);
+      await this.conversations.appendAssistantMessage(conversationId, aboutResult, [], null);
+      return events;
+    }
 
     // Pesan sosial ("ok makasih", "sip", "bye"): balasan tetap, nol model, nol state.
     const previousReply =
@@ -947,6 +965,32 @@ export class MessageService {
    * setahun). Katalog tak terbaca → daftar kosong; perencana tetap bisa memilih tindakan non-katalog.
    */
   private familiesCache: { at: number; value: readonly FamilyCount[] } | null = null;
+
+  /**
+   * Jawaban dari solusi yang masih berlaku untuk pesan yang membicarakannya; `null` = jalur biasa.
+   * Pesan yang membawa nilai kebutuhan ("kalau 2 kamar mandi?") mengubah hitungannya, bukan
+   * membicarakannya, kecuali ukuran atau pompa yang memang sedang ditanyakan. Jawaban yang sama tidak dikirim dua kali.
+   */
+  private async resultAnswer(
+    conversationId: string,
+    actor: ConversationOwner,
+    u: MessageUnderstanding,
+    text: string,
+    solution: ActiveSolution | null,
+    locale: Locale,
+  ): Promise<string | null> {
+    if (solution === null || solution.stale || u.resultQuestion === null) return null;
+    if (u.mentionsCompetitor) return null;
+    if (!NAMES_ITS_VALUE.has(u.resultQuestion) && extractionToUpdates({}, text).length > 0) {
+      return null;
+    }
+    const reply = resultReply(u.resultQuestion, text, solution, locale);
+    if (reply === null) return null;
+    const last = (await this.conversations.messages(conversationId, actor)).findLast(
+      (message) => message.role === 'assistant',
+    )?.text;
+    return last === reply ? null : reply;
+  }
 
   /**
    * "Ga paham, jelasin yang gampang dong": pertanyaan yang baru dijawab dijelaskan ulang dengan

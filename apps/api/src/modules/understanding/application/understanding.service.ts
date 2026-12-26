@@ -10,6 +10,7 @@
  * perlu dipanggil. Modul ini tidak tahu apa pun tentang katalog produk, kebutuhan, atau
  * aturan presedensi — itu milik `context`.
  */
+import { createHash } from 'node:crypto';
 import type { Logger } from 'pino';
 import type { TextEncoder } from '../../ai/domain/text-encoder.port.js';
 import { maskValues } from '../domain/value-mask.js';
@@ -25,13 +26,14 @@ import type {
   MutationOpLabel,
   ProductAspectLabel,
   ReasonRequestLabel,
+  ResultQuestionLabel,
   SavingRequestLabel,
   UseCaseLabel,
   ExtremeLabel,
   ClaimCheckLabel,
   ComputeRequestLabel,
 } from '../domain/labels.js';
-import { TrainedRanker } from '../domain/trained-ranker.js';
+import { TRAINING_SETUP, TrainedRanker } from '../domain/trained-ranker.js';
 import type { EntityLexicon } from '../domain/vocabulary.js';
 import type { VectorCache } from '../infrastructure/file-vector.cache.js';
 import { unavailableUnderstanding, type MessageUnderstanding } from './message-understanding.js';
@@ -140,6 +142,9 @@ export class UnderstandingService {
       reasonRequest:
         (this.verdict('reason-request', query).best?.label as ReasonRequestLabel | undefined) ??
         null,
+      resultQuestion:
+        (this.verdict('result-question', query).best?.label as ResultQuestionLabel | undefined) ??
+        null,
       intentRanking: intent.ranked,
       topicRanking: knowledge.ranked.slice(0, 5),
     };
@@ -220,7 +225,7 @@ export class UnderstandingService {
         );
         const embedded: EmbeddedExample[] = examples.map((e, i) => ({ ...e, vector: vectors[i]! }));
         exampleCount += embedded.length;
-        this.rankers.set(catalog.name as CatalogName, await TrainedRanker.train(embedded));
+        this.rankers.set(catalog.name as CatalogName, await this.rankerFor(catalog, embedded));
         // Disimpan per katalog: pemanasan yang gagal di tengah (±7 menit di CPU server) tidak
         // mengulang katalog yang sudah selesai.
         flushed = ((await this.cache?.flush()) ?? true) && flushed;
@@ -250,6 +255,24 @@ export class UnderstandingService {
         'penyandian contoh pemahaman gagal — dicoba lagi pada pesan berikutnya',
       );
     }
+  }
+
+  /** Belajar hanya bila contohnya berubah: di CPU server belajar ulang semua katalog ±8 detik. */
+  private async rankerFor(
+    catalog: Catalog,
+    examples: readonly EmbeddedExample[],
+  ): Promise<TrainedRanker> {
+    if (!this.cache) return TrainedRanker.train(examples);
+    const fingerprint = createHash('sha1')
+      .update(JSON.stringify([this.encoder!.id, TRAINING_SETUP, catalog.maskValues ?? false]))
+      .update(JSON.stringify(examples.map((e) => [e.label, e.text])))
+      .digest('hex');
+    const stored = this.cache.weights(catalog.name, fingerprint);
+    const restored = stored === undefined ? null : TrainedRanker.restore(examples, stored);
+    if (restored !== null) return restored;
+    const trained = await TrainedRanker.train(examples);
+    this.cache.keepWeights(catalog.name, fingerprint, trained.learned);
+    return trained;
   }
 
   private async vectorsFor(texts: readonly string[]): Promise<readonly Float32Array[]> {

@@ -20,6 +20,9 @@ const SAME_SENTENCE = 0.985;
 /** Baris yang dihitung sebelum memberi giliran ke permintaan lain. */
 const ROWS_PER_SLICE = 64;
 
+/** Ikut identitas hasil belajar yang tersimpan: setelan lain berarti belajar ulang. */
+export const TRAINING_SETUP = `rbf:${GAMMA}:${RIDGE}`;
+
 const kernel = (cosine: number): number => Math.exp(-GAMMA * (2 - 2 * cosine));
 const yieldTurn = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
 
@@ -40,6 +43,21 @@ export class TrainedRanker {
       await yieldTurn();
     }
     return new TrainedRanker(examples, weights);
+  }
+
+  /** Hasil belajar yang tersimpan; `null` bila tidak lengkap untuk contoh-contoh ini. */
+  static restore(
+    examples: readonly EmbeddedExample[],
+    weights: ReadonlyMap<string, Float64Array>,
+  ): TrainedRanker | null {
+    const complete = [...new Set(examples.map((e) => e.label))].every(
+      (label) => weights.get(label)?.length === examples.length,
+    );
+    return complete ? new TrainedRanker(examples, weights) : null;
+  }
+
+  get learned(): ReadonlyMap<string, Float64Array> {
+    return this.weights;
   }
 
   rank(query: Float32Array): LabelScore[] {

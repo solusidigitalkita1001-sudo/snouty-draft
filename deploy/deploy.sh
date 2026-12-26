@@ -2,6 +2,7 @@
 # SNOUTY — deploy produksi di server (docs/DEPLOYMENT.md).
 #
 #   deploy/deploy.sh build      bangun image api/web/worker dari working tree
+#   deploy/deploy.sh warm       siapkan contoh pemahaman versi baru sebelum API-nya diganti
 #   deploy/deploy.sh migrate    jalankan migration ke MySQL SNOUTY (langkah terpisah, disengaja)
 #   deploy/deploy.sh up         nyalakan/perbarui seluruh layanan
 #   deploy/deploy.sh smoke      cek health API dan halaman web
@@ -10,7 +11,7 @@
 #   deploy/deploy.sh db-backup-offsite salinan terenkripsi gpg ke BACKUP_REMOTE (bila diisi)
 #   deploy/deploy.sh db-grants  user aplikasi hanya SELECT/INSERT/UPDATE/DELETE (ikut migrate)
 #   deploy/deploy.sh market-places [--apply]  nama kota event pasar lama → kota/kabupaten (P40-52)
-#   deploy/deploy.sh release    = git pull → build → up → smoke   (migration TIDAK termasuk)
+#   deploy/deploy.sh release    = git pull → build → warm → up → smoke   (migration TIDAK termasuk)
 #   deploy/deploy.sh geoip      unduh DB-IP Lite (bulan ini, atau bulan lalu) ke .geoip/ — bulanan
 #   deploy/deploy.sh logs [svc] ikuti log
 #   deploy/deploy.sh cutover    ambil alih 80/443 dari nginx proyek lama (bagspace tetap dilayani)
@@ -50,6 +51,12 @@ case "$cmd" in
     ;;
   build)
     "${COMPOSE[@]}" build api web worker
+    ;;
+  warm)
+    # Contoh yang berubah disandikan dan dilatih di sini, selagi API lama masih melayani (P42-37).
+    # Gagal bukan alasan membatalkan rilis: API baru mengerjakannya sendiri saat boot.
+    "${COMPOSE[@]}" run --rm --no-deps -T api node dist/warm-understanding.js \
+      || echo "▸ pemanasan gagal; pesan pertama setelah rilis akan menunggu"
     ;;
   migrate)
     "${COMPOSE[@]}" up -d mysql
@@ -136,6 +143,7 @@ SQL
   release)
     git -C "$ROOT" pull --ff-only
     "$0" build
+    "$0" warm
     "$0" up
     "$0" smoke
     ;;
@@ -169,7 +177,7 @@ SQL
     docker start snouty_nginx
     ;;
   *)
-    sed -n '2,12p' "$0"
+    sed -n '2,13p' "$0"
     exit 1
     ;;
 esac

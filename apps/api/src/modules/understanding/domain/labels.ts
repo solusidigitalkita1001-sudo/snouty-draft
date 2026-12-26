@@ -177,6 +177,25 @@ export const KNOWLEDGE_TOPICS = [
   'sumur kering',
   'lumut di pipa',
   'jarak air bersih dan kotor',
+  'pompa nyala terus',
+  'sumur resapan',
+  'kloset ke septic tank',
+  'pipa bekas',
+  'pipa kolam ikan',
+  'air toren panas',
+  'lama pemasangan',
+  'pipa talang',
+  'membongkar sambungan',
+  'dua toren',
+  'letak meteran',
+  'sok dan nepel',
+  'kloset goyang',
+  'air cucian ke got',
+  'cara mengukur pipa',
+  'stop kran macet',
+  'pipa membeku',
+  'keamanan lem',
+  'air bau besi',
   'referensi proyek',
   'pvc vs besi',
   'tkdn',
@@ -366,6 +385,22 @@ export type SavingRequestLabel = (typeof SAVING_REQUESTS)[number];
 export const REASON_REQUESTS = ['reason'] as const;
 export type ReasonRequestLabel = (typeof REASON_REQUESTS)[number];
 
+/**
+ * Yang dibicarakan tentang HASIL hitungan yang baru keluar (P42-36). Dipakai hanya bila
+ * percakapannya punya solusi yang masih berlaku; jawabannya dari solusi itu.
+ */
+export const RESULT_QUESTIONS = [
+  'enough',
+  'size_doubt',
+  'try_size',
+  'rods',
+  'fittings',
+  'pump',
+  'pressure',
+  'included',
+] as const;
+export type ResultQuestionLabel = (typeof RESULT_QUESTIONS)[number];
+
 /** Nama katalog data → label yang sah di dalamnya. */
 export const CATALOG_LABELS: Readonly<Record<string, readonly string[]>> = {
   intent: FINE_INTENTS,
@@ -381,6 +416,7 @@ export const CATALOG_LABELS: Readonly<Record<string, readonly string[]>> = {
   'claim-check': CLAIM_CHECKS,
   'saving-request': SAVING_REQUESTS,
   'reason-request': REASON_REQUESTS,
+  'result-question': RESULT_QUESTIONS,
 };
 export type CatalogName = keyof typeof CATALOG_LABELS;
 

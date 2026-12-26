@@ -20,18 +20,18 @@ import { HashedNgramEncoder } from './infrastructure/hashed-ngram.encoder.js';
 
 export const UNDERSTANDING_DATA = Symbol('UNDERSTANDING_DATA');
 
-const dataProvider = {
-  provide: UNDERSTANDING_DATA,
-  useFactory: (): UnderstandingData => {
-    const dir = loadEnv().UNDERSTANDING_DATA_DIR ?? findDataDir();
-    if (!dir) {
-      throw new Error(
-        'data/understanding tidak ditemukan — set UNDERSTANDING_DATA_DIR atau jalankan dari repo',
-      );
-    }
-    return loadUnderstandingData(dir);
-  },
-};
+/** Contoh dan kosakata dari berkasnya — dipakai modul ini dan pemanasan sebelum rilis. */
+export function understandingData(): UnderstandingData {
+  const dir = loadEnv().UNDERSTANDING_DATA_DIR ?? findDataDir();
+  if (!dir) {
+    throw new Error(
+      'data/understanding tidak ditemukan — set UNDERSTANDING_DATA_DIR atau jalankan dari repo',
+    );
+  }
+  return loadUnderstandingData(dir);
+}
+
+const dataProvider = { provide: UNDERSTANDING_DATA, useFactory: understandingData };
 
 const serviceProvider = {
   provide: UnderstandingService,

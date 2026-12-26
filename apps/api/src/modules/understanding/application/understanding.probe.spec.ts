@@ -103,6 +103,7 @@ it.skipIf(!process.env['PROBE'])(
           JSON.stringify(u.families),
           `req=${u.mentionsRequirement}`,
           `hemat=${u.savingRequest ?? '-'}`,
+          `hasil=${u.resultQuestion ?? '-'}`,
         ].join(' | '),
       );
     }

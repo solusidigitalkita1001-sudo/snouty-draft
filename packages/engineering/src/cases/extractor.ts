@@ -134,7 +134,7 @@ export function extractTechnicalContext(
   // 2026-10-08: update teknis tidak berefek — angkanya jatuh ke route_length).
   take(
     new RegExp(
-      `(lebih rendah|lebih tinggi|naik|beda tinggi|perbedaan tinggi|selisih tinggi|ketinggian|elevasi|bukit|hill|elevation difference|elevation gain|elevation|height difference|static head|lift|rise)(?:nya)?\\s*(?:(?:jadi|menjadi|diubah jadi|sekarang|sekitar|kira-kira|sejauh|setinggi|is|to|of|about|approximately|around|roughly)\\s*)*[:=]?\\s*${NUM}\\s*${M}\\b`,
+      `(lebih rendah|lebih tinggi|naik|beda tinggi|perbedaan tinggi|selisih tinggi|ketinggian|elevasi|bukit|hill|elevation difference|elevation gain|elevation|height difference|static head|lift|rise)(?:nya)?\\s*(?:(?:jadi|menjadi|diubah jadi|sekarang|sekitar|kira-kira|sejauh|setinggi|is|to|of|about|approximately|around|roughly)\\s*)*[:=]?\\s*${NUM}\\s*(?:${M}\\b|(?=[,.;]\\s|[,.;]?$))`,
     ),
     (m) => {
       const term = m[1]!;

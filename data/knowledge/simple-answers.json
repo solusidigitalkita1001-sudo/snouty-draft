@@ -788,6 +788,120 @@
       "text": "Gampangnya, PVC D itu pipa dinding tipis untuk pembuangan, karena airnya mengalir turun sendiri. Jangan dipakai untuk air dari pompa.",
       "textEn": "Put simply, PVC D is thin-walled pipe for drainage, where water runs down by itself. Do not use it for pumped water.",
       "source": "pipe-knowledge: PVC_CLASSES"
+    },
+    {
+      "topics": ["pompa nyala terus"],
+      "text": "Gampangnya, tutup semua keran dulu. Kalau pompanya tetap nyala, ada yang bocor atau otomatisnya rusak.",
+      "textEn": "Put simply, close every tap first. If the pump still runs, something leaks or its automatic control is faulty.",
+      "source": "pipe-facts: pompa nyala terus"
+    },
+    {
+      "topics": ["sumur resapan"],
+      "text": "Gampangnya, gali lubang yang dindingnya ditahan buis beton, dasarnya kerikil, lalu alirkan air hujannya ke situ.",
+      "textEn": "Put simply, dig a pit held by concrete rings, put gravel at the bottom, and lead the rainwater into it.",
+      "source": "pipe-facts: sumur resapan"
+    },
+    {
+      "topics": ["kloset ke septic tank"],
+      "text": "Gampangnya, makin dekat makin bagus, dan pipanya harus turun sekitar 2 cm tiap meter.",
+      "textEn": "Put simply, closer is better, and the pipe has to fall about 2 cm per metre.",
+      "source": "pipe-facts: kloset ke septic tank"
+    },
+    {
+      "topics": ["pipa bekas"],
+      "text": "Gampangnya, pipa bekas boleh untuk buangan, tapi untuk air bersih beli yang baru.",
+      "textEn": "Put simply, used pipe is fine for drainage, but buy new for clean water.",
+      "source": "pipe-facts: pipa bekas"
+    },
+    {
+      "topics": ["pipa kolam ikan"],
+      "text": "Gampangnya, pakai pipa AW untuk mengisi kolam dan pipa D untuk membuangnya.",
+      "textEn": "Put simply, use class AW pipe to fill the pond and class D to drain it.",
+      "source": "pipe-facts: pipa kolam ikan"
+    },
+    {
+      "topics": ["air toren panas"],
+      "text": "Gampangnya, torennya kepanasan. Beri peneduh di atas toren dan pipanya.",
+      "textEn": "Put simply, the tank is in the sun. Shade the tank and the pipe.",
+      "source": "pipe-facts: air toren panas"
+    },
+    {
+      "topics": ["lama pemasangan"],
+      "text": "Gampangnya, tergantung jumlah titik air dan bobokan temboknya. Minta perkiraan harinya ke tukang.",
+      "textEn": "Put simply, it depends on the outlets and the wall work. Ask the plumber for an estimate.",
+      "source": "pipe-facts: lama pemasangan"
+    },
+    {
+      "topics": ["pipa talang"],
+      "text": "Gampangnya, makin luas atapnya makin besar atau makin banyak pipanya.",
+      "textEn": "Put simply, the larger the roof, the larger or the more the pipes.",
+      "source": "pipe-facts: pipa talang"
+    },
+    {
+      "topics": ["membongkar sambungan"],
+      "text": "Gampangnya, yang dilem harus dipotong, yang pakai drat atau karet bisa dilepas.",
+      "textEn": "Put simply, glued joints must be cut, threaded and rubber ring joints come apart.",
+      "source": "pipe-facts: membongkar sambungan"
+    },
+    {
+      "topics": ["dua toren"],
+      "text": "Gampangnya, taruh dua toren sama tinggi, lalu sambungkan bagian bawahnya.",
+      "textEn": "Put simply, set both tanks at the same height and join them at the bottom.",
+      "source": "pipe-facts: dua toren"
+    },
+    {
+      "topics": ["letak meteran"],
+      "text": "Gampangnya, di halaman depan dekat pagar, dan PDAM yang menentukan.",
+      "textEn": "Put simply, in the front yard near the fence, and the water company decides.",
+      "source": "pipe-facts: letak meteran"
+    },
+    {
+      "topics": ["sok dan nepel"],
+      "text": "Gampangnya, sok dimasuki pipa, sedangkan double nepel yang masuk ke fitting berulir.",
+      "textEn": "Put simply, pipe goes into a socket, while a nipple goes into the threaded fitting.",
+      "source": "pipe-facts: sok dan nepel"
+    },
+    {
+      "topics": ["kloset goyang"],
+      "text": "Gampangnya, kencangkan bautnya pelan-pelan. Kalau masih goyang, dudukannya harus diperbaiki.",
+      "textEn": "Put simply, tighten the bolts gently. If it still moves, the base needs repair.",
+      "source": "pipe-facts: kloset goyang"
+    },
+    {
+      "topics": ["air cucian ke got"],
+      "text": "Gampangnya, tanya aturan setempat dulu, dan pasang perangkap lemak. Air kloset jangan ke got.",
+      "textEn": "Put simply, check the local rule first and fit a grease trap. Never send toilet waste there.",
+      "source": "pipe-facts: air cucian ke got"
+    },
+    {
+      "topics": ["cara mengukur pipa"],
+      "text": "Gampangnya, ukur lebar luarnya dalam mm, lalu cocokkan ke tabel ukuran.",
+      "textEn": "Put simply, measure the outside width in mm and match it to the size table.",
+      "source": "pipe-facts: cara mengukur pipa"
+    },
+    {
+      "topics": ["stop kran macet"],
+      "text": "Gampangnya, jangan dipaksa. Matikan air dulu, lalu ganti kalau tetap macet.",
+      "textEn": "Put simply, do not force it. Shut the water off and replace it if it stays stuck.",
+      "source": "pipe-facts: stop kran macet"
+    },
+    {
+      "topics": ["pipa membeku"],
+      "text": "Gampangnya, air di dalamnya bisa jadi es dan memecahkan pipa. Di Indonesia jarang terjadi.",
+      "textEn": "Put simply, the water inside can turn to ice and split the pipe.",
+      "source": "pipe-facts: pipa membeku"
+    },
+    {
+      "topics": ["keamanan lem"],
+      "text": "Gampangnya, cuci pakai sabun, pakai sarung tangan, dan jauhkan dari api.",
+      "textEn": "Put simply, wash it off with soap, wear gloves, and keep it away from fire.",
+      "source": "pipe-facts: keamanan lem"
+    },
+    {
+      "topics": ["air bau besi"],
+      "text": "Gampangnya, airnya yang mengandung besi. Pasang filter setelah pompa.",
+      "textEn": "Put simply, the water contains iron. Fit a filter after the pump.",
+      "source": "pipe-facts: air bau besi"
     }
   ]
 }

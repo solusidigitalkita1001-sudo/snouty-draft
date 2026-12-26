@@ -3,7 +3,7 @@
  * toren, dan ringkasan BOQ — semuanya angka hasil engine yang tersimpan di rekomendasi. Model
  * merangkai kalimat; `ReplyWriter` menolak angka yang tidak ada di sini.
  */
-import type { Locale, SolutionNeed, TankStandView } from '@snouty/shared-types';
+import type { Locale, Recommendation, SolutionNeed, TankStandView } from '@snouty/shared-types';
 import type { ActiveSolution } from '../domain/active-solution.port.js';
 
 export function solutionFacts(solution: ActiveSolution | null | undefined, locale: Locale): string {
@@ -135,6 +135,10 @@ function spokenPurpose(text: string, en: boolean): string {
 /** Satuan yang menandai baris PIPA di daftar belanja, dua bahasa (P31-37). */
 const PIPE_UNITS = new Set(['batang', 'rods', 'meter', 'm']);
 
+/** Baris daftar belanja yang isinya PIPA, bukan fitting — dari satuannya atau peruntukannya. */
+export const isPipeRow = (b: Recommendation['bom'][number]): boolean =>
+  /^pipa|^pipe/i.test(b.purpose ?? b.item) || PIPE_UNITS.has(b.unit);
+
 /** Baris solusi yang isinya tekanan, bukan diameter. */
 const PRESSURE_SIZE = /\bbar\b/i;
 
@@ -183,9 +187,7 @@ export function layoutReply(solution: ActiveSolution, locale: Locale): string {
   // jadi baris pipa tidak dikenali dari kata "pipa" maupun satuan "batang": daftar belanja Inggris
   // menaruh batang pipa di bawah "Fittings", lalu kalimat "jumlah batangnya belum dihitung" ikut
   // muncul walau batangnya ada di baris yang sama (produksi 2026-10-26).
-  const pipes = rows.filter(
-    (b) => /^pipa|^pipe/i.test(b.purpose ?? b.item) || PIPE_UNITS.has(b.unit),
-  );
+  const pipes = rows.filter(isPipeRow);
   const fittings = rows.filter((b) => !pipes.includes(b));
   const list = (items: typeof rows) =>
     items.map(
@@ -271,9 +273,7 @@ export function rodsReply(solution: ActiveSolution, locale: Locale): string | nu
   const en = locale === 'en';
   const r = solution.recommendation;
   const num = (n: number) => n.toLocaleString(en ? 'en-US' : 'id-ID', { maximumFractionDigits: 2 });
-  const pipes = r.bom.filter(
-    (b) => b.quantity > 0 && (/^pipa|^pipe/i.test(b.purpose ?? b.item) || PIPE_UNITS.has(b.unit)),
-  );
+  const pipes = r.bom.filter((b) => b.quantity > 0 && isPipeRow(b));
   if (pipes.length === 0) return rodsUnknownReply(solution, locale);
   const list = pipes
     .map((b) => `${spokenPurpose(b.purpose ?? b.item, en)} ${b.size} ${num(b.quantity)} ${b.unit}`)

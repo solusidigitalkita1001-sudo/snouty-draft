@@ -16,6 +16,7 @@ import type {
   MutationOpLabel,
   ProductAspectLabel,
   ReasonRequestLabel,
+  ResultQuestionLabel,
   SavingRequestLabel,
   UseCaseLabel,
   ExtremeLabel,
@@ -55,6 +56,8 @@ export interface MessageUnderstanding {
   readonly savingRequest: SavingRequestLabel | null;
   /** Menanyakan DASAR angka yang sudah dihitung — dijawab dari jejak hitungan (P32-26). */
   readonly reasonRequest: ReasonRequestLabel | null;
+  /** Pembicaraan tentang hasil hitungan yang sudah keluar; hanya berarti bila solusinya ada. */
+  readonly resultQuestion: ResultQuestionLabel | null;
   /** Menyebut fluida/kondisi di luar cakupan (air panas, uap, kimia — kosakata). */
   readonly mentionsOutOfScopeFluid: boolean;
   readonly mentionsOutOfScopeSystem: boolean;
@@ -98,6 +101,7 @@ export function unavailableUnderstanding(
     claimCheck: null,
     savingRequest: null,
     reasonRequest: null,
+    resultQuestion: null,
     mentionsOutOfScopeFluid: lexicon?.mentionsOutOfScopeFluid(text) ?? false,
     mentionsOutOfScopeSystem: lexicon?.mentionsOutOfScopeSystem(text) ?? false,
     families: lexicon?.productFamilies(text) ?? [],

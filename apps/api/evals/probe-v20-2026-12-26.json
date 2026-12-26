@@ -1,0 +1,85 @@
+{
+  "description": "Putaran kelima belas: pertanyaan sehari-hari baru, belum pernah dicoba sebelumnya",
+  "cases": [
+    {
+      "id": "M01",
+      "turns": ["gimana cara tau pipa bocor di dalam tembok"]
+    },
+    {
+      "id": "M02",
+      "turns": ["pipa buat air panas dari water heater"]
+    },
+    {
+      "id": "M03",
+      "turns": ["kloset duduk goyang kenapa"]
+    },
+    {
+      "id": "M04",
+      "turns": ["buang air cucian piring ke got boleh?"]
+    },
+    {
+      "id": "M05",
+      "turns": ["air sumur bau besi pipanya harus apa"]
+    },
+    {
+      "id": "M06",
+      "turns": ["cara ngukur pipa yang bener gimana"]
+    },
+    {
+      "id": "M07",
+      "turns": ["pipa lewat bawah jalan mobil aman?"]
+    },
+    {
+      "id": "M08",
+      "turns": ["toren 1000 liter cukup buat 5 orang?"]
+    },
+    {
+      "id": "M09",
+      "turns": ["kenapa kloset harus ada lubang angin"]
+    },
+    {
+      "id": "M10",
+      "turns": ["pipa warna abu sama putih bedanya"]
+    },
+    {
+      "id": "M11",
+      "turns": ["stop kran macet ga bisa diputer"]
+    },
+    {
+      "id": "M12",
+      "turns": ["berapa batang pipa buat 1 kamar mandi"]
+    },
+    {
+      "id": "M13",
+      "turns": ["tukang gw salah pasang kemiringan gimana"]
+    },
+    {
+      "id": "M14",
+      "turns": ["can pvc pipe freeze"]
+    },
+    {
+      "id": "M15",
+      "turns": ["my shower pressure is weak"]
+    },
+    {
+      "id": "M16",
+      "turns": ["how do i cut pvc pipe"]
+    },
+    {
+      "id": "M17",
+      "turns": ["lem pipa kena tangan bahaya ga"]
+    },
+    {
+      "id": "M18",
+      "turns": ["pipa bocor di sambungan padahal baru dilem"]
+    },
+    {
+      "id": "M19",
+      "turns": ["wastafel bau got"]
+    },
+    {
+      "id": "M20",
+      "turns": ["ada garansinya ga"]
+    }
+  ]
+}

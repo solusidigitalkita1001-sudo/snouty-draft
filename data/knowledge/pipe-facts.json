@@ -3,8 +3,8 @@
   "facts": [
     {
       "topic": "vp vu",
-      "text": "VP dan VU adalah pipa uPVC standar JIS (Jepang, JIS K 6741) — lini yang di situs Pralon disebut Pipa Gold JIS: VP untuk air bertekanan, VU untuk saluran tak bertekanan seperti pembuangan dan ventilasi. AW dan D adalah kelas standar PRALON dengan pembagian fungsi yang serupa — AW bertekanan, D gravitasi. Bedanya ada di standar acuannya, sehingga ukuran dan tebal dinding mengikuti tabel standar masing-masing; pilih yang diminta spesifikasi proyek. Tekanan kerja tiap kelas mengikuti spesifikasi produk resmi Pralon.\n\nKelebihan dan kekurangannya soal kecocokan, bukan mutu bahan — keduanya uPVC:\n\n- **Kelebihan VP/VU:** mengikuti standar JIS, jadi tepat untuk proyek yang spesifikasinya mensyaratkan JIS.\n- **Kekurangan VP/VU:** ukuran dan tebal dindingnya mengikuti tabel JIS, bukan tabel PRALON, jadi bila dicampur dengan kelas AW/D pastikan ukuran yang disambung memang sama; ragam ukurannya pun berbeda (lihat daftar katalog di bawah).\n- **AW/D:** mengikuti standar PRALON, lazim untuk gedung dan perumahan yang tidak mensyaratkan JIS.",
-      "textEn": "VP and VU are uPVC pipes to the Japanese JIS standard (JIS K 6741) — the line Pralon’s own site calls Pipa Gold JIS: VP for pressurised water, VU for non-pressure lines such as drainage and venting. AW and D are PRALON standard classes with a similar split — AW pressurised, D gravity. The difference is the reference standard, so sizes and wall thickness follow each standard's table; choose the one the project specification asks for. Working pressure per class follows the official Pralon product specification.\n\nThe pros and cons are about fit, not material quality — both are uPVC:\n\n- **VP/VU pros:** they follow JIS, so they suit projects whose specification requires JIS.\n- **VP/VU cons:** sizes and wall thickness follow the JIS tables, not the PRALON tables, so when mixing with AW/D check that the joined sizes really match; the size range also differs (see the catalogue list below).\n- **AW/D:** follow the PRALON standard, common for buildings and housing that do not require JIS.",
+      "text": "VP dan VU pipa uPVC standar Jepang (JIS K 6741), di Pralon namanya Pipa Gold JIS. AW dan D ikut standar PRALON.\n\n- **VP dan AW:** untuk air bertekanan.\n- **VU dan D:** untuk saluran yang mengalir sendiri, seperti pembuangan dan ventilasi.\n\nBahannya sama, bedanya ukuran dan tebal dinding ikut tabel standar masing-masing. Pakai VP/VU kalau spesifikasi proyeknya minta JIS; selain itu AW dan D yang lazim. Kalau mau dicampur, pastikan dulu ukuran yang disambung memang sama.",
+      "textEn": "VP and VU are uPVC pipes to the Japanese standard (JIS K 6741); Pralon calls the line Pipa Gold JIS. AW and D follow the PRALON standard.\n\n- **VP and AW:** for pressurised water.\n- **VU and D:** for lines that flow by gravity, such as drainage and vents.\n\nThe material is the same; sizes and wall thickness follow each standard's own table. Use VP/VU when the project specification asks for JIS, otherwise AW and D are the usual choice. When mixing them, check first that the joined sizes really match.",
       "source": "Snouty Product Knowledge Master §6.4–6.5; nama lini \"Pipa Gold JIS\" dari pralon.com/product-detail/2 (data/catalog/images-pralon-com/mapping.csv)",
       "catalog": {
         "families": ["PVC VP", "PVC VU", "PVC AW", "PVC D"]
@@ -57,8 +57,8 @@
     },
     {
       "topic": "pipa gas",
-      "text": "Pipa gas ada di katalog Pralon: pipa polietilen khusus gas berwarna kuning — MDPE atau HDPE gas — yang disambung dengan las panas sehingga sambungannya menyatu; pipa PVC untuk air tidak dipakai untuk gas.\n\nMDPE (medium density) lebih lentur daripada HDPE dan lazim untuk jaringan distribusi gas serta sambungan rumah — tetapi MDPE bukan khusus gas: bahan yang sama dipakai juga untuk jaringan air. Yang membedakan pipa gas adalah warna kuningnya dan penandaan pada pipanya, bukan bahannya.\n\nInstalasi gas mengikuti ketentuan jaringan gas setempat dan dikerjakan pemasang yang berwenang.",
-      "textEn": "The Pralon catalogue does carry gas pipe: yellow polyethylene gas pipe — MDPE or HDPE gas grade — joined by heat fusion so the joints become one piece; PVC water pipe is not used for gas.\n\nMDPE (medium density) is more flexible than HDPE and common on gas distribution networks and house connections — but MDPE is not gas-only: the same material is used for water networks too. What marks a gas pipe is its yellow colour and the marking on it, not the material.\n\nGas installations follow the local gas network rules and are done by an authorised installer.",
+      "text": "Ada. Pipa gas Pralon berwarna kuning, bahannya polietilen (MDPE atau HDPE gas), dan disambung dengan las panas. Pipa PVC untuk air tidak boleh dipakai untuk gas.\n\nMDPE lebih lentur daripada HDPE dan lazim untuk sambungan rumah. Penandanya warna kuning dan tulisan di pipanya, karena bahan yang sama juga dipakai untuk air.\n\nPemasangannya harus oleh pemasang yang berwenang dan ikut ketentuan jaringan gas setempat.",
+      "textEn": "Yes, the Pralon catalogue has it. Pralon gas pipe is yellow polyethylene (MDPE or HDPE gas grade), joined by heat fusion. PVC water pipe must not be used for gas.\n\nMDPE is more flexible than HDPE and common for house connections. Look for the yellow colour and the marking on the pipe, because the same material is also used for water.\n\nIt has to be installed by an authorised installer, following the local gas network rules.",
       "source": "Katalog aktif Pralon (MDPE, HDPE Gas); praktik umum jaringan gas",
       "catalog": {
         "families": ["MDPE", "HDPE"],
@@ -109,8 +109,8 @@
     },
     {
       "topic": "solvent cement",
-      "text": "Pralon punya lem PVC sendiri (solvent cement), ada dua:\n\n- **Quick dry** untuk diameter 1/2\" sampai 3\".\n- **Slow dry** untuk 4\" sampai 12\", karena butuh waktu lebih lama untuk diluruskan dan ditahan sebelum lemnya mengeras.\n\nCara kerjanya melarutkan sedikit permukaan pipa dan socket fitting, jadi begitu pelarutnya menguap keduanya menyatu, bukan cuma menempel.\n\nLangkahnya:\n\n1. Potong rata, lalu bersihkan.\n2. Oles di pipa dan socket.\n3. Masukkan sampai batas, tahan sebentar.\n4. Biarkan kering sebelum dialiri.\n\nWaktu tahan dan keringnya ada di lembar data solvent cement Pralon; lembar data dan ukuran kemasannya bisa diminta ke tim teknis Pralon.",
-      "textEn": "Pralon solvent cement (PVC glue) comes in two kinds: quick dry for 1/2\" to 3\" and slow dry for 4\" to 12\" — a large joint needs longer to align and hold before the cement sets.\n\nSolvent cement works by softening a thin layer of the pipe and the fitting socket; as the solvent evaporates the two surfaces fuse into one piece — it does not just stick like ordinary glue. Steps: cut square, clean, apply to pipe and socket, push in to the mark, hold briefly, then let it cure before filling; hold and cure times follow the Pralon solvent-cement data sheet.\n\nPack sizes and the solvent-cement data sheet are available from the Pralon technical team.",
+      "text": "Pralon punya lem PVC sendiri (solvent cement), ada dua:\n\n- **Quick dry** untuk ukuran 1/2\" sampai 3\".\n- **Slow dry** untuk 4\" sampai 12\", karena butuh waktu lebih lama untuk diluruskan.\n\nCara pakainya:\n\n1. Potong rata, lalu bersihkan.\n2. Oles di pipa dan socket.\n3. Masukkan sampai batas, tahan sebentar.\n4. Biarkan kering sebelum dialiri.\n\nWaktu kering dan ukuran kemasannya ada di lembar data, bisa diminta ke tim teknis Pralon.",
+      "textEn": "Pralon has its own PVC glue (solvent cement), in two kinds:\n\n- **Quick dry** for 1/2\" to 3\".\n- **Slow dry** for 4\" to 12\", because a large joint takes longer to align.\n\nHow to use it:\n\n1. Cut square, then clean.\n2. Apply to the pipe and the socket.\n3. Push in to the mark and hold briefly.\n4. Let it cure before running water.\n\nCure times and pack sizes are in the data sheet, available from the Pralon technical team.",
       "source": "Snouty Product Knowledge Master §18.2, §19 (PT CLA: quick dry sampai 3\", slow dry di atas 3\"); rentang ukuran dikonfirmasi sales Pralon 2026-11-03",
       "gap": "kemasan dan lembar data solvent cement",
       "question": "Lem pipa PVC pakai yang mana?",
@@ -210,8 +210,8 @@
     },
     {
       "topic": "air minum",
-      "text": "Untuk air minum, Pralon membuat pipa uPVC SNI seri S yang dibuat dan diuji menurut standar air minum. Formulasi Calcium-Zinc yang bebas timbal termasuk dalam daftar sertifikasi Pralon. Nomor sertifikat dan masa berlakunya bisa diminta ke tim Pralon.\n\nSatu hal yang sering dikira sama: bahan yang lazim dipakai mengalirkan air belum tentu sudah dinyatakan aman untuk kontak air minum. Keamanannya ditentukan uji zat yang terlarut dari bahannya — skema yang dipakai antara lain NSF/ANSI 61 di Amerika, WRAS/BS 6920 di Inggris, dan KTW–DVGW W270 di Jerman — dan skema-skema itu bersifat nasional, tidak saling menggantikan. Jadi untuk jalur air minum yang diperiksa bukan jenis bahannya saja, melainkan sertifikat kontak air minum produk yang dipakai.",
-      "textEn": "For drinking water Pralon makes uPVC SNI S-series pipe, made and tested to the drinking-water standard. The lead-free Calcium-Zinc formulation is on Pralon’s certification list. Certificate numbers and validity can be requested from the Pralon team.\n\nOne thing often assumed to be the same: a material commonly used to carry water is not automatically approved for drinking-water contact. Safety is decided by testing what leaches out of the material — schemes include NSF/ANSI 61 in the United States, WRAS/BS 6920 in the United Kingdom, and KTW–DVGW W270 in Germany — and those schemes are national and do not substitute for one another. So for a drinking-water line what gets checked is not the material type alone but the potable-contact certificate of the product used.",
+      "text": "Untuk air minum, pakai pipa uPVC SNI seri S dari Pralon, yang dibuat dan diuji menurut standar air minum. Formulasinya Calcium-Zinc yang bebas timbal.\n\nYang membuktikan pipa aman untuk air minum adalah sertifikatnya, bukan jenis bahannya saja. Nomor sertifikat dan masa berlakunya bisa diminta ke tim Pralon.",
+      "textEn": "For drinking water, use Pralon uPVC SNI S-series pipe, made and tested to the drinking-water standard. The formulation is lead-free Calcium-Zinc.\n\nWhat proves a pipe is safe for drinking water is its certificate, not the material alone. Certificate numbers and validity can be requested from the Pralon team.",
       "source": "pipe-facts sni (SNI air minum seri S); Snouty Product Knowledge Master §29.3 (Calcium Zinc / Bebas Timbal); Skema sertifikasi kontak air minum: NSF/ANSI 61 (AS, zat yang terlarut dari bahan), NSF/ANSI 372 (batas timbal), WRAS/BS 6920 (Inggris), KTW–DVGW W270 dan EN 16421 (Jerman). Masing-masing skema nasional dan tidak saling menggantikan",
       "catalog": {
         "families": ["PVC S-10"]
@@ -271,8 +271,8 @@
     },
     {
       "topic": "pipa pembuangan",
-      "text": "Ukuran sambungan minimum tiap alat: kloset 4\", shower atau floor drain 2\", bak cuci dapur 1½\", wastafel 1¼\", dan mesin cuci 2\" lewat standpipe dengan perangkap sendiri. Pipanya kelas D atau SNI air buangan, bukan kelas AW, dan dipasang miring ke arah buangan karena airnya mengalir sendiri: kemiringan 2 %, sekitar 2 cm turun tiap meter. Kalau kurang miring, kotorannya mengendap di pipa.\n\nBahannya uPVC. PP-R dan PE-X dibuat untuk jalur air panas dan dingin yang bertekanan, bukan untuk buangan. Angka-angka ini acuan International Plumbing Code dan belum divalidasi tim teknis Pralon.",
-      "textEn": "Drain pipes flow by gravity, so they are laid sloping towards the outlet.\n\nHorizontal drains are calculated at a 2 % slope, about 2 cm fall per metre. Minimum connection size per fixture: toilet 4\", shower or floor drain 2\", kitchen sink 1½\", washbasin 1¼\".\n\nA domestic washing machine connects to a standpipe with its own trap, 2\" minimum — the same as a shower or floor drain; on the clean-water side it is one outlet like any tap, so name the tap and it is counted. The pipe is class D or SNI wastewater pipe, not class AW.\n\nThe material is uPVC: PP-R and PE-X are made for pressurised hot and cold water lines inside a building, not for gravity drains, so neither replaces a drain pipe. These figures are International Plumbing Code references used by the drainage calculation and are not yet validated by the Pralon technical team.",
+      "text": "Pakai pipa uPVC kelas D atau SNI air buangan, bukan kelas AW. Ukuran sambungan minimum tiap alat:\n\n- **Kloset:** 4\"\n- **Shower, floor drain, mesin cuci:** 2\"\n- **Bak cuci dapur:** 1½\"\n- **Wastafel:** 1¼\"\n\nPasang dengan kemiringan 2 %, sekitar 2 cm turun tiap meter, supaya kotorannya tidak mengendap. Mesin cuci perlu standpipe dengan perangkap sendiri. PP-R dan PE-X untuk air bertekanan, bukan untuk buangan.\n\nAngkanya acuan International Plumbing Code dan belum divalidasi tim teknis Pralon.",
+      "textEn": "Use uPVC class D or SNI wastewater pipe, not class AW. Minimum connection size per fixture:\n\n- **Toilet:** 4\"\n- **Shower, floor drain, washing machine:** 2\"\n- **Kitchen sink:** 1½\"\n- **Washbasin:** 1¼\"\n\nLay it at a 2 % slope, about 2 cm fall per metre, so waste does not settle. A washing machine needs a standpipe with its own trap. PP-R and PE-X are for pressurised water, not for drains.\n\nThese are International Plumbing Code references and are not yet validated by the Pralon technical team.",
       "source": "packages/engineering group-j-waste ENG-602 (IPC Tabel 710.1(1), kemiringan 2 %); compute-house-waste FIXTURE_MIN (IPC Tabel 709.1) kloset 4\" dan standpipe mesin cuci 2\" (IPC Tabel 709.1, clothes washer) — REQUIRES_DOMAIN_VALIDATION",
       "catalog": {
         "families": ["PVC D"]
@@ -402,8 +402,8 @@
     },
     {
       "topic": "jenis pipa baru",
-      "text": "Tidak ada satu bahan \"generasi berikutnya\" yang menggantikan uPVC dan HDPE untuk air bersih — yang ada bahan lain dengan keunggulan di kondisi yang berbeda, dan lebih baru tidak otomatis lebih baik.\n\nUntuk jalur air di dalam bangunan, industri memakai PP-R (seri standar ISO 15874), PE-X (ISO 15875), dan PE-RT (ISO 22391). Ketiganya memang dirancang untuk air panas sekaligus air dingin dan disambung dengan las panas atau fitting mekanis, jadi unggul di jalur air panas. Batasnya: ukurannya terbatas pada diameter dalam gedung, harganya lebih tinggi, dan pemasangannya butuh alat las khusus.\n\nUntuk air dingin dan jalur distribusi, uPVC dan HDPE masih jadi pilihan utama justru karena ragam ukurannya sampai diameter besar, biayanya, dan cara sambungnya yang tidak menuntut alat mahal. HDPE mengikuti ISO 4427, yang di Indonesia diadopsi sebagai SNI 4829 untuk instalasi air minum.\n\nDari semua itu, yang dibuat Pralon adalah uPVC dan HDPE. PP-R, PE-X, dan PE-RT bukan produk Pralon.",
-      "textEn": "There is no single \"next generation\" material replacing uPVC and HDPE for clean water — there are other materials that win under different conditions, and newer is not automatically better.\n\nFor water runs inside a building the industry uses PP-R (the ISO 15874 series), PE-X (ISO 15875), and PE-RT (ISO 22391). All three are designed for hot as well as cold water and are joined by heat fusion or mechanical fittings, so they win on hot-water runs. The limits: sizes stop at in-building diameters, they cost more, and installation needs a dedicated welding tool.\n\nFor cold water and distribution mains, uPVC and HDPE remain the main choice precisely because of the size range up to large diameters, the cost, and joining methods that need no expensive tooling. HDPE follows ISO 4427, adopted in Indonesia as SNI 4829 for drinking-water installations.\n\nOf all these, Pralon makes uPVC and HDPE. PP-R, PE-X, and PE-RT are not Pralon products.",
+      "text": "Tidak ada satu bahan baru yang menggantikan uPVC dan HDPE untuk air bersih. Lebih baru tidak otomatis lebih baik.\n\n- **Air panas di dalam bangunan:** PP-R (ISO 15874), PE-X (ISO 15875), dan PE-RT (ISO 22391) lebih cocok karena tahan panas. Harganya lebih tinggi dan perlu alat sambung khusus.\n- **Air dingin dan jalur distribusi:** uPVC dan HDPE masih jadi pilihan utama karena ukurannya lengkap sampai besar, lebih murah, dan gampang disambung.\n\nPralon membuat uPVC dan HDPE. PP-R, PE-X, dan PE-RT bukan produk Pralon.",
+      "textEn": "No single new material replaces uPVC and HDPE for clean water. Newer is not automatically better.\n\n- **Hot water inside a building:** PP-R (ISO 15874), PE-X (ISO 15875), and PE-RT (ISO 22391) fit better because they take the heat. They cost more and need a special joining tool.\n- **Cold water and distribution lines:** uPVC and HDPE remain the main choice because sizes run up to large diameters, they cost less, and they are easy to join.\n\nPralon makes uPVC and HDPE. PP-R, PE-X, and PE-RT are not Pralon products.",
       "source": "ISO 15874 (PP, air panas dan dingin), ISO 15875 (PE-X), ISO 22391 (PE-RT), ISO 4427 (PE) — diadopsi Indonesia sebagai SNI 4829-1/2/3:2015 untuk instalasi air minum. Bahan non-Pralon dibahas sebagai konteks industri, bukan rekomendasi produk (CLAUDE.md, kebijakan kompetitor)",
       "question": "Adakah jenis pipa yang lebih baru?",
       "questionEn": "Are there newer types of pipe?"
@@ -489,16 +489,16 @@
     },
     {
       "topic": "bahan di luar katalog",
-      "text": "Di luar uPVC dan HDPE yang dibuat Pralon, industri perpipaan air memakai beberapa bahan lain, dan masing-masing punya tempatnya sendiri.\n\nDi dalam bangunan: PP-R, PE-X, dan PE-RT untuk jalur air panas dan dingin; tembaga dan stainless untuk jalur yang menuntut suhu tinggi atau tekanan tinggi.\n\nDi jalur distribusi dan transmisi besar: ductile iron dan baja untuk diameter besar dan tekanan tinggi, serta GRP untuk jalur besar yang perlu tahan korosi dengan bobot ringan. Galvanis masih ditemui di bangunan lama, tetapi untuk air bersih sudah jarang dipakai di jalur baru karena berkarat dari dalam dan penampangnya menyempit seiring waktu.\n\nDari keluarga PVC sendiri ada PVC-O, yaitu uPVC yang molekulnya diorientasikan (molecularly oriented, standarnya ISO 16422): orientasi itu membuat dindingnya lebih kuat menahan tekanan dan lebih tahan terhadap benturan serta rambatan retak, sehingga pada tekanan kerja yang sama dindingnya bisa lebih tipis dan diameter dalamnya lebih besar. Ia dipakai pada jalur distribusi air bersih bertekanan, disambung dengan rubber ring, dan tidak dibuat Pralon.\n\nMana yang cocok ditentukan kondisi jalurnya — suhu, tekanan, diameter, cara pemasangan, dan apakah airnya untuk diminum — bukan oleh bahan mana yang paling baru. Yang direkomendasikan di sini tetap produk Pralon; bahan lain disebut sebagai konteks supaya perbandingannya jujur.",
-      "textEn": "Beyond the uPVC and HDPE that Pralon makes, the water piping industry uses several other materials, each with its own place.\n\nInside buildings: PP-R, PE-X, and PE-RT for hot and cold water runs; copper and stainless steel where high temperature or high pressure is demanded.\n\nOn distribution and large transmission mains: ductile iron and steel for large diameters and high pressure, and GRP for large lines needing corrosion resistance at low weight. Galvanised steel is still found in older buildings, but it is now rare on new clean-water runs because it rusts from the inside and its bore narrows over time.\n\nWithin the PVC family itself there is PVC-O, uPVC whose molecules are oriented (molecularly oriented, standardised in ISO 16422): that orientation makes the wall stronger against pressure and more resistant to impact and crack propagation, so at the same working pressure the wall can be thinner and the bore larger. It is used on pressurised clean-water distribution mains, jointed with rubber rings, and Pralon does not make it.\n\nWhich one fits is decided by the conditions of the run — temperature, pressure, diameter, how it is installed, and whether the water is for drinking — not by which material is newest. What is recommended here remains Pralon products; other materials are named as context so the comparison is honest.",
+      "text": "Pralon membuat pipa uPVC dan HDPE. Bahan lain yang dipakai di industri, masing-masing ada tempatnya:\n\n- **PP-R, PE-X, PE-RT:** air panas dan dingin di dalam bangunan.\n- **Tembaga dan stainless:** suhu atau tekanan tinggi.\n- **Ductile iron, baja, GRP:** jalur besar bertekanan.\n- **PVC-O:** uPVC yang molekulnya diorientasikan (ISO 16422), jadi dindingnya lebih kuat dan bisa lebih tipis. Dipakai di distribusi air bertekanan, tidak dibuat Pralon.\n- **Galvanis:** masih ada di bangunan lama, tapi lama-lama berkarat dan menyempit di dalam.\n\nYang menentukan pilihannya suhu, tekanan, ukuran, dan apakah airnya untuk diminum. Yang direkomendasikan di sini tetap produk Pralon.",
+      "textEn": "Pralon makes uPVC and HDPE pipe. Other materials used in the industry each have their place:\n\n- **PP-R, PE-X, PE-RT:** hot and cold water inside buildings.\n- **Copper and stainless steel:** high temperature or high pressure.\n- **Ductile iron, steel, GRP:** large pressurised mains.\n- **PVC-O:** uPVC with oriented molecules (ISO 16422), so the wall is stronger and can be thinner. Used on pressurised water distribution; Pralon does not make it.\n- **Galvanised steel:** still found in older buildings, but it rusts and narrows inside over time.\n\nWhat decides the choice is temperature, pressure, size, and whether the water is for drinking. What is recommended here remains Pralon products.",
       "source": "Seri standar ISO untuk bahan plastik air panas/dingin (ISO 15874 PP, ISO 15875 PE-X, ISO 22391 PE-RT) dan ISO 4427/SNI 4829 untuk PE air minum; bahan logam dan GRP dari praktik umum jaringan air minum. Konteks industri, bukan rekomendasi produk; PVC-O menurut ISO 16422",
       "question": "Bahan pipa apa lagi selain PVC dan HDPE?",
       "questionEn": "What pipe materials exist besides PVC and HDPE?"
     },
     {
       "topic": "pompa",
-      "text": "Pompa bukan produk Pralon: yang dibuat Pralon pipa, fitting, dan solvent cement. Merek dan tipe pompanya dipilih bersama pemasok pompa — yang keluar dari hitungan di sini adalah dua angka yang dipakai untuk memilihnya, yaitu debit yang harus dialirkan dan head total yang harus diatasi pompa.\n\nHead total adalah jumlah dari beda tinggi statis — dari muka air di sumbernya sampai titik tertinggi, misalnya toren di atap — ditambah kerugian tekanan sepanjang pipa, fitting, dan katup, ditambah tekanan sisa yang diminta di titik pemakaian. Ukuran pipa ikut menentukannya: pipa yang terlalu kecil menaikkan kecepatan air dan kerugian tekanannya, sehingga pompanya harus bekerja lebih berat; pipa yang pas menurunkan head yang harus ia atasi.\n\nDi gedung bertingkat, pompa transfer memindahkan air dari tangki bawah ke tangki atas dan distribusinya turun secara gravitasi; pompa dorong dipakai bila tekanan gravitasi itu belum cukup di lantai teratas. Di rumah dengan sumur, pompa menarik air ke toren, dan kedalaman muka airnya yang menentukan jenis pompanya.\n\nSambungan pipa ke pompa dibuat lewat fitting berdrat atau flange: uPVC memakai fitting berdrat atau flange, HDPE memakai stub end dengan flange.",
-      "textEn": "Pumps are not a Pralon product: what Pralon makes is pipe, fittings, and solvent cement. The pump brand and model are chosen with a pump supplier — what comes out of the calculation here are the two numbers used to choose it: the flow that has to be delivered and the total head the pump has to overcome.\n\nTotal head is the static lift — from the water level at the source up to the highest point, a roof tank for instance — plus the pressure lost along the pipe, fittings, and valves, plus the residual pressure required at the outlet. Pipe size is part of it: a pipe that is too small raises the water velocity and the pressure loss with it, so the pump has to work harder; a well-sized pipe lowers the head it has to overcome.\n\nIn a multi-storey building a transfer pump moves water from the ground tank to the roof tank and distribution comes down by gravity; a booster pump is used when that gravity pressure is not enough on the top floor. In a house with a well, the pump lifts water to the tank, and the depth of the water level decides what kind of pump that is.\n\nPipe is connected to a pump through threaded fittings or a flange: uPVC with a threaded fitting or flange, HDPE with a stub end and flange.",
+      "text": "Pompa bukan produk Pralon, jadi merek dan tipenya dipilih bersama penjual pompa. Yang perlu dibawa ke sana dua angka:\n\n- **Debit:** berapa liter per menit yang harus mengalir.\n- **Head total:** tinggi angkat dari muka air sampai titik tertinggi, ditambah tekanan yang hilang di pipa dan sisa tekanan di keran.\n\nJenisnya ikut tugasnya:\n\n- **Pompa sumur** menarik air ke toren; kedalaman airnya yang menentukan tipenya.\n- **Pompa transfer** memindahkan air dari tandon bawah ke toren.\n- **Pompa pendorong** dipasang kalau air di lantai atas kurang kencang.\n\nSebutkan jumlah lantai dan sumber airnya, nanti kebutuhannya saya hitungkan.",
+      "textEn": "Pumps are not a Pralon product, so the brand and model are chosen with a pump supplier. Bring two numbers:\n\n- **Flow:** how many litres per minute have to be delivered.\n- **Total head:** the lift from the water level to the highest point, plus the pressure lost in the pipe and what is left at the tap.\n\nThe type follows the job:\n\n- **A well pump** lifts water to the tank; the water depth decides the type.\n- **A transfer pump** moves water from the ground tank to the roof tank.\n- **A booster pump** is fitted when the pressure upstairs is weak.\n\nTell me the number of floors and the water source and I will work out what is needed.",
       "source": "Katalog Pralon (pipa, fitting, solvent cement — tidak memuat pompa) dan praktik umum instalasi pompa air; debit dan head total mengikuti perhitungan hidrolik yang dipakai SNOUTY. Jenis dan ukuran pompa ditentukan pemasok pompa, bukan di sini",
       "question": "Pompa apa yang dibutuhkan?",
       "questionEn": "What pump is needed?"
@@ -513,8 +513,8 @@
     },
     {
       "topic": "pipa casing",
-      "text": "Di katalog Pralon tidak ada produk yang bernama pipa casing. Casing adalah sebutan fungsi, bukan jenis pipa: pipa yang menahan dinding lubang bor supaya tidak runtuh dan menjaga airnya tetap bersih. Yang dipakai untuk fungsi itu dipilih dari kedalaman sumur, cara pengeborannya, dan kondisi tanahnya, jadi kontraktor pengeboran dan tim teknis yang menentukannya — bukan saya, dan tidak ada ukuran Pralon yang bisa saya sebut untuk itu.\n\nYang bisa saya hitung dari sumur adalah jalur airnya: pipa dari pompa ke tandon, ukuran pipa distribusinya di dalam rumah atau jaringan, dan debit serta head yang dibutuhkan pompanya. Sebut kedalaman sumur, jarak ke tandon, dan tinggi tandonnya, lalu jalur itu saya hitung.",
-      "textEn": "The Pralon catalogue has no product called casing pipe. Casing names a function, not a pipe type: the pipe that holds the borehole wall open and keeps the water clean. What serves that function is chosen from the well depth, the drilling method, and the ground conditions, so the drilling contractor and the technical team decide it — not me, and there is no Pralon size I can name for it.\n\nWhat I can work out from a well is the water line: the pipe from the pump to the tank, the distribution pipe sizes in the house or network, and the flow and head the pump needs. Give me the well depth, the distance to the tank, and the tank height, and I will calculate that line.",
+      "text": "Di katalog Pralon tidak ada produk yang bernama pipa casing. Casing itu sebutan fungsinya: pipa yang menahan dinding lubang bor supaya tidak runtuh. Pipa yang dipakai ditentukan kontraktor pengeboran dan tim teknis dari kedalaman sumur dan kondisi tanahnya.\n\nYang bisa saya hitung jalur airnya: pipa dari pompa ke tandon, lalu sampai ke dalam rumah. Sebutkan kedalaman sumur, jarak ke tandon, dan tinggi tandonnya.",
+      "textEn": "The Pralon catalogue has no product called casing pipe. Casing names the job: the pipe that keeps the borehole wall from collapsing. The drilling contractor and the technical team choose the pipe from the well depth and the ground conditions.\n\nWhat I can work out is the water line, from the pump to the tank and into the house. Tell me the well depth, the distance to the tank, and the tank height.",
       "source": "Katalog produk Pralon aktif (tidak ada keluarga atau produk bernama casing); keputusan pemilik 2026-11-04 — katakan nama itu tidak ada, lalu tawarkan hitungan jalur sumurnya",
       "catalogAnswer": true,
       "gap": "pernyataan resmi Pralon tentang pemakaian pipanya sebagai casing sumur dan batas kedalamannya",
@@ -523,8 +523,8 @@
     },
     {
       "topic": "proteksi kebakaran",
-      "text": "Pipa uPVC dan HDPE bukan pipa proteksi kebakaran. Jaringan sprinkler dan pipa tegak hidran dirancang menurut standar proteksi kebakarannya sendiri, dan jalur pemadamnya memakai pipa logam atau pipa yang khusus terdaftar untuk sistem itu — ia harus bertahan pada tekanan tetap bertahun-tahun, tahan panas kebakaran di sekitarnya, dan tersambung dengan cara yang teruji untuk pekerjaan itu.\n\nPralon tidak membuat pipa proteksi kebakaran, jadi di katalognya tidak ada keluarga untuk pekerjaan itu. Di proyek yang sama pipa Pralon tetap dipakai untuk jalur air bersih dan jalur pembuangannya, dan jalur itu bisa saya hitung.",
-      "textEn": "uPVC and HDPE are not fire-protection pipe. Sprinkler networks and hydrant standpipes are designed to fire-protection standards of their own, and the firefighting line runs in metal pipe or pipe specifically listed for that system — it has to hold a standing pressure for years, survive the heat of a fire around it, and be joined in a way tested for the job.\n\nPralon does not make fire-protection pipe, so its catalogue has no family for that work. On the same project Pralon pipe still carries the clean-water and the drainage lines, and those I can size.",
+      "text": "Pipa uPVC dan HDPE bukan untuk pemadam kebakaran, dan Pralon tidak membuat pipa untuk itu. Jalur sprinkler dan hidran memakai pipa logam atau pipa yang khusus terdaftar untuk sistem kebakaran, karena harus tahan panas dan tekanan terus-menerus.\n\nDi proyek yang sama, pipa Pralon tetap dipakai untuk air bersih dan pembuangannya, dan jalur itu bisa saya hitung.",
+      "textEn": "uPVC and HDPE pipe are not fire-protection pipe, and Pralon does not make any. Sprinkler and hydrant lines run in metal pipe or pipe specifically listed for fire systems, because it has to hold pressure constantly and survive heat.\n\nOn the same project Pralon pipe still carries the clean water and the drainage, and those I can size.",
       "source": "Katalog produk Pralon aktif (tidak ada keluarga proteksi kebakaran); sistem sprinkler dan pipa tegak-slang punya standar perencanaannya sendiri di luar materi Pralon. Bahan non-Pralon dibahas sebagai konteks, bukan rekomendasi produk (CLAUDE.md, kebijakan kompetitor)",
       "catalogAnswer": true,
       "gap": "acuan standar proteksi kebakaran yang dipakai Pralon sebagai rujukan resmi",
@@ -533,8 +533,8 @@
     },
     {
       "topic": "air laut",
-      "text": "uPVC dan HDPE tidak berkarat, jadi air asin tidak mengikis pipanya seperti pada pipa logam — itu yang membuat pipa plastik banyak dipakai di lingkungan pantai dan tambak.\n\nYang menentukan pilihannya bukan air lautnya, melainkan tekanan di jalur itu: jalur bertekanan memakai pipa yang kelas tekanannya tertulis (uPVC kelas AW atau HDPE PE100 dengan PN-nya), dan saluran yang mengalir karena gravitasi memakai kelas non-tekan. Pipa yang terpasang di tempat terbuka juga perlu dilindungi dari sinar matahari langsung.\n\nPanduan tertulis Pralon untuk air laut belum ada di data yang saya pegang, jadi rancangan jalurnya dipastikan tim teknis Pralon.",
-      "textEn": "uPVC and HDPE do not rust, so salt water does not eat the pipe the way it eats metal — that is why plastic pipe is common on the coast and in aquaculture ponds.\n\nWhat decides the choice is not the sea water but the pressure in the line: a pressurised run uses pipe with a stated pressure class (uPVC class AW, or HDPE PE100 with its PN), and a line that flows by gravity uses a non-pressure class. Pipe out in the open also needs shielding from direct sunlight.\n\nPralon has no written guidance for sea water in the data I hold, so the Pralon technical team confirms the design.",
+      "text": "Pipa uPVC dan HDPE tahan air laut karena tidak berkarat. Pilihannya ikut tekanan di jalurnya:\n\n- **Jalur bertekanan:** uPVC kelas AW atau HDPE PE100.\n- **Saluran yang mengalir sendiri:** pipa kelas non-tekan.\n\nPipa di tempat terbuka perlu dilindungi dari matahari langsung. Panduan tertulis Pralon untuk air laut belum ada, jadi rancangannya pastikan dulu ke tim teknis Pralon.",
+      "textEn": "uPVC and HDPE pipe withstand sea water because they do not rust. The choice follows the pressure in the line:\n\n- **Pressurised line:** uPVC class AW or HDPE PE100.\n- **Line that flows by gravity:** a non-pressure class.\n\nPipe in the open needs shielding from direct sun. Pralon has no written guidance for sea water yet, so confirm the design with the Pralon technical team.",
       "source": "Snouty Product Knowledge Master §3.1 (tahan karat, tidak terpengaruh korosi), §sinar matahari; kelas tekanan dari tabel standar Pralon. Panduan air laut belum tersedia",
       "gap": "panduan resmi Pralon untuk air laut dan tambak",
       "question": "Pipa untuk air laut pakai apa?",
@@ -570,8 +570,8 @@
     },
     {
       "topic": "ukuran lebih besar",
-      "text": "Pipa yang lebih besar tidak bikin air lebih deras, malah mengalirnya lebih pelan. Tekanan di keran datangnya dari tinggi toren, PDAM, atau pompa, dan aliran tiap keran tetap dibatasi sambungan ½\" ke alatnya. Pipa besar cuma mengurangi tekanan yang hilang di jalan, jadi baru terasa kalau jalurnya panjang dan tekanannya pas-pasan, dan itu sudah ikut diperiksa di hitungannya.\n\nKecepatan airnya dijaga antara 0,6 dan 2 m/s. Di bawah 0,6 m/s endapan gampang menumpuk, padahal harga pipa dan fittingnya naik tajam per ukuran. Kalau airnya terasa kecil, yang biasanya perlu dibenahi tinggi toren, pompa, atau sambungan yang menyempit.\n\nAngka itu belum divalidasi tim teknis Pralon.",
-      "textEn": "Pipe size is worked out from the peak flow that actually runs, keeping water speed between 0.6 and 2 m/s.\n\nA pipe larger than the calculated size makes the water move more slowly, not more strongly: the pressure at a tap comes from the tank height, the mains or a pump, and the flow at each tap is limited by the ½\" connection to the fixture. A larger pipe only reduces the pressure lost along the pipe — useful when the run is long and the pressure is tight, which the calculation already checks.\n\nBelow 0.6 m/s sediment settles more easily, while pipe and fitting prices rise steeply with each size. When the water feels weak, the fix is usually the tank height, the pump or a narrowed connection, not the main pipe diameter.\n\nThat figure is not yet validated by the Pralon technical team.",
+      "text": "Pipa yang lebih besar tidak bikin air lebih deras, malah mengalirnya lebih pelan. Tekanan di keran datangnya dari tinggi toren, PDAM, atau pompa.\n\nPipa besar cuma mengurangi tekanan yang hilang di jalan, jadi baru terasa kalau jalurnya panjang. Kalau kebesaran, endapan gampang menumpuk dan harganya naik tajam.\n\nKalau airnya terasa kecil, yang biasanya perlu dibenahi tinggi toren, pompa, atau sambungan yang menyempit.\n\nPenjelasan ini belum divalidasi tim teknis Pralon.",
+      "textEn": "A larger pipe does not make the water stronger; it makes it move more slowly. The pressure at a tap comes from the tank height, the mains, or a pump.\n\nA larger pipe only reduces the pressure lost along the way, so you notice it only on a long run. If it is too large, sediment settles easily and the price climbs steeply.\n\nWhen the water feels weak, the fix is usually the tank height, the pump, or a narrowed connection.\n\nThis is not yet validated by the Pralon technical team.",
       "source": "Batas kecepatan 0,6–2 m/s dari registry asumsi (VELOCITY_MIN_SELF_CLEANING, VELOCITY_MAX_PLASTIC, ENG-010); sambungan alat ½\" (asumsi solusi) — REQUIRES_DOMAIN_VALIDATION",
       "question": "Bolehkah memakai pipa yang lebih besar?",
       "questionEn": "Can I use a larger pipe?"
@@ -1287,6 +1287,196 @@
       "answerFirst": "always",
       "question": "Berapa jarak pipa air bersih dan air kotor?",
       "questionEn": "How far apart should water and sewer pipes be?"
+    },
+    {
+      "topic": "pompa nyala terus",
+      "text": "Pompa yang tidak mau mati biasanya karena tekanannya tidak pernah penuh. Cek berurutan:\n\n1. **Ada yang bocor.** Tutup semua keran dan kloset. Kalau pompanya tetap nyala, airnya keluar di suatu tempat.\n2. **Air sumbernya kurang.** Sumur atau tandon yang hampir kosong bikin pompa jalan tanpa hasil. Matikan dulu supaya tidak rusak.\n3. **Otomatisnya bermasalah.** Pressure switch atau pelampung toren yang macet tidak memutus listriknya.\n4. **Katup searah bocor.** Air turun lagi ke sumur begitu pompanya berhenti, lalu pompa nyala lagi.\n\nNomor 3 dan 4 sebaiknya dikerjakan tukang pompa.",
+      "textEn": "A pump that will not stop usually never reaches full pressure. Check in this order:\n\n1. **A leak.** Close every tap and toilet. If the pump keeps running, water is escaping somewhere.\n2. **Not enough water at the source.** With an almost empty well or tank the pump runs for nothing. Switch it off first so it is not damaged.\n3. **The automatic control.** A stuck pressure switch or tank float does not cut the power.\n4. **A leaking check valve.** Water runs back into the well when the pump stops, and the pump starts again.\n\nLeave numbers 3 and 4 to a pump technician.",
+      "source": "Praktik umum instalasi air rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Kenapa pompa air nyala terus?",
+      "questionEn": "Why does my pump keep running?"
+    },
+    {
+      "topic": "sumur resapan",
+      "text": "Sumur resapan menampung air hujan atau air bekas cucian supaya meresap ke tanah. Garis besarnya:\n\n1. Pilih tempat yang tanahnya menyerap, jauh dari pondasi, sumur air bersih, dan septic tank.\n2. Gali, lalu tahan dindingnya dengan buis beton atau bata berongga. Dasarnya tidak disemen.\n3. Isi dasarnya dengan kerikil atau ijuk.\n4. Alirkan airnya lewat pipa uPVC kelas D yang dipasang miring.\n5. Beri pipa pelimpah ke saluran umum untuk hujan deras, lalu tutup.\n\nUkuran dan jaraknya diatur pemerintah daerah, jadi cek dulu ke dinas setempat. Air kloset tidak boleh masuk ke sini.",
+      "textEn": "A soakaway holds rainwater or wash water so it can seep into the ground. In outline:\n\n1. Pick a spot where the soil drains, away from foundations, the clean water well, and the septic tank.\n2. Dig it, then hold the wall with concrete rings or open brickwork. Leave the bottom unsealed.\n3. Put gravel at the bottom.\n4. Bring the water in through a sloping uPVC class D pipe.\n5. Add an overflow pipe to the public drain for heavy rain, then cover it.\n\nSize and distances are set by the local authority, so check there first. Toilet waste must not go in.",
+      "source": "Praktik umum instalasi air rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Cara membuat sumur resapan bagaimana?",
+      "questionEn": "How do I build a soakaway?"
+    },
+    {
+      "topic": "kloset ke septic tank",
+      "text": "Yang membatasi bukan jaraknya, tapi kemiringan pipanya. Pipa kloset turun sekitar 2 cm tiap meter, jadi jarak 10 meter berarti ujungnya 20 cm lebih rendah.\n\n- Makin dekat dan makin lurus, makin jarang mampet.\n- Pakai pipa kelas D ukuran 4\".\n- Kalau jalurnya panjang atau berbelok, pasang bak kontrol supaya gampang dibersihkan.\n\nAngka kemiringan dan ukurannya acuan International Plumbing Code, belum divalidasi tim teknis Pralon.",
+      "textEn": "The limit is not the distance but the slope. A toilet pipe falls about 2 cm per metre, so 10 metres means the far end sits 20 cm lower.\n\n- The shorter and straighter the run, the less often it clogs.\n- Use 4\" class D pipe.\n- On a long run or one with bends, add an inspection chamber so it is easy to clear.\n\nThe slope and size are International Plumbing Code references, not yet validated by the Pralon technical team.",
+      "source": "packages/engineering ENG-602 (kemiringan 2 %) dan FIXTURE_MIN kloset 4\" (IPC); belum divalidasi Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Berapa jarak kloset ke septic tank?",
+      "questionEn": "How far can the toilet be from the septic tank?"
+    },
+    {
+      "topic": "pipa bekas",
+      "text": "Bisa untuk saluran buangan atau pekerjaan ringan, asal pipanya masih bagus. Untuk air bersih bertekanan sebaiknya pakai yang baru, karena retak halus sering tidak kelihatan.\n\nSebelum dipakai lagi, cek:\n\n- Tidak ada retak, penyok, atau bagian yang memutih dan getas kena matahari.\n- Ujungnya masih bulat. Potong bagian yang ada bekas lemnya.\n- Tulisan kelas dan ukurannya masih terbaca.\n- Bekasnya bukan dari saluran kotor atau bahan kimia, kalau mau dialiri air bersih.",
+      "textEn": "Yes, for drainage or light work, as long as the pipe is still sound. For pressurised clean water use new pipe, because fine cracks are often invisible.\n\nBefore reusing it, check:\n\n- No cracks, dents, or chalky brittle areas from the sun.\n- The ends are still round. Cut off any part with old glue.\n- The class and size marking is still readable.\n- It did not carry sewage or chemicals, if it is going to carry clean water.",
+      "source": "Praktik umum instalasi air rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Pipa bekas masih bisa dipakai lagi?",
+      "questionEn": "Can used pipe be used again?"
+    },
+    {
+      "topic": "pipa kolam ikan",
+      "text": "Untuk kolam ikan pakai uPVC, dan kelasnya ikut tugasnya:\n\n- **Pipa pengisi dari pompa atau PDAM:** kelas AW, karena bertekanan.\n- **Pipa buang dan pelimpah:** kelas D, karena airnya mengalir sendiri.\n\nBilas dulu pipanya sampai bau lemnya hilang sebelum ikannya masuk.\n\nKalau mau ukurannya dihitung, sebutkan panjang, lebar, dan dalam kolamnya.",
+      "textEn": "For a fish pond use uPVC, and the class follows the job:\n\n- **Filling pipe from a pump or the mains:** class AW, because it is pressurised.\n- **Drain and overflow pipe:** class D, because the water flows by itself.\n\nFlush the pipe until the glue smell is gone before the fish go in.\n\nIf you want the size worked out, tell me the length, width, and depth of the pond.",
+      "source": "Praktik umum instalasi air rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Pipa apa yang bagus untuk kolam ikan?",
+      "questionEn": "What pipe suits a fish pond?"
+    },
+    {
+      "topic": "air toren panas",
+      "text": "Itu wajar kalau toren atau pipanya kena matahari langsung. Yang bisa dilakukan:\n\n- Beri atap atau peneduh di atas torennya.\n- Bungkus pipa yang terbuka dengan pelindung pipa, atau pindahkan ke tempat teduh.\n- Pilih warna toren yang terang, karena yang gelap lebih menyerap panas.\n\nPipa yang terus kena matahari juga lebih cepat getas, jadi peneduhnya sekalian melindungi pipanya.",
+      "textEn": "That is normal when the tank or the pipe sits in direct sun. What you can do:\n\n- Put a roof or shade over the tank.\n- Wrap exposed pipe in pipe insulation, or move it into the shade.\n- Choose a light-coloured tank, because dark ones absorb more heat.\n\nPipe in constant sun also turns brittle sooner, so the shade protects the pipe too.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Kenapa air dari toren panas siang hari?",
+      "questionEn": "Why is the tank water hot at midday?"
+    },
+    {
+      "topic": "lama pemasangan",
+      "text": "Saya tidak punya angka pastinya, karena tergantung jumlah titik air, jumlah tukang, dan pipanya ditanam di tembok atau tidak.\n\nYang paling sering bikin lama:\n\n- Membobok dan menutup lagi tembok.\n- Menunggu lem kering sebelum pipa dites.\n- Tes kebocoran, yang sebaiknya selesai sebelum tembok ditutup.\n\nMinta tukangnya memberi perkiraan hari setelah melihat jumlah titik airnya.",
+      "textEn": "I do not have a fixed figure, because it depends on the number of water outlets, the number of workers, and whether the pipe goes inside the walls.\n\nWhat takes the most time:\n\n- Cutting into the walls and closing them again.\n- Waiting for the glue to cure before testing.\n- The leak test, which should be done before the walls are closed.\n\nAsk the plumber for an estimate in days once they have seen the number of outlets.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Berapa lama memasang pipa satu rumah?",
+      "questionEn": "How long does it take to pipe a house?"
+    },
+    {
+      "topic": "pipa talang",
+      "text": "Ukuran pipa talang ditentukan luas atap yang airnya masuk ke situ, jadi tidak ada satu ukuran untuk semua rumah. Pipanya uPVC kelas D, karena airnya mengalir sendiri.\n\nLebih aman membagi airnya ke beberapa pipa turun daripada satu pipa saja, supaya tidak meluap waktu hujan deras.\n\nSebutkan panjang dan lebar atapnya, nanti saya hitungkan.",
+      "textEn": "The size of a downpipe depends on the roof area draining into it, so there is no single size for every house. Use uPVC class D pipe, because the water flows by itself.\n\nSplitting the water over several downpipes is safer than one, so it does not overflow in heavy rain.\n\nTell me the length and width of the roof and I will work it out.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Pipa talang pakai ukuran berapa?",
+      "questionEn": "What size should a downpipe be?"
+    },
+    {
+      "topic": "membongkar sambungan",
+      "text": "Tergantung sambungannya:\n\n- **Sambungan lem:** tidak bisa dilepas. Pipanya dipotong, lalu disambung lagi pakai sok baru.\n- **Sambungan drat:** bisa diputar lepas. Ganti seal tape-nya waktu dipasang lagi.\n- **Sambungan karet (rubber ring):** bisa ditarik lepas, asal pipanya tidak dijepit tanah atau klem.\n- **Water mur (union):** memang dibuat untuk dibuka pasang.\n\nPasang water mur di dekat pompa, toren, dan meteran, supaya nanti gampang dibongkar.",
+      "textEn": "It depends on the joint:\n\n- **Glued joint:** it cannot be undone. Cut the pipe and join it again with a new socket.\n- **Threaded joint:** it unscrews. Use fresh seal tape when refitting.\n- **Rubber ring joint:** it pulls apart, as long as soil or clamps are not holding the pipe.\n- **Union:** made to be opened and closed.\n\nFit a union near the pump, the tank, and the meter so they are easy to take apart later.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Apakah sambungan pipa bisa dilepas lagi?",
+      "questionEn": "Can a pipe joint be taken apart?"
+    },
+    {
+      "topic": "dua toren",
+      "text": "Dua toren bisa disambung sejajar supaya isinya terpakai bersama:\n\n1. Taruh keduanya di ketinggian yang sama. Kalau beda, yang lebih rendah bisa meluap.\n2. Hubungkan bagian bawahnya dengan satu pipa, dan beri stop kran di tiap toren.\n3. Ambil pipa ke rumah dari pipa penghubung itu.\n4. Isi dari satu pipa dengan satu pelampung, karena airnya menyamakan tinggi sendiri.\n\nDengan stop kran di tiap toren, satu toren bisa dikuras tanpa mematikan air rumah.",
+      "textEn": "Two tanks can be connected side by side so their contents are shared:\n\n1. Set both at the same height. If they differ, the lower one can overflow.\n2. Join them at the bottom with one pipe, with a stop valve at each tank.\n3. Take the pipe to the house from that connecting pipe.\n4. Fill them through one pipe with one float valve, because the water levels itself.\n\nWith a valve at each tank you can clean one without cutting the water to the house.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Bagaimana menyambung dua toren?",
+      "questionEn": "How do I connect two tanks?"
+    },
+    {
+      "topic": "letak meteran",
+      "text": "Letak meteran PDAM ditentukan petugas PDAM, biasanya di halaman depan dekat pagar supaya gampang dibaca.\n\nYang bisa Anda siapkan:\n\n- Tempat yang kering, tidak kelindas kendaraan, dan ada kotak pelindungnya.\n- Stop kran setelah meteran, supaya air rumah bisa dimatikan sendiri.\n- Meteran dipasang datar, supaya pembacaannya benar.",
+      "textEn": "The water company decides where its meter goes, usually in the front yard near the fence so it is easy to read.\n\nWhat you can prepare:\n\n- A dry spot, away from vehicles, with a protective box.\n- A stop valve after the meter, so you can shut off the house yourself.\n- The meter set level, so it reads correctly.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Meteran air sebaiknya dipasang di mana?",
+      "questionEn": "Where should the water meter go?"
+    },
+    {
+      "topic": "sok dan nepel",
+      "text": "Dua-duanya menyambung lurus, bedanya di cara masuknya:\n\n- **Sok (socket):** pipa masuk ke dalam sok, biasanya direkatkan dengan lem.\n- **Double nepel:** ulirnya di luar pada kedua ujung, jadi dia yang masuk ke fitting berulir dalam.\n\nPakai sok untuk menyambung pipa dengan pipa. Pakai double nepel untuk menyambung dua fitting berulir, misalnya di dekat pompa atau keran.",
+      "textEn": "Both make a straight connection; the difference is which part goes inside:\n\n- **Socket:** the pipe goes into the socket, usually with glue.\n- **Double nipple:** it has outside threads at both ends, so it screws into fittings with inside threads.\n\nUse a socket to join pipe to pipe. Use a double nipple to join two threaded fittings, for example near a pump or a tap.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Apa beda sok dan double nepel?",
+      "questionEn": "What is the difference between a socket and a nipple?"
+    },
+    {
+      "topic": "kloset goyang",
+      "text": "Kloset yang goyang biasanya karena bautnya kendor atau semen di bawahnya sudah retak. Jangan dibiarkan, karena sambungan ke pipanya lama-lama ikut bocor.\n\n1. Kencangkan baut di kaki kloset sedikit demi sedikit, bergantian kiri dan kanan. Jangan terlalu kuat, keramiknya bisa pecah.\n2. Kalau tetap goyang, kloset perlu diangkat dan dudukannya diperbaiki.\n3. Waktu dipasang lagi, ganti karet penyekat ke pipa buangannya.\n\nKalau lantainya basah atau bau di sekitar kaki kloset, sekatnya sudah bocor.",
+      "textEn": "A loose toilet usually has loose bolts or cracked cement under it. Do not leave it, because the joint to the pipe will start leaking.\n\n1. Tighten the bolts at the base a little at a time, alternating left and right. Not too hard, the ceramic can crack.\n2. If it still moves, the toilet has to be lifted and its base repaired.\n3. When refitting it, replace the rubber seal to the drain pipe.\n\nIf the floor around the base is wet or smells, the seal is already leaking.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Kenapa kloset duduk goyang?",
+      "questionEn": "Why is my toilet loose?"
+    },
+    {
+      "topic": "air cucian ke got",
+      "text": "Aturannya beda di tiap daerah, jadi tanyakan dulu ke RT atau dinas setempat. Air dari kloset tidak boleh dibuang ke got.\n\nKalau air cucian memang diizinkan ke sana:\n\n- Pasang perangkap lemak setelah bak cuci dapur, karena lemak yang bikin saluran mampet dan bau.\n- Beri saringan supaya sisa makanan tidak ikut.\n- Pakai pipa kelas D yang dipasang miring.\n\nKalau tidak ada got, air cucian bisa dialirkan ke sumur resapan.",
+      "textEn": "The rules differ by area, so ask the neighbourhood office or local authority first. Toilet waste must not go into the street drain.\n\nIf wash water is allowed there:\n\n- Fit a grease trap after the kitchen sink, because grease is what clogs the drain and makes it smell.\n- Add a strainer so food scraps stay out.\n- Use class D pipe laid at a slope.\n\nIf there is no street drain, wash water can go to a soakaway.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Air cucian boleh dibuang ke got?",
+      "questionEn": "Can wash water go to the street drain?"
+    },
+    {
+      "topic": "cara mengukur pipa",
+      "text": "Yang diukur diameter luarnya, lalu dicocokkan dengan ukuran inci di tabel. Ukuran inci itu nama, bukan hasil ukur, jadi pipa ½\" lebarnya bukan 12,7 mm.\n\n1. Cek dulu tulisan di badan pipa, biasanya ukurannya sudah tertera.\n2. Kalau tidak terbaca, ukur diameter luar pakai jangka sorong.\n3. Tidak punya? Lilitkan benang di pipa, ukur panjangnya, lalu bagi 3,14.\n\nSebutkan hasil ukurnya dalam mm, nanti saya cocokkan ukurannya.",
+      "textEn": "Measure the outside diameter, then match it to the inch size in the table. The inch size is a name, not a measurement, so a ½\" pipe is not 12.7 mm wide.\n\n1. Check the marking on the pipe first; the size is usually printed there.\n2. If it cannot be read, measure the outside diameter with a caliper.\n3. No caliper? Wrap a thread around the pipe, measure its length, and divide by 3.14.\n\nTell me the result in mm and I will match the size.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Bagaimana cara mengukur pipa?",
+      "questionEn": "How do I measure a pipe?"
+    },
+    {
+      "topic": "stop kran macet",
+      "text": "Jangan dipaksa, karena batangnya bisa patah dan airnya menyembur.\n\n1. Matikan air dari meteran atau toren dulu.\n2. Goyang pelan ke kiri dan kanan, sedikit demi sedikit.\n3. Kalau masih keras, ganti stop krannya. Yang sudah macet biasanya karena kerak dan akan macet lagi.\n\nSupaya tidak terulang, buka tutup stop kran beberapa bulan sekali.",
+      "textEn": "Do not force it, because the stem can snap and water will spray out.\n\n1. Shut the water off at the meter or the tank first.\n2. Work it gently left and right, a little at a time.\n3. If it stays stiff, replace the valve. A stuck one usually has scale inside and will stick again.\n\nTo avoid it, open and close the valve every few months.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Stop kran macet, bagaimana?",
+      "questionEn": "What do I do with a stuck stop valve?"
+    },
+    {
+      "topic": "pipa membeku",
+      "text": "Airnya yang bisa membeku. Di suhu di bawah 0 °C air di dalam pipa jadi es, mengembang, dan bisa memecahkan pipa. PVC juga lebih getas waktu dingin, jadi gampang retak kalau terbentur.\n\nDi Indonesia ini hampir tidak pernah terjadi, kecuali di dataran sangat tinggi. Di tempat yang membeku, pipanya ditanam lebih dalam, dibungkus pelindung, atau dikosongkan waktu tidak dipakai.",
+      "textEn": "The water inside can. Below 0 °C it turns to ice, expands, and can split the pipe. PVC is also more brittle in the cold, so it cracks more easily when hit.\n\nIn Indonesia this almost never happens, except at very high altitude. Where it does freeze, bury the pipe deeper, insulate it, or drain it when it is not in use.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Apakah pipa PVC bisa membeku?",
+      "questionEn": "Can PVC pipe freeze?"
+    },
+    {
+      "topic": "keamanan lem",
+      "text": "Kena sedikit biasanya cuma bikin kulit kering atau perih. Segera cuci pakai sabun dan air mengalir, jangan dibersihkan pakai tiner.\n\n- **Kena mata:** bilas dengan air mengalir 15 menit, lalu ke dokter.\n- **Uapnya:** kerjakan di tempat yang banyak angin. Kalau pusing, keluar cari udara segar.\n- **Api:** lemnya gampang terbakar, jadi jauhkan dari rokok dan kompor.\n\nPakai sarung tangan, dan ikuti peringatan di kalengnya.",
+      "textEn": "A little on the skin usually only causes dryness or stinging. Wash it off right away with soap and running water, not with thinner.\n\n- **In the eyes:** rinse with running water for 15 minutes, then see a doctor.\n- **Fumes:** work where there is plenty of air. If you feel dizzy, go outside.\n- **Fire:** the glue burns easily, so keep it away from cigarettes and stoves.\n\nWear gloves and follow the warnings on the can.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Lem pipa kena tangan bahaya?",
+      "questionEn": "Is pipe glue dangerous on skin?"
+    },
+    {
+      "topic": "air bau besi",
+      "text": "Bau besi datang dari airnya, bukan dari pipa PVC. Air tanah di banyak tempat memang mengandung besi, dan biasanya jadi kuning setelah didiamkan.\n\n- Pasang filter air untuk besi setelah pompa, sebelum toren.\n- Kuras toren secara berkala, karena endapannya menumpuk di dasar.\n- Kalau masih ada pipa besi lama, ganti, karena karatnya ikut menambah bau.\n\nSebelum diminum, periksakan airnya ke laboratorium atau puskesmas.",
+      "textEn": "The iron smell comes from the water, not from PVC pipe. Ground water contains iron in many places and usually turns yellow after standing.\n\n- Fit an iron filter after the pump, before the tank.\n- Drain and clean the tank regularly, because sediment builds up at the bottom.\n- Replace any old iron pipe, because its rust adds to the smell.\n\nHave the water tested by a laboratory before drinking it.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Air sumur bau besi, kenapa?",
+      "questionEn": "Why does my well water smell of iron?"
     }
   ]
 }

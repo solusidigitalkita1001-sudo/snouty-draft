@@ -160,6 +160,17 @@ describe('extractTechnicalContext — beda tinggi (laporan pemilik 2026-10-08)',
     ).toMatchObject({ static_head: 15, route_length: 300 });
   });
 
+  it('angka tanpa satuan di ujung klausa tetap terbaca, yang diikuti benda lain tidak (P42-36)', () => {
+    expect(
+      facts('sumber PDAM jarak 16 meter, beda tinggi 0', 'water_supply_network'),
+    ).toMatchObject({
+      static_head: 0,
+    });
+    expect(
+      facts('beda tinggi 3 rumah di ujung belum tahu', 'water_supply_network').static_head,
+    ).toBeUndefined();
+  });
+
   it('"ubah beda tingginya jadi 20 meter" mengubah beda tinggi, bukan panjang jalur', () => {
     const f = facts('ubah beda tingginya jadi 20 meter', 'pump_transfer');
     expect(f).toMatchObject({ static_head: 20 });

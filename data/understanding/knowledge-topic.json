@@ -578,7 +578,10 @@
       "sok 1 inch ada?",
       "pipa pralon buatan mana",
       "baru mau pasang pipa",
-      "ukuran kolam renang 8x4"
+      "ukuran kolam renang 8x4",
+      "gw bingung mau nanya apa",
+      "kok dapetnya 1 1/4 inch",
+      "kenapa hasil ukurannya segitu"
     ],
     "vp vu": [
       "pipa vp itu apa?",
@@ -737,7 +740,9 @@
       "lem pralon merk apa?",
       "lem pvc pralon ada?",
       "lem pipa pvc pakai yang mana?",
-      "which pvc cement should i use?"
+      "which pvc cement should i use?",
+      "what glue do i use",
+      "pake lem apa buat pipa pvc"
     ],
     "ukuran inci": [
       "ukuran 1/2 inci itu berapa mm?",
@@ -1077,7 +1082,10 @@
       "aman ngga buat air minum?",
       "pipanya aman buat diminum airnya?",
       "apakah pipa pralon aman untuk air minum?",
-      "is pralon pipe safe for drinking water?"
+      "is pralon pipe safe for drinking water?",
+      "pake pralon aman buat bayi ga",
+      "airnya aman buat anak kecil?",
+      "pipa pralon beracun ga"
     ],
     "sinar matahari": [
       "pipa pvc boleh kena matahari?",
@@ -1165,7 +1173,11 @@
       "bagaimana memperbaiki pipa bocor?",
       "how do i repair a leaking pipe?",
       "sambungan t bocor dikit dikit",
-      "pipa pecah ketanem di lantai, bongkar ga ya"
+      "pipa pecah ketanem di lantai, bongkar ga ya",
+      "pipa kena paku gimana",
+      "pipa kebor waktu masang rak",
+      "pipa di tembok bolong kena bor",
+      "sambungan pipa di dapur ngerembes"
     ],
     "warna pipa": [
       "pipa abu-abu sama coklat bedanya apa",
@@ -1247,7 +1259,9 @@
       "pipa wc ke septic tank miringnya berapa cm?",
       "jarak 10 meter ke septic tank turunnya berapa cm",
       "berapa kemiringan pipa buangan?",
-      "what slope does a drain pipe need?"
+      "what slope does a drain pipe need?",
+      "tukang gw salah pasang kemiringan gimana",
+      "pipa buangan kurang miring dibenerin gimana"
     ],
     "bau saluran": [
       "kenapa kamar mandi bau selokan",
@@ -1684,7 +1698,9 @@
       "pipa jis disambung ke pipa sni bisa?",
       "joining grey pipe to white pipe",
       "bisakah pipa lama disambung ke pipa baru?",
-      "can old pipe be joined to new pipe?"
+      "can old pipe be joined to new pipe?",
+      "mau ganti pipa besi lama jadi pvc, dibongkar semua?",
+      "pipa lama besi diganti sebagian bisa ga"
     ],
     "tinggi toren": [
       "kalau torennya dinaikin airnya lebih kencang ngga?",
@@ -1801,7 +1817,11 @@
       "shower water is pooling, drains slow",
       "air buangan pelan turunnya",
       "kenapa air buangan turunnya lambat?",
-      "why does the drain empty slowly?"
+      "why does the drain empty slowly?",
+      "my kitchen drain keeps clogging",
+      "saluran dapur mampet mulu",
+      "wastafel mampet terus",
+      "bak cuci piring airnya ga turun"
     ],
     "sprinkler taman": [
       "sprinkler taman pakai pipa apa?",
@@ -2049,7 +2069,12 @@
       "keran rembes gimana benerinnya",
       "keran ga bisa nutup rapat",
       "kenapa keran terus menetes?",
-      "why does the tap keep dripping?"
+      "why does the tap keep dripping?",
+      "kran wastafel gw netes mulu",
+      "keran dapur nangis terus",
+      "air keran ga mau berhenti netes",
+      "keran shower bocor halus",
+      "shower netes padahal udah ditutup"
     ],
     "sch 40": [
       "apa itu sch 40?",
@@ -2069,7 +2094,9 @@
       "what is a vent pipe for?",
       "septic tank harus ada pipa hawanya?",
       "untuk apa pipa ventilasi wc?",
-      "what is a toilet vent pipe for?"
+      "what is a toilet vent pipe for?",
+      "kenapa kloset harus ada lubang angin",
+      "pipa angin di wc buat apa"
     ],
     "pipa pecah": [
       "kenapa pipa paralon bisa pecah?",
@@ -2100,7 +2127,10 @@
       "ukuran pipa tinja berapa",
       "berapa ukuran pipa untuk wc?",
       "what size pipe does a toilet need?",
-      "pipa 2 inch cukup buat wc ga"
+      "pipa 2 inch cukup buat wc ga",
+      "wc jongkok pake pipa berapa inci",
+      "kloset duduk pipanya berapa inch",
+      "pipa wc jongkok ukuran berapa"
     ],
     "tutup pipa": [
       "dop pipa 4 inch",
@@ -2261,6 +2291,170 @@
       "pipa bersih dan kotor satu galian boleh?",
       "can water and sewer pipes run in the same trench?",
       "how far apart should water and sewer pipes be?"
+    ],
+    "pompa nyala terus": [
+      "pompa nyala terus ga mati mati",
+      "pompa air hidup terus padahal keran ditutup",
+      "kenapa pompa ga mau mati",
+      "mesin air bunyi terus",
+      "pompa sebentar sebentar nyala",
+      "otomatis pompa ga mutus",
+      "why does my pump keep running",
+      "my water pump turns on and off by itself"
+    ],
+    "sumur resapan": [
+      "bikin sumur resapan gimana",
+      "cara buat sumur resapan air hujan",
+      "sumur resapan dalamnya berapa",
+      "resapan air hujan di halaman",
+      "air bekas cucian dibuang ke resapan bisa ga",
+      "isi sumur resapan apa aja",
+      "how do i build a soakaway",
+      "soakaway pit for rainwater",
+      "pipa masuk ke sumur resapan pakai apa",
+      "sumur resapan rumah butuh pipa ukuran berapa"
+    ],
+    "kloset ke septic tank": [
+      "berapa meter jarak maksimal toilet ke septic tank",
+      "jarak wc ke septic tank berapa",
+      "septic tank jauh dari kamar mandi gapapa?",
+      "pipa wc ke septic tank panjangnya maksimal berapa",
+      "septic tanknya di depan wc nya di belakang bisa ga",
+      "how far can the toilet be from the septic tank",
+      "maximum distance from toilet to septic tank"
+    ],
+    "pipa bekas": [
+      "pipa bekas masih bisa dipake lagi ga",
+      "boleh pakai pipa bekas buat air bersih?",
+      "pipa sisa proyek lama mau dipasang lagi",
+      "pipa copotan masih layak ga",
+      "pipa bongkaran mau dipasang lagi",
+      "beli pipa second aman ga",
+      "can i reuse old pipe",
+      "is second hand pipe ok"
+    ],
+    "pipa kolam ikan": [
+      "pipa buat kolam ikan yang bagus apa",
+      "kolam koi pake pipa apa",
+      "pipa buangan kolam ikan pake kelas apa",
+      "pipa aman buat ikan ga",
+      "kolam lele pipanya pakai apa",
+      "what pipe for a koi pond",
+      "is pvc pipe safe for fish"
+    ],
+    "air toren panas": [
+      "air toren panas banget siang siang",
+      "air keran panas kalo siang",
+      "kenapa air dari toren anget",
+      "torennya kepanasan airnya jadi panas",
+      "why is my tap water hot at noon",
+      "tank water gets hot in the sun"
+    ],
+    "lama pemasangan": [
+      "berapa lama pasang pipa satu rumah",
+      "pasang pipa rumah selesai berapa hari",
+      "instalasi air makan waktu berapa lama",
+      "kira kira berapa hari kelar masang pipanya",
+      "how long does it take to plumb a house",
+      "how many days to install the pipes"
+    ],
+    "pipa talang": [
+      "pipa talang ukuran berapa",
+      "talang air pake pipa berapa inci",
+      "pipa turunan air hujan dari atap ukuran berapa",
+      "pipa buat talang rumah yang bagus apa",
+      "what size downpipe for a roof",
+      "gutter pipe size"
+    ],
+    "membongkar sambungan": [
+      "sambungan pipa bisa dilepas lagi ga",
+      "cara lepas pipa yang udah dilem",
+      "fitting yang udah dilem bisa dicopot ga",
+      "mau bongkar sambungan pipa gimana",
+      "can i undo a glued pipe joint",
+      "how do i take apart a pvc joint",
+      "pipa yang udah kering lemnya mau dibuka"
+    ],
+    "dua toren": [
+      "pake 2 toren gimana nyambungnya",
+      "cara gabungin dua toren",
+      "dua tandon disambung jadi satu bisa ga",
+      "toren pertama sama kedua dihubungin gimana",
+      "how do i connect two water tanks",
+      "joining two roof tanks together"
+    ],
+    "letak meteran": [
+      "meteran air pasang dimana bagusnya",
+      "posisi meteran pdam yang bener",
+      "meteran air boleh dipindah ga",
+      "letak meteran air di rumah",
+      "where should the water meter be installed",
+      "can i move the water meter"
+    ],
+    "sok dan nepel": [
+      "bedanya sok sama double nepel",
+      "double nepel itu apa",
+      "sok sama nipple bedanya apa",
+      "kapan pake double nepel",
+      "what is a double nipple",
+      "socket vs nipple"
+    ],
+    "kloset goyang": [
+      "kloset duduk goyang kenapa",
+      "wc duduk goyang goyang",
+      "kloset ga stabil pas diduduki",
+      "baut kloset kendor",
+      "my toilet is loose",
+      "toilet wobbles when i sit"
+    ],
+    "air cucian ke got": [
+      "buang air cucian piring ke got boleh?",
+      "air bekas mandi dibuang ke selokan gapapa",
+      "limbah dapur langsung ke got",
+      "air sabun cucian baju dibuang kemana",
+      "can i drain my sink into the street gutter",
+      "where should wash water go",
+      "bekas cucian baju masuk selokan boleh ga",
+      "air sabun ke selokan"
+    ],
+    "cara mengukur pipa": [
+      "cara ngukur pipa yang bener gimana",
+      "ngukur diameter pipa pake apa",
+      "gimana tau ukuran pipa yang udah kepasang",
+      "pipa gw ukuran berapa ya cara ceknya",
+      "how do i measure pipe size",
+      "how to tell what size my pipe is"
+    ],
+    "stop kran macet": [
+      "stop kran macet ga bisa diputer",
+      "kran utama keras banget diputer",
+      "ball valve seret",
+      "stop kran karatan ga mau nutup",
+      "my shut off valve is stuck",
+      "water valve will not turn"
+    ],
+    "pipa membeku": [
+      "can pvc pipe freeze",
+      "pipa bisa beku ga",
+      "pipa di gunung yang dingin banget pecah ga",
+      "will my pipes burst in winter",
+      "pipa pvc kuat dingin ga"
+    ],
+    "keamanan lem": [
+      "lem pipa kena tangan bahaya ga",
+      "lem pvc kena kulit gimana",
+      "bau lem pipa bikin pusing",
+      "lem pipa kena mata",
+      "is pvc glue toxic",
+      "pvc glue on my skin"
+    ],
+    "air bau besi": [
+      "air sumur bau besi pipanya harus apa",
+      "air bor bau karat",
+      "air tanah gw bau logam",
+      "airnya bau besi trus jadi kuning",
+      "my well water smells like metal",
+      "well water smells of iron"
     ]
   }
 }

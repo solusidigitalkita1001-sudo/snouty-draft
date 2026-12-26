@@ -56,6 +56,8 @@ function fakeDisk() {
   const open = (): VectorCache => {
     const touched = new Set<string>();
     return {
+      weights: () => undefined,
+      keepWeights: () => true,
       dir: 'mem',
       get: (_id, text) => {
         const v = disk.get(text);

@@ -3,11 +3,15 @@
  * pesan, keputusan per katalog mengikuti ambang; tanpa penyandi atau saat penyandi tumbang,
  * pemahaman kosong tetapi kosakata tetap terisi — giliran tidak pernah gagal karena ini.
  */
-import { describe, expect, it } from 'vitest';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
 import type { TextEncoder } from '../../ai/domain/text-encoder.port.js';
 import { CatalogSchema } from '../domain/catalog.js';
 import { EntityLexicon, VocabularySchema } from '../domain/vocabulary.js';
-import type { VectorCache } from '../infrastructure/file-vector.cache.js';
+import { TrainedRanker } from '../domain/trained-ranker.js';
+import { FileVectorCache, type VectorCache } from '../infrastructure/file-vector.cache.js';
 import { UnderstandingService } from './understanding.service.js';
 
 /** Penyandi palsu: satu dimensi per kata yang dikenal — kemiripan = kata yang sama. */
@@ -108,6 +112,8 @@ describe('UnderstandingService', () => {
       set: (id, text, v) => void stored.set(`${id}:${text}`, v),
       flush: () => Promise.resolve(true),
       prune: () => Promise.resolve(true),
+      weights: () => undefined,
+      keepWeights: () => true,
     };
     const first = new WordEncoder();
     await new UnderstandingService(catalogs, lexicon, first, cache).whenReady();
@@ -115,6 +121,43 @@ describe('UnderstandingService', () => {
     const second = new WordEncoder();
     await new UnderstandingService(catalogs, lexicon, second, cache).whenReady();
     expect(second.calls).toEqual([]);
+  });
+
+  it('hasil belajar yang tersimpan dipakai ulang dan memberi keputusan yang sama', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'tw-'));
+    const trained = new UnderstandingService(
+      catalogs,
+      lexicon,
+      new WordEncoder(),
+      new FileVectorCache(dir),
+    );
+    await trained.whenReady();
+    const train = vi.spyOn(TrainedRanker, 'train');
+    const again = new UnderstandingService(
+      catalogs,
+      lexicon,
+      new WordEncoder(),
+      new FileVectorCache(dir),
+    );
+    await again.whenReady();
+    expect(train).not.toHaveBeenCalled();
+    expect((await again.understand('makasih pvc')).intentRanking).toEqual(
+      (await trained.understand('makasih pvc')).intentRanking,
+    );
+    // Contoh yang berubah: hanya katalog itu yang belajar ulang.
+    const changed = CatalogSchema.parse({
+      name: 'format',
+      threshold: 0.7,
+      labels: { table: ['tabel', 'pvc tabel'] },
+    });
+    await new UnderstandingService(
+      [catalogs[0]!, changed],
+      lexicon,
+      new WordEncoder(),
+      new FileVectorCache(dir),
+    ).whenReady();
+    expect(train).toHaveBeenCalledTimes(1);
+    train.mockRestore();
   });
 
   it('tanpa penyandi: tidak tersedia, pemahaman kosong, kosakata tetap', async () => {

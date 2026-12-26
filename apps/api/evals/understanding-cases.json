@@ -2524,8 +2524,7 @@
     },
     {
       "text": "sumur resapan di halaman rumah pipa masuknya pakai apa?",
-      "topics": ["pipa pembuangan"],
-      "topicsOnly": true,
+      "topics": ["sumur resapan"],
       "source": "probe v7, produksi 2026-12-14"
     },
     {
@@ -2770,6 +2769,191 @@
       "text": "ada toko di tangerang ga",
       "intent": "where_to_buy",
       "source": "audit live 2026-12-25"
+    },
+    {
+      "text": "lu serius cuma segitu?",
+      "resultQuestion": "enough",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "gw ragu sama hasilnya",
+      "resultQuestion": "enough",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "is it really sufficient?",
+      "resultQuestion": "enough",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "apa ga terlalu kecil ukurannya",
+      "resultQuestion": "size_doubt",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "gimana kalo pakai pipa 3/4 inch buat utama",
+      "resultQuestion": "try_size",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "pipanya bisa kurang ga batangnya",
+      "resultQuestion": "rods",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "banyak bener elbownya",
+      "resultQuestion": "fittings",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "do we really need that many elbows",
+      "resultQuestion": "fittings",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "wajib pasang pompa?",
+      "resultQuestion": "pump",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "semprotannya kuat ga nanti",
+      "resultQuestion": "pressure",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "ada yang ketinggalan ga di daftarnya",
+      "resultQuestion": "included",
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "kalo lantainya 3 gimana",
+      "resultQuestion": null,
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "jadi 4 kamar mandi deh",
+      "resultQuestion": null,
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "elbow 1 inci harganya berapa",
+      "resultQuestion": null,
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "pompa air yang cocok apa ya",
+      "resultQuestion": null,
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "makasih ya udah ngitungin",
+      "resultQuestion": null,
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "bedanya tee sama elbow",
+      "resultQuestion": null,
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "mesin pompa ga berhenti berhenti padahal ga ada yang pake air",
+      "topics": ["pompa nyala terus"],
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "resapan air di halaman belakang bikinnya gimana",
+      "topics": ["sumur resapan"],
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "septic tank 15 meter dari wc boleh ga",
+      "topics": ["kloset ke septic tank"],
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "pipa bongkaran mau gw pasang lagi boleh ga",
+      "topics": ["pipa bekas"],
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "kolam gurame enaknya pipa apa",
+      "topics": ["pipa kolam ikan"],
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "pipa wc duduk berapa inci",
+      "topics": ["ukuran pipa wc"],
+      "source": "uji live 2026-12-26"
+    },
+    {
+      "text": "tandon di atap airnya jadi anget kalo siang",
+      "topics": ["air toren panas"],
+      "source": "uji live 2026-12-26 (v19)"
+    },
+    {
+      "text": "kalo pasang pipa baru serumah brp hari beresnya",
+      "topics": ["lama pemasangan"],
+      "source": "uji live 2026-12-26 (v19)"
+    },
+    {
+      "text": "talang rumah gw enaknya pipa berapa inch",
+      "topics": ["pipa talang"],
+      "source": "uji live 2026-12-26 (v19)"
+    },
+    {
+      "text": "lem pipa udah kering bisa dibuka lagi?",
+      "topics": ["membongkar sambungan"],
+      "source": "uji live 2026-12-26 (v19)"
+    },
+    {
+      "text": "punya dua tandon mau disatuin",
+      "topics": ["dua toren"],
+      "source": "uji live 2026-12-26 (v19)"
+    },
+    {
+      "text": "meteran pdam sebaiknya ditaruh mana",
+      "topics": ["letak meteran"],
+      "source": "uji live 2026-12-26 (v19)"
+    },
+    {
+      "text": "nepel dobel fungsinya buat apa",
+      "topics": ["sok dan nepel"],
+      "source": "uji live 2026-12-26 (v19)"
+    },
+    {
+      "text": "pipa ketembus bor gimana benerinnya",
+      "topics": ["perbaikan bocor"],
+      "source": "uji live 2026-12-26 (v19)"
+    },
+    {
+      "text": "wc gw goyang pas didudukin",
+      "topics": ["kloset goyang"],
+      "source": "uji live 2026-12-26 (v20)"
+    },
+    {
+      "text": "air bekas cuci baju boleh ke selokan ga",
+      "topics": ["air cucian ke got"],
+      "source": "uji live 2026-12-26 (v20)"
+    },
+    {
+      "text": "gimana sih cara ngecek diameter pipa",
+      "topics": ["cara mengukur pipa"],
+      "source": "uji live 2026-12-26 (v20)"
+    },
+    {
+      "text": "kran penutup air utama seret banget",
+      "topics": ["stop kran macet"],
+      "source": "uji live 2026-12-26 (v20)"
+    },
+    {
+      "text": "kulit gw kena lem pvc nih",
+      "topics": ["keamanan lem"],
+      "source": "uji live 2026-12-26 (v20)"
+    },
+    {
+      "text": "air sumurnya kok bau logam gitu",
+      "topics": ["air bau besi"],
+      "source": "uji live 2026-12-26 (v20)"
     }
   ]
 }

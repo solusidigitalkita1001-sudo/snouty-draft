@@ -1,0 +1,132 @@
+{
+  "description": "Putaran keempat belas: pertanyaan baru setelah P42-36, belum pernah dicoba sebelumnya",
+  "cases": [
+    {
+      "id": "K01",
+      "turns": [
+        "rumah 1 lantai 2 kamar mandi 1 dapur, pakai pdam, ukuran 9x7, air bersih",
+        "@hitung",
+        "cukup ga tuh buat mandi bareng bareng",
+        "butuh pompa juga?"
+      ]
+    },
+    {
+      "id": "K02",
+      "turns": [
+        "rumah 2 lantai 2 kamar mandi, air dari sumur, ukuran bangunan 8x7",
+        "@hitung",
+        "harus beli pompa apa",
+        "kok pipanya cuma segede itu"
+      ]
+    },
+    {
+      "id": "K03",
+      "turns": [
+        "rumah 2 lantai 3 kamar mandi, saluran pembuangan, ukuran bangunan 10x8",
+        "@hitung",
+        "4 inci ga kegedean?",
+        "kalo 3 inci boleh ga",
+        "bak kontrolnya udah diitung?"
+      ]
+    },
+    {
+      "id": "K04",
+      "turns": [
+        "kebun 1 hektar irigasi tetes, sumber sungai jarak 50 meter",
+        "@hitung",
+        "segitu doang?",
+        "pipanya beli berapa batang"
+      ]
+    },
+    {
+      "id": "K05",
+      "turns": [
+        "rumah 1 lantai 2 kamar mandi 1 dapur, pakai pdam, ukuran 9x7, air bersih",
+        "@hitung",
+        "duit yang harus disiapin berapa",
+        "bisa gw kasih ke tukang ga hasilnya"
+      ]
+    },
+    {
+      "id": "K06",
+      "turns": [
+        "rumah 2 lantai 2 kamar mandi, air dari sumur, ukuran bangunan 8x7",
+        "@hitung",
+        "kalo gw ganti jadi pdam gimana",
+        "jadi berubah ga ukurannya"
+      ]
+    },
+    {
+      "id": "L07",
+      "turns": ["keran shower bocor halus"]
+    },
+    {
+      "id": "L08",
+      "turns": ["mau ganti pipa besi lama jadi pvc, dibongkar semua?"]
+    },
+    {
+      "id": "L09",
+      "turns": ["pipa kena paku gimana"]
+    },
+    {
+      "id": "L10",
+      "turns": ["air toren panas banget siang siang"]
+    },
+    {
+      "id": "L11",
+      "turns": ["berapa lama pasang pipa satu rumah"]
+    },
+    {
+      "id": "L12",
+      "turns": ["pipa talang ukuran berapa"]
+    },
+    {
+      "id": "L13",
+      "turns": ["kenapa pipa bunyi pas keran ditutup"]
+    },
+    {
+      "id": "L14",
+      "turns": ["sambungan pipa bisa dilepas lagi ga"]
+    },
+    {
+      "id": "L15",
+      "turns": ["pipa pvc boleh dicat ga"]
+    },
+    {
+      "id": "L16",
+      "turns": ["ini gratis?"]
+    },
+    {
+      "id": "L17",
+      "turns": ["bisa kirim ke bali?"]
+    },
+    {
+      "id": "L18",
+      "turns": ["pake 2 toren gimana nyambungnya"]
+    },
+    {
+      "id": "L19",
+      "turns": ["meteran air pasang dimana bagusnya"]
+    },
+    {
+      "id": "L20",
+      "turns": ["how deep should i bury the pipe"]
+    },
+    {
+      "id": "L21",
+      "turns": ["what glue do i use"]
+    },
+    {
+      "id": "L22",
+      "turns": ["pipa ac bocor netes ke plafon"]
+    },
+    {
+      "id": "L23",
+      "turns": ["wastafel di lantai 2 buangannya kemana"]
+    },
+    {
+      "id": "L24",
+      "turns": ["bedanya sok sama double nepel"]
+    }
+  ]
+}

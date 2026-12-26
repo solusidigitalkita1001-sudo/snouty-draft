@@ -93,6 +93,12 @@ model), `LLM_STRUCTURED_RETRY` (percobaan kedua bila JSON tidak valid), `LLM_SOL
 (headline/body solusi bangunan). Nyalakan (`=true`) hanya bila model cepat (GPU atau berbayar).
 Ekstraksi kebutuhan juga dilewati otomatis bila kode sudah membaca ≥ 2 data inti dari teks.
 
+Sejak P42-25 obrolan tidak memanggil model generatif sama sekali: `LLM_IN_CONVERSATION` baku nonaktif,
+pemahaman datang dari contoh di `data/understanding`. Nyalakan hanya bila perangkat kerasnya sanggup.
+Langkah `warm` (P42-37) menghitung contoh yang berubah sebelum wadah lama diganti, supaya pertanyaan
+pertama setelah rilis tidak menunggu. Bila `deploy.sh` sendiri yang berubah, `git pull` dulu di server,
+karena skrip yang sedang berjalan memakai isi lamanya.
+
 ### 4a2. Model lokal (2026-10-09)
 
 Model generatif lokal: `qwen3.5:4b` dengan `LLM_REASONING_EFFORT=none` (tanpa itu qwen3.5 menulis
@@ -201,14 +207,14 @@ timer host memperbaruinya sendiri. Dua hal yang perlu diingat:
   Kegagalan dry-run bukan tanda konfigurasinya salah.
 - **Tidak ada deploy hook** di `/etc/letsencrypt/renewal-hooks/deploy/` (butuh root), sehingga setelah
   pembaruan otomatis nginx masih menyajikan sertifikat lama sampai ada yang memuat ulang. `deploy.sh
-  release` melakukannya untuk ai.pralon.co.id; bagspace ikut terbantu. Usulan untuk pemilik:
+release` melakukannya untuk ai.pralon.co.id; bagspace ikut terbantu. Usulan untuk pemilik:
   satu baris cron mingguan `docker exec snouty-nginx-1 nginx -s reload`, atau deploy hook bila ada sudo.
 
 ## 8. Release berikutnya
 
 ```bash
 cd /var/www/html/project/beta/snouty
-deploy/deploy.sh release     # git pull → build → up → smoke  (migration TIDAK ikut)
+deploy/deploy.sh release     # git pull → build → warm → up → smoke  (migration TIDAK ikut)
 # bila ada migration baru di rilis itu (lihat changelog/PROGRESS), urutannya:
 #   git pull && deploy/deploy.sh build && deploy/deploy.sh migrate && deploy/deploy.sh up && deploy/deploy.sh smoke
 # `migrate` menjalankan db-apply DARI IMAGE api — image lama tidak memuat berkas migration baru

@@ -206,7 +206,7 @@ describe('audit 2026-10-19 — pengetahuan bersumber', () => {
       'id',
     );
     expect(a!.text).toContain('kemiringan 2 %');
-    expect(a!.text).toContain('kloset 4"');
+    expect(a!.text).toContain('**Kloset:** 4"');
     expect(a!.text).toContain('belum divalidasi tim teknis Pralon');
     expect(a!.text).not.toMatch(/Susun rekomendasi/);
   });

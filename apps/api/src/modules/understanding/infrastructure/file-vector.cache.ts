@@ -4,7 +4,7 @@
  * Kegagalan baca/tulis diabaikan: cache adalah percepatan, bukan sumber kebenaran.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -17,6 +17,19 @@ export interface VectorCache {
   flush(): Promise<boolean>;
   /** Membuang vektor contoh yang tidak dipakai lagi (contoh dihapus dari data) lalu menulis ulang. */
   prune(): Promise<boolean>;
+  /** Hasil belajar sebuah katalog untuk sidik data itu; `undefined` bila belum ada atau datanya lain. */
+  weights(catalog: string, fingerprint: string): ReadonlyMap<string, Float64Array> | undefined;
+  keepWeights(
+    catalog: string,
+    fingerprint: string,
+    weights: ReadonlyMap<string, Float64Array>,
+  ): boolean;
+}
+
+interface StoredWeights {
+  readonly fingerprint: string;
+  /** Label → Float64Array dalam base64. */
+  readonly labels: Readonly<Record<string, string>>;
 }
 
 export class FileVectorCache implements VectorCache {
@@ -76,6 +89,49 @@ export class FileVectorCache implements VectorCache {
       }
     }
     return this.flush();
+  }
+
+  weights(catalog: string, fingerprint: string): ReadonlyMap<string, Float64Array> | undefined {
+    try {
+      const stored = JSON.parse(readFileSync(this.weightsPath(catalog), 'utf8')) as StoredWeights;
+      if (stored.fingerprint !== fingerprint) return undefined;
+      return new Map(
+        Object.entries(stored.labels).map(([label, encoded]) => {
+          const bytes = Uint8Array.from(Buffer.from(encoded, 'base64'));
+          return [label, new Float64Array(bytes.buffer)];
+        }),
+      );
+    } catch {
+      // Belum ada atau rusak: katalognya belajar ulang.
+      return undefined;
+    }
+  }
+
+  keepWeights(
+    catalog: string,
+    fingerprint: string,
+    weights: ReadonlyMap<string, Float64Array>,
+  ): boolean {
+    const labels = Object.fromEntries(
+      [...weights].map(([label, values]) => [
+        label,
+        Buffer.from(values.buffer, values.byteOffset, values.byteLength).toString('base64'),
+      ]),
+    );
+    try {
+      mkdirSync(this.dir, { recursive: true });
+      // Ditulis utuh lalu diganti nama: API yang sedang menyala bisa membacanya bersamaan.
+      const path = this.weightsPath(catalog);
+      writeFileSync(`${path}.new`, JSON.stringify({ fingerprint, labels } satisfies StoredWeights));
+      renameSync(`${path}.new`, path);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private weightsPath(catalog: string): string {
+    return join(this.dir, `weights-${catalog}.json`);
   }
 
   private touch(encoderId: string, key: string): void {
