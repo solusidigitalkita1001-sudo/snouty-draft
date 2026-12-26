@@ -52,7 +52,7 @@ Last updated: 2026-12-26 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 41/41        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 42/42        |
 
 ## Blockers
 
@@ -7291,6 +7291,15 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       Debit, jarak, dan beda tinggi sudah lengkap, tetapi pertanyaan sumber airnya berputar terus
       padahal hitungannya tidak memakai sumber air. Pipa alternatif juga tidak lagi tercetak di
       daftar belanja dengan catatan "Menunggu ukuran bangunan".
+
+- [x] P42-42 BRD, PRD, FRD, dan manual book v3 (Word + PDF) sesuai fitur 26 Desember
+
+      Berkasnya di Downloads pemilik, sumbernya di `SNOUTY_dokumen_src`. Ditemukan saat menulisnya
+      dan masih terbuka: (1) balasan menyebut tombol "Tampilkan detail teknis", di layar namanya
+      "Lihat cara hitungnya" (`reply-copy.ts`, `solution-facts.ts`); (2) "mau bikin jaringan air
+      minum ternak, 50 ekor sapi, jarak dari sumur 100 m" malah ditanya jumlah lantai, dan
+      "peternakan ayam 2000 ekor …" dijawab pengetahuan umum; (3) lampiran denah, jempol, cari
+      riwayat, kirim laporan ke email, dan unduh ringkasan handoff punya API tanpa tombol di layar.
 
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
