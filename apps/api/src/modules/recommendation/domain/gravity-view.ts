@@ -8,7 +8,6 @@ import {
   type GravityInput,
   type GravityResult,
   type NetworkInput,
-  type NetworkResult,
   type StormwaterSplit,
   type TrafficLoad,
 } from '@snouty/engineering';
@@ -172,6 +171,14 @@ export function networkInputFrom(state: RequirementState): NetworkInput | null {
   const sourcePressureBar =
     caseId === 'water_supply_network' ? numberOf(p['source_pressure']) : undefined;
   // Bahan pilihan pengguna adalah constraint, bukan saran (audit PDAM 2026-10-16: HDPE dipilih, BOM PVC AW).
+  // Kamar mandi cluster: angka yang tidak lebih kecil dari jumlah rumahnya adalah jumlah seluruhnya.
+  const bathrooms = caseId === 'residential_cluster' ? numberOf(p['bathrooms']) : undefined;
+  const houses = Math.max(1, Math.round(connections ?? 1));
+  const bathroomsPerConnection =
+    bathrooms === undefined || bathrooms <= 0
+      ? undefined
+      : Math.max(1, Math.round(houses > 1 && bathrooms >= houses ? bathrooms / houses : bathrooms));
+  const layout = state.useCase.siteLayout;
   const materialLabel = p['material']?.value;
   const material = typeof materialLabel === 'string' ? MATERIAL[materialLabel] : undefined;
   return {
@@ -186,6 +193,10 @@ export function networkInputFrom(state: RequirementState): NetworkInput | null {
     ...(branches !== undefined ? { branches: Math.max(0, Math.round(branches)) } : {}),
     ...(sourcePressureBar !== undefined ? { sourcePressureBar } : {}),
     ...(residual !== undefined ? { residualPressureBar: residual } : {}),
+    ...(bathroomsPerConnection !== undefined ? { bathroomsPerConnection } : {}),
+    ...(layout !== undefined && caseId === 'residential_cluster'
+      ? { plan: { main: layout.main, houses: layout.houses } }
+      : {}),
   };
 }
 
@@ -553,53 +564,6 @@ export function gravityProse(
         : `${label}: pipa PVC D ${result.recommendedSize} untuk ${id(result.designFlowLs)} l/s pada kemiringan ${id(result.slopePercent)} %`,
     body: `${stormwaterLead(result, 'id')}${sewerLead(result, 'id')}Pada kemiringan ${id(result.slopePercent)} %, pipa ${result.recommendedSize} mengalirkan ${id(result.fullFlowLs)} l/s saat penuh dengan kecepatan ${id(result.fullVelocityMs)} m/s; debit rencana ${id(result.designFlowLs)} l/s ${over ? `jauh di atas itu (${id(result.utilisationPercent)} % kapasitasnya), jadi satu pipa tidak cukup — berapa jalur sejajar yang dipakai, atau apakah salurannya bukan pipa, ditentukan tim teknis Pralon.` : `memakai ${id(result.utilisationPercent)} % kapasitasnya sehingga masih ada ruang udara.`}${structural} Perkiraan awal, bukan desain final.`,
   };
-}
-
-/** Cluster: highlight tambahan di depan highlight jalur bertekanan. */
-export function networkHighlightsPrefix(
-  result: NetworkResult,
-  locale: Locale = DEFAULT_LOCALE,
-): readonly KeyValue[] {
-  const en = locale === 'en';
-  const rows: KeyValue[] = [
-    {
-      label: en ? 'Connections' : 'Sambungan',
-      value: en ? `${result.connections} units` : `${result.connections} unit`,
-    },
-    {
-      label: en ? 'Peak demand' : 'Kebutuhan puncak',
-      value: en
-        ? `${id(result.peakFlowLs, locale)} l/s (average ${id(result.averageFlowLs, locale)} l/s)`
-        : `${id(result.peakFlowLs)} l/s (rata-rata ${id(result.averageFlowLs)} l/s)`,
-    },
-  ];
-  // Jaringan air minum (P22-08): hari maksimum, reservoir, kelas tekanan.
-  if (result.supply) {
-    const sp = result.supply;
-    rows[0] = {
-      label: en ? 'House connections' : 'Sambungan rumah',
-      value: `${result.connections} SR`,
-    };
-    rows.push(
-      {
-        label: en ? 'Maximum day' : 'Hari maksimum',
-        value: en
-          ? `${id(sp.maxDayLs, locale)} l/s (${id(sp.dailyVolumeM3, locale)} m³/day average)`
-          : `${id(sp.maxDayLs)} l/s (${id(sp.dailyVolumeM3)} m³/hari rata-rata)`,
-      },
-      { label: en ? 'Reservoir' : 'Reservoir', value: `${id(sp.reservoirM3, locale)} m³` },
-      {
-        label: en ? 'Pressure class' : 'Kelas tekanan',
-        value:
-          sp.pressureClass.pn === null
-            ? en
-              ? `${id(sp.maxPressureBar, locale)} bar — technical review`
-              : `${id(sp.maxPressureBar)} bar — kajian tim teknis`
-            : `PN ${id(sp.pressureClass.pn, locale)} (${id(sp.maxPressureBar, locale)} bar)`,
-      },
-    );
-  }
-  return rows;
 }
 
 function gravityProseEn(result: GravityResult): { headline: string; body: string } {

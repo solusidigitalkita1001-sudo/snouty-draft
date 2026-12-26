@@ -16,6 +16,7 @@ import type {
 
 import { apiFetch, authHeaders } from '../auth/session';
 import { devicePlaceHeaders } from '../onboarding/device-place';
+import type { SitePlanLayout } from '@snouty/engineering';
 import type { Locale } from '@snouty/shared-types';
 
 const BASE = '/api/v1';
@@ -354,6 +355,24 @@ export async function patchRequirement(
     headers: { ...authHeaders(), 'content-type': 'application/json' },
     body: JSON.stringify({ edits }),
   });
+  if (!response.ok) return null;
+  return ((await response.json()) as { state: RequirementState }).state;
+}
+
+/** Simpan denah cluster (`null` = denah awal); hasilnya kebutuhan terbaru, `null` bila ditolak. */
+export async function saveSiteLayout(
+  conversationId: string,
+  layout: SitePlanLayout | null,
+): Promise<RequirementState | null> {
+  const response = await apiFetch(
+    `${BASE}/conversations/${encodeURIComponent(conversationId)}/site-layout`,
+    {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { ...authHeaders(), 'content-type': 'application/json' },
+      body: JSON.stringify({ layout }),
+    },
+  );
   if (!response.ok) return null;
   return ((await response.json()) as { state: RequirementState }).state;
 }

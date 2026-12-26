@@ -2024,3 +2024,19 @@ kantor, atau perumahan beberapa rumah — atau ukurannya salah tulis. Bila diteg
 **Usulan default:** 500 m² per kamar mandi (`MAX_RESIDENTIAL_FLOOR_AREA_PER_BATHROOM_M2`). Rumah
 besar yang wajar, misalnya 20 × 15 m dua lantai dengan 2 kamar mandi (300 m² per kamar mandi),
 tidak ditanya.
+
+### OQ-112 — Angka awal untuk menghitung cluster (P42-35, 2026-12-26)
+
+**Status:** terbuka; default di bawah sudah berlaku di kode dan ditandai asumsi di hasilnya
+
+Yang perlu dipastikan tim teknis Pralon:
+
+- Lebar kavling 6 m, rumah berhadapan di dua sisi jalan (`CLUSTER_LOT_WIDTH_6M`).
+- Sambungan 5 m dari pipa utama ke meteran (`CLUSTER_SERVICE_LENGTH_5M`).
+- Satu kamar mandi dan satu dapur per rumah bila tidak disebut (`CLUSTER_BATHROOMS_PER_HOUSE_1`).
+- Debit bersamaan memakai kurva unit beban alat untuk jaringan (ENG-420). Titik kurvanya dibaca dari
+  sumber sekunder yang mengutip Tabel E103.3(3); naskah aslinya belum bisa dibuka.
+- Satu tee, satu elbow, dan satu stop kran per rumah; dua katup pipa utama (ENG-421).
+
+**Usulan default:** angka di atas. Lebar kavling dan panjang sambungan tidak lagi berpengaruh begitu
+pengguna mengatur denahnya sendiri.

@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { CASE_PROFILES } from '@snouty/engineering';
+import type { TechnicalUseCase } from '@snouty/shared-types';
 import { USE_CASES } from '../../understanding/domain/labels.js';
 import { mergeRequirement } from './context-merger.js';
 import { emptyRequirementState } from './requirement-state.factory.js';
@@ -49,12 +50,40 @@ describe('jaringan cluster — kamar mandi yang disebut pengguna (pemilik 2026-1
     'cluster 60 unit, tiap rumah 2 kamar mandi, jaraknya 900 m',
   ).state;
 
-  it('angkanya disebut balik, dan dasar hitungannya per sambungan rumah', () => {
-    const text = technicalGuidance(cluster, 'id');
-    expect(text).toContain('2 kamar mandi itu bukan yang menentukan');
-    expect(text).toContain('jumlah sambungan rumah');
-    expect(text).toContain('4 jiwa per rumah');
-    expect(text).toContain('150 liter per jiwa per hari');
+  it('angkanya disebut balik beserta cara membacanya: per rumah, atau untuk semua rumah', () => {
+    expect(technicalGuidance(cluster, 'id')).toContain(
+      '2 kamar mandi itu saya anggap jumlah di tiap',
+    );
+    const total = applyTechnicalFacts(
+      emptyRequirementState(T0),
+      'residential_cluster',
+      'cluster 60 unit, jaraknya 900 m, 120 kamar mandi',
+    ).state;
+    expect(technicalGuidance(total, 'id')).toContain('jumlah untuk semua rumah');
+  });
+
+  it('nilai asumsi dan denah yang diatur pengguna bertahan sampai jumlah rumahnya berubah', () => {
+    const useCase = cluster.useCase as TechnicalUseCase;
+    const siteLayout = {
+      main: [
+        { x: 0, y: 0 },
+        { x: 9, y: 0 },
+      ],
+      houses: [],
+      statedRouteLengthM: 9,
+    };
+    const arranged = {
+      ...cluster,
+      useCase: { ...useCase, siteLayout, assumptionOverrides: { DEMAND_LPCD_150: 120 } },
+    };
+    const same = applyTechnicalFacts(arranged, 'residential_cluster', 'sumbernya dari PDAM').state;
+    expect(same.useCase).toMatchObject({
+      siteLayout,
+      assumptionOverrides: { DEMAND_LPCD_150: 120 },
+    });
+    const more = applyTechnicalFacts(arranged, 'residential_cluster', 'jadi 70 unit').state;
+    expect(more.useCase).not.toHaveProperty('siteLayout');
+    expect(more.useCase).toMatchObject({ assumptionOverrides: { DEMAND_LPCD_150: 120 } });
   });
 
   it('kasus lain tidak ikut membawa kalimat itu', () => {
@@ -72,8 +101,7 @@ describe('jaringan cluster — kamar mandi yang disebut pengguna (pemilik 2026-1
 
   it('bahasa Inggris memakai angka yang sama', () => {
     const text = technicalGuidance(cluster, 'en');
-    expect(text).toContain('The 2 bathrooms do not size this network');
-    expect(text).toContain('4 people per house');
+    expect(text).toContain('I take the 2 bathrooms as the number in each house');
   });
 });
 

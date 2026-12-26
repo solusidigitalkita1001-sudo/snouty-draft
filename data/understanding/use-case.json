@@ -5,6 +5,8 @@
   "margin": 0.02,
   "labels": {
     "residential_clean_water": [
+      "rumah saya ada di dalam cluster, satu lantai, satu kamar mandi, sumber PDAM",
+      "satu rumah di komplek perumahan, 3 kamar mandi, air dari toren",
       "renovasi instalasi air rumah, tambah 1 kamar mandi di belakang",
       "rumah subsidi mau ganti semua pipanya ke pralon",
       "pipa rumah bocor, mau ganti sebagian jalur ke kamar mandi",
@@ -91,7 +93,13 @@
       "which pipe for a 50-unit housing project?",
       "mau bangun perumahan 75 rumah tipe 45",
       "instalasi air bersih untuk perumahan 75 rumah",
-      "bangun perumahan 60 rumah tipe 36"
+      "bangun perumahan 60 rumah tipe 36",
+      "cluster 20 rumah, air dari PDAM, pipa induk 60 meter, beda tinggi 3 meter",
+      "cluster 10 rumah sumber sumur bor, panjang pipa utama 120 m",
+      "bikin cluster 25 rumah, tiap rumah 2 kamar mandi, sumber PDAM",
+      "perumahan kecil 9 rumah dua lantai, airnya dari toren bersama, jarak 70 m",
+      "developer mau bangun 40 unit rumah, sumber air PDAM, jalan utama 200 meter",
+      "14 rumah dalam satu gang, semuanya mau disambung ke satu pipa utama"
     ],
     "water_supply_network": [
       "perluasan jaringan spam, tambah 200 sr ke pipa induk lama 110 mm",

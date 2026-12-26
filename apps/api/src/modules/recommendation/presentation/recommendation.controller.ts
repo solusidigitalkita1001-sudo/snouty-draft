@@ -6,7 +6,12 @@
  * bukan hanya lewat `WHERE` di repository (docs/SECURITY.md §4).
  */
 import { Body, Controller, Get, Optional, Param, Post, Put, Req, Res } from '@nestjs/common';
-import { EngineConsistencyError, outdatedRules } from '@snouty/engineering';
+import {
+  EngineConsistencyError,
+  MAX_PLAN_HOUSES,
+  MAX_PLAN_POINTS,
+  outdatedRules,
+} from '@snouty/engineering';
 import type { Response } from 'express';
 import type { AssistantStreamEvent } from '@snouty/shared-types';
 import { z } from 'zod';
@@ -16,6 +21,7 @@ import { ConversationService } from '../../conversation/application/conversation
 import { RequirementSnapshotStore } from '../../context/application/requirement-snapshot.store.js';
 import {
   AnalysisService,
+  arrangeSite,
   CatalogUnavailableError,
   overrideAssumption,
   TechnicalCaseNotComputableError,
@@ -34,6 +40,23 @@ const IdParam = z.object({ id: z.string().length(26) }).strict();
 /** `value: null` = kembalikan ke nilai baku asumsi. */
 const AssumptionBody = z
   .object({ assumptionId: z.string().min(1).max(64), value: z.number().nullable() })
+  .strict();
+
+/** Titik denah dalam meter; batasnya jauh di atas cluster mana pun yang digambar per rumah. */
+const PlanPointBody = z
+  .object({ x: z.number().min(-5000).max(5000), y: z.number().min(-5000).max(5000) })
+  .strict();
+/** `layout: null` = kembalikan denah awal. */
+const SiteLayoutBody = z
+  .object({
+    layout: z
+      .object({
+        main: z.array(PlanPointBody).min(2).max(MAX_PLAN_POINTS),
+        houses: z.array(PlanPointBody).min(1).max(MAX_PLAN_HOUSES),
+      })
+      .strict()
+      .nullable(),
+  })
   .strict();
 
 @Controller()
@@ -171,6 +194,23 @@ export class RecommendationController {
       input.value,
       conversation.language,
     );
+    const saved = await this.snapshots.append(id, next, 'user_edit');
+    return { state: saved.state };
+  }
+
+  /** Denah cluster yang digeser pengguna: disimpan di kasusnya, web lalu menghitung ulang. */
+  @Put('conversations/:id/site-layout')
+  async arrangeSite(
+    @Param() params: unknown,
+    @Body() body: unknown,
+    @Req() req: PublicRequest,
+  ): Promise<unknown> {
+    const id = parse(IdParam, params).id;
+    const input = parse(SiteLayoutBody, body);
+    const conversation = await this.conversations.find(id, actorOf(req));
+    const snapshot = await this.snapshots.current(id);
+    if (!snapshot) throw new RequestValidationError(['layout']);
+    const next = arrangeSite(snapshot.state, input.layout, conversation.language);
     const saved = await this.snapshots.append(id, next, 'user_edit');
     return { state: saved.state };
   }

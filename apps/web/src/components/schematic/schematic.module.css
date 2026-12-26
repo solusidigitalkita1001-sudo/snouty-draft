@@ -420,3 +420,150 @@
   outline: none;
   box-shadow: var(--snouty-focus-ring);
 }
+
+/* ── Denah cluster yang bisa digeser (pemilik 2026-12-26). ── */
+
+.planFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+}
+
+.planFacts dt {
+  font-size: 12px;
+  color: var(--snouty-muted);
+}
+
+.planFacts dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--snouty-ink);
+}
+
+.planFacts dd span {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--snouty-muted);
+}
+
+.planCanvas {
+  display: block;
+  user-select: none;
+}
+
+.planHit {
+  stroke: transparent;
+  fill: transparent;
+}
+
+.planTap,
+.planPump {
+  pointer-events: none;
+}
+
+.planNumber {
+  font-family: var(--snouty-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--snouty-ink);
+  pointer-events: none;
+}
+
+/* Di luar kanvas yang menggulir, supaya skalanya selalu terlihat. */
+.planFrame {
+  position: relative;
+}
+
+.planScale {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  padding-left: 4px;
+  border: solid var(--snouty-muted);
+  border-width: 0 1.5px 1.5px;
+  font-family: var(--snouty-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--snouty-muted);
+  pointer-events: none;
+}
+
+/* Tanpa `touch-action: none` jari yang menyeret rumah ikut menggulir halaman. */
+.planMovable {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.planMovable:active {
+  cursor: grabbing;
+}
+
+.planMovable:hover rect,
+.planMovable:focus-visible rect,
+.planSelected rect {
+  stroke: var(--snouty-action);
+  stroke-width: 2.5;
+}
+
+.planMovable:hover .planPipe,
+.planMovable:focus-visible .planPipe,
+.planSelected .planPipe {
+  stroke-width: 7;
+}
+
+.planMovable:hover .junction,
+.planMovable:focus-visible .junction,
+.planSelected .junction {
+  fill: var(--snouty-action);
+}
+
+/* Tingginya tetap walau tombolnya berganti, supaya gambar di atasnya tidak melompat. */
+.planBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--snouty-muted);
+}
+
+.planBar .moveBarButton {
+  min-height: 44px;
+}
+
+.planBar .planSave {
+  border-color: var(--snouty-action);
+  background: var(--snouty-action);
+  color: var(--snouty-action-on);
+}
+
+.planZoom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.planZoom p {
+  flex: 1;
+  margin: 0;
+}
+
+.planZoom .moveBarButton {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 18px;
+}
+
+.planZoom .moveBarButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

@@ -124,6 +124,7 @@ export { isFlowSchematic } from './schematic.js';
 export type {
   AnySchematic,
   FlowLeaves,
+  FlowSitePlan,
   FlowLink,
   FlowLinkRole,
   FlowNode,

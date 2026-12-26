@@ -3,7 +3,7 @@
  * masukan engine, dan tampilan yang setiap angkanya dari hasil hitungan.
  */
 import { describe, expect, it } from 'vitest';
-import { computeGravity, computeNetwork } from '@snouty/engineering';
+import { computeGravity } from '@snouty/engineering';
 import { emptyRequirementState } from '../../context/domain/requirement-state.factory.js';
 import {
   gravityAssumptionsFrom,
@@ -12,7 +12,6 @@ import {
   gravityPlanFrom,
   gravityProse,
   gravitySystemLinesFrom,
-  networkHighlightsPrefix,
   networkInputFrom,
 } from './gravity-view.js';
 
@@ -195,14 +194,6 @@ describe('tampilan gravitasi', () => {
     ]);
     expect(gravityProse(roof, 'en').body).toContain('Runoff from the whole roof is 60.05 l/s');
   });
-
-  it('cluster: highlight sambungan + puncak di depan highlight bertekanan', () => {
-    const network = computeNetwork({ connections: 120, routeLengthM: 600, staticHeadM: 8 });
-    expect(networkHighlightsPrefix(network)).toEqual([
-      { label: 'Sambungan', value: '120 unit' },
-      { label: 'Kebutuhan puncak', value: '1,67 l/s (rata-rata 0,83 l/s)' },
-    ]);
-  });
 });
 
 describe('tampilan gravitasi: dua bahasa', () => {
@@ -265,12 +256,6 @@ describe('tampilan gravitasi: dua bahasa', () => {
     expect(en.headline).toContain('Culvert:');
     expect(en.body).toContain('structural validation is required');
     expect(en.body).toContain(`${String(result.slopePercent)} %`);
-
-    const network = computeNetwork({ connections: 120, routeLengthM: 600, staticHeadM: 8 });
-    expect(networkHighlightsPrefix(network, 'en')).toEqual([
-      { label: 'Connections', value: '120 units' },
-      { label: 'Peak demand', value: '1.67 l/s (average 0.83 l/s)' },
-    ]);
   });
 });
 

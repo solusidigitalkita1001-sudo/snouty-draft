@@ -231,6 +231,16 @@ export { HUNTER_TABLE_MAX_WSFU } from './rules/group-k-house-supply.js';
 export { supplyLoadWsfu } from './supply-load.js';
 export type { SupplyLoadInput } from './supply-load.js';
 export { computeNetwork } from './compute-network.js';
+export {
+  clusterMainLengthM,
+  defaultSitePlan,
+  MAX_PLAN_HOUSES,
+  MAX_PLAN_POINTS,
+  measureSitePlan,
+  tapPoint,
+  tapSegment,
+} from './site-plan.js';
+export type { PlanPoint, SitePlanLayout, SitePlanMeasure } from './site-plan.js';
 export { BuildingOccupancyUnknownError, computeBuildingWater } from './compute-building.js';
 export { computeHouseDrainage } from './compute-house-waste.js';
 export type {
@@ -292,6 +302,7 @@ export type {
   FlowNodeShape,
   FlowNodeType,
   FlowSchematicShape,
+  FlowSitePlanShape,
   PressurizedSchematicInput,
 } from './schematic-flow.js';
 export type {

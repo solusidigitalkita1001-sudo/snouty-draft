@@ -49,12 +49,29 @@ export interface FlowLeavesShape {
   readonly connection: string;
 }
 
+/**
+ * Denah cluster dalam meter, digambar menurut skala dan bisa digeser pemilik konsultasi. Panjang
+ * dan titik sambungnya dibaca dari titik-titik ini (`measureSitePlan`), tidak dikirim terpisah.
+ */
+export interface FlowSitePlanShape {
+  readonly main: readonly { readonly x: number; readonly y: number }[];
+  readonly houses: readonly { readonly x: number; readonly y: number }[];
+  readonly sourceTitle: string;
+  /** Titik kerja pompa; `null` = tanpa pompa. */
+  readonly pump: string | null;
+  readonly mainLabel: string;
+  readonly connectionLabel: string;
+  /** Sudah diatur pengguna, bukan denah awal. */
+  readonly arranged: boolean;
+}
+
 export interface FlowSchematicShape {
   readonly kind: 'flow';
   readonly nodes: readonly FlowNodeShape[];
   /** `links.length === nodes.length - 1`. */
   readonly links: readonly FlowLinkShape[];
   readonly leaves: FlowLeavesShape | null;
+  readonly plan?: FlowSitePlanShape;
   readonly titleBlock: {
     readonly drawing: string;
     readonly scale: 'NTS';
@@ -263,30 +280,45 @@ export function pressurizedSchematic(
 // ── Cluster perumahan ───────────────────────────────────────────────────────
 
 export function networkSchematic(
-  input: { readonly routeLengthM: number; readonly family: string },
+  input: {
+    readonly routeLengthM: number;
+    readonly family: string;
+    /** Sumber air yang disebut pengguna ("PDAM"); kosong = reservoir. */
+    readonly source?: string;
+  },
   result: NetworkResult,
   catalogVersionLabel: string,
   locale: EngineeringLocale,
 ): FlowSchematicShape {
   const t = (id: string, en: string) => T(locale, id, en);
+  const cluster = result.cluster;
+  const source = (input.source ?? 'Reservoir').toUpperCase();
+  const pumpDetail = result.pumpDuty
+    ? `${n(result.pumpDuty.flowM3h, locale)} ${t('m³/jam', 'm³/h')} @ ${n(result.pumpDuty.headM, locale)} m`
+    : null;
   const b = builder(result.overallProvenance).node(
     'source',
-    t('RESERVOIR', 'RESERVOIR'),
+    source,
     `${t('puncak', 'peak')} ${flowOf(result.peakFlowLs, locale)}`,
   );
-  if (result.pumpDuty) {
-    b.link('main', '').node(
-      'pump',
-      t('POMPA', 'PUMP'),
-      `${n(result.pumpDuty.flowM3h, locale)} ${t('m³/jam', 'm³/h')} @ ${n(result.pumpDuty.headM, locale)} m`,
-    );
-  }
+  if (pumpDetail !== null) b.link('main', '').node('pump', t('POMPA', 'PUMP'), pumpDetail);
   b.link('main', pipe(result.recommendedSize, input.family)).node(
     'pipe',
     t('PIPA DISTRIBUSI UTAMA', 'MAIN DISTRIBUTION'),
-    `${n(input.routeLengthM, locale)} m`,
+    `${n(cluster?.mainLengthM ?? input.routeLengthM, locale)} m`,
     true,
   );
+  const connectionLabel = cluster ? pipe(cluster.connection.size, input.family) : '';
+  if (cluster) {
+    b.link('fixture_connection', connectionLabel).node(
+      'zone',
+      t('SAMBUNGAN RUMAH', 'HOUSE CONNECTIONS'),
+      t(
+        `${n(cluster.connectionTotalM, locale)} m untuk ${result.connections} rumah`,
+        `${n(cluster.connectionTotalM, locale)} m for ${result.connections} houses`,
+      ),
+    );
+  }
   const branch = result.supply?.topology.branch;
   if (branch) {
     b.link('branch', pipe(branch.size, input.family)).node(
@@ -305,7 +337,7 @@ export function networkSchematic(
     );
   }
   const shown = Math.min(result.connections, 4);
-  return finish(
+  const schematic = finish(
     b,
     {
       title: t(`${result.connections} SAMBUNGAN RUMAH`, `${result.connections} HOUSE CONNECTIONS`),
@@ -315,12 +347,25 @@ export function networkSchematic(
             ? `+${result.connections - shown + 1}`
             : t(`Rumah ${i + 1}`, `House ${i + 1}`),
       })),
-      connection: '',
+      connection: connectionLabel,
     },
     t('SK-04 CLUSTER', 'SK-04 CLUSTER'),
     t('KEBUTUHAN PUNCAK', 'PEAK DEMAND') + ` ${n(result.peakFlowLs, locale)} L/S`,
     catalogVersionLabel,
   );
+  if (!cluster?.layout) return schematic;
+  return {
+    ...schematic,
+    plan: {
+      main: cluster.layout.main,
+      houses: cluster.layout.houses,
+      sourceTitle: source,
+      pump: pumpDetail,
+      mainLabel: pipe(result.recommendedSize, input.family),
+      connectionLabel,
+      arranged: cluster.arranged,
+    },
+  };
 }
 
 // ── Irigasi ─────────────────────────────────────────────────────────────────

@@ -345,6 +345,16 @@ export interface TechnicalUseCase {
    */
   readonly assumptionOverrides?: Readonly<Record<string, number>>;
   /**
+   * Denah cluster yang diatur pengguna, dalam meter: jalur pipa utama (titik pertama = sumber) dan
+   * titik tiap rumah. Gugur bila jumlah rumah atau panjang jalurnya diubah lewat jalan lain.
+   */
+  readonly siteLayout?: {
+    readonly main: readonly { readonly x: number; readonly y: number }[];
+    readonly houses: readonly { readonly x: number; readonly y: number }[];
+    /** Panjang jalur sebelum denahnya diatur, untuk "kembalikan denah awal". */
+    readonly statedRouteLengthM: number;
+  };
+  /**
    * Pesan menyebut pekerjaan di instalasi yang ada ("renovasi", "pipa lama") tanpa jenisnya
    * (P23-01) — jenis pekerjaannya ditanya, bukan ditebak. Hilang setelah `work_type` tercatat.
    */

@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import { countsAfterMove } from '../schematic/move-fixture';
 import { SchematicSidePanel, SchematicView } from '../schematic/schematic-view';
 import { solutionCopy } from './solution-copy';
+import type { ArrangeSite } from '../schematic/site-plan-canvas';
 import { useLocale } from '../locale';
 import { apiFetch, authHeaders } from '../auth/session';
 import styles from './solution.module.css';
@@ -24,6 +25,7 @@ export function SchematicTab({
   available = true,
   preloaded,
   onPlaceFixtures,
+  onArrangeSite,
 }: {
   readonly recommendationId: string;
   /** `false` = jenis solusi ini tidak punya skema (teknis/irigasi): tanpa permintaan ke API. */
@@ -38,6 +40,8 @@ export function SchematicTab({
     kind: FloorPlacementKind,
     perFloor: readonly number[],
   ) => Promise<boolean>;
+  /** Denah cluster yang digeser: disimpan lalu dihitung ulang. Tanpa ini denahnya diam. */
+  readonly onArrangeSite?: ArrangeSite;
 }) {
   const COPY = useSolutionCopy();
   const [schematic, setSchematic] = useState<AnySchematic | null>(preloaded ?? null);
@@ -52,7 +56,7 @@ export function SchematicTab({
       setFailed(preloaded === null);
       return undefined;
     }
-    setSchematic(null);
+    // Gambar lama tetap di layar sampai gambar hasil hitungan barunya tiba.
     setFailed(!available);
     if (!available) return undefined;
     void apiFetch(`/api/v1/recommendations/${encodeURIComponent(recommendationId)}/schematic`, {
@@ -99,6 +103,7 @@ export function SchematicTab({
           <SchematicView
             schematic={schematic}
             moving={moving}
+            {...(onArrangeSite ? { onArrange: onArrangeSite } : {})}
             {...(onPlaceFixtures && !isFlowSchematic(schematic)
               ? {
                   onMove: (move) => {

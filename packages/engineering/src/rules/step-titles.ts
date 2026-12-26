@@ -60,6 +60,11 @@ const TITLES: Readonly<Record<string, { readonly id: string; readonly en: string
   'ENG-417': { id: 'Jumlah turunan talang', en: 'Number of downspouts' },
   'ENG-418': { id: 'Limpasan per turunan', en: 'Runoff per downspout' },
   'ENG-419': { id: 'Kapasitas IPAL', en: 'Treatment plant capacity' },
+  'ENG-420': {
+    id: 'Debit saat rumah-rumah memakai air bersamaan',
+    en: 'Flow when houses draw at once',
+  },
+  'ENG-421': { id: 'Panjang pipa dan sambungan', en: 'Pipe lengths and connections' },
   'ENG-501': { id: 'Perkiraan penghuni', en: 'Estimated occupants' },
   'ENG-502': { id: 'Kebutuhan air harian dan puncak', en: 'Daily and peak water need' },
   'ENG-503': { id: 'Zona tekanan dan booster', en: 'Pressure zones and booster' },

@@ -4,6 +4,8 @@
  * dan solusi selalu berasal dari hitungan yang sama. **Fungsi murni.**
  */
 import {
+  assumption,
+  clusterMainLengthM,
   HDPE_FROM_METERS,
   buildingWaterSchematic,
   computeBuildingWater,
@@ -23,6 +25,7 @@ import {
   type FlowSchematicShape,
 } from '@snouty/engineering';
 import type { Locale, RequirementState } from '@snouty/shared-types';
+import { UNKNOWN } from '../../context/domain/technical.js';
 import { overridesOf } from './assumption-overrides.js';
 import { NO_SIGNATURES, withSignedOverall, type SignedStatusLookup } from './signed-rules.js';
 import { buildingWaterInputFrom } from './building-water-view.js';
@@ -45,7 +48,26 @@ export function networkFamilyFor(routeLengthM: number): 'HDPE' | 'PVC AW' {
 export function networkFamilyOf(network: NetworkInput): 'HDPE' | 'PVC AW' {
   if (network.material === 'HDPE') return 'HDPE';
   if (network.material === 'PVC') return 'PVC AW';
+  // Cluster: panjang pipa utamanya termasuk deret rumah, bukan hanya jarak dari sumber.
+  if (network.kind !== 'water_supply' && network.connections !== undefined) {
+    return networkFamilyFor(
+      clusterMainLengthM({
+        connections: network.connections,
+        statedLengthM: network.routeLengthM,
+        lotWidthM: Number(assumption('CLUSTER_LOT_WIDTH_6M').value),
+      }),
+    );
+  }
   return networkFamilyFor(network.routeLengthM);
+}
+
+/** Nama sumber air yang disebut pengguna, untuk gambar jaringan. */
+export function networkSourceOf(state: RequirementState): string | undefined {
+  const value =
+    state.useCase?.kind === 'technical'
+      ? state.useCase.parameters['source_type']?.value
+      : undefined;
+  return typeof value === 'string' && value !== UNKNOWN ? value : undefined;
 }
 
 /**
@@ -127,8 +149,13 @@ export function flowSchematicFor(
       locale,
       overridesOf(state),
     );
+    const source = networkSourceOf(state);
     return networkSchematic(
-      { routeLengthM: network.routeLengthM, family },
+      {
+        routeLengthM: network.routeLengthM,
+        family,
+        ...(source !== undefined ? { source } : {}),
+      },
       withSignedOverall(result, signedStatus),
       catalogVersionLabel,
       locale,

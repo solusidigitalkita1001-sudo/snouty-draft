@@ -47,7 +47,7 @@ Kode node mengikuti desain: `KM-<lantai><huruf>`, `WF-<lantai>`, `DP-<lantai>`.
 ## Renderer
 
 **SVG**, bukan library diagram. Ini gambar teknik dengan tata letak tetap, bukan graf yang digeser
-pengguna.
+pengguna. Kecuali denah cluster: itu digeser pengguna (pemilik 2026-12-26, `docs/SCHEMATIC_ENGINE.md` §9a).
 
 Spesifikasi: kanvas `#FCFDFC` + kisi 24 px `#EEF1F0` · kolom label lantai 84 px · kolom riser 76 px ·
 garis lantai 3 px `#B9C1C0` · main/riser 4 px `#DF301C` · cabang 3 px `#EE7A67` · fixture 2 px

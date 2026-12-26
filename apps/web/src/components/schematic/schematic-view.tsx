@@ -27,6 +27,7 @@ import type { FixtureMove } from './move-fixture';
 import { FlowSchematicView, FlowSidePanel } from './flow-schematic-view';
 import { mandatoryNotes, schematicCopy } from './schematic-copy';
 import { useLocale } from '../locale';
+import type { ArrangeSite } from './site-plan-canvas';
 import styles from './schematic.module.css';
 
 /** Teks UI mengikuti bahasa yang dipilih (Fase 15). */
@@ -65,8 +66,10 @@ export function SchematicView({
   schematic,
   onMove,
   moving,
-}: { schematic: AnySchematic } & MoveProps) {
-  if (isFlowSchematic(schematic)) return <FlowSchematicView schematic={schematic} />;
+  onArrange,
+}: { schematic: AnySchematic; onArrange?: ArrangeSite } & MoveProps) {
+  if (isFlowSchematic(schematic))
+    return <FlowSchematicView schematic={schematic} {...(onArrange ? { onArrange } : {})} />;
   return (
     <BuildingSchematicView
       schematic={schematic}

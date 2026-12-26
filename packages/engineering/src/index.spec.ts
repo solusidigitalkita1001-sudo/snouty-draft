@@ -88,8 +88,8 @@ describe('beban alat suplai dari kebutuhan (WSFU)', () => {
 
 describe('registry aturan teknik', () => {
   it('memuat keempat belas aturan', () => {
-    expect(ALL_RULES).toHaveLength(84);
-    expect(RULE_REGISTRY.all()).toHaveLength(84);
+    expect(ALL_RULES).toHaveLength(86);
+    expect(RULE_REGISTRY.all()).toHaveLength(86);
   });
 
   it('memakai ID + versi yang unik', () => {
@@ -126,8 +126,8 @@ describe('registry aturan teknik', () => {
     expect(() => registry.register(rule)).toThrow(/sudah terdaftar/);
   });
 
-  it('semua 84 aturan (12 bangunan + 5 irigasi + 8 bertekanan + 4 kolam + 3 hidroponik + 19 gravitasi/jaringan + 6 gedung bertingkat + 7 pembuangan rumah + 14 air bersih rumah + 3 tempat ibadah + 4 renovasi) masih menunggu validasi ahli domain (OQ-06)', () => {
-    expect(RULE_REGISTRY.awaitingValidation()).toHaveLength(84);
+  it('semua 86 aturan (12 bangunan + 5 irigasi + 8 bertekanan + 4 kolam + 3 hidroponik + 21 gravitasi/jaringan + 6 gedung bertingkat + 7 pembuangan rumah + 14 air bersih rumah + 3 tempat ibadah + 4 renovasi) masih menunggu validasi ahli domain (OQ-06)', () => {
+    expect(RULE_REGISTRY.awaitingValidation()).toHaveLength(86);
   });
 
   it('tidak ada aturan VALIDATED tanpa jejak sumber (invarian P-1)', () => {

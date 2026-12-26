@@ -37,6 +37,7 @@ import {
   computeHouseDrainage,
   computeBuildingWater,
   computeNetwork,
+  type SitePlanLayout,
   computeRenovation,
   computeHydroponic,
   computePond,
@@ -116,7 +117,6 @@ import {
   gravityPlanFrom,
   gravityProse,
   gravitySystemLinesFrom,
-  networkHighlightsPrefix,
   networkInputFrom,
   type GravityPlan,
 } from '../domain/gravity-view.js';
@@ -186,7 +186,17 @@ import {
 } from '../domain/product-matcher.js';
 import type { IdentifiedTrace, TeeBom } from '../domain/solution-view.js';
 import { composeResponse } from '../domain/response-composer.js';
-import { flowSchematicFor, networkFamilyOf } from '../domain/flow-schematic.js';
+import { flowSchematicFor, networkFamilyOf, networkSourceOf } from '../domain/flow-schematic.js';
+import {
+  clusterBomItems,
+  clusterHighlights,
+  clusterProse,
+  clusterStats,
+  clusterSystemLines,
+  clusterTeeSize,
+} from '../domain/cluster-view.js';
+import { fittingKindOf } from '../../product-catalog/domain/product-types.js';
+import { SiteLayoutRejectedError, withSiteLayout } from '../domain/site-layout.js';
 import { withCalculationSteps } from '../domain/calculation-steps.js';
 import {
   AssumptionValueRejectedError,
@@ -1248,6 +1258,8 @@ export class AnalysisService {
 
     const { version } = await this.catalogForMatching(events);
     const supply = result.supply;
+    const cluster = result.cluster;
+    const connectionSize = cluster?.connection.size ?? result.recommendedSize;
     // Jaringan air minum: kelas PN dari ENG-411 ikut memilih pipa (PN-8 tidak boleh terpilih untuk
     // jaringan yang butuh PN 20); fitting hanya yang terhitung (tee, reducer), bukan peran generik
     // yang bisa terisi barang sembarang seukuran (tur 2026-10-16: "HDPE Pejal 90 mm").
@@ -1257,7 +1269,13 @@ export class AnalysisService {
       ? [pipeRequirement('main', result.recommendedSize, family, pipeOptions)]
       : [
           pipeRequirement('main', result.recommendedSize, family),
-          fittingRequirement(result.recommendedSize, family),
+          pipeRequirement('branch', connectionSize, family),
+          fittingRequirement(result.recommendedSize, family, 'tee', connectionSize),
+          fittingRequirement(connectionSize, family, 'elbow'),
+          ...(cluster && cluster.counts.mainElbows > 0 && connectionSize !== result.recommendedSize
+            ? [fittingRequirement(result.recommendedSize, family, 'elbow')]
+            : []),
+          fittingRequirement(result.recommendedSize, family, 'cap'),
         ];
     if (supply?.topology.branch) {
       // Jaringan air minum: pipa cabang, tee percabangan, reducer bila ukurannya turun (audit PDAM 2026-10-16).
@@ -1274,8 +1292,6 @@ export class AnalysisService {
       if (b.size !== result.recommendedSize) {
         roles.push(fittingRequirement(result.recommendedSize, family, 'reducer', b.size));
       }
-    } else if (result.alternativeSize) {
-      roles.push(pipeRequirement('branch', result.alternativeSize, family));
     }
     const match = await this.matchRoles(roles);
     events.push({
@@ -1286,14 +1302,18 @@ export class AnalysisService {
     });
 
     events.push({ type: 'stage', stage: 'COMPOSING', status: 'active' });
-    const pressurizedInput = {
-      designFlowLs: result.peakFlowLs,
-      routeLengthM: input.routeLengthM,
-      staticHeadM: input.staticHeadM,
-    };
     const prose = supply
       ? waterSupplyProse(result, family, locale)
-      : pressurizedProse(result, family, pressurizedInput, locale);
+      : clusterProse(result, family, { municipal: networkSourceOf(state) === 'PDAM' }, locale);
+    // Hanya produk yang ukurannya memang ada; "ukuran perlu dikonfirmasi" bukan barang yang dihitung.
+    const fittingId = (kind: string, size: string) =>
+      match.products.find(
+        (pr) =>
+          pr.role === 'fitting' &&
+          pr.matchState === 'VERIFIED_SELECTED' &&
+          pr.size === size &&
+          fittingKindOf(pr.name ?? '') === kind,
+      )?.productId;
     const teeId = match.products.find(
       (pr) => pr.role === 'fitting' && /tee/i.test(pr.name ?? ''),
     )?.productId;
@@ -1306,18 +1326,14 @@ export class AnalysisService {
       snapshotId,
       catalogVersionId: version.id,
       kind: 'technical',
-      headline: supply ? prose.headline : `${result.connections} unit: ${prose.headline}`,
-      // Prosa jaringan air minum sudah membuka dengan jam puncak; prefiks generik hanya untuk jaringan lain.
-      body: supply
-        ? prose.body
-        : `Kebutuhan puncak ${String(result.peakFlowLs).replace('.', ',')} l/s untuk ${result.connections} sambungan (rata-rata ${String(result.averageFlowLs).replace('.', ',')} l/s). ${prose.body}`,
-      stats: pressurizedLegacyStats(result, match.products.length),
+      headline: prose.headline,
+      body: prose.body,
+      stats: supply
+        ? pressurizedLegacyStats(result, match.products.length)
+        : clusterStats(result, match.products.length),
       highlights: supply
         ? waterSupplyHighlights(result, family, match.products.length, locale)
-        : [
-            ...networkHighlightsPrefix(result, locale),
-            ...pressurizedHighlights(result, family, match.products.length, locale),
-          ],
+        : clusterHighlights(result, family, match.products.length, locale),
       composition: composeResponse({
         state,
         traces,
@@ -1327,7 +1343,7 @@ export class AnalysisService {
       }),
       systemLines: supply
         ? waterSupplySystemLines(result, family, traces, locale)
-        : pressurizedSystemLinesFrom(result, family, traces, locale),
+        : clusterSystemLines(result, family, traces, locale),
       products: match.products,
       bom: supply
         ? waterSupplyBomItems(
@@ -1338,18 +1354,41 @@ export class AnalysisService {
             { trunk: match.stockFor('main'), branch: match.stockFor('branch') },
             { ...(teeId ? { tee: teeId } : {}), ...(reducerId ? { reducer: reducerId } : {}) },
           )
-        : pressurizedBomItemsFrom(
+        : clusterBomItems(
             result,
             family,
-            input.routeLengthM,
             traces,
             locale,
-            match.stockFor('main'),
+            { main: match.stockFor('main'), connection: match.stockFor('branch') },
+            productIdsOf({
+              tee: fittingId('tee', clusterTeeSize(result)),
+              elbow: fittingId('elbow', connectionSize),
+              mainElbow: fittingId('elbow', result.recommendedSize),
+              cap: fittingId('cap', result.recommendedSize),
+            }),
           ),
       assumptions: pressurizedAssumptionsFrom(result, extra, traces, locale),
       overallProvenance: result.overallProvenance,
       createdAt: now,
     };
+    if (cluster) {
+      // Sok antar batang, dari panjang tiap jalur — sama seperti air bersih rumah.
+      const sockets = socketNeeds(recommendation.bom);
+      const fitted = await this.matchSockets(sockets, family, locale);
+      recommendation = {
+        ...recommendation,
+        bom: [
+          ...recommendation.bom,
+          ...socketRows(sockets, locale, (n) => fitted.get(socketKey(n))?.productId),
+        ],
+        products: [
+          ...recommendation.products,
+          ...uniqueProducts(fitted).filter(
+            (socket) => !recommendation.products.some((pr) => pr.productId === socket.productId),
+          ),
+        ],
+      };
+    }
     const renovated = await this.renovate(state, recommendation, traces, locale, {
       newMainSize: result.recommendedSize,
       branchSize: supply?.topology.branch?.size ?? null,
@@ -1961,6 +2000,37 @@ export function overrideAssumption(
     );
   }
   return next;
+}
+
+/**
+ * Simpan denah cluster setelah hitung coba (pola `overrideAssumption`): denah yang membuat hitungan
+ * gagal ditolak saat disimpan, bukan saat Susun rekomendasi.
+ */
+export function arrangeSite(
+  state: RequirementState,
+  layout: SitePlanLayout | null,
+  locale: Locale,
+): RequirementState {
+  const next = withSiteLayout(state, layout);
+  try {
+    flowSchematicFor(next, 'uji', locale);
+  } catch {
+    throw new SiteLayoutRejectedError(
+      locale === 'en'
+        ? 'That plan is outside what can be calculated. Try shorter distances.'
+        : 'Denah itu di luar batas hitung. Coba jarak yang lebih pendek.',
+    );
+  }
+  return next;
+}
+
+/** Hanya fitting yang produknya ketemu (exactOptionalPropertyTypes: kunci dihapus, bukan undefined). */
+function productIdsOf<K extends string>(
+  ids: Readonly<Record<K, string | undefined>>,
+): Partial<Record<K, string>> {
+  return Object.fromEntries(
+    Object.entries(ids).filter(([, productId]) => productId !== undefined),
+  ) as Partial<Record<K, string>>;
 }
 
 /** Masukan air limbah tanpa sambungan/jiwa/debit — dasar hitung ulang dengan beban total (P23-02). */

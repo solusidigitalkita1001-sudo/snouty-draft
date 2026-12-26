@@ -943,6 +943,31 @@
       "useCase": "residential_cluster"
     },
     {
+      "text": "cluster 12 rumah, sumber PDAM, pipa utamanya 16 meter, beda tinggi 4 meter",
+      "useCase": "residential_cluster",
+      "source": "audit denah cluster 2026-12-26"
+    },
+    {
+      "text": "perumahan kecil 8 rumah sumber air PDAM, jaraknya 90 m, tiap rumah 2 kamar mandi",
+      "useCase": "residential_cluster",
+      "source": "audit denah cluster 2026-12-26"
+    },
+    {
+      "text": "mau bikin cluster mewah 18 rumah, airnya ngambil dari sumur dalam 200 meter dari situ",
+      "useCase": "residential_cluster",
+      "source": "audit denah cluster 2026-12-26"
+    },
+    {
+      "text": "rumah saya di cluster, 2 lantai, 2 kamar mandi, sumber PDAM",
+      "useCase": "residential_clean_water",
+      "source": "audit denah cluster 2026-12-26"
+    },
+    {
+      "text": "renovasi rumah di perumahan, 2 lantai, 3 kamar mandi, toren di atap",
+      "useCase": "residential_clean_water",
+      "source": "audit denah cluster 2026-12-26"
+    },
+    {
       "text": "gedung kantor 6 lantai, 20 toilet",
       "useCase": "multistorey_building_water"
     },

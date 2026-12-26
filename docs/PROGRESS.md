@@ -7192,6 +7192,23 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       langsung tepat (58 %), 18 ditanya balik, 34 meleset. Belum memenuhi target 95 %, dan tidak
       naik antar putaran.
 
+- [x] P42-35 Cluster dihitung sampai ke tiap rumah, dan denahnya bisa digeser
+
+      Laporan pemilik 2026-12-26: 12 rumah hanya mendapat pipa ½" empat batang tanpa satu pun
+      sambungan rumah, dan skemanya deretan kotak. Debitnya dulu rata-rata harian, dan 16 m yang
+      dijawab (jarak dari sumber) dianggap seluruh pipa utama. Kini debitnya dari alat yang dipakai
+      bersamaan (ENG-420) dan panjangnya melewati semua rumah (ENG-421): 1½" 52 m, sambungan 1"
+      60 m, 12 tee, 12 elbow, 12 stop kran.
+
+      Skema cluster menjadi denah berskala meter: rumah, titik belok, sumber air, dan ruas jalan
+      bisa digeser, diputar, dan ditambah belokan. "Hitung ulang dengan denah ini" menghitung ukuran
+      dan daftar belanjanya dari denah itu; laporan PDF dan tautan bagikan memakai denah yang sama.
+      Tautan lama yang hitungannya usang tidak menampilkan denah baru di sebelah angka lama.
+
+      Ikut diperbaiki: "cluster 12 rumah, sumber PDAM, pipa utamanya 16 meter" terbaca sebagai satu
+      rumah tinggal, dan nilai asumsi yang diubah pengguna hilang setelah pesan berikutnya.
+      Angka awalnya belum divalidasi (OQ-112); jalan yang bercabang belum didukung.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

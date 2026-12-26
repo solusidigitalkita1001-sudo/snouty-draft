@@ -51,6 +51,10 @@ export interface CaseProfile {
   /** Menimpa kebutuhan baku per keluaran (`OUTPUT_REQUIREMENTS`) untuk kasus ini. */
   readonly outputRequirements?: readonly OutputRequirement[];
   readonly calculatorStatus: 'available' | 'pending';
+  /** Pertanyaan khusus kasus ini bila kalimat baku parameternya bisa disalahpahami di sini. */
+  readonly questions?: Partial<
+    Record<ParameterKey, { readonly question: string; readonly questionEn: string }>
+  >;
   /** Parameter yang dianggap terpenuhi bila salah satu penggantinya diketahui. */
   readonly alternatives?: Partial<Record<ParameterKey, readonly ParameterKey[]>>;
   /**
@@ -186,14 +190,26 @@ export const CASE_PROFILES: readonly CaseProfile[] = [
     description: 'Distribusi dari reservoir/sumur ke puluhan–ratusan sambungan rumah.',
     descriptionEn: 'Distribution from a reservoir/well to tens to hundreds of house connections.',
     critical: ['number_of_connections', 'route_length', 'static_head'],
-    important: [
-      'source_type',
+    // Pemakaian serentak dan jumlah cabang tidak ditanya: debitnya sudah memperhitungkan rumah yang
+    // memakai air bersamaan, dan bentuk jalurnya diatur di denah.
+    important: ['source_type', 'bathrooms', 'terrain', 'required_pressure'],
+    optional: [
       'simultaneous_usage',
-      'terrain',
-      'required_pressure',
       'number_of_branches',
+      'total_area',
+      'material',
+      'installation_location',
     ],
-    optional: ['total_area', 'material', 'installation_location'],
+    questions: {
+      route_length: {
+        question: 'Pipa utamanya dari sumber air sampai rumah paling ujung kira-kira berapa meter?',
+        questionEn: 'Roughly how many metres is the main from the source to the farthest house?',
+      },
+      bathrooms: {
+        question: 'Tiap rumah ada berapa kamar mandi?',
+        questionEn: 'How many bathrooms does each house have?',
+      },
+    },
     outputs: [
       'material_selection',
       'pipe_sizing',

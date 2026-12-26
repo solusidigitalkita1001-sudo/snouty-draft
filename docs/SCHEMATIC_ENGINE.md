@@ -256,6 +256,18 @@ Renderer `FlowSchematicView` menggambar rel vertikal desain layar 09: kotak sumb
 Belum ada desain Claude Design khusus untuk skema aliran — bentuknya mengikuti rel kanan papan
 desain; bila desain khusus datang, renderer ini yang diganti, bukan topologinya.
 
+### 9a. Denah cluster yang bisa digeser (keputusan pemilik 2026-12-26)
+
+Perumahan sampai 200 rumah membawa `plan` di samping rel alirannya: titik pipa utama dan titik tiap
+rumah dalam meter (`packages/engineering/src/site-plan.ts`). `SitePlanCanvas` menggambarnya menurut
+skala dan membolehkan rumah, titik belok, sumber air, dan ruas pipa digeser. Yang disimpan hanya
+letaknya (`useCase.siteLayout`, `PUT /conversations/:id/site-layout`); panjang, belokan, ukuran, dan
+daftar belanja selalu dihitung server dari titik-titik itu, jadi gambar tidak pernah membawa angka
+sendiri. Denah gugur bila jumlah rumah atau panjang jalurnya diubah lewat percakapan.
+
+Ini satu-satunya skema yang digeser bebas; skema lain tetap bertata letak tetap (§3). Kedua catatan
+S-1 tetap tampil: denah ini alat menghitung panjang, bukan gambar kerja.
+
 ## 10. Status implementasi (Fase 9)
 
 | Bagian                                | Berkas                                                 |

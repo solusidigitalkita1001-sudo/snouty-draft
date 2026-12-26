@@ -3,7 +3,9 @@
  * dari sambungan rumah — atau dari jiwa yang dilayani (ENG-408) — lalu jalur bertekanan
  * (Kelompok F). Satu panggilan, satu trace per aturan. Murni.
  *
- * Cluster (`kind: 'cluster'`): ENG-405 lalu satu pipa (tidak berubah).
+ * Cluster (`kind: 'cluster'`, dirombak 2026-12-26 atas laporan pemilik "quantity nya dikit banget"):
+ * debit bersamaan ENG-420, denah pipa utama + sambungan tiap rumah (`site-plan.ts`, ENG-421), lalu
+ * ukuran pipa utama dan sambungannya masing-masing (Kelompok F).
  *
  * Jaringan air minum (`kind: 'water_supply'`, audit PDAM 2026-10-16):
  *   1. kebutuhan ENG-409 (domestik + non-domestik + kebocoran; hari maks, jam puncak);
@@ -26,7 +28,16 @@ import { DEFAULT_ENGINEERING_LOCALE, type EngineeringLocale } from './parameters
 import { gateEngineProvenance } from './provenance.js';
 import type { CalculationTrace } from './compute-solution.js';
 import type { RuleVersion } from './rule.js';
-import { ENG_206, type PumpDutyResult } from './rules/group-f-pressurized.js';
+import { ENG_206, ENG_714, type PumpDutyResult } from './rules/group-f-pressurized.js';
+import { houseSupplyWsfu, networkSimultaneousLs } from './rules/group-k-house-supply.js';
+import {
+  approachLengthM as approachLengthOf,
+  clusterMainLengthM,
+  defaultSitePlan,
+  MAX_PLAN_HOUSES,
+  measureSitePlan,
+  type SitePlanLayout,
+} from './site-plan.js';
 import {
   ENG_405,
   ENG_408,
@@ -36,9 +47,12 @@ import {
   ENG_414,
   ENG_415,
   ENG_416,
+  ENG_420,
+  ENG_421,
+  type ClusterLayoutResult,
   type SupplyMode,
 } from './rules/group-h-gravity.js';
-import { barToHeadM, round2 } from './units.js';
+import { barToHeadM, headMToBar, round1, round2 } from './units.js';
 
 export type NetworkKind = 'cluster' | 'water_supply';
 
@@ -59,6 +73,10 @@ export interface NetworkInput {
   readonly peakFactor?: number;
   readonly residualPressureBar?: number;
   readonly material?: PressurizedInput['material'];
+  /** Cluster: kamar mandi tiap rumah. */
+  readonly bathroomsPerConnection?: number;
+  /** Cluster: denah yang sudah diatur pengguna; diabaikan bila jumlah rumahnya berbeda. */
+  readonly plan?: SitePlanLayout;
 }
 
 export interface NetworkSegment {
@@ -106,7 +124,22 @@ export interface WaterSupplyPlan {
   readonly pressureClass: { readonly pn: number | null; readonly sdr: number | null };
 }
 
+/** Cluster: denah yang dipakai, panjangnya, sambungan tiap rumah, dan jumlah fittingnya. */
+export interface ClusterPlan {
+  /** `null` bila rumahnya terlalu banyak untuk digambar satu per satu. */
+  readonly layout: SitePlanLayout | null;
+  readonly arranged: boolean;
+  readonly mainLengthM: number;
+  readonly connectionTotalM: number;
+  readonly connection: NetworkSegment;
+  readonly counts: ClusterLayoutResult;
+  /** Sisa potong pipa (%) sebelum dibulatkan ke batang, sama seperti rumah. */
+  readonly cuttingAllowancePct: number;
+}
+
 export interface NetworkResult extends PressurizedResult {
+  /** Hanya `kind: 'cluster'`. */
+  readonly cluster: ClusterPlan | null;
   readonly kind: NetworkKind;
   readonly connections: number;
   readonly averageFlowLs: number;
@@ -151,6 +184,31 @@ export function computeNetwork(
     return output;
   }
 
+  const measured = (layout: SitePlanLayout) => ({
+    ...measureSitePlan(layout),
+    layout: layout as SitePlanLayout | null,
+    approachLengthM: 0,
+  });
+  /** Denah awal dari jumlah rumah dan panjang yang disebut. */
+  const defaultPlan = (connections: number, statedLengthM: number) => {
+    const lotWidthM = use('CLUSTER_LOT_WIDTH_6M');
+    const serviceLengthM = use('CLUSTER_SERVICE_LENGTH_5M');
+    const mainLengthM = clusterMainLengthM({ connections, statedLengthM, lotWidthM });
+    const approachLengthM = approachLengthOf({ connections, statedLengthM, lotWidthM });
+    if (connections <= MAX_PLAN_HOUSES) {
+      const layout = defaultSitePlan({ connections, statedLengthM, lotWidthM, serviceLengthM });
+      return { ...measured(layout), mainLengthM, approachLengthM };
+    }
+    return {
+      layout: null,
+      mainLengthM,
+      approachLengthM,
+      connectionTotalM: round1(connections * serviceLengthM),
+      longestConnectionM: serviceLengthM,
+      bends: 0,
+    };
+  };
+
   const kind: NetworkKind = input.kind ?? 'cluster';
   const spam = kind === 'water_supply';
   const personsPerConnection =
@@ -174,26 +232,129 @@ export function computeNetwork(
       litresPerPersonPerDay: input.litresPerPersonPerDay ?? use('DEMAND_LPCD_150'),
       peakFactor: input.peakFactor ?? use('PEAK_HOUR_FACTOR_2'),
     });
-    const pressurized = computePressurized(
+    const bathrooms = input.bathroomsPerConnection ?? use('CLUSTER_BATHROOMS_PER_HOUSE_1');
+    const fixtureUnits = {
+      wsfuWaterCloset: use('WSFU_WATER_CLOSET_2_5'),
+      wsfuShower: use('WSFU_SHOWER_2'),
+      wsfuLavatory: use('WSFU_LAVATORY_1'),
+      wsfuKitchenSink: use('WSFU_KITCHEN_SINK_1_5'),
+    };
+    const wsfuPerConnection = round1(
+      houseSupplyWsfu({
+        waterClosets: bathrooms,
+        showers: bathrooms,
+        lavatories: bathrooms,
+        kitchenSinks: 1,
+        ...fixtureUnits,
+      }),
+    );
+    const peak = run(ENG_420, {
+      connections,
+      wsfuPerConnection,
+      dailyPeakFlowLs: demand.peakFlowLs,
+    });
+
+    const arranged = input.plan !== undefined && input.plan.houses.length === connections;
+    const plan = arranged ? measured(input.plan!) : defaultPlan(connections, input.routeLengthM);
+    const counts = run(ENG_421, {
+      connections,
+      mainLengthM: plan.mainLengthM,
+      approachLengthM: plan.approachLengthM,
+      connectionTotalM: plan.connectionTotalM,
+      bends: plan.bends,
+      arranged,
+    });
+
+    const cuttingAllowancePct = use('PIPE_CUTTING_ALLOWANCE_10PCT');
+    const main = computePressurized(
       {
-        designFlowLs: demand.peakFlowLs,
-        routeLengthM: input.routeLengthM,
+        designFlowLs: peak.designFlowLs,
+        routeLengthM: plan.mainLengthM,
         staticHeadM: input.staticHeadM,
         residualPressureBar: residual,
+        pumpRequired: false,
         ...material,
       },
       locale,
       overrides,
     );
+    // Sambungan satu rumah memikul beban alat rumah itu sendiri.
+    const single = networkSimultaneousLs(wsfuPerConnection);
+    const connectionLengthM = Math.max(0.5, plan.longestConnectionM);
+    const service = computePressurized(
+      {
+        designFlowLs: single,
+        routeLengthM: connectionLengthM,
+        staticHeadM: 0,
+        residualPressureBar: residual,
+        pumpRequired: false,
+        ...material,
+      },
+      locale,
+      overrides,
+    );
+    const critical = run(ENG_415, {
+      staticHeadM: input.staticHeadM,
+      trunkLossM: round2(main.frictionLossM + main.minorLossM),
+      branchLossM: round2(service.frictionLossM + service.minorLossM),
+      residualBar: residual,
+    });
+    const rating = {
+      requiredBar: round2(headMToBar(critical.requiredHeadM)),
+      ratingBar: main.pressureRating.ratingBar,
+    };
+    const pressureRating = { ...rating, ...run(ENG_714, rating) };
+    const duty =
+      critical.requiredHeadM > 0
+        ? run(ENG_206, {
+            designFlowLs: peak.designFlowLs,
+            totalDynamicHeadM: critical.requiredHeadM,
+            efficiency: use('PUMP_EFFICIENCY_INDICATIVE'),
+          })
+        : null;
+
+    const ordered = (ids: readonly string[]) => traces.filter((t) => ids.includes(t.ruleId));
     return {
-      ...pressurized,
+      ...main,
+      // Ukuran di atasnya tidak ditawarkan sebagai pipa kedua: yang dipasang satu ukuran.
+      alternativeSize: null,
+      totalDynamicHeadM: critical.requiredHeadM,
+      pressureRating,
+      pumpDuty: duty,
       kind,
       connections,
       averageFlowLs: demand.averageFlowLs,
-      peakFlowLs: demand.peakFlowLs,
+      peakFlowLs: peak.designFlowLs,
       supply: null,
-      traces: [...traces, ...pressurized.traces],
-      appliedAssumptionIds: [...new Set([...applied, ...pressurized.appliedAssumptionIds])],
+      cluster: {
+        layout: plan.layout,
+        arranged,
+        mainLengthM: plan.mainLengthM,
+        connectionTotalM: plan.connectionTotalM,
+        connection: {
+          flowLs: single,
+          lengthM: connectionLengthM,
+          size: service.recommendedSize,
+          innerDiameterMm: service.innerDiameterMm,
+          velocityMs: service.velocityMs,
+          frictionLossM: service.frictionLossM,
+          minorLossM: service.minorLossM,
+          count: connections,
+        },
+        counts,
+        cuttingAllowancePct,
+      },
+      // Head total dan kelas tekanan pipa utama saja (ENG-204, ENG-714) digantikan jalur kritis yang
+      // juga melewati sambungan rumah; dua angka head yang berbeda hanya membingungkan.
+      traces: [
+        ...ordered(['ENG-408', 'ENG-405', 'ENG-420', 'ENG-421']),
+        ...main.traces.filter((t) => t.ruleId !== 'ENG-204' && t.ruleId !== 'ENG-714'),
+        ...service.traces.filter((t) => t.ruleId === 'ENG-205'),
+        ...ordered(['ENG-415', 'ENG-714', 'ENG-206']),
+      ],
+      appliedAssumptionIds: [
+        ...new Set([...applied, ...main.appliedAssumptionIds, ...service.appliedAssumptionIds]),
+      ],
     };
   }
 
@@ -353,6 +514,7 @@ export function computeNetwork(
     pumpDuty,
     alternativeSize: null,
     kind,
+    cluster: null,
     connections,
     averageFlowLs: demand.averageLs,
     peakFlowLs: demand.peakHourLs,

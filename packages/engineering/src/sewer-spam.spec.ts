@@ -144,7 +144,7 @@ describe('computeNetwork — jaringan air minum (SPAM)', () => {
     );
     const cluster = computeNetwork({ connections: 120, routeLengthM: 400, staticHeadM: 10 });
     expect(cluster.kind).toBe('cluster');
-    expect(cluster.peakFlowLs).toBe(1.67);
+    expect(cluster.peakFlowLs).toBe(11.43);
     expect(cluster.supply).toBeNull();
     expect(cluster.appliedAssumptionIds).toEqual(
       expect.arrayContaining(['PERSONS_PER_UNIT_4', 'DEMAND_LPCD_150', 'PEAK_HOUR_FACTOR_2']),

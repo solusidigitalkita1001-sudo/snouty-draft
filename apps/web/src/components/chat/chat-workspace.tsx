@@ -55,6 +55,7 @@ import {
   patchRequirement,
   submitClarification,
   overrideAssumption,
+  saveSiteLayout,
   runAnalysis,
   saveConversation,
   deleteConversation,
@@ -813,8 +814,8 @@ export function ChatWorkspace() {
    * pernah terlihat (laporan pemilik 2026-10-08: "Ubah" terasa tidak berefek).
    */
   const startAnalysis = useCallback(
-    (keepTab: boolean, stayInChat = false) => {
-      if (!conversationId || analyzing) return;
+    async (keepTab: boolean, stayInChat = false): Promise<boolean> => {
+      if (!conversationId || analyzing) return false;
       setAnalyzing(true);
       // "Memahami kebutuhan" sudah selesai di giliran chat — `/analyze` tidak memancarkannya
       // lagi. Tanpa ini tahap pertama tetap kosong, judul tak pernah "Solusi siap!", dan bar
@@ -824,7 +825,7 @@ export function ChatWorkspace() {
       setError(null);
       setSessionEnded(false);
 
-      void runAnalysis(conversationId, (event) => {
+      return runAnalysis(conversationId, (event) => {
         if (event.type === 'stage') {
           if (!stayInChat) setStages((previous) => ({ ...previous, [event.stage]: event.status }));
         } else if (event.type === 'error') {
@@ -837,7 +838,7 @@ export function ChatWorkspace() {
         .then(async (recommendationId) => {
           if (!recommendationId) {
             setStages(markFailed);
-            return;
+            return false;
           }
           const recommendation = await fetchRecommendation(recommendationId);
           // "Solusi siap!" sempat terlihat sebentar, lalu overlay menutup dan solusi tampil.
@@ -848,15 +849,17 @@ export function ChatWorkspace() {
           // Hitungan yang berjalan sendiri berhenti di sini: solusinya siap dan tombol
           // "Lihat solusi" muncul, tetapi percakapan dan pertanyaannya tetap di layar
           // (pemilik 2026-10-27).
-          if (stayInChat) return;
+          if (stayInChat) return true;
           // Prototipe: overlay menutup → `screen: 'solution'`, tab Ringkasan.
           if (!keepTab) setSolutionTab('ringkasan');
           setScreen('solution');
+          return true;
         })
         .catch((failure: unknown) => {
           setSessionEnded(failure instanceof Error && failure.message === 'analyze 401');
           setError(COPY.llmUnavailable);
           setStages(markFailed);
+          return false;
         })
         .finally(() => setAnalyzing(false));
     },
@@ -1630,11 +1633,17 @@ export function ChatWorkspace() {
                       setState(next);
                       // Hitung ulang diam-diam: tanpa layar tunggu yang menutup gambar yang
                       // sedang dipegang pengguna (pemilik 2026-12-10: "ngga smooth").
-                      startAnalysis(true, true);
-                      return true;
+                      return startAnalysis(true, true);
                     },
                   }
                 : {})}
+              onArrangeSite={async (layout) => {
+                if (!conversationId) return false;
+                const next = await saveSiteLayout(conversationId, layout);
+                if (next === null) return false;
+                setState(next);
+                return startAnalysis(true, true);
+              }}
               // Asumsi angka kasus teknis diganti di tempat, lalu langsung dihitung ulang di tab yang
               // sama (pemilik 2026-10-09: "kalau gw perbaiki asumsi ini SNOUTY ngitung kembali?").
               onChangeAssumption={async (assumptionId, value) => {

@@ -81,6 +81,33 @@ export function hunterGpm(wsfu: number): number {
   return HUNTER_FLUSH_TANK.at(-1)![1];
 }
 
+/**
+ * Kelanjutan kurva yang sama untuk banyak rumah sekaligus (jaringan cluster, ENG-420). Hanya titik
+ * yang nilainya bisa dirujuk; di antaranya interpolasi linear. Rumah tunggal tetap berhenti di
+ * `HUNTER_TABLE_MAX_WSFU`.
+ */
+const HUNTER_NETWORK: readonly (readonly [number, number])[] = [
+  [100, 43.5],
+  [120, 48],
+  [200, 65],
+  [300, 85],
+  [500, 124],
+  [1000, 208],
+  [3000, 433],
+];
+export const HUNTER_NETWORK_MAX_WSFU = 3000;
+
+/** Debit bersamaan (l/s) untuk beban gabungan banyak rumah; di atas tabel ditahan di titik akhir. */
+export function networkSimultaneousLs(wsfu: number): number {
+  if (wsfu <= HUNTER_TABLE_MAX_WSFU) return round2(hunterGpm(wsfu) * GPM_TO_LS);
+  for (let k = 1; k < HUNTER_NETWORK.length; k++) {
+    const [x1, y1] = HUNTER_NETWORK[k]!;
+    const [x0, y0] = HUNTER_NETWORK[k - 1]!;
+    if (wsfu <= x1) return round2((y0 + ((y1 - y0) * (wsfu - x0)) / (x1 - x0)) * GPM_TO_LS);
+  }
+  return round2(HUNTER_NETWORK.at(-1)![1] * GPM_TO_LS);
+}
+
 // ── ENG-701 · Kebutuhan puncak dari unit beban suplai ───────────────────────
 
 export interface SupplyDemandInput {

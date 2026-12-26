@@ -113,10 +113,21 @@ function withParameters(
     state.useCase?.kind === 'technical' && state.useCase.caseId === caseId
       ? state.useCase.switchOffer
       : undefined;
+  // Nilai asumsi dan denah yang diatur pengguna ikut selama kasusnya sama. Denah gugur begitu
+  // jumlah rumah atau panjang jalurnya berubah: gambarnya tidak lagi menggambarkan kebutuhannya.
+  const same =
+    state.useCase?.kind === 'technical' && state.useCase.caseId === caseId ? state.useCase : null;
+  const unchanged = (key: ParameterKey) => same?.parameters[key]?.value === parameters[key]?.value;
+  const layout =
+    unchanged('number_of_connections') && unchanged('number_of_units') && unchanged('route_length')
+      ? same?.siteLayout
+      : undefined;
   const useCase: TechnicalUseCase = {
     kind: 'technical',
     caseId,
     parameters,
+    ...(same?.assumptionOverrides ? { assumptionOverrides: same.assumptionOverrides } : {}),
+    ...(layout ? { siteLayout: layout } : {}),
     ...(hinted ? { renovationHinted: true } : {}),
     ...(offer ? { switchOffer: offer } : {}),
   };
@@ -506,12 +517,10 @@ export function technicalCaptured(
 }
 
 /**
- * Jaringan cluster: jumlah kamar mandi ikut tercatat, tetapi tidak masuk hitungan — debitnya dari
- * jumlah sambungan rumah. Menyebutnya di daftar catatan lalu diam soal perannya membuat pengguna
- * mengira alat di dalam rumah yang menentukan ukuran pipanya (keputusan pemilik 2026-11-04:
- * sebut balik angkanya, lalu jelaskan dasarnya). Angka di kalimat ini asumsi yang memang dipakai
- * `compute-network` untuk kasus cluster (PERSONS_PER_UNIT_4, DEMAND_LPCD_150, PEAK_HOUR_FACTOR_2),
- * bukan angka baru.
+ * Jaringan cluster: jumlah kamar mandi disebut balik beserta perannya (keputusan pemilik
+ * 2026-11-04). Sejak 2026-12-26 ia masuk hitungan debit bersamaan (ENG-420), jadi yang perlu jelas
+ * adalah apakah angkanya dibaca per rumah atau untuk seluruh cluster — aturan yang sama dengan
+ * `networkInputFrom`.
  */
 function clusterFixtureBasis(state: RequirementState, locale: Locale): string | null {
   if (state.useCase?.kind !== 'technical' || state.useCase.caseId !== 'residential_cluster') {
@@ -522,9 +531,11 @@ function clusterFixtureBasis(state: RequirementState, locale: Locale): string | 
   const parameter = parametersOf(state)['bathrooms']?.value;
   const bathrooms = typeof parameter === 'number' ? parameter : state.fixtures.bathrooms.value;
   if (typeof bathrooms !== 'number') return null;
+  const houses = parametersOf(state)['number_of_connections']?.value;
+  const total = typeof houses === 'number' && houses > 1 && bathrooms >= houses;
   return locale === 'en'
-    ? `The ${bathrooms} bathrooms do not size this network, though: the flow comes from the number of house connections — without occupancy data I start from 4 people per house, 150 litres per person per day, and a peak-hour factor of 2, and I mark those three in the result.`
-    : `${bathrooms} kamar mandi itu bukan yang menentukan ukuran pipa jaringannya: debitnya dari jumlah sambungan rumah — tanpa data penghuni saya mulai dari 4 jiwa per rumah, 150 liter per jiwa per hari, dan faktor jam puncak 2, dan ketiganya saya tandai di hasilnya.`;
+    ? `I take the ${bathrooms} bathrooms as ${total ? 'the total for all houses' : 'the number in each house'}; together with the number of houses they set how much water is drawn at once.`
+    : `${bathrooms} kamar mandi itu saya anggap ${total ? 'jumlah untuk semua rumah' : 'jumlah di tiap rumah'}; bersama jumlah rumahnya, itu yang menentukan berapa air yang dipakai bersamaan.`;
 }
 
 /**

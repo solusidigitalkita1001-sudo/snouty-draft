@@ -102,11 +102,29 @@ export interface FlowLeaves {
   readonly connection: string;
 }
 
+/**
+ * Denah cluster dalam meter, digambar menurut skala dan bisa digeser pemilik konsultasi. Panjang
+ * dan titik sambungnya dibaca dari titik-titik ini (`measureSitePlan`), tidak dikirim terpisah.
+ */
+export interface FlowSitePlan {
+  readonly main: readonly { readonly x: number; readonly y: number }[];
+  readonly houses: readonly { readonly x: number; readonly y: number }[];
+  readonly sourceTitle: string;
+  /** Titik kerja pompa; `null` = tanpa pompa. */
+  readonly pump: string | null;
+  readonly mainLabel: string;
+  readonly connectionLabel: string;
+  /** Sudah diatur pengguna, bukan denah awal. */
+  readonly arranged: boolean;
+}
+
 export interface FlowSchematic {
   readonly kind: 'flow';
   readonly nodes: readonly FlowNode[];
   readonly links: readonly FlowLink[];
   readonly leaves: FlowLeaves | null;
+  /** Hanya cluster perumahan; skema lain digambar sebagai rel. */
+  readonly plan?: FlowSitePlan;
   readonly titleBlock: {
     readonly drawing: string;
     readonly scale: 'NTS';

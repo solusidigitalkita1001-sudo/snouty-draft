@@ -129,10 +129,10 @@ export function resolveMissingParameters(
     return {
       key,
       label: def.label,
-      question: def.question,
+      question: input.profile.questions?.[key]?.question ?? def.question,
       ...(def.options ? { options: def.options } : {}),
       labelEn: def.labelEn,
-      questionEn: def.questionEn,
+      questionEn: input.profile.questions?.[key]?.questionEn ?? def.questionEn,
       ...(def.optionLabelsEn ? { optionLabelsEn: def.optionLabelsEn } : {}),
       importance: importance <= 0 ? 'critical' : importance <= 1 ? 'important' : 'optional',
       unlocks: unlocksOf(key),

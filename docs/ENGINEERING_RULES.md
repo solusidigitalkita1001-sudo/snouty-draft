@@ -714,6 +714,8 @@ Cerminan dari tabel di `PROGRESS.md`; yang di `PROGRESS.md` adalah salinan kerja
 | ENG-417 | Jumlah turunan talang dari sisi atap                     | OQ-86          | REQUIRES_DOMAIN_VALIDATION | tinggi             |
 | ENG-418 | Limpasan atap dibagi per turunan talang                  | OQ-86          | REQUIRES_DOMAIN_VALIDATION | tinggi             |
 | ENG-419 | Kapasitas IPAL dari jiwa yang dilayani                   | OQ-101         | REQUIRES_DOMAIN_VALIDATION | sedang             |
+| ENG-420 | Debit cluster: pemakaian bersamaan dari unit beban alat  | OQ-112         | REQUIRES_DOMAIN_VALIDATION | tinggi             |
+| ENG-421 | Panjang dan jumlah sambungan cluster dari denahnya       | OQ-112         | REQUIRES_DOMAIN_VALIDATION | tinggi             |
 | ENG-607 | Bak kontrol: kaki pipa tegak + tiap 10 m                 | OQ-101         | REQUIRES_DOMAIN_VALIDATION | sedang             |
 | ENG-714 | Tekanan kerja jalur vs kelas pipa                        | OQ-96          | REQUIRES_DOMAIN_VALIDATION | tinggi             |
 | ENG-715 | Dop per ujung mati, stop kran per lantai                 | OQ-98          | REQUIRES_DOMAIN_VALIDATION | sedang             |

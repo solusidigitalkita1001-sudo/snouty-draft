@@ -7,6 +7,7 @@
  * - Percakapan dihapus atau tautan dicabut → `NOT_FOUND`, tanpa membedakan keduanya.
  */
 import { createHash, randomBytes } from 'node:crypto';
+import { outdatedRules } from '@snouty/engineering';
 import type { Locale, SharedSolution } from '@snouty/shared-types';
 import { ulid } from '../../../shared/ulid.js';
 import type { RequestActor } from '../../../shared/http/actor.js';
@@ -30,6 +31,11 @@ export function shareTokenHash(token: string): string {
 }
 
 export const SHARE_TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+
+/** Skema yang berupa denah berskala (cluster), bukan rel aliran atau gambar per lantai. */
+function hasSitePlan(schematic: unknown): boolean {
+  return typeof schematic === 'object' && schematic !== null && 'plan' in schematic;
+}
 
 export class ShareService {
   constructor(
@@ -94,7 +100,13 @@ export class ShareService {
       title: conversation.title,
       sharedAt: link.createdAt.toISOString(),
       recommendation,
-      schematic: schematic as SharedSolution['schematic'],
+      // Denah selalu dibentuk dari aturan terbaru; di sebelah daftar belanja hasil aturan lama
+      // keduanya akan bertentangan, jadi menunggu pemiliknya menghitung ulang.
+      schematic:
+        hasSitePlan(schematic) &&
+        outdatedRules(await this.recommendations.findTraces(recommendation.id)).length > 0
+          ? null
+          : (schematic as SharedSolution['schematic']),
     };
   }
 

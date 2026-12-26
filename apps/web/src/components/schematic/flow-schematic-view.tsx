@@ -13,6 +13,7 @@
 import type { FlowLinkRole, FlowNode, FlowSchematic } from '@snouty/shared-types';
 import { mandatoryNotes, schematicCopy } from './schematic-copy';
 import { useLocale } from '../locale';
+import { SitePlanCanvas, type ArrangeSite } from './site-plan-canvas';
 import styles from './schematic.module.css';
 import { fittedWidth, useContainerWidth } from './fit-width';
 
@@ -27,7 +28,14 @@ const MIN_WIDTH = 500;
 /** Jarak antar-titik ujung paling lebar saat baris itu diregangkan mengisi lebar gambar. */
 const MAX_LEAF_SLOT = LEAF_WIDTH * 2;
 
-export function FlowSchematicView({ schematic }: { schematic: FlowSchematic }) {
+export function FlowSchematicView({
+  schematic,
+  onArrange,
+}: {
+  schematic: FlowSchematic;
+  /** Cluster: denahnya boleh digeser dan dihitung ulang. */
+  onArrange?: ArrangeSite;
+}) {
   const locale = useLocale().locale;
   const COPY = schematicCopy(locale);
   const NOTES = mandatoryNotes(locale);
@@ -62,105 +70,113 @@ export function FlowSchematicView({ schematic }: { schematic: FlowSchematic }) {
       {/* Invarian S-1 — dirender tanpa syarat. */}
       <div className={styles.banner}>{NOTES.banner}</div>
 
-      <div className={styles.canvasScroll} ref={scrollRef}>
-        <svg
-          className={styles.canvas}
-          width="100%"
-          style={{ height: 'auto' }}
-          viewBox={`0 0 ${width} ${height}`}
-          role="img"
-          aria-label={COPY.flowAriaIntro}
-        >
-          <defs>
-            <pattern id="snouty-flow-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M24 0H0v24" fill="none" className={styles.gridLine} strokeWidth="1" />
-            </pattern>
-          </defs>
-          <rect width={width} height={height} className={styles.canvasBg} />
-          <rect width={width} height={height} fill="url(#snouty-flow-grid)" />
+      {schematic.plan ? (
+        <SitePlanCanvas
+          plan={schematic.plan}
+          ariaLabel={COPY.flowAriaIntro}
+          {...(onArrange ? { onArrange } : {})}
+        />
+      ) : (
+        <div className={styles.canvasScroll} ref={scrollRef}>
+          <svg
+            className={styles.canvas}
+            width="100%"
+            style={{ height: 'auto' }}
+            viewBox={`0 0 ${width} ${height}`}
+            role="img"
+            aria-label={COPY.flowAriaIntro}
+          >
+            <defs>
+              <pattern id="snouty-flow-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M24 0H0v24" fill="none" className={styles.gridLine} strokeWidth="1" />
+              </pattern>
+            </defs>
+            <rect width={width} height={height} className={styles.canvasBg} />
+            <rect width={width} height={height} fill="url(#snouty-flow-grid)" />
 
-          {schematic.links.map((link, index) => {
-            const from = nodeTop(index) + NODE_HEIGHT;
-            const to = nodeTop(index + 1);
-            return (
-              <g key={`link-${index}`}>
+            {schematic.links.map((link, index) => {
+              const from = nodeTop(index) + NODE_HEIGHT;
+              const to = nodeTop(index + 1);
+              return (
+                <g key={`link-${index}`}>
+                  <line
+                    x1={centerX}
+                    y1={from}
+                    x2={centerX}
+                    y2={to}
+                    className={pipeClass(link.role)}
+                    strokeWidth={pipeWidth(link.role)}
+                  />
+                  {link.label !== '' && (
+                    <text x={centerX + 12} y={(from + to) / 2 + 4} className={styles.flowLinkLabel}>
+                      {link.label}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+
+            {schematic.nodes.map((node, index) => (
+              <FlowNodeBox key={node.id} node={node} x={left} y={nodeTop(index)} />
+            ))}
+
+            {leaves && (
+              <g>
+                <text x={centerX + 12} y={lastBottom + 24} className={styles.flowLeavesTitle}>
+                  {leaves.title}
+                </text>
                 <line
                   x1={centerX}
-                  y1={from}
+                  y1={lastBottom}
                   x2={centerX}
-                  y2={to}
-                  className={pipeClass(link.role)}
-                  strokeWidth={pipeWidth(link.role)}
+                  y2={leavesTop - 16}
+                  className={styles.pipeFixture}
+                  strokeWidth="2"
                 />
-                {link.label !== '' && (
-                  <text x={centerX + 12} y={(from + to) / 2 + 4} className={styles.flowLinkLabel}>
-                    {link.label}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-
-          {schematic.nodes.map((node, index) => (
-            <FlowNodeBox key={node.id} node={node} x={left} y={nodeTop(index)} />
-          ))}
-
-          {leaves && (
-            <g>
-              <text x={centerX + 12} y={lastBottom + 24} className={styles.flowLeavesTitle}>
-                {leaves.title}
-              </text>
-              <line
-                x1={centerX}
-                y1={lastBottom}
-                x2={centerX}
-                y2={leavesTop - 16}
-                className={styles.pipeFixture}
-                strokeWidth="2"
-              />
-              <line
-                x1={Math.min(centerX, leafX(0) + LEAF_WIDTH / 2)}
-                y1={leavesTop - 16}
-                x2={Math.max(centerX, leafX(leafCount - 1) + LEAF_WIDTH / 2)}
-                y2={leavesTop - 16}
-                className={styles.pipeFixture}
-                strokeWidth="2"
-              />
-              {leaves.items.map((item, position) => {
-                const x = leafX(position);
-                return (
-                  <g key={`leaf-${position}`}>
-                    <line
-                      x1={x + LEAF_WIDTH / 2}
-                      y1={leavesTop - 16}
-                      x2={x + LEAF_WIDTH / 2}
-                      y2={leavesTop}
-                      className={styles.pipeFixture}
-                      strokeWidth="2"
-                    />
-                    <rect
-                      x={x}
-                      y={leavesTop}
-                      width={LEAF_WIDTH}
-                      height={LEAF_HEIGHT}
-                      rx="4"
-                      className={styles.fixtureBox}
-                    />
-                    <text x={x + 8} y={leavesTop + 17} className={styles.fixtureLabel}>
-                      {item.label}
-                    </text>
-                    {item.detail && (
-                      <text x={x + 8} y={leavesTop + 31} className={styles.fixtureSize}>
-                        {item.detail}
+                <line
+                  x1={Math.min(centerX, leafX(0) + LEAF_WIDTH / 2)}
+                  y1={leavesTop - 16}
+                  x2={Math.max(centerX, leafX(leafCount - 1) + LEAF_WIDTH / 2)}
+                  y2={leavesTop - 16}
+                  className={styles.pipeFixture}
+                  strokeWidth="2"
+                />
+                {leaves.items.map((item, position) => {
+                  const x = leafX(position);
+                  return (
+                    <g key={`leaf-${position}`}>
+                      <line
+                        x1={x + LEAF_WIDTH / 2}
+                        y1={leavesTop - 16}
+                        x2={x + LEAF_WIDTH / 2}
+                        y2={leavesTop}
+                        className={styles.pipeFixture}
+                        strokeWidth="2"
+                      />
+                      <rect
+                        x={x}
+                        y={leavesTop}
+                        width={LEAF_WIDTH}
+                        height={LEAF_HEIGHT}
+                        rx="4"
+                        className={styles.fixtureBox}
+                      />
+                      <text x={x + 8} y={leavesTop + 17} className={styles.fixtureLabel}>
+                        {item.label}
                       </text>
-                    )}
-                  </g>
-                );
-              })}
-            </g>
-          )}
-        </svg>
-      </div>
+                      {item.detail && (
+                        <text x={x + 8} y={leavesTop + 31} className={styles.fixtureSize}>
+                          {item.detail}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+              </g>
+            )}
+          </svg>
+        </div>
+      )}
 
       <div className={styles.legend}>
         {COPY.flowLegend.map((item) => (

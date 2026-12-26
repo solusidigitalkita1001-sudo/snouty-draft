@@ -110,16 +110,17 @@ describe('computeGravity', () => {
 });
 
 describe('computeNetwork', () => {
-  it('120 unit → puncak 1,67 l/s → pipa distribusi dan pompa dari Kelompok F; asumsi demand ber-ID', () => {
+  it('120 unit → debit bersamaan 11,43 l/s → pipa distribusi dan pompa dari Kelompok F; asumsi demand ber-ID', () => {
     const r = computeNetwork({ connections: 120, routeLengthM: 600, staticHeadM: 8 });
-    expect(r.peakFlowLs).toBe(1.67);
+    expect(r.peakFlowLs).toBe(11.43);
     expect(r.traces[0]!.ruleId).toBe('ENG-405');
-    expect(r.recommendedSize).toBe('1¼"'); // 1,67 l/s: ukuran terkecil dalam batas kecepatan/gradien
+    expect(r.recommendedSize).toBe('4"');
     expect(r.pumpDuty).not.toBeNull();
     expect(r.appliedAssumptionIds).toEqual(
       expect.arrayContaining([
         'PERSONS_PER_UNIT_4',
         'DEMAND_LPCD_150',
+        'CLUSTER_BATHROOMS_PER_HOUSE_1',
         'PEAK_HOUR_FACTOR_2',
         'RESIDUAL_PRESSURE_FIXTURE',
       ]),

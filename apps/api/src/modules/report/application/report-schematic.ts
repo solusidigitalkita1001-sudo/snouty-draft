@@ -7,11 +7,13 @@
  * setiap label, ukuran, dan elevasi berasal dari topologi skema yang dibekukan ke payload.
  * **Fungsi murni:** topologi masuk, string SVG keluar; setiap teks di-escape.
  */
+import { measureSitePlan } from '@snouty/engineering';
 import {
   isFlowSchematic,
   type AnySchematic,
   type FlowLinkRole,
   type FlowSchematic,
+  type FlowSitePlan,
   type Locale,
   type Schematic,
 } from '@snouty/shared-types';
@@ -48,9 +50,8 @@ export function renderSchematicSvg(
   locale: Locale,
   colors: SchematicColors,
 ): string {
-  return isFlowSchematic(schematic)
-    ? flowSvg(schematic, colors)
-    : buildingSvg(schematic, locale, colors);
+  if (!isFlowSchematic(schematic)) return buildingSvg(schematic, locale, colors);
+  return schematic.plan ? planSvg(schematic.plan, colors) : flowSvg(schematic, colors);
 }
 
 // ── Skema bangunan (lantai per lantai) — metrik dari `schematic-view.tsx` ──
@@ -232,6 +233,75 @@ function flowSvg(schematic: FlowSchematic, c: SchematicColors): string {
     : '';
 
   return svg(width, height, c, '', links + nodes + leafSvg);
+}
+
+// ── Denah cluster berskala — metrik dari `site-plan-canvas.tsx` ──
+const PLAN_MARGIN_M = 8;
+const PLAN_MAX_HEIGHT = 560;
+const PLAN_LABEL_BAND = 30;
+
+function planSvg(plan: FlowSitePlan, c: SchematicColors): string {
+  const points = [...plan.main, ...plan.houses];
+  const xs = points.map((p) => p.x);
+  const ys = points.map((p) => p.y);
+  const widthM = Math.max(...xs) - Math.min(...xs) + 2 * PLAN_MARGIN_M;
+  const heightM = Math.max(...ys) - Math.min(...ys) + 2 * PLAN_MARGIN_M;
+  const scale = Math.min(CANVAS_WIDTH / widthM, PLAN_MAX_HEIGHT / heightM);
+  const offsetX = (CANVAS_WIDTH - widthM * scale) / 2;
+  const x = (value: number) => (value - Math.min(...xs) + PLAN_MARGIN_M) * scale + offsetX;
+  const y = (value: number) => (value - Math.min(...ys) + PLAN_MARGIN_M) * scale + PLAN_LABEL_BAND;
+  const height = heightM * scale + PLAN_LABEL_BAND;
+  const house = Math.min(30, Math.max(7, 4.6 * scale));
+  const { taps, mainLengthM, connectionTotalM } = measureSitePlan(plan);
+  const metres = (value: number) => `${String(Math.round(value * 10) / 10).replace('.', ',')} m`;
+
+  const runs = plan.houses
+    .map((h, i) => line(x(h.x), y(h.y), x(taps[i]!.x), y(taps[i]!.y), c.pipeFixture, 2))
+    .join('');
+  const main = plan.main
+    .slice(1)
+    .map((to, i) => line(x(plan.main[i]!.x), y(plan.main[i]!.y), x(to.x), y(to.y), c.pipeMain, 4))
+    .join('');
+  const houses = plan.houses
+    .map(
+      (h, i) =>
+        `<rect x="${n(x(h.x) - house / 2)}" y="${n(y(h.y) - house / 2)}" width="${n(house)}" height="${n(house)}" rx="3" fill="${c.surface}" stroke="${c.nodeBorder}" stroke-width="1"/>` +
+        // Di denah yang sangat besar nomornya tidak lagi terbaca; kotaknya saja yang tersisa.
+        (house >= 14
+          ? text(x(h.x) - String(i + 1).length * 3, y(h.y) + 3.5, String(i + 1), MONO, 10, c.ink)
+          : ''),
+    )
+    .join('');
+  const source = plan.main[0]!;
+  const sourceWidth = Math.max(44, plan.sourceTitle.length * 7 + 14);
+  return svg(
+    CANVAS_WIDTH,
+    height,
+    c,
+    '',
+    text(14, 20, `${plan.mainLabel} · ${metres(mainLengthM)}`, MONO, 10.5, c.actionText, 500) +
+      text(
+        CANVAS_WIDTH / 2,
+        20,
+        `${plan.connectionLabel} · ${metres(connectionTotalM)}`,
+        MONO,
+        10.5,
+        c.muted,
+      ) +
+      runs +
+      main +
+      houses +
+      `<rect x="${n(x(source.x) - sourceWidth / 2)}" y="${n(y(source.y) - 12)}" width="${n(sourceWidth)}" height="24" rx="4" fill="${c.surface}" stroke="${c.ink}" stroke-width="2"/>` +
+      text(
+        x(source.x) - sourceWidth / 2 + 7,
+        y(source.y) + 4,
+        plan.sourceTitle,
+        MONO,
+        10.5,
+        c.ink,
+        500,
+      ),
+  );
 }
 
 function legendRole(role: FlowLinkRole): 'main' | 'branch' | 'fixture_connection' {

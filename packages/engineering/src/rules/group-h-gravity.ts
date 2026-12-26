@@ -12,6 +12,7 @@ import type { EngineeringLocale } from '../parameters/locale.js';
 import { localized, requireInt, requireNumber, RuleInputError, type RuleVersion } from '../rule.js';
 import { barToHeadM, headMToBar, round1, round2, round3 } from '../units.js';
 import { NOMINAL_SIZES } from './group-e-irrigation.js';
+import { HUNTER_NETWORK_MAX_WSFU, networkSimultaneousLs } from './group-k-house-supply.js';
 import { PVC_LARGE_SIZES } from '../parameters/size-tables.js';
 
 const PENDING = 'REQUIRES_DOMAIN_VALIDATION' as const;
@@ -459,7 +460,8 @@ export interface NetworkDemandResult {
 
 export const ENG_405: RuleVersion<NetworkDemandInput, NetworkDemandResult> = {
   ruleId: 'ENG-405',
-  version: 1,
+  // v2 (2026-12-26): bukan lagi debit rencana cluster; debit bersamaan (ENG-420) yang menentukan.
+  version: 2,
   category: 'load_sizing',
   parseInput: (raw) => {
     const o = (raw ?? {}) as Record<string, unknown>;
@@ -1672,6 +1674,165 @@ export const ENG_419: RuleVersion<TreatmentCapacityInput, TreatmentCapacityResul
     }),
 };
 
+// ── ENG-420 · Debit rencana cluster: rumah-rumah yang memakai air bersamaan ──
+
+export interface ClusterPeakInput {
+  readonly connections: number;
+  /** Beban alat satu rumah (WSFU). */
+  readonly wsfuPerConnection: number;
+  /** Puncak dari pemakaian harian (ENG-405). */
+  readonly dailyPeakFlowLs: number;
+}
+export interface ClusterPeakResult {
+  readonly totalWsfu: number;
+  readonly simultaneousFlowLs: number;
+  readonly designFlowLs: number;
+  /** Beban di atas kurva: debit bersamaannya ditahan di titik terakhir yang bisa dirujuk. */
+  readonly beyondCurve: boolean;
+}
+
+export const ENG_420: RuleVersion<ClusterPeakInput, ClusterPeakResult> = {
+  ruleId: 'ENG-420',
+  version: 1,
+  category: 'load_sizing',
+  parseInput: (raw) => {
+    const o = (raw ?? {}) as Record<string, unknown>;
+    return {
+      connections: requireInt('ENG-420', 'connections', o['connections'], { min: 1, max: 100_000 }),
+      wsfuPerConnection: requireNumber('ENG-420', 'wsfuPerConnection', o['wsfuPerConnection'], {
+        min: 0.5,
+        max: 100,
+      }),
+      dailyPeakFlowLs: requireNumber('ENG-420', 'dailyPeakFlowLs', o['dailyPeakFlowLs'], {
+        min: 0,
+        max: 100_000,
+      }),
+    };
+  },
+  compute: (i) => {
+    const totalWsfu = round1(i.connections * i.wsfuPerConnection);
+    const simultaneousFlowLs = networkSimultaneousLs(totalWsfu);
+    return {
+      totalWsfu,
+      simultaneousFlowLs,
+      designFlowLs: Math.max(simultaneousFlowLs, i.dailyPeakFlowLs),
+      beyondCurve: totalWsfu > HUNTER_NETWORK_MAX_WSFU,
+    };
+  },
+  sourceReference:
+    'Rata-rata harian × faktor jam puncak hanya berlaku untuk jaringan besar; 12 rumah menghasilkan 0,17 l/s, kurang dari satu shower dan satu keran (laporan pemilik 2026-12-26). Beban alat tiap rumah dijumlahkan lalu dibaca di kurva Hunter kloset tangki; diambil yang terbesar.',
+  standard: 'UPC Table A 103.1; IPC Appendix E, Table E103.3(3)',
+  validationStatus: PENDING,
+  testCases: [
+    {
+      name: '12 rumah × 7 unit = 84 unit → 39,2 gpm = 2,47 l/s',
+      input: { connections: 12, wsfuPerConnection: 7, dailyPeakFlowLs: 0.17 },
+      expected: {
+        totalWsfu: 84,
+        simultaneousFlowLs: 2.47,
+        designFlowLs: 2.47,
+        beyondCurve: false,
+      },
+    },
+    {
+      name: '1000 rumah: di atas kurva, pemakaian harian yang lebih besar dipakai',
+      input: { connections: 1000, wsfuPerConnection: 7, dailyPeakFlowLs: 30 },
+      expected: { totalWsfu: 7000, simultaneousFlowLs: 27.32, designFlowLs: 30, beyondCurve: true },
+    },
+  ],
+  explain: (i, o, locale) => {
+    const daily = o.designFlowLs > o.simultaneousFlowLs;
+    return localized(locale, {
+      id: `${i.connections} rumah × ${i.wsfuPerConnection} unit beban alat = ${o.totalWsfu} unit. Karena tidak semua keran terbuka bersamaan, debit saat ramainya ${o.simultaneousFlowLs} l/s${daily ? `; pemakaian hariannya memberi ${i.dailyPeakFlowLs} l/s, lebih besar, jadi itu yang dipakai` : ', dan itu yang menentukan ukuran pipa utama'}.`,
+      en: `${i.connections} houses × ${i.wsfuPerConnection} fixture units = ${o.totalWsfu} units. Because not every tap is open at once, the busy-hour flow is ${o.simultaneousFlowLs} l/s${daily ? `; the daily demand gives ${i.dailyPeakFlowLs} l/s, which is larger, so that is used` : ', and that sets the main pipe size'}.`,
+    });
+  },
+};
+
+// ── ENG-421 · Panjang pipa dan sambungan dari denah cluster ─────────────────
+
+export interface ClusterLayoutInput {
+  readonly connections: number;
+  readonly mainLengthM: number;
+  /** Bagian dari sumber ke rumah pertama yang ditambahkan ke deret rumahnya; 0 = tidak ada. */
+  readonly approachLengthM: number;
+  readonly connectionTotalM: number;
+  readonly bends: number;
+  /** Denah sudah diatur pengguna, bukan denah awal. */
+  readonly arranged: boolean;
+}
+export interface ClusterLayoutResult {
+  readonly totalPipeM: number;
+  readonly tees: number;
+  readonly mainElbows: number;
+  readonly connectionElbows: number;
+  readonly houseValves: number;
+  readonly mainValves: number;
+  readonly endCaps: number;
+}
+
+export const ENG_421: RuleVersion<ClusterLayoutInput, ClusterLayoutResult> = {
+  ruleId: 'ENG-421',
+  version: 1,
+  category: 'geometry',
+  parseInput: (raw) => {
+    const o = (raw ?? {}) as Record<string, unknown>;
+    const metres = (field: string, min: number) =>
+      requireNumber('ENG-421', field, o[field], { min, max: 1_000_000 });
+    return {
+      connections: requireInt('ENG-421', 'connections', o['connections'], { min: 1, max: 100_000 }),
+      mainLengthM: metres('mainLengthM', 0.5),
+      approachLengthM: metres('approachLengthM', 0),
+      connectionTotalM: metres('connectionTotalM', 0),
+      bends: requireInt('ENG-421', 'bends', o['bends'], { min: 0, max: 10_000 }),
+      arranged: o['arranged'] === true,
+    };
+  },
+  compute: (i) => ({
+    totalPipeM: round1(i.mainLengthM + i.connectionTotalM),
+    tees: i.connections,
+    mainElbows: i.bends,
+    // Satu belokan naik dari pipa tertanam ke meteran tiap rumah.
+    connectionElbows: i.connections,
+    houseValves: i.connections,
+    // Katup di dekat sumber dan katup penguras di ujung.
+    mainValves: 2,
+    endCaps: 1,
+  }),
+  sourceReference:
+    'Panjang dan belokan diukur dari denah; satu tee, satu elbow naik, dan satu stop kran per rumah; dua katup dan satu dop di pipa utama (praktik umum, menunggu validasi Pralon)',
+  validationStatus: PENDING,
+  testCases: [
+    {
+      name: '12 rumah: utama 52 m, sambungan 60 m, tanpa belokan',
+      input: {
+        connections: 12,
+        mainLengthM: 52,
+        approachLengthM: 16,
+        connectionTotalM: 60,
+        bends: 0,
+        arranged: false,
+      },
+      expected: {
+        totalPipeM: 112,
+        tees: 12,
+        mainElbows: 0,
+        connectionElbows: 12,
+        houseValves: 12,
+        mainValves: 2,
+        endCaps: 1,
+      },
+    },
+  ],
+  explain: (i, o, locale) => {
+    const street = round1(i.mainLengthM - i.approachLengthM);
+    return localized(locale, {
+      id: `Pipa utama ${i.mainLengthM} m${i.approachLengthM > 0 ? ` = ${i.approachLengthM} m dari sumber ke rumah pertama + ${street} m menyusuri ${i.connections} rumah` : ''}, sambungan ke rumah ${i.connectionTotalM} m, semuanya ${o.totalPipeM} m${i.arranged ? ' menurut denah yang Anda atur' : ''}. Tiap rumah butuh satu tee, satu elbow, dan satu stop kran.`,
+      en: `Main pipe ${i.mainLengthM} m${i.approachLengthM > 0 ? ` = ${i.approachLengthM} m from the source to the first house + ${street} m along ${i.connections} houses` : ''}, house connections ${i.connectionTotalM} m, ${o.totalPipeM} m in all${i.arranged ? ' on the plan you arranged' : ''}. Each house needs one tee, one elbow and one stop valve.`,
+    });
+  },
+};
+
 export const GROUP_H = [
   ENG_401,
   ENG_402,
@@ -1692,4 +1853,6 @@ export const GROUP_H = [
   ENG_417,
   ENG_418,
   ENG_419,
+  ENG_420,
+  ENG_421,
 ] as const;

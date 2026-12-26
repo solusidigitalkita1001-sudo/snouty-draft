@@ -32,6 +32,7 @@ import { NeedsGrid, SummaryHero, WaterFlowCard } from './needs-board';
 import { TankStandCard } from './tank-stand-card';
 import { productVisual } from '@snouty/ui/product-visual';
 import { ProductVisualView } from './product-visual-view';
+import type { ArrangeSite } from '../schematic/site-plan-canvas';
 import { SchematicTab } from './schematic-tab';
 import { solutionCopy } from './solution-copy';
 import { useLocale } from '../locale';
@@ -52,6 +53,7 @@ export function SolutionView({
   onChangeAssumption,
   onRecompute,
   onPlaceFixtures,
+  onArrangeSite,
   tab,
   onOpenTab,
   shared,
@@ -72,6 +74,8 @@ export function SolutionView({
   onRecompute?: () => void;
   /** Titik air dipindah ke lantai lain di skema: simpan letaknya lalu hitung ulang. */
   onPlaceFixtures?: (kind: FloorPlacementKind, perFloor: readonly number[]) => Promise<boolean>;
+  /** Denah cluster digeser: simpan lalu hitung ulang (pemilik 2026-12-26). */
+  onArrangeSite?: ArrangeSite;
   tab?: SolutionTab;
   /** Pindah tab dari dalam ringkasan ("Lihat semua material"). */
   onOpenTab?: (tab: SolutionTab) => void;
@@ -110,6 +114,7 @@ export function SolutionView({
           recommendationId={recommendation.id}
           {...(shared ? { preloaded: shared.schematic } : {})}
           {...(onPlaceFixtures && !shared ? { onPlaceFixtures } : {})}
+          {...(onArrangeSite && !shared ? { onArrangeSite } : {})}
           // Skema hanya ada untuk solusi bangunan; kasus teknis/irigasi tidak punya (API 404) —
           // jangan memintanya, tampilkan "belum tersedia" langsung tanpa galat di konsol.
           available={hasSchematic}
