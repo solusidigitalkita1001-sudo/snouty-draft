@@ -1,6 +1,6 @@
 # SNOUTY — Business Requirements Document (BRD)
 
-Versi 0.1 · 2026-10-06 · Pemilik: Bagus (produk) · Status: draf untuk diskusi dengan Pralon
+Versi 0.2 · 2026-12-26 · Pemilik: Bagus (produk) · Status: draf untuk diskusi dengan Pralon
 
 ## 1. Latar belakang
 
@@ -25,14 +25,16 @@ dan selalu bermuara ke produk Pralon.
 
 **Dalam cakupan (fase sekarang)**
 
-- Percakapan Bahasa Indonesia: tamu dan akun terdaftar, riwayat percakapan.
+- Percakapan Bahasa Indonesia dan Inggris: tamu dan akun terdaftar, riwayat, proyek, tautan bagikan.
 - Kasus: air bersih rumah tinggal/kos/komersial kecil; irigasi lahan; kolam/tambak ikan;
-  transfer pompa, drainase gravitasi, air hujan, gorong-gorong, sumur, cluster, gedung bertingkat
-  (kasus terakhir ini: kebutuhan dikumpulkan terstruktur, kalkulator bertahap).
-- Keluaran: ukuran pipa per segmen, bahan/kelas, daftar produk Pralon, BOM, skema (bangunan),
-  laporan PDF (tier lanjutan), handoff ke tim teknis.
-- Pengetahuan produk: perbedaan bahan, ketersediaan ukuran, spesifikasi dari katalog.
-- Back-office: impor katalog berversi, promosi versi, validasi aturan teknik, antrean handoff.
+  transfer pompa, pembuangan gravitasi, air hujan, gorong-gorong, sumur, cluster sampai tiap rumah,
+  gedung bertingkat, jaringan air dan air limbah, serta renovasi untuk semua kasus itu.
+- Keluaran: ukuran pipa per segmen, bahan/kelas, daftar produk Pralon, BOM, skema dan
+  denah, laporan PDF (akun terdaftar), handoff ke tim teknis.
+- Pengetahuan produk: perbedaan bahan, ketersediaan ukuran, spesifikasi dari katalog, dan
+  pertanyaan pipa sehari-hari.
+- Back-office: versi katalog, validasi aturan teknik, antrean handoff, prospek dan tim sales,
+  pertanyaan tak terjawab, video, data pasar.
 
 **Di luar cakupan**
 
@@ -64,34 +66,34 @@ dan selalu bermuara ke produk Pralon.
 
 ## 6. Model layanan dan tier
 
-| Tier      | Siapa                                  | Kapabilitas                                                             |
-| --------- | -------------------------------------- | ----------------------------------------------------------------------- |
-| Tamu      | Tanpa akun                             | Konsultasi penuh, solusi, produk, BOM; riwayat tidak tersimpan permanen |
-| Terdaftar | Akun email                             | Riwayat tersimpan, kirim ke tim teknis                                  |
-| Lanjutan  | Ditetapkan admin (gratis/berbayar: OQ) | Laporan PDF, ekspor                                                     |
+| Tier      | Siapa                                     | Kapabilitas                                                                                  |
+| --------- | ----------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Tamu      | Tanpa akun                                | Konsultasi penuh, solusi, produk, BOM, kirim ke tim teknis; riwayat tidak tersimpan permanen |
+| Terdaftar | Akun email                                | Riwayat dan proyek tersimpan, laporan PDF, minta dihubungi sales                             |
+| Lanjutan  | Ditetapkan admin (gratis/berbayar: OQ-05) | Belum ada kemampuan tambahan yang diputuskan                                                 |
 
 ## 7. Ketergantungan bisnis (yang menahan nilai)
 
-| Ketergantungan                    | Dampak bila belum ada                                       | Pemilik           |
-| --------------------------------- | ----------------------------------------------------------- | ----------------- |
-| Master data produk Pralon (OQ-07) | Rekomendasi memakai katalog contoh; tidak boleh ke produksi | Pralon            |
-| Validasi aturan oleh ahli (OQ-06) | Semua hasil bertanda ASUMSI                                 | Tim teknis Pralon |
-| Dokumen pengetahuan produk        | Jawaban FAQ bersifat umum, bukan klaim Pralon               | Pralon            |
-| Target handoff/CRM (OQ-08)        | Handoff tersimpan internal saja                             | Pemasaran         |
+| Ketergantungan                     | Dampak bila belum ada                                    | Pemilik           |
+| ---------------------------------- | -------------------------------------------------------- | ----------------- |
+| Daftar harga dan distributor resmi | Pertanyaan harga dan tempat beli diarahkan ke tim Pralon | Pralon            |
+| Validasi aturan oleh ahli (OQ-06)  | Semua hasil bertanda ASUMSI                              | Tim teknis Pralon |
+| Dokumen pengetahuan produk         | Jawaban FAQ bersifat umum, bukan klaim Pralon            | Pralon            |
+| Target handoff/CRM (OQ-08)         | Handoff tersimpan internal saja                          | Pemasaran         |
 
 ## 8. Risiko
 
-| Risiko                                      | Mitigasi yang sudah ada                                                     |
-| ------------------------------------------- | --------------------------------------------------------------------------- |
-| Hasil dipercaya sebagai desain final        | Label "PANDUAN PERENCANAAN — BUKAN SERTIFIKASI TEKNIS", provenance, handoff |
-| Data contoh bocor ke produksi               | `catalog_versions.kind`; versi `sample` ditolak di luar development         |
-| Model menyebut merek lain / mengarang angka | Kebijakan di kode, pagar angka REC-1, evaluasi otomatis                     |
-| Latensi model lokal (puluhan detik)         | Jalur cepat tanpa model untuk kasus pasti; streaming                        |
-| Aturan teknik salah                         | Setiap aturan ber-ID, berversi, bertes, menunggu validasi; trace per hasil  |
+| Risiko                                      | Mitigasi yang sudah ada                                                                         |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Hasil dipercaya sebagai desain final        | Label "PANDUAN PERENCANAAN — BUKAN SERTIFIKASI TEKNIS", provenance, handoff                     |
+| Data contoh bocor ke produksi               | `catalog_versions.kind`; versi `sample` ditolak di luar development                             |
+| Model menyebut merek lain / mengarang angka | Kebijakan di kode, pagar angka REC-1, evaluasi otomatis                                         |
+| Pertanyaan baru dijawab kurang tepat        | Yang ragu ditanya balik; diukur dengan pertanyaan baru tiap putaran, target 95 % belum tercapai |
+| Aturan teknik salah                         | Setiap aturan ber-ID, berversi, bertes, menunggu validasi; trace per hasil                      |
 
 ## 9. Keputusan yang masih terbuka untuk Pralon
 
-- OQ-07 sumber dan format master data produk (lihat `docs/PRODUCT_MASTER_DATA.md`).
 - OQ-06 siapa yang memvalidasi aturan dan lewat proses apa.
 - OQ-03 harga dalam cakupan atau tidak.
-- OQ-08/21 target handoff dan halaman privasi/ketentuan.
+- OQ-08/21 alamat tujuan handoff dan halaman privasi/ketentuan.
+- OQ-87 acuan debit untuk gedung di atas 100 unit beban; OQ-112 angka awal kavling cluster.

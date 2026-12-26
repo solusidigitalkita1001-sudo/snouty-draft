@@ -170,28 +170,23 @@ terjawab.
 
 ## 9. Di luar cakupan MVP
 
-|                        | Alasan                                                   |
-| ---------------------- | -------------------------------------------------------- |
-| Sizing pembuangan      | butuh kemiringan, ventilasi, unit beban drainase (OQ-17) |
-| Perhitungan pompa      | butuh kurva pompa dan data tekanan                       |
-| Instalasi industri     | selalu ke validasi teknis                                |
-| Pemesanan / pembayaran | SNOUTY bukan toko                                        |
-| Perbandingan merek     | kebijakan produk                                         |
-| Gambar kerja           | skema bukan gambar konstruksi                            |
-| Aplikasi mobile native | web responsif sudah mencakup 390×844                     |
+|                              | Alasan                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| Memilih merek dan tipe pompa | SNOUTY menghitung debit dan head; pompanya bukan produk Pralon             |
+| Fluida khusus industri       | selalu ke validasi teknis; air bersih dan air limbah pabrik sudah dihitung |
+| Pemesanan / pembayaran       | SNOUTY bukan toko                                                          |
+| Perbandingan merek           | kebijakan produk                                                           |
+| Gambar kerja                 | skema bukan gambar konstruksi                                              |
+| Aplikasi mobile native       | web responsif sudah mencakup 390×844                                       |
 
 ---
 
 ## 10. Yang masih terbuka di sisi produk
 
-| OQ    | Pertanyaan                                                        |
-| ----- | ----------------------------------------------------------------- |
-| OQ-15 | apakah tamu melihat solusi lengkap, atau BOM/schematic butuh akun |
-| OQ-03 | harga masuk lingkup atau tidak                                    |
-| OQ-05 | apakah tier lanjutan berbayar                                     |
-| OQ-07 | sumber katalog produk                                             |
-| OQ-08 | tujuan handoff teknis dan SLA resmi                               |
-| OQ-17 | perilaku untuk kebutuhan pembuangan                               |
+| OQ    | Pertanyaan                          |
+| ----- | ----------------------------------- |
+| OQ-03 | harga masuk lingkup atau tidak      |
+| OQ-05 | apakah tier lanjutan berbayar       |
+| OQ-08 | tujuan handoff teknis dan SLA resmi |
 
-OQ-15 yang paling berpengaruh: ia menentukan apakah layar unggulan produk ini bisa dilihat tanpa
-mendaftar.
+OQ-15 (tamu dan akun) sudah diputuskan: laporan, simpan, dan minta dihubungi memerlukan akun.
