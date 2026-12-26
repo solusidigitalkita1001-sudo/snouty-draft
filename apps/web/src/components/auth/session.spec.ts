@@ -45,6 +45,15 @@ describe('restoreSession', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it('dua pemulihan bersamaan memakai satu permintaan: cookie refresh hanya berlaku sekali', async () => {
+    setAccessToken('tok');
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ accessToken: 'baru' }), { status: 200 }),
+    );
+    expect(await Promise.all([restoreSession(), restoreSession()])).toEqual([true, true]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('penanda bukan kredensial: token sendiri tidak pernah masuk localStorage', () => {
     setAccessToken('rahasia');
     expect(JSON.stringify(localStorage)).not.toContain('rahasia');

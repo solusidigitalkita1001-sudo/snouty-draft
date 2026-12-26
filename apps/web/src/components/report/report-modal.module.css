@@ -371,6 +371,13 @@
   cursor: pointer;
 }
 
+a.secondary,
+a.primary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .secondary {
   color: var(--snouty-ink-3);
   border: 1px solid var(--snouty-border);

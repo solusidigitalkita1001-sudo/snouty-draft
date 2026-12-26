@@ -12,6 +12,7 @@
  */
 
 import { resultReply } from './result-replies.js';
+import { sameRequirement } from '../domain/same-requirement.js';
 import { confirmOutliers, isOutlierAnswerId, outlierAnswer } from '../domain/plausibility.js';
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import type {
@@ -128,15 +129,6 @@ import type {
   UnansweredSentenceRecorder,
 } from '../../unanswered/domain/unanswered-sentence.js';
 import type { Logger } from 'pino';
-
-/**
- * Apakah dua snapshot memuat kebutuhan yang sama — subjek percakapan dan nomor versi tidak ikut
- * dihitung, keduanya bukan bagian kebutuhan yang dihitung engine.
- */
-function sameRequirement(a: RequirementState, b: RequirementState): boolean {
-  const requirement = ({ subject: _subject, version: _version, ...rest }: RequirementState) => rest;
-  return JSON.stringify(requirement(a)) === JSON.stringify(requirement(b));
-}
 
 /** Pertanyaan hasil yang menyebut sendiri nilainya: "1 inci aja gimana", "perlu pompa ga". */
 const NAMES_ITS_VALUE: ReadonlySet<string> = new Set(['try_size', 'pump']);

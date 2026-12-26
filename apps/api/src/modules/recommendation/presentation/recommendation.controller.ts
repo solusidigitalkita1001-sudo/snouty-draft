@@ -13,7 +13,7 @@ import {
   outdatedRules,
 } from '@snouty/engineering';
 import type { Response } from 'express';
-import type { AssistantStreamEvent } from '@snouty/shared-types';
+import type { AssistantStreamEvent, Recommendation } from '@snouty/shared-types';
 import { z } from 'zod';
 import { actorOf, type PublicRequest } from '../../../shared/http/actor.js';
 import { RequestValidationError } from '../../../shared/http/api-errors.js';
@@ -29,6 +29,7 @@ import {
 import { RECOMMENDATION_REPOSITORY } from '../domain/recommendation.repository.js';
 import type { RecommendationRepository } from '../domain/recommendation.repository.js';
 import { Inject } from '@nestjs/common';
+import { sameRequirement } from '../../context/domain/same-requirement.js';
 import { assumptionCardFor } from '../../context/application/message-pipeline.js';
 import { sseWriter } from '../../../shared/sse/event-stream.js';
 import { isInputError } from '../../../shared/sse/engine-error.js';
@@ -261,7 +262,34 @@ export class RecommendationController {
     await this.conversations.find(recommendation.conversationId, actorOf(req));
     // Dihitung dengan aturan yang sudah diganti/dihapus → layar solusi menawarkan hitung ulang
     // (temuan laporan SNTY-2026-10-0002).
-    const traces = await this.repository.findTraces(id);
+    return this.withFreshness(recommendation);
+  }
+
+  /**
+   * Hasil hitungan percakapan yang dibuka lagi (P42-39). Hanya bila kebutuhannya masih yang
+   * dihitung: hasil lama di sebelah kebutuhan baru akan terbaca sebagai jawabannya.
+   */
+  @Get('conversations/:id/recommendation')
+  async latest(
+    @Param() params: unknown,
+    @Req() req: PublicRequest,
+  ): Promise<{ recommendation: unknown }> {
+    const { id } = parse(IdParam, params);
+    await this.conversations.find(id, actorOf(req));
+    const recommendation = await this.repository.findLatestForConversation(id);
+    const snapshot = await this.snapshots.current(id);
+    if (!recommendation || !snapshot) return { recommendation: null };
+    if (recommendation.snapshotId !== snapshot.id) {
+      const source = await this.snapshots.byId(recommendation.snapshotId);
+      if (source === null || !sameRequirement(source.state, snapshot.state)) {
+        return { recommendation: null };
+      }
+    }
+    return { recommendation: await this.withFreshness(recommendation) };
+  }
+
+  private async withFreshness(recommendation: Recommendation): Promise<unknown> {
+    const traces = await this.repository.findTraces(recommendation.id);
     return { ...recommendation, outdated: outdatedRules(traces).length > 0 };
   }
 }

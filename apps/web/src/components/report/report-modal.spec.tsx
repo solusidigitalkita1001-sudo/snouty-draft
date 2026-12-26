@@ -163,6 +163,19 @@ describe('ReportModal', () => {
     expect(createReport).toHaveBeenCalledTimes(1);
   });
 
+  it('tamu mendapat tombol daftar yang kembali ke laporan ini (P42-39)', () => {
+    const conversation = '01JBC0NV0000000000000000AB';
+    render(
+      <ReportModal recommendationId={REC} onClose={() => {}} guest conversationId={conversation} />,
+    );
+    expect(screen.getByRole('link', { name: 'Daftar akun' }).getAttribute('href')).toBe(
+      `/register?resume=${conversation}&then=report`,
+    );
+    expect(screen.getByRole('link', { name: 'Masuk' }).getAttribute('href')).toBe(
+      `/login?resume=${conversation}&then=report`,
+    );
+  });
+
   it('"Unduh PDF" tidak menyala sebelum READY', async () => {
     await openPreview(preview({ status: 'PENDING' }));
     expect((screen.getByRole('button', { name: 'Unduh PDF' }) as HTMLButtonElement).disabled).toBe(

@@ -50,6 +50,7 @@ import {
   createConversation,
   fetchConversation,
   fetchHistory,
+  fetchLatestRecommendation,
   fetchRecommendation,
   fetchRequirement,
   patchRequirement,
@@ -610,41 +611,46 @@ export function ChatWorkspace() {
 
   /** Membuka kembali riwayat (layar 12): pesan dari server, panel dari snapshot terkini. */
   const openHistory = useCallback(
-    (item: ConversationSummary) => {
+    (item: ConversationSummary, continueTo?: 'report') => {
       setMenuOpen(false);
       if (item.id === conversationId) return;
-      void Promise.all([fetchConversation(item.id), fetchRequirement(item.id)]).then(
-        ([detail, requirement]) => {
-          if (!detail) {
-            setError(COPY.llmUnavailable);
-            return;
-          }
-          setTurns(
-            detail.messages
-              .filter((m) => m.role === 'user' || m.role === 'assistant')
-              .filter((m) => m.text !== '' || m.cards.length > 0)
-              .map((m) => ({
-                id: m.id,
-                role: m.role as 'user' | 'assistant',
-                text: m.text,
-                cards: m.cards,
-              })),
-          );
-          setState(requirement);
-          setProjectView(null);
-          setPendingProject(null);
-          setConversationId(item.id);
-          // Riwayat dibuka dalam bahasa terakhir percakapannya (OQ-73).
-          if (item.language !== undefined) setLocale(item.language);
-          setActiveTitle(item.title ?? COPY.titleFor(null, null));
-          setReopened(true);
-          setSolution(null);
-          setScreen('chat');
-          setStages({});
-          setError(null);
-          setSaveState(item.status === 'SAVED' ? 'saved' : 'idle');
-        },
-      );
+      void Promise.all([
+        fetchConversation(item.id),
+        fetchRequirement(item.id),
+        // Gagal memuat hasil tidak boleh menggagalkan percakapannya.
+        fetchLatestRecommendation(item.id).catch(() => null),
+      ]).then(([detail, requirement, computed]) => {
+        if (!detail) {
+          setError(COPY.llmUnavailable);
+          return;
+        }
+        setTurns(
+          detail.messages
+            .filter((m) => m.role === 'user' || m.role === 'assistant')
+            .filter((m) => m.text !== '' || m.cards.length > 0)
+            .map((m) => ({
+              id: m.id,
+              role: m.role as 'user' | 'assistant',
+              text: m.text,
+              cards: m.cards,
+            })),
+        );
+        setState(requirement);
+        setProjectView(null);
+        setPendingProject(null);
+        setConversationId(item.id);
+        // Riwayat dibuka dalam bahasa terakhir percakapannya (OQ-73).
+        if (item.language !== undefined) setLocale(item.language);
+        setActiveTitle(item.title ?? COPY.titleFor(null, null));
+        setReopened(true);
+        setSolution(computed);
+        const toReport = continueTo === 'report' && computed !== null;
+        setScreen(toReport ? 'solution' : 'chat');
+        setReportOpen(toReport);
+        setStages({});
+        setError(null);
+        setSaveState(item.status === 'SAVED' ? 'saved' : 'idle');
+      });
     },
     [conversationId, setLocale],
   );
@@ -668,6 +674,10 @@ export function ChatWorkspace() {
       void requestSalesContact(item.id, source).then((result) =>
         setSalesState(result === 'sent' ? 'sent' : 'idle'),
       );
+      return;
+    }
+    if (target.then === 'report') {
+      openHistory(item, 'report');
       return;
     }
     if (target.then !== 'save' || item.status === 'SAVED') {
@@ -1763,6 +1773,7 @@ export function ChatWorkspace() {
             recommendationId={solution.id}
             onClose={() => setReportOpen(false)}
             guest={user === null}
+            conversationId={conversationId}
           />
         )}
       </main>

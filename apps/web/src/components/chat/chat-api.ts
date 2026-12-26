@@ -285,6 +285,19 @@ export async function fetchRecommendation(id: string): Promise<Recommendation | 
   return (await response.json()) as Recommendation;
 }
 
+/** Hasil hitungan percakapan yang dibuka lagi; null bila belum ada atau kebutuhannya sudah berubah. */
+export async function fetchLatestRecommendation(
+  conversationId: string,
+): Promise<Recommendation | null> {
+  const response = await apiFetch(
+    `${BASE}/conversations/${encodeURIComponent(conversationId)}/recommendation`,
+    { credentials: 'include', headers: authHeaders() },
+  );
+  if (!response.ok) return null;
+  const body = (await response.json()) as { recommendation?: Recommendation | null };
+  return body.recommendation ?? null;
+}
+
 /** Satu percakapan beserta pesannya — untuk membuka kembali riwayat (layar 12). */
 export interface ConversationDetail extends ConversationSummary {
   readonly messages: readonly {

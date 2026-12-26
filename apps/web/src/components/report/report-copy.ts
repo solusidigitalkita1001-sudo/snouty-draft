@@ -29,7 +29,6 @@ export const REPORT_COPY = {
     'Jumlah batang dihitung setelah panjang jalur atau ukuran bangunan (panjang × lebar) diketahui.',
   bomEmpty: 'Jumlah pipa dihitung setelah panjang jalur atau ukuran bangunan diketahui.',
   back: 'Kembali ke solusi',
-  email: 'Kirim ke email',
   download: 'Unduh PDF',
 
   identity: {
@@ -41,7 +40,9 @@ export const REPORT_COPY = {
   },
   loading: 'Menyusun laporan…',
   notEntitled:
-    'Laporan PDF tersedia untuk akun terdaftar. Masuk atau daftar dulu — konsultasi ini tetap tersimpan — lalu buat laporannya.',
+    'Laporan PDF tersedia untuk akun terdaftar. Daftar atau masuk dulu, hasil hitungan ini ikut tersimpan dan laporannya langsung dibuka.',
+  register: 'Daftar akun',
+  login: 'Masuk',
   error: 'Laporan belum bisa dibuat. Coba lagi sebentar lagi.',
   outdated: 'Laporan ini dihitung dengan versi aturan lama.',
   rebuild: 'Susun ulang dengan aturan terbaru',
@@ -52,7 +53,6 @@ export const REPORT_COPY = {
   },
   downloading: 'Mengunduh…',
   downloadError: 'PDF belum bisa diunduh. Coba lagi sebentar lagi.',
-  emailUnavailable: 'Belum tersedia',
 } as const;
 
 export const REPORT_COPY_EN: CopyShape<typeof REPORT_COPY> = {
@@ -77,7 +77,6 @@ export const REPORT_COPY_EN: CopyShape<typeof REPORT_COPY> = {
     'Pipe counts follow once the route length or the building size (length × width) is known.',
   bomEmpty: 'Pipe quantities are counted once the route length or building size is known.',
   back: 'Back to solution',
-  email: 'Send by email',
   download: 'Download PDF',
 
   identity: {
@@ -89,7 +88,9 @@ export const REPORT_COPY_EN: CopyShape<typeof REPORT_COPY> = {
   },
   loading: 'Preparing the report…',
   notEntitled:
-    'PDF reports are available for registered accounts. Sign in or register first — this consultation is kept — then create the report.',
+    'PDF reports are available for registered accounts. Sign up or log in first; this result is kept and the report opens right away.',
+  register: 'Sign up',
+  login: 'Log in',
   error: 'The report could not be created. Please try again shortly.',
   outdated: 'This report was calculated with an older version of the rules.',
   rebuild: 'Recompose with the latest rules',
@@ -100,7 +101,6 @@ export const REPORT_COPY_EN: CopyShape<typeof REPORT_COPY> = {
   },
   downloading: 'Downloading…',
   downloadError: 'The PDF could not be downloaded. Please try again shortly.',
-  emailUnavailable: 'Not available yet',
 };
 
 export function reportCopy(locale: Locale): CopyShape<typeof REPORT_COPY> {

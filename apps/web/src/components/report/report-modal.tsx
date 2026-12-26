@@ -2,7 +2,7 @@
 
 /**
  * Pratinjau laporan — overlay "Buat laporan" dari prototipe (docs/REPORT.md §8): banner
- * ESTIMASI, ringkasan, tabel material, lalu footer "Kirim ke email" / "Unduh PDF".
+ * ESTIMASI, ringkasan, tabel material, lalu footer "Unduh PDF".
  *
  * Alur yang dipilih desain: pengguna melihat isinya lebih dulu; PDF adalah job asinkron
  * yang bisa gagal, dan statusnya ditampilkan apa adanya. Dua hal tidak ada di prototipe
@@ -18,6 +18,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 
 import { Snouty } from '../mascot/snouty';
 import { createReport, downloadReport, fetchReport, rebuildReport } from './report-api';
+import { gateHref } from '../auth/resume-link';
 import { reportCopy, formatRupiah } from './report-copy';
 import { useLocale } from '../locale';
 import styles from './report-modal.module.css';
@@ -45,11 +46,14 @@ export function ReportModal({
   recommendationId,
   onClose,
   guest = false,
+  conversationId = null,
 }: {
   recommendationId: string;
   onClose: () => void;
   /** Tamu tidak berhak membuat laporan (kebijakan akun): langsung ke ajakan mendaftar, tanpa POST 403. */
   guest?: boolean;
+  /** Percakapan yang dibawa ke layar daftar, supaya sesudahnya kembali ke laporan ini. */
+  conversationId?: string | null;
 }) {
   const COPY = useReportCopy();
   const [step, setStep] = useState<Step>(guest ? { kind: 'not-entitled' } : { kind: 'identity' });
@@ -234,20 +238,21 @@ export function ReportModal({
           <button type="button" className={styles.link} onClick={onClose}>
             {COPY.back}
           </button>
+          {step.kind === 'not-entitled' && guest && conversationId !== null && (
+            <div className={styles.footerActions}>
+              <a className={styles.secondary} href={gateHref('login', conversationId, 'report')}>
+                {COPY.login}
+              </a>
+              <a className={styles.primary} href={gateHref('register', conversationId, 'report')}>
+                {COPY.register}
+              </a>
+            </div>
+          )}
           {report && (
             <div className={styles.footerActions}>
               <span className={styles.pdfStatus} role="status">
                 {pdfNote}
               </span>
-              {/* `POST /reports/:id/email` belum ada di API — tombolnya tidak berpura-pura. */}
-              <button
-                type="button"
-                className={styles.secondary}
-                disabled
-                title={COPY.emailUnavailable}
-              >
-                {COPY.email}
-              </button>
               <button
                 type="button"
                 className={styles.primary}

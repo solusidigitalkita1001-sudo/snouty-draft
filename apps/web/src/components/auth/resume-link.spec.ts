@@ -11,6 +11,7 @@ describe('resume-link (P8-09)', () => {
 
   it('parseResume hanya menerima ULID dan aksi yang dikenal', () => {
     expect(parseResume(`?resume=${ID}&then=save`)).toEqual({ conversationId: ID, then: 'save' });
+    expect(parseResume(`?c=${ID}&then=report`)).toEqual({ conversationId: ID, then: 'report' });
     expect(parseResume(`?c=${ID}`)).toEqual({ conversationId: ID, then: null });
     expect(parseResume(`?c=${ID}&then=delete`)).toEqual({ conversationId: ID, then: null });
     expect(parseResume('?resume=https://evil.example')).toBeNull();

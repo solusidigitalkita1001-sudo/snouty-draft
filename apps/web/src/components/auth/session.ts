@@ -90,8 +90,20 @@ export function authHeaders(): Record<string, string> {
  * Memulihkan sesi dari cookie refresh. Dipanggil sekali saat aplikasi dimuat: tanpa ini,
  * muat ulang halaman membuat pengguna yang sudah masuk terlihat seperti tamu — API akan
  * menolak riwayatnya dengan 403, dan itu persis gejala yang membingungkan.
+ *
+ * Satu pembaruan untuk semua pemanggil: cookie refresh hanya berlaku sekali, jadi pembaruan kedua
+ * yang berbarengan ditolak dan mengeluarkan pengguna yang baru saja mendaftar (P42-39).
  */
-export async function restoreSession(): Promise<boolean> {
+export function restoreSession(): Promise<boolean> {
+  refreshing ??= requestRefresh().finally(() => {
+    refreshing = null;
+  });
+  return refreshing;
+}
+
+let refreshing: Promise<boolean> | null = null;
+
+async function requestRefresh(): Promise<boolean> {
   if (!hasSessionHint()) return false;
   try {
     const response = await fetch('/api/v1/auth/refresh', {
@@ -119,16 +131,6 @@ export async function restoreSession(): Promise<boolean> {
   }
 }
 
-let refreshing: Promise<boolean> | null = null;
-
-/** Satu pembaruan sesi untuk semua permintaan yang kena 401 bersamaan. */
-function refreshOnce(): Promise<boolean> {
-  refreshing ??= restoreSession().finally(() => {
-    refreshing = null;
-  });
-  return refreshing;
-}
-
 function withAuth(init: RequestInit): RequestInit {
   const headers = new Headers(init.headers);
   const token = getAccessToken();
@@ -150,6 +152,6 @@ export async function apiFetch(input: string, init: RequestInit = {}): Promise<R
   // selesai saat permintaan ini dikirim. Dulu 401-nya diteruskan apa adanya, dan layar internal
   // membacanya sebagai "halaman ini bukan untuk Anda" padahal perannya ada (laporan pemilik 2026-10-21).
   if (getAccessToken() === null && !hasSessionHint()) return response;
-  if (!(await refreshOnce())) return response;
+  if (!(await restoreSession())) return response;
   return fetch(input, withAuth(init));
 }
