@@ -575,6 +575,24 @@
   box-shadow: var(--snouty-focus-ring);
 }
 
+.scenarioButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Tinggi tetap: angka di bawahnya sejajar meski ukuran itu tidak berlabel. */
+.sizeBadge {
+  min-height: 20px;
+  font-size: 13px;
+  color: var(--snouty-action-text);
+}
+
+.sizeWarning {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--snouty-assumed-text);
+}
+
 .scenarioImage {
   width: 80px;
   height: 67px;

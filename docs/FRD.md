@@ -76,7 +76,7 @@ Status per kebutuhan: **Ada** (berjalan dan teruji), **Sebagian**, **Belum**.
 | F-RC-4 | Prosa penjelas lulus pagar REC-1 (setiap angka ada di hasil hitung); fallback templat deterministik                                                                 | Ada                                    |
 | F-RC-5 | Layar solusi: Ringkasan · Produk Pralon · Skema · Estimasi Material; statistik per jenis solusi (bangunan, irigasi, kasus teknis)                                   | Ada                                    |
 | F-RC-6 | Skema dan denah instalasi per kasus; denah cluster bisa digeser dan dihitung ulang                                                                                  | Ada; jalan bercabang di cluster: Belum |
-| F-RC-7 | "Coba ubah": skenario lain dihitung ulang dari layar solusi; memilih ukuran pipa lain langsung                                                                      | Ada / Belum                            |
+| F-RC-7 | "Coba ubah": skenario lain dihitung ulang dari layar solusi; memilih ukuran pipa utama sendiri                                                                      | Ada                                    |
 
 ## 6. Laporan, handoff, lead
 

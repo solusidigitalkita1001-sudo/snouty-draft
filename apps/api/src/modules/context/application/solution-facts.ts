@@ -434,6 +434,12 @@ export function solutionReasonReply(solution: ActiveSolution, locale: Locale): s
 export function simpleSolutionReason(solution: ActiveSolution, locale: Locale): string | null {
   const line = solution.recommendation.systemLines.find((l) => l.role === 'main');
   if (line === undefined || !TRIED_SIZES.test(line.reason)) return null;
+  // Ukuran pilihan pengguna bukan "paling kecil yang sanggup"; yang itu hasil hitungannya.
+  if (line.calculatedSize !== undefined) {
+    return locale === 'en'
+      ? `You chose this size yourself. The calculation needs ${line.calculatedSize}, so there is spare capacity.`
+      : `Ukuran ini pilihan Anda sendiri. Hitungannya cukup ${line.calculatedSize}, jadi ada cadangan.`;
+  }
   return locale === 'en'
     ? 'It is the smallest size that can still serve every fixture. A smaller pipe makes the water run too fast and lose too much pressure on the way; a bigger one also works, but costs more.'
     : 'Itu ukuran paling kecil yang masih sanggup melayani semua alat. Kalau lebih kecil, airnya terlalu kencang di dalam pipa dan tekanannya banyak hilang di jalan; kalau lebih besar tetap bisa, tapi pipanya lebih mahal.';

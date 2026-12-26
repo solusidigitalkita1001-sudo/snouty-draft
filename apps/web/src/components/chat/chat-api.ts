@@ -390,6 +390,24 @@ export async function saveSiteLayout(
   return ((await response.json()) as { state: RequirementState }).state;
 }
 
+/** Pilih ukuran pipa utama (`null` = hasil hitungan); hasilnya kebutuhan terbaru, `null` bila ditolak. */
+export async function saveMainSize(
+  conversationId: string,
+  size: string | null,
+): Promise<RequirementState | null> {
+  const response = await apiFetch(
+    `${BASE}/conversations/${encodeURIComponent(conversationId)}/main-size`,
+    {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { ...authHeaders(), 'content-type': 'application/json' },
+      body: JSON.stringify({ size }),
+    },
+  );
+  if (!response.ok) return null;
+  return ((await response.json()) as { state: RequirementState }).state;
+}
+
 export type UploadPlanResult =
   | { readonly kind: 'ok'; readonly userText: string; readonly replyText: string }
   /** Ditolak dengan pesan yang aman ditampilkan (tipe, ukuran, kuota). */

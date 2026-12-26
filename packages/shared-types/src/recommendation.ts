@@ -53,6 +53,8 @@ export interface SystemLine {
   readonly provenance: Provenance;
   readonly traceIds: readonly string[];
   readonly role: SystemRole;
+  /** Ukuran menurut hitungan, hanya bila pengguna memilih yang lebih besar (P42-40). */
+  readonly calculatedSize?: string;
   /** Langkah hitung jalur ini, berurutan — panel "detail teknis". Rekomendasi lama tidak punya. */
   readonly steps?: readonly CalculationStep[];
 }
@@ -418,6 +420,25 @@ export interface NeedBranch {
   readonly basins: number;
   readonly kitchens: number;
   readonly urinals: number;
+}
+
+/** Satu ukuran pipa utama yang bisa dipilih, dengan akibatnya (P42-40). */
+export interface MainSizeOption {
+  readonly size: string;
+  /** `false` = lebih kecil dari hasil hitungan, jadi tidak bisa dipilih. */
+  readonly sufficient: boolean;
+  /** Alirannya di bawah batas pembersihan sendiri: kotoran bisa mengendap. */
+  readonly slow: boolean;
+  readonly velocityMs: number;
+  readonly pressureLossM: number;
+  /** Toren atap: tekanan di titik air tertinggi dengan ukuran ini; selain itu `null`. */
+  readonly residualBar: number | null;
+}
+
+export interface MainSizeChoices {
+  readonly calculated: string;
+  readonly current: string;
+  readonly options: readonly MainSizeOption[];
 }
 
 export interface Recommendation {

@@ -21,6 +21,7 @@ import {
   applyAssumption,
   assumptionDescription,
   type CalculationTrace,
+  type PressurizedResult,
   type SolutionResult,
 } from '@snouty/engineering';
 import { pipePurchase, type StockLength } from './pipe-quantity.js';
@@ -192,6 +193,29 @@ function wudhuLines(
   });
 }
 
+/** Ukuran hitungan di samping ukuran yang dipilih pengguna; kosong bila keduanya sama (P42-40). */
+export function calculatedSizeOf(
+  main: Pick<PressurizedResult, 'recommendedSize' | 'calculatedSize'>,
+): { readonly calculatedSize?: string } {
+  return main.calculatedSize === main.recommendedSize
+    ? {}
+    : { calculatedSize: main.calculatedSize };
+}
+
+/** Kalimat alasan untuk ukuran yang dipilih pengguna; `null` bila memakai hasil hitungan. */
+export function chosenSizeReason(
+  main: Pick<
+    PressurizedResult,
+    'recommendedSize' | 'calculatedSize' | 'velocityMs' | 'frictionLossM'
+  >,
+  locale: Locale,
+): string | null {
+  if (main.calculatedSize === main.recommendedSize) return null;
+  return locale === 'en'
+    ? `You chose ${main.recommendedSize}, larger than the calculated ${main.calculatedSize}: the water flows at ${main.velocityMs} m/s and loses ${main.frictionLossM} m.`
+    : `Anda memilih ${main.recommendedSize}, lebih besar dari hasil hitungan ${main.calculatedSize}: air mengalir ${main.velocityMs} m/s dan kehilangan ${main.frictionLossM} m.`;
+}
+
 export function systemLinesFrom(
   solution: SolutionResult,
   traces: readonly IdentifiedTrace[],
@@ -226,12 +250,14 @@ export function systemLinesFrom(
         explanationFor(traces, 'ENG-801'),
         explanationFor(traces, 'ENG-702'),
         explanationFor(traces, 'ENG-205'),
+        chosenSizeReason(solution.supply.main, locale),
       ]
         .filter(Boolean)
         .join(' '),
       provenance: provenanceFor(traces, mainTraces),
       traceIds: mainTraces,
       role: 'main',
+      ...calculatedSizeOf(solution.supply.main),
     },
     ...branchLines(solution, traces, locale),
     {

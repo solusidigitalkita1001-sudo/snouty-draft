@@ -156,6 +156,19 @@ describe('skenario D transfer pompa', () => {
   });
 });
 
+describe('transfer pompa dengan sumber air "Belum tahu" (P42-41)', () => {
+  it('tetap lengkap: debit, panjang, dan beda tinggi sudah cukup untuk dihitung', () => {
+    const asked = applyTechnicalFacts(
+      emptyRequirementState(T0),
+      'pump_transfer',
+      'transfer air pakai pompa debit 5 liter per detik jarak 100 meter beda tinggi 12 meter',
+    ).state;
+    const answered = applyTechnicalAnswers(asked, [{ key: 'source_type', value: 'Belum tahu' }]);
+    expect(isTechnicalComplete(answered.state)).toBe(true);
+    expect(technicalMissing(answered.state).map((m) => m.key)).not.toContain('source_type');
+  });
+});
+
 describe('skenario E gorong-gorong tanpa angka', () => {
   it('belum lengkap: angka inti ditanya di kartu sebagai isian, pilihan sebagai chip; teks tidak mengulang', () => {
     const r = applyTechnicalFacts(

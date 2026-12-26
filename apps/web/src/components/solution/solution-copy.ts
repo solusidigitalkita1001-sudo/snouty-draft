@@ -224,6 +224,21 @@ export const SOLUTION_COPY = {
       urinal: 'Urinoir',
     },
   },
+  /** Memilih ukuran pipa utama sendiri (P42-40). */
+  mainSize: {
+    title: 'Mau pakai ukuran lain?',
+    hint: 'Pilih ukuran pipa utamanya. Fitting dan daftar belanja ikut dihitung ulang.',
+    calculated: 'Hasil hitungan',
+    current: 'Dipakai',
+    tooSmall: 'Terlalu kecil',
+    speed: (v: string) => `Air ${v} m/s`,
+    loss: (v: string) => `Hilang ${v} m`,
+    residual: (v: string) => `${v} bar di titik tertinggi`,
+    slow: 'Alirannya pelan, kotoran bisa mengendap',
+    saving: 'Menghitung ulang…',
+    failed: 'Ukurannya belum bisa diganti. Coba sekali lagi.',
+    chosenNote: (size: string) => `Pilihan Anda, hitungannya cukup ${size}`,
+  },
   /** "Coba ubah" (DD-01, P17-08). */
   scenarios: {
     title: 'Coba ubah',
@@ -506,6 +521,20 @@ export const SOLUTION_COPY_EN: CopyShape<typeof SOLUTION_COPY> = {
       kitchen: 'Kitchen',
       urinal: 'Urinal',
     },
+  },
+  mainSize: {
+    title: 'Want a different size?',
+    hint: 'Pick the main pipe size. Fittings and the shopping list are recalculated with it.',
+    calculated: 'Calculated',
+    current: 'In use',
+    tooSmall: 'Too small',
+    speed: (v: string) => `Water at ${v} m/s`,
+    loss: (v: string) => `Loses ${v} m`,
+    residual: (v: string) => `${v} bar at the highest outlet`,
+    slow: 'Slow flow, sediment can settle',
+    saving: 'Recalculating…',
+    failed: 'The size could not be changed. Please try again.',
+    chosenNote: (size: string) => `Your choice, the calculation needs ${size}`,
   },
   scenarios: {
     title: 'Try a change',

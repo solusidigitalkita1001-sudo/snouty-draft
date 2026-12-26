@@ -110,7 +110,7 @@ describe('MissingParameterResolver', () => {
       'critical',
       'critical',
       'critical',
-      'critical',
+      'important',
     ]);
     expect(missing[0]!.question).not.toMatch(/static head|Q design/i);
     expect(missing.some((m) => m.unlocks.includes('pump_sizing'))).toBe(true);

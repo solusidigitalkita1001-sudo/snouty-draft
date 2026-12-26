@@ -41,6 +41,18 @@ export function planOf(
   return { planLengthM: null, planWidthM: null, ...land };
 }
 
+/** Ukuran pipa utama pilihan pengguna, hanya untuk kasus tempat ia dipilih. */
+export function chosenMainSizeOf(state: RequirementState): string | null {
+  const chosen = state.chosenMainSize;
+  return chosen !== undefined && chosen.caseId === mainSizeScope(state) ? chosen.size : null;
+}
+
+/** Kasus yang sedang dibahas; `null` = bangunan. */
+export function mainSizeScope(state: RequirementState): string | null {
+  if (state.useCase === undefined) return null;
+  return state.useCase.kind === 'technical' ? state.useCase.caseId : state.useCase.kind;
+}
+
 export function solutionInputFrom(state: RequirementState): SolutionInput {
   return {
     buildingType: (state.building.type.value ?? 'residential') as SolutionInput['buildingType'],
@@ -73,6 +85,7 @@ export function solutionInputFrom(state: RequirementState): SolutionInput {
     mainRunMeters: state.building.dimensions.value?.mainRunMeters ?? null,
     // Sumur: kosong → engine memakai asumsi WELL_WATER_DEPTH_6M (tampil di tabel asumsi).
     wellDepthM: state.water.wellDepthM?.value ?? null,
+    chosenMainSize: chosenMainSizeOf(state),
     ...planOf(state.building.dimensions.value, state.building.floors.value ?? 1),
   };
 }

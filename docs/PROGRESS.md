@@ -52,7 +52,7 @@ Last updated: 2026-12-26 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 39/39        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 41/41        |
 
 ## Blockers
 
@@ -7275,6 +7275,22 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       Dua pemulihan sesi yang bersamaan kini memakai satu permintaan; dulu yang kedua ditolak dan
       mengeluarkan pengguna yang baru mendaftar. Tombol "Kirim ke email" yang tidak pernah bisa
       dipakai dihapus.
+
+- [x] P42-40 Ukuran pipa utama bisa dipilih sendiri di layar solusi
+
+      Kartu "Mau pakai ukuran lain?" di Ringkasan menampilkan hasil hitungan, tiga ukuran di
+      atasnya, dan satu yang terlalu kecil. Begitu dipilih, fitting, daftar belanja, tekanan, dan
+      laporannya ikut dihitung ulang. Yang lebih kecil dari hitungan tidak bisa dipilih, dan bila
+      kebutuhannya bertambah melewati ukuran pilihan, hasil hitungan yang dipakai. Ukuran yang
+      alirannya di bawah 0,6 m/s diberi catatan kotoran bisa mengendap. Berlaku untuk bangunan dan
+      jalur bertekanan tunggal (pompa, sumur, ternak); tidak untuk perluasan dan penggantian
+      sebagian, karena pipa utamanya tidak diganti. Ini juga menutup sisa P14-03.
+
+- [x] P42-41 Sumber air "Belum tahu" tidak menahan hitungan pompa
+
+      Debit, jarak, dan beda tinggi sudah lengkap, tetapi pertanyaan sumber airnya berputar terus
+      padahal hitungannya tidak memakai sumber air. Pipa alternatif juga tidak lagi tercetak di
+      daftar belanja dengan catatan "Menunggu ukuran bangunan".
 
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data

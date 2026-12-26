@@ -400,6 +400,11 @@ export interface RequirementState {
    * tidak ditanyakan lagi, dan laporan mencatatnya sebagai data yang perlu diverifikasi.
    */
   readonly confirmedOutliers?: readonly string[];
+  /**
+   * Ukuran pipa utama yang dipilih pengguna di layar solusi (P42-40). `caseId` mengikat pilihan ke
+   * kasusnya (`null` = bangunan): 4" untuk pipa sumur tidak ikut ke rumah yang dibahas berikutnya.
+   */
+  readonly chosenMainSize?: { readonly size: string; readonly caseId: string | null };
 }
 
 /** Pemicu sebuah snapshot terbentuk (kolom `requirement_snapshots.trigger`). */

@@ -80,6 +80,23 @@ describe('menawar ukuran', () => {
     expect(ask('try_size', 'pake 1 1/4 inci ya')).toContain('Pas');
     expect(ask('try_size', 'kalo 2 inci gimana')).toContain('hanya lebih mahal');
   });
+  it('ukuran yang sudah dipilih sendiri: dibandingkan dengan hasil hitungannya', () => {
+    const chosen = house({
+      systemLines: [
+        {
+          ...line('main', 'Pipa distribusi utama', '2"', 'Dicoba 10 ukuran; 1¼" yang terkecil.'),
+          calculatedSize: '1¼"',
+        },
+      ],
+    });
+    expect(ask('try_size', 'pake 1 1/4 inci aja', chosen)).toContain('Pas');
+    expect(ask('try_size', 'kalo 1 1/2 inci', chosen)).toContain('1¼" sudah cukup');
+    expect(ask('size_doubt', '', chosen)).toContain('pilihan Anda sendiri');
+  });
+  it('lebih besar: menunjuk tempat menggantinya, hanya untuk bangunan', () => {
+    expect(ask('try_size', 'kalo 2 inci')).toContain('ganti sendiri di layar solusi');
+    expect(ask('try_size', 'kalo 2 inci', house({ kind: 'technical' }))).not.toContain('layar');
+  });
   it('milimeter tidak dibandingkan dengan inci', () => {
     expect(resultReply('try_size', 'kalau 63 mm gimana', house(), 'id')).toBeNull();
   });

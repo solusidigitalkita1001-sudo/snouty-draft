@@ -49,11 +49,20 @@ export interface PressurizedInput {
    * taksiran fraksi kerugian gesek (ENG-203) seperti sebelumnya.
    */
   readonly minorFittings?: readonly MinorFitting[];
+  /**
+   * Ukuran yang dipilih pengguna (P42-40). Hanya bisa MEMBESARKAN hasil hitungan: yang lebih kecil
+   * atau tidak ada di tabel bahannya diabaikan, sehingga kebutuhan yang bertambah sesudahnya tetap
+   * mendapat ukuran yang cukup.
+   */
+  readonly chosenSize?: string | null;
 }
 
 export interface PressurizedResult {
   readonly candidates: readonly SizeCandidate[];
+  /** Ukuran yang dipakai: hasil hitungan, atau pilihan pengguna yang lebih besar. */
   readonly recommendedSize: string;
+  /** Ukuran terkecil yang cukup menurut hitungan; beda dari `recommendedSize` bila dipilih sendiri. */
+  readonly calculatedSize: string;
   readonly alternativeSize: string | null;
   readonly allCriteriaMet: boolean;
   readonly innerDiameterMm: number;
@@ -136,7 +145,10 @@ export function computePressurized(
     sizeTable: table,
     wallSdr,
   });
-  const pick = sizing.candidates.find((c) => c.size === sizing.recommended)!;
+  const calculatedIndex = sizing.candidates.findIndex((c) => c.size === sizing.recommended);
+  const chosenIndex = sizing.candidates.findIndex((c) => c.size === input.chosenSize);
+  const pick = sizing.candidates[Math.max(calculatedIndex, chosenIndex)]!;
+  const enlarged = pick.size !== sizing.recommended;
 
   // Rantai perhitungan untuk ukuran terpilih — tiap langkah punya trace-nya sendiri.
   const velocity = run(ENG_201, {
@@ -187,8 +199,10 @@ export function computePressurized(
 
   return {
     candidates: sizing.candidates,
-    recommendedSize: sizing.recommended,
-    alternativeSize: sizing.alternative,
+    recommendedSize: pick.size,
+    calculatedSize: sizing.recommended,
+    // Satu ukuran di atas hitungan bukan lagi alternatif bagi yang sudah memilih lebih besar.
+    alternativeSize: enlarged ? null : sizing.alternative,
     allCriteriaMet: sizing.allCriteriaMet,
     innerDiameterMm: pick.innerDiameterMm,
     velocityMs: velocity.velocityMs,

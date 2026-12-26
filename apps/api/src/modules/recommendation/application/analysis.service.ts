@@ -17,6 +17,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type {
   AssistantStreamEvent,
   Assumption,
+  MainSizeChoices,
   ScenarioComparison,
   BomSystem,
   Locale,
@@ -197,6 +198,7 @@ import {
 } from '../domain/cluster-view.js';
 import { fittingKindOf } from '../../product-catalog/domain/product-types.js';
 import { SiteLayoutRejectedError, withSiteLayout } from '../domain/site-layout.js';
+import { mainSizeChoices } from '../domain/main-size.js';
 import { withCalculationSteps } from '../domain/calculation-steps.js';
 import {
   AssumptionValueRejectedError,
@@ -383,6 +385,11 @@ export class AnalysisService {
     if (state.useCase !== undefined) return null;
     if (state.water.installationType.value === 'drainage') return null;
     return compareScenarios(solutionInputFrom(state), overridesOf(state));
+  }
+
+  /** Ukuran pipa utama yang bisa dipilih, dihitung ulang tanpa menyimpan (P42-40). */
+  mainSizesFor(state: RequirementState): MainSizeChoices | null {
+    return mainSizeChoices(state);
   }
 
   async schematicForRecommendation(
@@ -1059,14 +1066,12 @@ export class AnalysisService {
       if (error instanceof CatalogReadUnavailableError) throw new CatalogUnavailableError();
       throw error;
     }
-    const roles = [
+    // Ukuran alternatif tidak dicarikan produk: tanpa jumlah ia tercetak di daftar belanja seolah
+    // perlu ikut dibeli. Yang mau memakainya memilih ukurannya di layar solusi (P42-40).
+    const match = await this.matchRoles([
       pipeRequirement('main', result.recommendedSize, plan.family),
       fittingRequirement(result.recommendedSize, plan.family),
-    ];
-    if (result.alternativeSize) {
-      roles.push(pipeRequirement('branch', result.alternativeSize, plan.family));
-    }
-    const match = await this.matchRoles(roles);
+    ]);
     events.push({
       type: 'stage',
       stage: 'MATCHING_PRODUCTS',

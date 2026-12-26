@@ -275,8 +275,9 @@ export const CASE_PROFILES: readonly CaseProfile[] = [
     labelEn: 'Pumped water transfer',
     description: 'Memompa dari sumber ke tandon/reservoir/lahan lewat satu jalur panjang.',
     descriptionEn: 'Pumping from a source to a tank/reservoir/field along one long route.',
-    critical: ['design_flow', 'route_length', 'static_head', 'source_type'],
-    important: ['required_pressure', 'material', 'operating_hours', 'pump_power'],
+    // Sumber air tidak dipakai hitungannya, jadi "Belum tahu" tidak boleh menahannya (P42-41).
+    critical: ['design_flow', 'route_length', 'static_head'],
+    important: ['source_type', 'required_pressure', 'material', 'operating_hours', 'pump_power'],
     optional: ['nominal_diameter', 'terrain', 'installation_location'],
     outputs: ['material_selection', 'pipe_sizing', 'pump_sizing', 'bom', 'product_matching'],
     calculations: [

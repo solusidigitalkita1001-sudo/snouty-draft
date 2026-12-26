@@ -93,6 +93,8 @@ export interface ComposerInput {
   readonly pressurized?: {
     readonly candidates: readonly SizeCandidate[];
     readonly recommendedSize: string;
+    /** Hasil hitungan, bila ukuran yang dipakai dipilih pengguna sendiri. */
+    readonly calculatedSize?: string;
     readonly alternativeSize: string | null;
   };
   /** Kandidat ukuran engine gravitasi (Kelompok H). */
@@ -194,7 +196,8 @@ function calculationsFrom(traces: readonly IdentifiedTrace[], locale: Locale): r
 function optionsFrom(input: ComposerInput, locale: Locale): readonly SolutionOption[] {
   const label = METRIC_LABELS[locale];
   if (input.pressurized) {
-    const { candidates, recommendedSize, alternativeSize } = input.pressurized;
+    const { candidates, alternativeSize } = input.pressurized;
+    const recommendedSize = input.pressurized.calculatedSize ?? input.pressurized.recommendedSize;
     return candidates.map((c) => {
       const alternative = c.size === alternativeSize;
       return {

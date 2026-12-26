@@ -28,6 +28,7 @@ import { Fragment, useState } from 'react';
 import { ProductDrawer, type DrawerSelection } from '../product/product-drawer';
 import { InstallationDrawingCard } from './installation-drawing-card';
 import { ScenarioCard } from './scenario-card';
+import { MainSizeCard } from './main-size-card';
 import { NeedsGrid, SummaryHero, WaterFlowCard } from './needs-board';
 import { TankStandCard } from './tank-stand-card';
 import { productVisual } from '@snouty/ui/product-visual';
@@ -54,6 +55,7 @@ export function SolutionView({
   onRecompute,
   onPlaceFixtures,
   onArrangeSite,
+  onChooseMainSize,
   tab,
   onOpenTab,
   shared,
@@ -76,6 +78,8 @@ export function SolutionView({
   onPlaceFixtures?: (kind: FloorPlacementKind, perFloor: readonly number[]) => Promise<boolean>;
   /** Denah cluster digeser: simpan lalu hitung ulang (pemilik 2026-12-26). */
   onArrangeSite?: ArrangeSite;
+  /** Ukuran pipa utama dipilih (`null` = hasil hitungan): simpan lalu hitung ulang. */
+  onChooseMainSize?: (size: string | null) => Promise<boolean>;
   tab?: SolutionTab;
   /** Pindah tab dari dalam ringkasan ("Lihat semua material"). */
   onOpenTab?: (tab: SolutionTab) => void;
@@ -235,6 +239,11 @@ export function SolutionView({
               <div className={styles.systemName}>
                 <span className={styles.systemNameText}>{line.name}</span>
                 <span className={styles.systemPath}>{line.path}</span>
+                {line.calculatedSize !== undefined && (
+                  <span className={styles.systemPath}>
+                    {COPY.mainSize.chosenNote(line.calculatedSize)}
+                  </span>
+                )}
               </div>
               {/* Inci + milimeter (temuan 9 smoke test 13 Nov 2026): pipa di rak toko bertanda mm. */}
               <span className={styles.systemSize}>{sizeWithMm(line.size)}</span>
@@ -296,6 +305,10 @@ export function SolutionView({
             </div>
           )}
         </section>
+      )}
+
+      {on('ringkasan') && onChooseMainSize && !shared && (
+        <MainSizeCard recommendationId={recommendation.id} onChoose={onChooseMainSize} />
       )}
 
       {on('ringkasan') && tab !== undefined && boq.sections.length > 0 && (

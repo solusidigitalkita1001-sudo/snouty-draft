@@ -109,6 +109,8 @@ export type {
   BomCalc,
   NeedBranch,
   NeedKind,
+  MainSizeChoices,
+  MainSizeOption,
   ScenarioComparison,
   ScenarioId,
   ScenarioMetrics,

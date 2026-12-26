@@ -136,7 +136,9 @@ function trySizeReply(
   const r = solution.recommendation;
   const main = mainLine(r);
   const wanted = inchValue(size);
-  const needed = inchValue(main?.size ?? null);
+  // Yang dibandingkan ukuran hasil hitungan, bukan ukuran lebih besar yang dipilih sendiri.
+  const calculated = main?.calculatedSize ?? main?.size ?? null;
+  const needed = inchValue(calculated);
   if (main === undefined) return null;
   if (size === null) return sizeReply(solution, locale);
   // Ukuran milimeter dan inci tidak dibandingkan di sini: diameter luarnya beda sistem.
@@ -163,14 +165,24 @@ function trySizeReply(
     const tried = simpleSolutionReason(solution, locale) !== null;
     return paragraphs(
       en
-        ? `Not for the ${name}: the calculation needs ${main.size}.${tried ? ` At ${label} the water runs too fast or loses too much pressure when several outlets are open together.` : ''}`
-        : `Kalau untuk ${name}, kurang: hitungannya butuh ${main.size}.${tried ? ` Di ${label} airnya terlalu kencang atau tekanannya banyak hilang saat beberapa keran dibuka bareng.` : ''}`,
+        ? `Not for the ${name}: the calculation needs ${calculated}.${tried ? ` At ${label} the water runs too fast or loses too much pressure when several outlets are open together.` : ''}`
+        : `Kalau untuk ${name}, kurang: hitungannya butuh ${calculated}.${tried ? ` Di ${label} airnya terlalu kencang atau tekanannya banyak hilang saat beberapa keran dibuka bareng.` : ''}`,
       place,
     );
   }
+  // Pilihannya hanya ada di layar solusi bangunan yang pipa utamanya dihitung baru.
+  const pickable =
+    (r.kind === undefined || r.kind === 'building') &&
+    r.existingPipe === undefined &&
+    simpleSolutionReason(solution, locale) !== null;
+  const pick = !pickable
+    ? ''
+    : en
+      ? ' You can change the size yourself on the solution screen.'
+      : ' Ukurannya bisa Anda ganti sendiri di layar solusi.';
   return en
-    ? `You can. ${main.size} is already enough for the ${name}, so ${label} is not wrong, just more expensive. What it adds is spare capacity if you extend later.`
-    : `Bisa. Untuk ${name} ${main.size} sudah cukup, jadi ${label} tidak salah, hanya lebih mahal. Untungnya ada cadangan kalau nanti ditambah.`;
+    ? `You can. ${calculated} is already enough for the ${name}, so ${label} is not wrong, just more expensive. What it adds is spare capacity if you extend later.${pick}`
+    : `Bisa. Untuk ${name} ${calculated} sudah cukup, jadi ${label} tidak salah, hanya lebih mahal. Untungnya ada cadangan kalau nanti ditambah.${pick}`;
 }
 
 function rodsBasisReply(solution: ActiveSolution, locale: Locale): string | null {

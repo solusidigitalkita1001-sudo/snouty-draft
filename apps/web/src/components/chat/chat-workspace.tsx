@@ -56,6 +56,7 @@ import {
   patchRequirement,
   submitClarification,
   overrideAssumption,
+  saveMainSize,
   saveSiteLayout,
   runAnalysis,
   saveConversation,
@@ -174,6 +175,7 @@ export function requirementChanged(before: RequirementState, after: RequirementS
       s.water,
       s.useCase ?? null,
       s.assumptionOverrides ?? null,
+      s.chosenMainSize ?? null,
     ]);
   return core(before) !== core(after);
 }
@@ -1650,6 +1652,13 @@ export function ChatWorkspace() {
               onArrangeSite={async (layout) => {
                 if (!conversationId) return false;
                 const next = await saveSiteLayout(conversationId, layout);
+                if (next === null) return false;
+                setState(next);
+                return startAnalysis(true, true);
+              }}
+              onChooseMainSize={async (size) => {
+                if (!conversationId) return false;
+                const next = await saveMainSize(conversationId, size);
                 if (next === null) return false;
                 setState(next);
                 return startAnalysis(true, true);

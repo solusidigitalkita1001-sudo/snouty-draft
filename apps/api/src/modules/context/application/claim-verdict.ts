@@ -32,7 +32,8 @@ export function claimVerdict(
       locale === 'en' ? 'en' : 'id',
       state.assumptionOverrides ?? {},
     );
-    main = solution.mainSize;
+    // Klaim dinilai terhadap kebutuhannya, bukan ukuran lebih besar yang dipilih sendiri (P42-40).
+    main = solution.supply.main.calculatedSize;
     branch = solution.branchSize;
   } catch {
     return null;

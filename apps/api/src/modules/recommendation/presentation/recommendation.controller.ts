@@ -26,6 +26,7 @@ import {
   overrideAssumption,
   TechnicalCaseNotComputableError,
 } from '../application/analysis.service.js';
+import { withMainSize } from '../domain/main-size.js';
 import { RECOMMENDATION_REPOSITORY } from '../domain/recommendation.repository.js';
 import type { RecommendationRepository } from '../domain/recommendation.repository.js';
 import { Inject } from '@nestjs/common';
@@ -59,6 +60,9 @@ const SiteLayoutBody = z
       .nullable(),
   })
   .strict();
+
+/** `size: null` = kembali ke ukuran hasil hitungan. */
+const MainSizeBody = z.object({ size: z.string().min(1).max(16).nullable() }).strict();
 
 @Controller()
 export class RecommendationController {
@@ -214,6 +218,37 @@ export class RecommendationController {
     const next = arrangeSite(snapshot.state, input.layout, conversation.language);
     const saved = await this.snapshots.append(id, next, 'user_edit');
     return { state: saved.state };
+  }
+
+  /** Ukuran pipa utama yang dipilih di layar solusi: disimpan, web lalu menghitung ulang. */
+  @Put('conversations/:id/main-size')
+  async chooseMainSize(
+    @Param() params: unknown,
+    @Body() body: unknown,
+    @Req() req: PublicRequest,
+  ): Promise<unknown> {
+    const id = parse(IdParam, params).id;
+    const input = parse(MainSizeBody, body);
+    await this.conversations.find(id, actorOf(req));
+    const snapshot = await this.snapshots.current(id);
+    if (!snapshot) throw new RequestValidationError(['size']);
+    const saved = await this.snapshots.append(
+      id,
+      withMainSize(snapshot.state, input.size),
+      'user_edit',
+    );
+    return { state: saved.state };
+  }
+
+  @Get('recommendations/:id/main-sizes')
+  async mainSizes(@Param() params: unknown, @Req() req: PublicRequest): Promise<unknown> {
+    const id = parse(IdParam, params).id;
+    const recommendation = await this.repository.findById(id);
+    if (!recommendation) return { error: { code: 'NOT_FOUND' } };
+    await this.conversations.find(recommendation.conversationId, actorOf(req));
+    const snapshot = await this.snapshots.current(recommendation.conversationId);
+    if (!snapshot) return { error: { code: 'NOT_FOUND' } };
+    return this.analysis.mainSizesFor(snapshot.state) ?? { error: { code: 'NOT_FOUND' } };
   }
 
   /**

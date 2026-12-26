@@ -24,7 +24,8 @@ import type {
   SystemLine,
   TechnicalParameter,
 } from '@snouty/shared-types';
-import type { IdentifiedTrace } from './solution-view.js';
+import { chosenMainSizeOf } from '../../context/domain/solution-input.js';
+import { calculatedSizeOf, chosenSizeReason, type IdentifiedTrace } from './solution-view.js';
 import { pipePurchase, type StockLength } from './pipe-quantity.js';
 
 function traceIdsFor(traces: readonly IdentifiedTrace[], ...ruleIds: string[]): readonly string[] {
@@ -126,6 +127,7 @@ export function pressurizedPlanFrom(state: RequirementState): PressurizedPlan | 
 
   const requiredPressureBar = numberOf(p['required_pressure']);
   const pumpRequired = p['pump_required']?.value;
+  const chosenSize = chosenMainSizeOf(state);
   return {
     input: {
       designFlowLs,
@@ -135,6 +137,7 @@ export function pressurizedPlanFrom(state: RequirementState): PressurizedPlan | 
       // Bahan ikut ke engine juga saat dipilih dari panjang jalur: HDPE memakai tabel ukuran mm.
       ...(material ? { material } : family === 'HDPE' ? { material: 'HDPE' as const } : {}),
       ...(typeof pumpRequired === 'boolean' ? { pumpRequired } : {}),
+      ...(chosenSize !== null ? { chosenSize } : {}),
     },
     family,
     extraAssumptionIds: extra,
@@ -202,10 +205,13 @@ export function pressurizedSystemLinesFrom(
       name: en ? `${family} main pipe` : `Pipa utama ${family}`,
       path: en ? 'Source → destination' : 'Sumber → tujuan',
       size: result.recommendedSize,
-      reason: explanationFor(traces, 'ENG-205'),
+      reason: [explanationFor(traces, 'ENG-205'), chosenSizeReason(result, locale)]
+        .filter(Boolean)
+        .join(' '),
       provenance: provenanceFor(traces, main),
       traceIds: main,
       role: 'main',
+      ...calculatedSizeOf(result),
     },
     {
       name: result.pumpDuty

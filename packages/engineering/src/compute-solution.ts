@@ -126,6 +126,8 @@ export interface SolutionInput {
    * tercatat di katalog maupun data standar, jadi tidak dibandingkan (OQ-96).
    */
   readonly pipeRatingBar?: number | null;
+  /** Ukuran pipa utama yang dipilih pengguna; hanya berlaku bila lebih besar dari hitungan. */
+  readonly chosenMainSize?: string | null;
 }
 
 export interface CalculationTrace {
@@ -619,6 +621,7 @@ export function computeSolution(
       material: 'PVC',
       pumpRequired: pumped,
       minorFittings: criticalFittings,
+      chosenSize: input.chosenMainSize ?? null,
     },
     locale,
     sizingOverrides,
