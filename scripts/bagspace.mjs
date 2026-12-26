@@ -142,15 +142,17 @@ async function show(id) {
   const board = await call('GET', `/projects/detail?id=${project}`);
   console.log(`${board.name} · ${board.visibility} · ${env.BAGSPACE_URL}/projects/${board.id}`);
   for (const column of board.columns ?? []) {
-    console.log(`\n${column.title} (${(column.tasks ?? []).length})`);
+    console.log(`\n${column.title} [${column.id}] (${(column.tasks ?? []).length})`);
     for (const t of column.tasks ?? []) {
-      const steps = (t.subPages ?? []).flatMap((page) => page.functionals ?? []);
+      const steps = (t.subPages ?? []).flatMap((page) =>
+        (page.functionals ?? []).map((step) => ({ ...step, page: page.id })),
+      );
       const done = steps.filter((step) => step.done).length;
       const target = t.planQty ? ` · target ${t.actual?.qty ?? 0}/${t.planQty} ${t.qtyUnit}` : '';
       const people = (t.members ?? []).map((email) => email.split('@')[0]).join(', ') || '-';
       console.log(`  ${t.id} — ${t.title} [${done}/${steps.length} langkah${target} · ${people}]`);
       for (const step of steps.filter((s) => !s.done))
-        console.log(`      [ ] ${step.id} ${step.name}`);
+        console.log(`      [ ] ${step.page} / ${step.id} ${step.name}`);
     }
   }
 }
