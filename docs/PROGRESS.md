@@ -7423,6 +7423,7 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       (`abbreviations` di `vocabulary.json`), dan "lt 2" dibaca lantai 2. Letak alat ("wc lantai
       dua") tidak lagi dianggap jumlah lantai bangunan. Enam topik baru: pipa hitam, bocor di bawah
       lantai, kemiringan salah pasang, toren saat menambah lantai, tutup toren, video tutorial.
+      "Naikin torennya jadi 3 meter" tidak lagi tercatat sebagai panjang jalur 3 m.
       Uji pemahaman tetap 279 dari 287. Vektor contoh kini disimpan antar putaran uji, jadi
       uji ulang selesai sekitar satu setengah menit, dulu lima menit.
 

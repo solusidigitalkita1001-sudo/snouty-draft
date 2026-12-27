@@ -1635,7 +1635,7 @@
       "textEn": "Yes, if the new floor ends up level with the tank or above it. Tank water falls by itself, so the tank has to sit above the highest tap.\n\n- Each metre of drop adds roughly 0.1 bar. If the tank is only slightly above the new floor, the shower there stays weak.\n- If the tank cannot be raised, fit a booster pump for the top floor.\n- Make sure the stand is strong, since 1,000 litres of water weighs 1 tonne.\n\nWant me to calculate it? Tell me the number of floors and bathrooms, and how high the tank will be.",
       "source": "Hidrostatika (1 bar ≈ 10,2 m kolom air; massa jenis air 1 kg/liter); pipe-facts tinggi toren",
       "complete": true,
-      "answerFirst": "always",
+      "answerFirst": "unless_requirement",
       "question": "Kalau menambah lantai, toren harus dinaikkan?",
       "questionEn": "If I add a floor, must the tank go higher?"
     },

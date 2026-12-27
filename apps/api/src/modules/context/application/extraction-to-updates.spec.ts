@@ -285,6 +285,15 @@ describe('tinggi tower toren bukan panjang jalur (produksi 2026-10-26)', () => {
   const value = (message: string, path: string) =>
     extractionToUpdates({}, message).find((u) => u.path === path)?.value;
 
+  it('menaikkan toren sekian meter adalah ketinggian, bukan panjang jalur', () => {
+    const run = (message: string) =>
+      extractionToUpdates({}, message).find((u) => u.path === 'building.dimensions');
+    expect(run('naikin torennya jadi 3 meter')).toBeUndefined();
+    expect(run('kalau toren dinaikkan 2 meter gimana')).toBeUndefined();
+    expect(run('raise the tank by 2 meters')).toBeUndefined();
+    expect(run('toren dinaikin, jalur utama 12 meter')?.value).toEqual({ mainRunMeters: 12 });
+  });
+
   it('"toren 10 kubik di atas tower 9 meter" tidak mengisi panjang jalur', () => {
     const message =
       'sumber airnya dari sumur dalam komunal, ada toren 10 kubik di atas tower 9 meter';

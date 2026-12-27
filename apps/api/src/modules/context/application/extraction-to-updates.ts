@@ -172,6 +172,9 @@ function perFloorArea(before: string, after: string): boolean {
   );
 }
 
+/** Kata kerja menaikkan yang masih memegang angka sesudahnya ("naikin torennya jadi 3 meter"). */
+const RAISED_BY = /(?:\b(?:di|me)?(?:naik|tinggi)(?:kan|in|i|an)\b|\brais(?:e|ed|ing)\b)[^\d.,;]*$/;
+
 const OBVIOUS = {
   floors: (m: string) =>
     // Jumlah lantai tidak pernah pecahan. "rumah 1,5 lantai" dibaca 5 lantai dan rumahnya
@@ -436,6 +439,9 @@ const OBVIOUS = {
       // kedalamannya berdiri ("water comes from a deep well, about 30 m" tercatat jalur utama
       // ±30 m di produksi 2026-10-26).
       if (Number(match[1]!.replace(',', '.')) === OBVIOUS.wellDepth(m)) return false;
+      // "naikin torennya jadi 3 meter" mengatur ketinggian: tercatat jalur utama ±3 m di produksi
+      // 2026-12-28.
+      if (RAISED_BY.test(before)) return false;
       // Panjang batang boleh diselingi satu kata sifat: "batang standar 4 meter" tercatat jalur
       // utama ±4 m di produksi 2026-12-09.
       return !/(dalam|kedalaman|tinggi|setinggi|muka air|sumur|bor|batang(?:\s+[a-z]+)?|tower|menara|tiang|pipa\s*$|deep|depth|high|height)\s*,?\s*(?:sekitar|kira-kira|kurang lebih|about|approximately|roughly)?\s*[±~]?\s*$/.test(
