@@ -35,6 +35,7 @@ interface GoldenCase {
   readonly reasonRequest?: string | null;
   readonly resultQuestion?: string | null;
   readonly chosenMaterial?: string | null;
+  readonly askedMaterials?: readonly string[];
   readonly topics?: readonly string[];
   /** Topik yang dikenali harus PERSIS `topics` — tidak ada topik lain yang ikut terseret. */
   readonly topicsOnly?: boolean;
@@ -182,6 +183,11 @@ function compare(c: GoldenCase, u: MessageUnderstanding): string[] {
   if (c.chosenMaterial !== undefined && u.chosenMaterial !== c.chosenMaterial) {
     problems.push(
       `chosenMaterial: diharapkan ${c.chosenMaterial}, dapat ${u.chosenMaterial ?? 'null'}`,
+    );
+  }
+  if (c.askedMaterials !== undefined && u.askedMaterials.join() !== c.askedMaterials.join()) {
+    problems.push(
+      `askedMaterials: diharapkan ${c.askedMaterials.join('+') || '-'}, dapat ${u.askedMaterials.join('+') || '-'}`,
     );
   }
   if (c.savingRequest !== undefined && u.savingRequest !== c.savingRequest) {

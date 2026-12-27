@@ -1,6 +1,15 @@
 {
   "$comment": "Golden dataset pemahaman pertanyaan (P16-11). Kalimat di sini SENGAJA bukan salinan contoh di data/understanding — yang diukur adalah generalisasi penyandi + ambang, bukan hafalan. `intent: null` berarti kode harus ragu (lalu bertanya ke model generatif). Kasus dari laporan pemilik ditandai `source`.",
   "cases": [
+    { "text": "bisa pakai hdpe ngga", "askedMaterials": ["hdpe"], "source": "P42-46" },
+    { "text": "hdpe bagus ga sih", "askedMaterials": ["hdpe"], "source": "P42-46" },
+    { "text": "is hdpe better for this?", "askedMaterials": ["hdpe"], "source": "P42-46" },
+    { "text": "pvc kuat ga buat ini", "askedMaterials": ["pvc"], "source": "P42-46" },
+    { "text": "mending ppr apa pvc nih", "askedMaterials": ["ppr", "pvc"], "source": "P42-46" },
+    { "text": "hdpe disambung pake apa", "askedMaterials": [], "source": "P42-46" },
+    { "text": "pipa pvc harganya brp", "askedMaterials": [], "source": "P42-46" },
+    { "text": "pakenya hdpe aja bang", "askedMaterials": [], "source": "P42-46" },
+    { "text": "hdpe itu apaan", "askedMaterials": [], "source": "P42-46" },
     { "text": "pakenya hdpe aja bang", "chosenMaterial": "hdpe", "source": "P42-45" },
     { "text": "kayaknya pvc aja deh", "chosenMaterial": "pvc", "source": "P42-45" },
     { "text": "gue ambil yang ppr", "chosenMaterial": "ppr", "source": "P42-45" },

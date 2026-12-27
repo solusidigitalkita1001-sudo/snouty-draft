@@ -84,3 +84,34 @@ describe('bahan pipa yang diketik', () => {
     expect(materialOf(nextState)).toBe('HDPE');
   });
 });
+
+describe('bahan yang ditanyakan', () => {
+  const said = async (message: string, askedMaterials: readonly string[], state = livestock) => {
+    const { events, nextState } = await turn(message, { askedMaterials }, state);
+    expect(materialOf(nextState)).toBeUndefined();
+    return (events.find((e) => e.type === 'token') as { text: string }).text;
+  };
+
+  it('dijawab boleh tidaknya, bukan daftar data yang sama', async () => {
+    const text = await said('bisa pakai hdpe ngga', ['hdpe']);
+    expect(text).toMatch(/^Bisa, asal cocok dengan jalurnya: HDPE paling pas untuk jalur panjang/);
+    expect(text).not.toContain('Yang sudah saya catat');
+  });
+
+  it('dua bahan dibandingkan; galvanis dijawab dengan pengganti dari Pralon', async () => {
+    expect(await said('mending pvc apa hdpe', ['pvc', 'hdpe'])).toContain('sedangkan HDPE');
+    const galvanized = await said('galvanis boleh ga', ['galvanis']);
+    expect(galvanized).toMatch(/pipa Pralon-nya/);
+    expect(galvanized).not.toMatch(/^Bisa/);
+  });
+
+  it('kelas D dan PPR di saluran gravitasi tidak dijawab "bisa"', async () => {
+    expect(await said('pvc d bisa ga', ['pvc d'])).not.toMatch(/^Bisa/);
+    const drain = applyTechnicalFacts(
+      emptyRequirementState(T0),
+      'gravity_drainage',
+      'saluran pembuangan panjang 40 m',
+    ).state;
+    expect(await said('ppr bisa ga', ['ppr'], drain)).not.toMatch(/^Bisa/);
+  });
+});

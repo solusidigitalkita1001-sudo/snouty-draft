@@ -31,7 +31,7 @@ import { RECOMMENDATION_REPOSITORY } from '../domain/recommendation.repository.j
 import type { RecommendationRepository } from '../domain/recommendation.repository.js';
 import { Inject } from '@nestjs/common';
 import { sameRequirement } from '../../context/domain/same-requirement.js';
-import { assumptionCardFor } from '../../context/application/message-pipeline.js';
+import { requirementAssumptionsOf } from '../../context/application/message-pipeline.js';
 import { sseWriter } from '../../../shared/sse/event-stream.js';
 import { isInputError } from '../../../shared/sse/engine-error.js';
 import { LoggerService } from '../../../shared/logging/logger.service.js';
@@ -108,13 +108,7 @@ export class RecommendationController {
       events = [{ type: 'error', code: 'VALIDATION_FAILED', retryable: false }];
     } else {
       try {
-        const assumptions = assumptionCardFor(snapshot.state, conversation.language).map(
-          (item) => ({
-            text: item.reason,
-            fieldPath: item.path,
-            ...(item.ruleId !== undefined ? { ruleId: item.ruleId } : {}),
-          }),
-        );
+        const assumptions = requirementAssumptionsOf(snapshot.state, conversation.language);
         events = await this.analysis.run(
           id,
           snapshot.id,

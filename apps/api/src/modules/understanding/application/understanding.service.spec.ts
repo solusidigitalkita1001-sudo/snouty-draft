@@ -78,6 +78,19 @@ describe('bahan yang dipilih', () => {
   });
 });
 
+it('bahan yang ditanyakan kecocokannya dikumpulkan, tidak dianggap dipilih', async () => {
+  const stance = CatalogSchema.parse({
+    name: 'material-choice',
+    threshold: 0.5,
+    labels: { choose: ['hdpe dong'], ask: ['pvc hdpe apa', 'hdpe apa'] },
+  });
+  const service = new UnderstandingService([stance], lexicon, new WordEncoder());
+  expect(await service.understand('pvc hdpe apa')).toMatchObject({
+    askedMaterials: ['pvc', 'hdpe'],
+    chosenMaterial: null,
+  });
+});
+
 describe('UnderstandingService', () => {
   it('mengenali dari contoh; yang tidak mirip apa pun dibiarkan null; kosakata selalu terisi', async () => {
     const service = new UnderstandingService(catalogs, lexicon, new WordEncoder());

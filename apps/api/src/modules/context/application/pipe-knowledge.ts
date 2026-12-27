@@ -741,6 +741,33 @@ function adviceLine(m: MaterialKnowledge, locale: Locale): string {
     : `- **${t.label}** bukan untuk ${t.notFor}; untuk jalur baru pipa Pralon-nya ${replacements.join(' atau ')}.`;
 }
 
+/**
+ * "Bisa pakai HDPE ngga?" di kasus yang sedang dihitung (P42-46): boleh tidaknya dari kapan bahan itu
+ * cocok dan kurang cocok. Dua bahan dibandingkan; bahan yang bukan produk Pralon dijawab dengan
+ * penggantinya. `null` bila tidak ada bahan yang dikenali.
+ */
+export function materialFitReply(
+  materials: readonly MaterialKnowledge[],
+  locale: Locale = DEFAULT_LOCALE,
+): string | null {
+  const [first, second] = materials;
+  if (first === undefined) return null;
+  const outside = materials.find((m) => m.replacedBy !== undefined);
+  if (outside !== undefined)
+    return capitalize(adviceLine(outside, locale).replace(/^- \*\*/, '**'));
+  if (second !== undefined) return compareMaterials(first, second, locale);
+  const m = textsOf(first, locale);
+  return locale === 'en'
+    ? [
+        `Yes, as long as it suits the route: ${m.label} is at its best for ${m.bestFor}, and less suited to ${m.notFor}.`,
+        `If you want it, just type "use ${m.label}" and I will size the pipe with it.`,
+      ].join(PARAGRAPH)
+    : [
+        `Bisa, asal cocok dengan jalurnya: ${m.label} paling pas untuk ${m.bestFor}, dan kurang cocok untuk ${m.notFor}.`,
+        `Kalau mau, tulis saja "pakai ${m.label}", nanti pipanya saya hitung dengan bahan itu.`,
+      ].join(PARAGRAPH);
+}
+
 /** Bahan Indonesia sudah memenuhi `MaterialTexts` apa adanya; Inggris ada di `en`. */
 function textsOf(m: MaterialKnowledge, locale: Locale): MaterialTexts {
   return locale === 'en' ? m.en : m;

@@ -404,9 +404,9 @@ export type ResultQuestionLabel = (typeof RESULT_QUESTIONS)[number];
 
 /**
  * Potongan pesan yang MEMILIH bahan pipa yang disebutnya (P42-45): "pakai hdpe aja" memilih, "bisa
- * pakai hdpe ngga" bertanya. Nama bahannya dari kosakata; katalog ini hanya membedakan keduanya.
+ * pakai hdpe ngga" menanyakan kecocokannya. Nama bahannya dari kosakata; katalog ini hanya membedakan keduanya.
  */
-export const MATERIAL_CHOICES = ['choose'] as const;
+export const MATERIAL_CHOICES = ['choose', 'ask'] as const;
 export type MaterialChoiceLabel = (typeof MATERIAL_CHOICES)[number];
 
 /** Nama katalog data → label yang sah di dalamnya. */

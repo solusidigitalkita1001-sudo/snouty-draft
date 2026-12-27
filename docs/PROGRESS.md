@@ -7326,9 +7326,14 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       Dulu "jelasin hasilnya" menagih data lagi, bahkan menghitung ulang. Dari 18 kalimat baru, 17
       terbaca benar ("bacain ringkasannya" belum). Uji pemahaman tetap 279 dari 287.
 
-Masih terbuka (produksi 2026-12-27), di kasus teknis: "bisa pakai hdpe ngga" dibalas daftar data
-yang sama, bukan jawaban boleh tidaknya; dan "explain the result" sesudah dihitung dalam bahasa
-Indonesia masih memuat judul dan nama jalur berbahasa Indonesia, karena hasilnya disimpan satu bahasa.
+- [x] P42-46 "Bisa pakai hdpe ngga" dijawab di kasus teknis; hasil hitungan ikut bahasa pengguna
+
+      Menanyakan cocok-tidaknya bahan jadi label `ask` di `material-choice`: dijawab kapan bahan itu
+      cocok dan kurang cocok, dua bahan dibandingkan, galvanis dijawab dengan pengganti dari Pralon,
+      dan tidak ada yang dicatat. PPR dan kelas D tidak dijawab "bisa" di jalur yang bukan tempatnya.
+      Hasil yang dihitung berbahasa Indonesia dibentuk ulang di bahasa pertanyaannya tanpa disimpan;
+      bila angkanya tidak persis sama, yang tersimpan yang dipakai (`solution-language.ts`). Dari 10
+      kalimat bahan yang benar-benar baru, 8 terbaca benar. Uji pemahaman tetap 279 dari 287.
 
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data

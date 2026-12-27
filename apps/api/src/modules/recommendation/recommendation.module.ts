@@ -38,6 +38,10 @@ import {
 } from './infrastructure/llm-prose-writer.js';
 import { RecommendationController } from './presentation/recommendation.controller.js';
 import { ShareController } from './presentation/share.controller.js';
+import { SolutionLanguage } from './application/solution-language.js';
+import { requirementAssumptionsOf } from '../context/application/message-pipeline.js';
+import { replyLanguageOf } from '../context/domain/reply-language.js';
+import { languageByVocabulary } from '../context/infrastructure/language-vocabulary.js';
 import { ShareService } from './application/share.service.js';
 import { SHARE_LINK_REPOSITORY, type ShareLinkRepository } from './domain/share-link.repository.js';
 import { shareLinkRepositoryProvider } from './infrastructure/mysql-share-link.repository.js';
@@ -124,11 +128,25 @@ export class RecommendationModule implements OnModuleInit {
   constructor(
     private readonly registry: ActiveSolutionRegistry,
     @Inject(RECOMMENDATION_REPOSITORY) private readonly repository: RecommendationRepository,
+    private readonly analysis: AnalysisService,
+    private readonly snapshots: RequirementSnapshotStore,
   ) {}
 
   /** Jawaban chat tentang solusi aktif (P22-04) membaca rekomendasi terakhir lewat port context. */
   onModuleInit(): void {
+    const language = new SolutionLanguage(
+      async (snapshotId) => (await this.snapshots.byId(snapshotId))?.state ?? null,
+      (recommendation, state, locale) =>
+        this.analysis.rewordedIn(
+          recommendation,
+          state,
+          requirementAssumptionsOf(state, locale),
+          locale,
+        ),
+      (text) => languageByVocabulary(text) ?? replyLanguageOf(text),
+    );
     this.registry.bind({
+      inLanguage: (recommendation, locale) => language.inLanguage(recommendation, locale),
       latestFor: (conversationId) => this.repository.findLatestForConversation(conversationId),
     });
   }

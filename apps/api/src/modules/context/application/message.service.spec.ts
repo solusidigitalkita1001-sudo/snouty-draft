@@ -1252,13 +1252,21 @@ describe('kasus teknis: jawaban yang diketik dan penjelasan hasil', () => {
   };
 
   it('bahan yang dipilih tercatat walau kalimatnya mirip pertanyaan produk atau basa-basi', async () => {
-    for (const intent of ['product_spec', 'ack'] as const) {
+    for (const intent of ['product_spec', 'ack', 'price_question'] as const) {
       const { reply, store } = await talk('pvc aja', {
         'pvc aja': { intent, chosenMaterial: 'pvc' },
       });
       expect(reply, intent).toContain('bahan pipa PVC (uPVC)');
       expect(store.append).toHaveBeenCalledOnce();
     }
+  });
+
+  it('bahan yang ditanyakan dijawab di atas kasusnya dan tidak dicatat', async () => {
+    const { reply, store } = await talk('hdpe bagus ga sih', {
+      'hdpe bagus ga sih': { intent: 'product_concept', askedMaterials: ['hdpe'] },
+    });
+    expect(reply).toMatch(/^Bisa, asal cocok/);
+    expect(store.append).not.toHaveBeenCalled();
   });
 
   it('"jelasin hasilnya" dijawab dari hasilnya; diminta lagi, dasar hitungannya', async () => {

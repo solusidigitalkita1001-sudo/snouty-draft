@@ -1,6 +1,6 @@
 {
   "name": "material-choice",
-  "description": "Potongan pesan yang menyebut satu bahan pipa ini MEMILIH bahannya untuk pekerjaan yang sedang dibahas ('pakai hdpe aja'), bukan bertanya tentangnya, membandingkannya, menolaknya, atau menceritakan pipa yang sudah terpasang. Hanya dibaca untuk potongan yang memuat nama bahan (nama itu dari kosakata), dan hanya dipakai di kasus teknis. Tanpa katalog ini 'pakai pvc' ditanya lagi bahannya dan 'hdpe aja' dijawab penjelasan produk (produksi 2026-12-27). Sisi `none` memuat pertanyaan yang memakai kata yang sama ('bisa pakai hdpe ngga'), karena mencatat bahan yang baru ditanyakan sama salahnya dengan melewatkan yang dipilih.",
+  "description": "Potongan pesan yang menyebut satu bahan pipa ini MEMILIH bahannya untuk pekerjaan yang sedang dibahas ('pakai hdpe aja'), bukan bertanya tentangnya, membandingkannya, menolaknya, atau menceritakan pipa yang sudah terpasang. Hanya dibaca untuk potongan yang memuat nama bahan (nama itu dari kosakata), dan hanya dipakai di kasus teknis. Tanpa katalog ini 'pakai pvc' ditanya lagi bahannya dan 'hdpe aja' dijawab penjelasan produk (produksi 2026-12-27). Label `ask` menanyakan apakah bahannya cocok untuk pekerjaan ini ('bisa pakai hdpe ngga'): dijawab dari pengetahuan bahannya, tidak dicatat. Sisi `none` memuat pertanyaan lain tentang bahan itu (ukuran, harga, cara sambung, bedanya), penolakan, dan pipa yang sudah terpasang.",
   "threshold": 0.6,
   "margin": 0.02,
   "labels": {
@@ -42,9 +42,13 @@
       "make it hdpe",
       "the pipe is ppr",
       "i want to use pvc",
-      "switch it to hdpe"
+      "switch it to hdpe",
+      "hdpe aja kalo begitu",
+      "sip pvc",
+      "fix hdpe",
+      "ambil yang ppr aja"
     ],
-    "none": [
+    "ask": [
       "bisa pakai hdpe ga?",
       "boleh pakai pvc?",
       "kalau pakai hdpe gimana?",
@@ -52,6 +56,41 @@
       "emang pvc kuat?",
       "mending pvc atau yang lain?",
       "lebih bagus hdpe ya?",
+      "can i use hdpe?",
+      "is pvc strong enough?",
+      "what if we use hdpe instead?",
+      "hdpe cocok ga buat ini?",
+      "ppr bisa dipakai ngga?",
+      "kalo pake ppr boleh ga",
+      "pvc cukup kuat buat jalur ini?",
+      "enaknya pvc apa hdpe?",
+      "mending pvc atau hdpe?",
+      "bagusan hdpe atau pvc",
+      "pilih pvc atau hdpe ya",
+      "would ppr work here?",
+      "is hdpe suitable for this?",
+      "pvc or hdpe, which one should i pick?",
+      "galvanis boleh ga?",
+      "hdpe kuat ga ya",
+      "kuat ga pvc buat beginian",
+      "ppr kuat ngga buat jalur ini",
+      "lebih mending ppr ga",
+      "mending pvc ga?",
+      "mendingan hdpe ga ya",
+      "ppr oke ga?",
+      "hdpe oke ga sih kalo buat ini",
+      "mendingan ppr apa hdpe",
+      "pake pvc apa hdpe nih",
+      "kalo pake pipa galvanis gimana",
+      "gimana kalo pake hdpe",
+      "kenapa ga pvc aja?",
+      "kenapa ngga pakai ppr aja",
+      "gw kepikiran pake hdpe",
+      "saya kepikiran pakai pvc",
+      "mending hdpe apa ppr ya",
+      "hdpe aman kan?"
+    ],
+    "none": [
       "hdpe itu apa?",
       "apa itu ppr",
       "pvc ada ukuran apa aja?",
@@ -76,14 +115,13 @@
       "tetangga saya pakai pvc",
       "fitting hdpe apa aja",
       "lem pvc yang bagus apa",
-      "can i use hdpe?",
-      "is pvc strong enough?",
       "what is ppr?",
-      "what if we use hdpe instead?",
       "why pvc?",
       "not pvc",
       "the old pipe is galvanized",
-      "what sizes does hdpe come in?"
+      "what sizes does hdpe come in?",
+      "apa bedanya pvc sama hdpe",
+      "bedanya ppr dan hdpe"
     ]
   }
 }

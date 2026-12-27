@@ -16,6 +16,7 @@
  */
 
 import type {
+  Assumption,
   AssistantCard,
   AssistantStreamEvent,
   Dimensions,
@@ -124,7 +125,7 @@ import {
 } from './intent-router.js';
 import { mentionsPressureQuantity } from './knowledge-answer.js';
 import type { RoutingDecision } from './intent-router.js';
-import { adviseMaterials, materialsFor } from './pipe-knowledge.js';
+import { adviseMaterials, materialFitReply, materialsFor } from './pipe-knowledge.js';
 import { productAnswerCopy } from './product-answer-text.js';
 import { competitorAnswer } from './competitor-answer.js';
 import {
@@ -687,27 +688,32 @@ export async function runUnderstanding(
     // Model hanya untuk pertanyaan yang butuh penjelasan; dorongan/protes/minta pilihan dijawab
     // langsung dari daftar parameter kasus — instan, tanpa model (benchmark P16-40).
     const explains = EXPLAINING_INTENTS.has(input.understanding?.intent?.label ?? '');
+    const fit = materialFitFor(input.understanding, technicalCase, locale);
     const text =
-      !chatOnly || issues.length > 0 || computing
-        ? guidance
-        : !explains
-          ? technicalNudge(
-              applied.state,
-              locale,
-              input.understanding?.intent?.label === 'follow_up_more',
-            )
-          : reply && loadEnv().LLM_CHAT_REPLY
-            ? (
-                await reply.write({
-                  intent: input.decision.intent,
-                  userMessage: input.message,
-                  recentTurns: input.recentTurns ?? [],
-                  facts: caseFacts(applied.state, locale, card, input.solution ?? null),
-                  locale,
-                  fallback: guidance,
-                })
-              ).text
-            : guidance;
+      fit !== null && issues.length === 0 && !computing
+        ? chatOnly
+          ? fit
+          : `${fit}\n\n${guidance}`
+        : !chatOnly || issues.length > 0 || computing
+          ? guidance
+          : !explains
+            ? technicalNudge(
+                applied.state,
+                locale,
+                input.understanding?.intent?.label === 'follow_up_more',
+              )
+            : reply && loadEnv().LLM_CHAT_REPLY
+              ? (
+                  await reply.write({
+                    intent: input.decision.intent,
+                    userMessage: input.message,
+                    recentTurns: input.recentTurns ?? [],
+                    facts: caseFacts(applied.state, locale, card, input.solution ?? null),
+                    locale,
+                    fallback: guidance,
+                  })
+                ).text
+              : guidance;
     // Pesan yang MEMBAWA angka tetapi tidak mengisi satu parameter kasus pun: kalimat panduan yang
     // sama persis diulang terbaca seperti pesan yang hilang. Yang dikatakan adalah bahwa angkanya
     // tidak punya tempat di hitungan ini (produksi 2026-10-26: "toren 2000 liter di atap", lalu
@@ -1242,6 +1248,23 @@ function greetingAgain(recentTurns: readonly ReplyTurn[], locale: Locale | undef
  * "Oke, rumah 2 lantai, 3 kamar mandi, toren atap, air bersih." — nilai yang tercatat sebagai satu
  * kalimat, beserta anggapan yang dipakai. Tanpa model.
  */
+/** Jawaban cocok-tidaknya bahan yang ditanyakan di kasus teknis; `null` = tidak ditanyakan. */
+export function materialFitFor(
+  u: MessageUnderstanding | undefined,
+  caseId: CaseId,
+  locale: Locale,
+): string | null {
+  // Kelas D dan C dipilih dari peruntukan jalurnya, bukan dari cocok-tidaknya PVC.
+  const asked = (u?.askedMaterials ?? []).filter((f) => f !== 'pvc d' && f !== 'pvc c');
+  const profile = caseProfile(caseId);
+  if (asked.length === 0 || !activeParameters(profile).includes('material')) return null;
+  const materials = materialsFor(asked);
+  // PPR pipa bertekanan: di saluran gravitasi pertanyaannya tidak dijawab "bisa".
+  const gravity = profile.calculations.includes('gravity_capacity');
+  if (gravity && materials.some((m) => m.family === 'PPR')) return null;
+  return materialFitReply(materials, locale);
+}
+
 export function notedSummary(
   state: RequirementState,
   locale: Locale,
@@ -1784,6 +1807,18 @@ export function endEvent(messageId: string): AssistantStreamEvent {
 }
 
 /** Kartu asumsi dari state — dipakai pemanggil saat merender ringkasan. */
+/** Anggapan kebutuhan sebagai asumsi rekomendasi. */
+export function requirementAssumptionsOf(
+  state: RequirementState,
+  locale: Locale,
+): readonly Assumption[] {
+  return assumptionCardFor(state, locale).map((item) => ({
+    text: item.reason,
+    fieldPath: item.path,
+    ...(item.ruleId !== undefined ? { ruleId: item.ruleId } : {}),
+  }));
+}
+
 export function assumptionCardFor(state: RequirementState, locale: Locale = DEFAULT_LOCALE) {
   return assumptionCard(fieldEntries(state), locale);
 }

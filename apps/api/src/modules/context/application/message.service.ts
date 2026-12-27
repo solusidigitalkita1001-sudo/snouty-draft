@@ -84,6 +84,7 @@ import {
   applyEdit,
   endEvent,
   followUpCard,
+  materialFitFor,
   technicalQuestionCard,
   runUnderstanding,
   understoodReply,
@@ -182,9 +183,12 @@ export class MessageService {
   private async solutionFor(
     conversationId: string,
     snapshot: RequirementSnapshotRow | null,
+    locale: Locale,
   ): Promise<ActiveSolution | null> {
-    const recommendation = await this.activeSolution?.latestFor(conversationId);
-    if (!recommendation) return null;
+    const stored = await this.activeSolution?.latestFor(conversationId);
+    if (!stored) return null;
+    // Hasilnya disimpan dalam satu bahasa; pengguna yang berganti bahasa membacanya di bahasanya.
+    const recommendation = (await this.activeSolution?.inLanguage?.(stored, locale)) ?? stored;
     if (snapshot === null || recommendation.snapshotId === snapshot.id) {
       return { recommendation, stale: false };
     }
@@ -297,7 +301,7 @@ export class MessageService {
     const snapshot = await this.store.current(conversationId);
     const state = snapshot?.state ?? emptyRequirementState(now);
     const hasExisting = (snapshot?.state.completeness.filled ?? 0) > 0;
-    const solution = await this.solutionFor(conversationId, snapshot ?? null);
+    const solution = await this.solutionFor(conversationId, snapshot ?? null, locale);
 
     // Satu pemahaman per giliran (P16-11): intent, kedalaman, format, topik, keluarga produk —
     // dari contoh (data) + penyandi teks, puluhan milidetik. Semua keputusan di bawah membacanya.
@@ -310,12 +314,22 @@ export class MessageService {
     // Jawaban yang diketik atas pertanyaan kasus teknis ("pakai hdpe aja") didahulukan: tanpa ini
     // "pvc aja" terbaca pesan lepas dan "hdpe" dijawab penjelasan produk (produksi 2026-12-27).
     const technicalCase = detectTechnicalCase(null, state);
+    // "pakai hdpe aja, harganya berapa?" menunggu jawaban harganya; "udah pvc aja biar murah" hanya
+    // terbaca mirip pertanyaan harga, dan tidak punya potongan lain yang menanyakannya.
+    const asksPriceToo = u.intent?.label === 'price_question' && /[,;.?!]\s/.test(text.trim());
     const answersCase =
       technicalCase !== null &&
-      // "pakai hdpe aja, harganya berapa?" menunggu jawaban harganya.
-      u.intent?.label !== 'price_question' &&
+      !asksPriceToo &&
       typedAnswers(state, technicalCase, text, u).length > 0;
-    const aboutResult = answersCase
+    // "Bisa pakai hdpe ngga" dijawab di atas kasusnya. Pertanyaan yang punya fakta bersumbernya
+    // sendiri ("pvc bisa dikubur ngga") tetap ke sana.
+    const asksMaterial =
+      technicalCase !== null &&
+      !asksPriceToo &&
+      !sourcedQuestionOverCase(u, hasExisting) &&
+      materialFitFor(u, technicalCase, locale) !== null;
+    const staysInCase = answersCase || asksMaterial;
+    const aboutResult = staysInCase
       ? null
       : await this.resultAnswer(conversationId, actor, u, text, solution, locale);
     if (aboutResult !== null) {
@@ -340,7 +354,7 @@ export class MessageService {
       previousReply === null
         ? null
         : await this.simplerAnswer(conversationId, actor, solution, locale, previousReply);
-    const social = answersCase ? null : (simpler ?? socialReply(u, locale, previousReply));
+    const social = staysInCase ? null : (simpler ?? socialReply(u, locale, previousReply));
     // Keluhan ("jawab ulang", "dongo"): pertanyaan sebelumnya direncanakan ulang dengan konteks
     // keluhannya — dulu permintaan maaf yang sama diulang (laporan pemilik 2026-10-09). Hanya bila
     // jawabannya BERBEDA dari yang dikeluhkan; selain itu tetap minta diperjelas.
@@ -485,7 +499,7 @@ export class MessageService {
         u.knowledgeTopics,
       ) !== null && extractionToUpdates({}, text).length === 0;
     const continuation =
-      placesFixture || answersCase
+      placesFixture || staysInCase
         ? ({
             intent: 'REQUIREMENT_STATEMENT',
             confidence: 1,
@@ -1067,7 +1081,7 @@ export class MessageService {
       state,
       locale,
       hasExisting: (state.completeness?.filled ?? 0) > 0,
-      solution: await this.solutionFor(conversationId, null),
+      solution: await this.solutionFor(conversationId, null, locale),
       named: u.families,
       previousText: '',
       asksAspect: u.productAspect !== null,

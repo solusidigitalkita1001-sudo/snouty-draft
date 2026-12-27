@@ -105,7 +105,7 @@ export class UnderstandingService {
       return unavailableUnderstanding(message, this.lexicon);
     }
 
-    const chosenMaterial = await this.chosenMaterial(message);
+    const material = await this.materialStance(message);
     const intent = this.verdict('intent', query);
     const knowledge = this.verdict('knowledge-topic', query);
     return {
@@ -148,7 +148,7 @@ export class UnderstandingService {
       resultQuestion:
         (this.verdict('result-question', query).best?.label as ResultQuestionLabel | undefined) ??
         null,
-      chosenMaterial,
+      ...material,
       onlyNames: this.lexicon.isOnlyNames(message),
       intentRanking: intent.ranked,
       topicRanking: knowledge.ranked.slice(0, 5),
@@ -186,25 +186,31 @@ export class UnderstandingService {
   }
 
   /**
-   * Bahan yang dipilih pesan ini. Dibaca per potongan kalimat yang menyebut bahan, karena pilihannya
-   * sering menumpang pada data lain ("jaraknya 150 m, beda tinggi 10 m, pakai hdpe"). Lebih dari satu
-   * bahan yang terpilih berarti pilihannya belum jelas, jadi tidak ada yang dicatat.
+   * Bahan yang dipilih atau ditanyakan pesan ini. Dibaca per potongan kalimat yang menyebut bahan,
+   * karena pilihannya sering menumpang pada data lain ("jaraknya 150 m, beda tinggi 10 m, pakai
+   * hdpe"). Lebih dari satu bahan yang terpilih berarti pilihannya belum jelas: tidak ada yang dicatat.
    */
-  private async chosenMaterial(message: string): Promise<string | null> {
+  private async materialStance(
+    message: string,
+  ): Promise<Pick<MessageUnderstanding, 'chosenMaterial' | 'askedMaterials'>> {
     const chosen = new Set<string>();
+    const asked = new Set<string>();
     for (const clause of message.split(CLAUSE_END)) {
       const families = this.lexicon.productFamilies(clause);
-      if (families.length !== 1) continue;
+      if (families.length === 0 || families.some((f) => this.lexicon.isFittingFamily(f))) continue;
       try {
         const vector = await this.encodeQuery(clause.replace(/[,;]\s*$/, ''));
-        if (this.verdict('material-choice', vector).best?.label === 'choose') {
-          chosen.add(families[0]!);
-        }
+        const label = this.verdict('material-choice', vector).best?.label;
+        if (label === 'choose' && families.length === 1) chosen.add(families[0]!);
+        if (label === 'ask') families.forEach((f) => asked.add(f));
       } catch {
-        return null;
+        return { chosenMaterial: null, askedMaterials: [] };
       }
     }
-    return chosen.size === 1 ? [...chosen][0]! : null;
+    return {
+      chosenMaterial: chosen.size === 1 ? [...chosen][0]! : null,
+      askedMaterials: [...asked],
+    };
   }
 
   private verdict(name: CatalogName, query: Float32Array, masked: Float32Array = query): Verdict {

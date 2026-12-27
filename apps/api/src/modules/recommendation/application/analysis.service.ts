@@ -406,6 +406,39 @@ export class AnalysisService {
     );
   }
 
+  /** Rekomendasi yang sama dibentuk ulang di bahasa lain; tidak ada yang disimpan (P42-46). */
+  async rewordedIn(
+    recommendation: Recommendation,
+    state: RequirementState,
+    requirementAssumptions: readonly Assumption[],
+    locale: Locale,
+  ): Promise<Recommendation | null> {
+    let reworded: Recommendation | null = null;
+    const unsaved: Pick<RecommendationRepository, 'save'> = {
+      save: async (result) => {
+        reworded = result;
+      },
+    };
+    const preview = new AnalysisService(
+      this.catalog,
+      unsaved as RecommendationRepository,
+      { markSolutionReady: async () => undefined } as unknown as ConversationService,
+      null,
+      this.catalogQuery,
+      this.ruleDecisions,
+    );
+    await preview.run(
+      recommendation.conversationId,
+      recommendation.snapshotId,
+      state,
+      requirementAssumptions,
+      recommendation.createdAt,
+      undefined,
+      locale,
+    );
+    return reworded;
+  }
+
   /**
    * Menjalankan analisis dan mengembalikan event untuk dialirkan. Melempar
    * `CatalogUnavailableError` bila tidak ada katalog aktif — pemanggil menerjemahkannya
