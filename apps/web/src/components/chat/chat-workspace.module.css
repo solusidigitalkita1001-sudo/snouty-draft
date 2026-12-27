@@ -1495,6 +1495,30 @@
   padding: 0 9px;
 }
 
+.historySearch {
+  width: 100%;
+  height: 36px;
+  flex: none;
+  padding: 0 10px;
+  border: 1px solid var(--snouty-border);
+  border-radius: 7px;
+  background: var(--snouty-surface);
+  color: var(--snouty-ink);
+  font: inherit;
+  /* Di bawah 16 px, Safari di iPhone memperbesar halaman saat kotaknya disentuh. */
+  font-size: 16px;
+}
+
+.historySearch::placeholder {
+  color: var(--snouty-muted);
+  font-size: 14px;
+}
+
+.historySearch:focus-visible {
+  outline: none;
+  box-shadow: var(--snouty-focus-ring);
+}
+
 /* Item riwayat adalah tombol: membuka kembali percakapannya (layar 12). */
 .historyItem {
   display: flex;

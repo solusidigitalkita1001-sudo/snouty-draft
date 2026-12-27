@@ -7342,6 +7342,17 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       kini berarti airnya dinaikkan; "sumbernya 10 m lebih tinggi" tetap gravitasi. Alasan ukuran
       pipa juga muncul di jawaban Inggris.
 
+- [x] P42-48 Cari riwayat dan jempol per balasan (pilihan pemilik 2026-12-27)
+
+      Kotak "Cari konsultasi" di atas riwayat mencari judul di server, jadi yang sudah turun dari
+      daftar ikut ketemu. Setiap balasan bisa diberi jempol; jempol bawah menawarkan empat alasan.
+      Tim membacanya di `/internal/feedback` (admin, ahli domain) dan menandai yang sudah ditangani.
+      Id balasan di layar kini sama dengan yang tersimpan. Migration 0040 (`feedback`).
+
+      Ditunda pemilik di keputusan yang sama: lampiran denah tetap disembunyikan; kirim laporan ke
+      email dan unduh ringkasan handoff belum dibuat (catatan P42-42 bahwa ketiganya punya API
+      keliru: yang punya hanya cari riwayat dan lampiran denah).
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

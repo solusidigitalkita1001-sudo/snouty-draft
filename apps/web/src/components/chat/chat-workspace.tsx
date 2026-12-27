@@ -37,7 +37,9 @@ import { AccountModal } from '../account/account-modal';
 import { reportCopy } from '../report/report-copy';
 import { ThemeToggle } from '../theme-toggle';
 import { LocaleToggle, useLocale } from '../locale';
+import { AnswerRatingBar } from './answer-rating';
 import { AssistantMarkdown } from './assistant-markdown';
+import { HistorySearchField, useHistorySearch } from './history-search';
 import { autoAnalysisStart } from './auto-analysis';
 import { ComposerField } from './composer-field';
 import { useRevealedText } from './assistant-reveal';
@@ -51,6 +53,8 @@ import {
   fetchConversation,
   fetchHistory,
   fetchLatestRecommendation,
+  fetchRatings,
+  type AnswerRating,
   fetchRecommendation,
   fetchRequirement,
   patchRequirement,
@@ -164,6 +168,9 @@ interface ChatTurn {
    * di bawah jawaban produk/perusahaan dan mendesak percakapan di ponsel).
    */
   readonly understood?: boolean;
+  /** Id balasan yang tersimpan di server; tanpa ini balasannya tidak bisa dinilai. */
+  readonly messageId?: string;
+  readonly rating?: AnswerRating | null;
 }
 
 /** Data kebutuhan yang dipakai hitungan berubah (bukan hanya subjek percakapan). */
@@ -248,6 +255,8 @@ export function ChatWorkspace() {
       setPinnedList(pinnedList);
     });
   }, []);
+  const [historyQuery, setHistoryQuery] = useState('');
+  const historyFound = useHistorySearch(historyQuery, history);
   const bootReady = useBootStep();
   const streamRef = useRef<HTMLDivElement>(null);
 
@@ -450,9 +459,13 @@ export function ChatWorkspace() {
       let assistantCards: AssistantCard[] = [];
       let assistantText = '';
       let understood = false;
+      let messageId: string | undefined;
 
       const apply = (event: AssistantStreamEvent): void => {
         switch (event.type) {
+          case 'message.end':
+            messageId = event.messageId;
+            break;
           case 'message.start':
             // Antarmuka mengikuti bahasa kalimat pengguna (OQ-73); server sudah memutuskannya.
             if (event.language !== undefined) setLocale(event.language);
@@ -525,6 +538,7 @@ export function ChatWorkspace() {
               cards: assistantCards,
               fresh: true,
               understood,
+              ...(messageId !== undefined ? { messageId } : {}),
             },
           ]);
         } else {
@@ -575,6 +589,7 @@ export function ChatWorkspace() {
           cards: result.cards ?? (result.card ? [result.card] : []),
           fresh: true,
           understood: true,
+          ...(result.messageId !== undefined ? { messageId: result.messageId } : {}),
         },
       ]);
     },
@@ -611,6 +626,12 @@ export function ChatWorkspace() {
     refreshHistory();
   }, [refreshHistory]);
 
+  const setRating = useCallback((turnId: string, rating: AnswerRating | null) => {
+    setTurns((previous) =>
+      previous.map((turn) => (turn.id === turnId ? { ...turn, rating } : turn)),
+    );
+  }, []);
+
   /** Membuka kembali riwayat (layar 12): pesan dari server, panel dari snapshot terkini. */
   const openHistory = useCallback(
     (item: ConversationSummary, continueTo?: 'report') => {
@@ -621,7 +642,8 @@ export function ChatWorkspace() {
         fetchRequirement(item.id),
         // Gagal memuat hasil tidak boleh menggagalkan percakapannya.
         fetchLatestRecommendation(item.id).catch(() => null),
-      ]).then(([detail, requirement, computed]) => {
+        fetchRatings(item.id).catch(() => new Map<string, AnswerRating>()),
+      ]).then(([detail, requirement, computed, ratings]) => {
         if (!detail) {
           setError(COPY.llmUnavailable);
           return;
@@ -635,6 +657,8 @@ export function ChatWorkspace() {
               role: m.role as 'user' | 'assistant',
               text: m.text,
               cards: m.cards,
+              messageId: m.id,
+              rating: ratings.get(m.id) ?? null,
             })),
         );
         setState(requirement);
@@ -1189,16 +1213,31 @@ export function ChatWorkspace() {
             <div className={history.kind === 'list' ? lib.sectionHead : undefined}>
               <div className={styles.sidebarSection}>{COPY.historyTitle}</div>
             </div>
+            {history.kind === 'list' && history.items.some((item) => item.title !== null) && (
+              <HistorySearchField
+                value={historyQuery}
+                onChange={setHistoryQuery}
+                label={COPY.historySearch}
+              />
+            )}
 
             {/* Percakapan aktif: blok merah lembut + garis kiri merek, status mono merah. Yang
                 disematkan tetap di bawah DISEMATKAN (P24-01). */}
-            {inConversation && !activePinned && activeRow}
+            {historyFound === null && inConversation && !activePinned && activeRow}
 
             {history.kind === 'guest' && <p className={styles.historyGuest}>{COPY.historyGuest}</p>}
-            {history.kind === 'list' && otherHistory.length === 0 && !inConversation && (
-              <p className={styles.historyGuest}>{COPY.historyEmpty}</p>
+            {historyFound === null &&
+              history.kind === 'list' &&
+              otherHistory.length === 0 &&
+              !inConversation && <p className={styles.historyGuest}>{COPY.historyEmpty}</p>}
+            {historyFound?.length === 0 && (
+              <p className={styles.historyGuest} role="status">
+                {COPY.historyNoMatch}
+              </p>
             )}
-            {historyList(styles.historyItem!)}
+            {historyFound === null
+              ? historyList(styles.historyItem!)
+              : historyFound.map((item) => historyRow(item, styles.historyItem!))}
           </div>
 
           {/* Tautan "Solusi Tersimpan" dan "Pengetahuan Produk" dari prototipe dihapus: tanpa
@@ -1485,6 +1524,7 @@ export function ChatWorkspace() {
                     cardsActive={turnIndex === turns.length - 1 && !sending}
                     onAnswers={submitAnswers}
                     onAsk={(question) => void submitText(question)}
+                    onRate={(rating) => setRating(turn.id, rating)}
                     onHandoff={handoff}
                     handoffState={handoffState}
                     onSalesContact={() => contactSales('price')}
@@ -2455,11 +2495,13 @@ function AssistantTurn({
   turn,
   animate,
   cardsActive,
+  onRate,
   ...cardProps
 }: {
   turn: ChatTurn;
   animate: boolean;
   cardsActive: boolean;
+  onRate: (rating: AnswerRating | null) => void;
   onAnswers: (answers: ReadonlyArray<{ readonly id: string; readonly option: string }>) => void;
   /** Mengirim pertanyaan yang ditawarkan seolah pengguna mengetiknya. */
   onAsk: (question: string) => void;
@@ -2486,6 +2528,13 @@ function AssistantTurn({
           <div className={styles.assistantBubble}>
             <AssistantMarkdown text={shown} writing={!done} />
           </div>
+        )}
+        {done && turn.text !== '' && turn.messageId !== undefined && (
+          <AnswerRatingBar
+            messageId={turn.messageId}
+            value={turn.rating ?? null}
+            onChange={onRate}
+          />
         )}
         {done &&
           turn.cards.map((card, index) => (

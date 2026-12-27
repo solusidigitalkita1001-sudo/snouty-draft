@@ -188,8 +188,10 @@ export async function restoreConversation(id: string): Promise<boolean> {
   return response.ok;
 }
 
-export async function fetchHistory(): Promise<HistoryResult> {
-  const response = await apiFetch(`${BASE}/conversations`, {
+/** `query` mencari di judul percakapan, termasuk yang sudah turun dari daftar. */
+export async function fetchHistory(query = ''): Promise<HistoryResult> {
+  const search = query === '' ? '' : `?q=${encodeURIComponent(query)}&limit=50`;
+  const response = await apiFetch(`${BASE}/conversations${search}`, {
     credentials: 'include',
     headers: authHeaders(),
   });
@@ -337,6 +339,8 @@ export interface ClarificationResult {
   readonly cards?: readonly AssistantCard[];
   /** Balasan asisten atas jawaban — bisa kosong hanya bila kartunya kebijakan. */
   readonly text?: string;
+  /** Id balasan yang tersimpan, untuk menilainya. */
+  readonly messageId?: string;
 }
 
 /** Jawaban kartu klarifikasi, semua sekaligus — tanpa LLM; `null` bila ditolak. */
@@ -442,4 +446,50 @@ export async function uploadPlan(conversationId: string, file: File): Promise<Up
     return { kind: 'rejected', message: body.error.message };
   }
   return { kind: 'error' };
+}
+
+export type FeedbackReason = 'wrong' | 'off_topic' | 'incomplete' | 'unclear';
+
+/** Penilaian satu balasan (P42-48). */
+export interface AnswerRating {
+  readonly rating: 'up' | 'down';
+  readonly reason: FeedbackReason | null;
+}
+
+/** `null` = penilaian ditarik kembali. */
+export async function rateAnswer(messageId: string, value: AnswerRating | null): Promise<boolean> {
+  const init = { credentials: 'include' as const };
+  try {
+    const response =
+      value === null
+        ? await apiFetch(`${BASE}/feedback/${encodeURIComponent(messageId)}`, {
+            ...init,
+            method: 'DELETE',
+            headers: authHeaders(),
+          })
+        : await apiFetch(`${BASE}/feedback`, {
+            ...init,
+            method: 'POST',
+            headers: { ...authHeaders(), 'content-type': 'application/json' },
+            body: JSON.stringify({ messageId, ...value }),
+          });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Penilaian yang sudah diberikan di percakapan yang dibuka lagi. */
+export async function fetchRatings(
+  conversationId: string,
+): Promise<ReadonlyMap<string, AnswerRating>> {
+  const response = await apiFetch(
+    `${BASE}/feedback?conversationId=${encodeURIComponent(conversationId)}`,
+    { credentials: 'include', headers: authHeaders() },
+  );
+  if (!response.ok) return new Map();
+  const { items } = (await response.json()) as {
+    items: readonly (AnswerRating & { readonly messageId: string })[];
+  };
+  return new Map(items.map(({ messageId, rating, reason }) => [messageId, { rating, reason }]));
 }

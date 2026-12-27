@@ -53,6 +53,8 @@ export const USER_AUDIT = {
   ruleDecision: { action: 'rule.decision', entityType: 'rule' },
   /** Kelompok kalimat tak terjawab ditandai sudah ditangani atau dibuka lagi (P41-01). */
   unansweredHandled: { action: 'unanswered.handled', entityType: 'unanswered_sentence' },
+  /** Balasan berjempol bawah ditandai sudah ditangani atau dibuka lagi (P42-48). */
+  feedbackHandled: { action: 'feedback.handled', entityType: 'message' },
   /** Keputusan orang atas satu video Instagram, dan penarikan yang dipicu tangan (P41-02). */
   videoReview: { action: 'video.review', entityType: 'video' },
   videoSync: { action: 'video.sync', entityType: 'video' },

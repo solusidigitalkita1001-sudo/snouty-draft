@@ -19,7 +19,8 @@ import { internalCopy } from './internal-copy';
 /** Bagian papan prospek — punya ikon dan layar penuhnya sendiri. */
 export type BoardSection = 'prospects' | 'leads' | 'market' | 'team';
 /** Alat internal — layarnya masih minimal dan bertanda "menunggu desain" (OQ-21). */
-export type ToolSection = 'catalog' | 'videos' | 'rules' | 'unanswered' | 'email' | 'handoff';
+export type ToolSection =
+  'catalog' | 'videos' | 'rules' | 'unanswered' | 'feedback' | 'email' | 'handoff';
 export type BackOfficeSection = BoardSection | ToolSection;
 
 export interface BackOfficeLink {
@@ -41,6 +42,8 @@ const TOOL_ROLES: Readonly<Record<ToolSection, readonly string[]>> = {
   rules: ['domain_expert', 'admin'],
   // P41-01: persis yang dituntut `/internal/unanswered`.
   unanswered: ['domain_expert', 'admin'],
+  // P42-48: persis yang dituntut `/internal/feedback`.
+  feedback: ['domain_expert', 'admin'],
   email: ['sales_reviewer', 'admin'],
   handoff: ['technical_team', 'admin'],
 };

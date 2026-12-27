@@ -1,0 +1,36 @@
+/* Penilaian jawaban (P42-48): balasannya di bawah pertanyaannya, dengan garis di kiri. */
+.answer {
+  margin: 8px 0 0;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--snouty-border);
+  color: var(--snouty-ink);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.short {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.toggle {
+  align-self: flex-start;
+  margin: 6px 0 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--snouty-action);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--snouty-focus-ring);
+}

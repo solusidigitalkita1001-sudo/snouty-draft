@@ -339,7 +339,13 @@ export class MessageService {
         endEvent(messageId),
       ];
       for (const event of events.slice(1)) emit?.(event);
-      await this.conversations.appendAssistantMessage(conversationId, aboutResult, [], null);
+      await this.conversations.appendAssistantMessage(
+        conversationId,
+        aboutResult,
+        [],
+        null,
+        messageId,
+      );
       return events;
     }
 
@@ -362,7 +368,13 @@ export class MessageService {
       const again = await this.reanswer(conversationId, actor, state, messageId, locale);
       if (again !== null) {
         for (const event of again.slice(1)) emit?.(event);
-        await this.conversations.appendAssistantMessage(conversationId, textOf(again), [], null);
+        await this.conversations.appendAssistantMessage(
+          conversationId,
+          textOf(again),
+          [],
+          null,
+          messageId,
+        );
         return again;
       }
     }
@@ -373,7 +385,7 @@ export class MessageService {
         endEvent(messageId),
       ];
       for (const event of events.slice(1)) emit?.(event);
-      await this.conversations.appendAssistantMessage(conversationId, social, [], null);
+      await this.conversations.appendAssistantMessage(conversationId, social, [], null, messageId);
       return events;
     }
 
@@ -437,7 +449,13 @@ export class MessageService {
       }
       const reply = answers.map(textOf).join('\n\n');
       const cards = uniqueCards(answers.flatMap(cardsOf));
-      await this.conversations.appendAssistantMessage(conversationId, reply, cards, null);
+      await this.conversations.appendAssistantMessage(
+        conversationId,
+        reply,
+        cards,
+        null,
+        messageId,
+      );
       return [
         { type: 'message.start', messageId },
         { type: 'token', text: reply },
@@ -668,6 +686,7 @@ export class MessageService {
             textOf(events),
             cardsOf(events),
             null,
+            messageId,
           );
           timer.mark('persist');
           this.logTurn(
@@ -719,6 +738,7 @@ export class MessageService {
         textOf(result.events),
         cardsOf(result.events),
         null,
+        messageId,
       );
       timer.mark('persist');
       this.logTurn(conversationId, decision, timer);
@@ -753,6 +773,7 @@ export class MessageService {
         textOf(events),
         cardsOf(events),
         null,
+        messageId,
       );
       timer.mark('persist');
       this.logTurn(conversationId, decision, timer);
@@ -793,6 +814,7 @@ export class MessageService {
       textOf(result.events),
       cardsOf(result.events),
       null,
+      messageId,
     );
     timer.mark('persist');
     this.logTurn(conversationId, decision, timer);
@@ -1200,6 +1222,7 @@ export class MessageService {
     cards: readonly AssistantCard[];
     /** Balasan asisten atas jawaban — apa yang tercatat dan apa yang masih ditanya. */
     text: string;
+    messageId: string;
   }> {
     const conversation = await this.conversations.find(conversationId, actor);
     const snapshot = await this.store.current(conversationId);
@@ -1277,8 +1300,9 @@ export class MessageService {
     const text = clarificationReply(merged, card, conversation.language, caseChoice.switched);
     const questions = technicalQuestionCard(merged, conversation.language);
     const cards = [questions, card].filter((c): c is AssistantCard => c !== null);
-    await this.conversations.appendAssistantMessage(conversationId, text, cards, null);
-    return { state: merged, userText, card, cards, text };
+    const messageId = ulid();
+    await this.conversations.appendAssistantMessage(conversationId, text, cards, null, messageId);
+    return { state: merged, userText, card, cards, text, messageId };
   }
 
   /**

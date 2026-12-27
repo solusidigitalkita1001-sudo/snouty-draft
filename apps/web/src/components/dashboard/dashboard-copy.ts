@@ -353,6 +353,26 @@ export const DASHBOARD_COPY = {
         'Ada keluarga produk yang sudah tidak ada di katalog. Lepaskan pilihannya, lalu simpan lagi.',
     } as Record<string, string>,
   },
+  feedback: {
+    title: 'Penilaian jawaban',
+    subtitle:
+      'Jawaban yang dinilai kurang membantu, beserta pertanyaannya. Nama penanya tidak ikut.',
+    kpi: { up: 'Membantu', down: 'Kurang membantu' },
+    of: (n: number) => `dari ${n} penilaian`,
+    listTitle: 'Perlu diperbaiki',
+    handledTitle: 'Sudah ditangani',
+    answers: (n: number) => `${n} jawaban`,
+    full: 'Baca selengkapnya',
+    less: 'Ringkas',
+    empty: 'Belum ada jawaban yang dinilai kurang membantu di periode ini.',
+    emptyHandled: 'Belum ada yang ditandai sudah ditangani di periode ini.',
+    reasons: {
+      wrong: 'Isinya salah',
+      off_topic: 'Bukan yang ditanya',
+      incomplete: 'Kurang lengkap',
+      unclear: 'Sulit dipahami',
+    },
+  },
   unanswered: {
     title: 'Pertanyaan tak terjawab',
     subtitle:
@@ -801,6 +821,25 @@ export const DASHBOARD_COPY_EN: CopyShape<typeof DASHBOARD_COPY> = {
     errors: {
       untagged: 'Pick at least one topic or product family before approving.',
       unknown_family: 'A product family is no longer in the catalog. Unselect it, then save again.',
+    },
+  },
+  feedback: {
+    title: 'Answer ratings',
+    subtitle: 'Answers rated not helpful, with the question asked. The person asking is not shown.',
+    kpi: { up: 'Helpful', down: 'Not helpful' },
+    of: (n: number) => `of ${n} rating${n === 1 ? '' : 's'}`,
+    listTitle: 'Needs fixing',
+    handledTitle: 'Handled',
+    answers: (n: number) => `${n} answer${n === 1 ? '' : 's'}`,
+    full: 'Read all',
+    less: 'Shorten',
+    empty: 'No answers were rated not helpful in this period.',
+    emptyHandled: 'Nothing has been marked as handled in this period.',
+    reasons: {
+      wrong: 'It is wrong',
+      off_topic: 'Not what was asked',
+      incomplete: 'Incomplete',
+      unclear: 'Hard to understand',
     },
   },
   unanswered: {

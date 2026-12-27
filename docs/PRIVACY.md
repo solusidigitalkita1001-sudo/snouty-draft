@@ -185,6 +185,13 @@ pertanyaan tentang merek lain, dan giliran yang gagal karena layanan sedang tida
 dicatat: yang pertama dan kedua jawabannya sudah ditetapkan kebijakan, yang ketiga bukan kekurangan
 pengetahuan.
 
+### Penilaian jawaban (P42-48)
+
+Jempol menyimpan id balasan, nilai, dan satu dari empat alasan; isi percakapan tidak disalin. Layar
+"Penilaian jawaban" memperlihatkan pertanyaan dan jawaban yang dinilai kurang membantu kepada `admin`
+dan `domain_expert`: kontak diredaksi, nama penanya dan tautan ke percakapannya tidak ada. Percakapan
+yang dihapus pemiliknya langsung hilang dari layar itu.
+
 ---
 
 ## 6. Retensi

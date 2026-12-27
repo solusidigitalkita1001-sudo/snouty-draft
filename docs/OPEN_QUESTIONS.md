@@ -1370,6 +1370,7 @@ preserved in the eval golden dataset instead, where they are genuinely useful.
 **Status:** open · **Blocks:** the phase each screen belongs to
 No design exists for: login, register, register-gate + resume, all back-office screens (§15b), answer
 feedback (thumbs up/down), privacy/terms pages, and the onboarding re-open entry point.
+(Answer feedback built minimally with existing tokens in P42-48, owner choice 2026-12-27.)
 **Proposed default:** Implement each minimally using existing tokens and log it as "needs design".
 Partial relief: the standalone onboarding file _does_ design the post-close state, including the copy
 "Onboarding tidak akan muncul lagi otomatis pada kunjungan berikutnya. Nanti dapat dibuka manual dari

@@ -251,7 +251,8 @@ Ketika Anda menetapkan anggaran (OQ-10), penegakan sudah tersedia dari data ini.
 
 ## 7. Umpan balik pengguna
 
-Jempol atas/bawah per jawaban asisten, dengan alasan opsional. Antarmukanya belum didesain (OQ-21).
+Jempol atas/bawah per jawaban asisten, dengan alasan opsional (P42-48). Tim membacanya di layar
+"Penilaian jawaban" (`/internal/feedback`).
 
 Nilainya bukan pada rata-rata skornya, melainkan pada jawaban bertanda jempol bawah yang **ditinjau
 lalu dimasukkan ke golden dataset**. Itu yang mengubah keluhan menjadi perbaikan yang terukur.

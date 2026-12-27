@@ -48,6 +48,14 @@ describe('navigasi back-office', () => {
     expect(toolLinks(user('admin'), 'en').map((l) => l.label)).toContain('Unanswered questions');
   });
 
+  it('penilaian jawaban untuk admin dan ahli domain — persis peran API-nya (P42-48)', () => {
+    const roles = ['admin', 'domain_expert', 'sales', 'technical_team', 'catalog_admin'];
+    const sees = roles.filter((role) =>
+      toolLinks(user(role), 'id').some((l) => l.href === '/internal/feedback'),
+    );
+    expect(sees).toEqual(['admin', 'domain_expert']);
+  });
+
   it('sales hanya melihat prospeknya sendiri, bukan seluruh papan', () => {
     expect(boardLinks(user('sales'), 'id').map((l) => l.section)).toEqual(['leads']);
   });

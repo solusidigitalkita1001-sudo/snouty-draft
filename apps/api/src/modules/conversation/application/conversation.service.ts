@@ -197,8 +197,9 @@ export class ConversationService {
     textContent: string,
     cards: readonly AssistantCard[],
     mood: string | null,
+    /** Id yang sudah dikirim ke layar di `message.start`, supaya balasannya bisa dinilai (P42-48). */
+    messageId: string = ulid(),
   ): Promise<MessageRow> {
-    const messageId = ulid();
     await this.repository.appendMessage({
       id: messageId,
       conversationId: id,

@@ -175,6 +175,8 @@ describe('MessageService.answerClarification — semua jawaban sekaligus, tanpa 
       result.text,
       result.cards,
       null,
+      // Id yang sampai ke layar = id yang tersimpan, supaya balasannya bisa dinilai (P42-48).
+      result.messageId,
     );
   });
 

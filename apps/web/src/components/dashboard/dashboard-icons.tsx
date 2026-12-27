@@ -90,8 +90,18 @@ export function sectionIcon(section: BackOfficeSection) {
   if (section === 'videos') return <VideoIcon />;
   if (section === 'rules') return <RulerIcon />;
   if (section === 'unanswered') return <QuestionIcon />;
+  if (section === 'feedback') return <ThumbIcon />;
   if (section === 'email') return <MailIcon />;
   return <InboxIcon />;
+}
+
+/** Jempol: penilaian jawaban. */
+export function ThumbIcon() {
+  return (
+    <Icon>
+      <path d="M6 9v8H3.5V9H6Zm0 0 3.6-6c1.2 0 2 .9 1.8 2.1L10.9 8H15a1.6 1.6 0 0 1 1.6 2l-1.4 5.6A1.8 1.8 0 0 1 13.5 17H6" />
+    </Icon>
+  );
 }
 
 /** Gelembung bertanda tanya: pertanyaan yang belum terjawab. */

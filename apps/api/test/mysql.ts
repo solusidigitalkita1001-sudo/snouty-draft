@@ -98,8 +98,10 @@ const UP = [
   '0037_handoff_resolution_note.sql',
   '0038_unanswered_sentences.sql',
   '0039_social_videos.sql',
+  '0040_feedback.sql',
 ];
 const DOWN = [
+  '0040_feedback.down.sql',
   '0039_social_videos.down.sql',
   '0038_unanswered_sentences.down.sql',
   '0037_handoff_resolution_note.down.sql',
@@ -148,6 +150,7 @@ const DOWN = [
  * `users` harus terakhir, karena `guest_sessions` merujuknya dengan `RESTRICT`.
  */
 const TABLES = [
+  'feedback',
   'unanswered_sentences',
   'social_video_syncs',
   'social_videos',

@@ -1,0 +1,113 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  /* Tombolnya menempel ke balasannya, bukan berdiri sebagai bagian sendiri. */
+  margin: -8px 0 0 -7px;
+}
+
+.thumbs {
+  display: flex;
+}
+
+.thumb {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--snouty-muted);
+  cursor: pointer;
+}
+
+.thumb:hover {
+  background: var(--snouty-surface-subtle);
+  color: var(--snouty-ink);
+}
+
+.thumb svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.thumb .down {
+  transform: rotate(180deg);
+}
+
+.thumb[aria-pressed='true'] {
+  color: var(--snouty-action);
+}
+
+.thumb[aria-pressed='true'] svg {
+  fill: var(--snouty-action-row);
+}
+
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.why {
+  margin-right: 2px;
+  color: var(--snouty-muted);
+  font-size: 13px;
+}
+
+.reason {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--snouty-border);
+  border-radius: 15px;
+  background: var(--snouty-surface);
+  color: var(--snouty-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.reason:hover {
+  background: var(--snouty-surface-subtle);
+}
+
+.reason[aria-pressed='true'] {
+  border-color: var(--snouty-action);
+  background: var(--snouty-action-row);
+}
+
+.thumb:focus-visible,
+.reason:focus-visible {
+  outline: none;
+  box-shadow: var(--snouty-focus-ring);
+}
+
+.failed {
+  flex-basis: 100%;
+  margin: 0 0 0 7px;
+  color: var(--snouty-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .thumb {
+    width: 40px;
+    height: 40px;
+  }
+
+  .reasons {
+    margin-left: 7px;
+  }
+
+  .reason {
+    min-height: 36px;
+  }
+}

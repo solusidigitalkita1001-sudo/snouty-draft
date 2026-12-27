@@ -167,11 +167,15 @@ dihilangkan dari respons. UI perlu tahu bedanya antara "tidak ada datanya" dan "
 
 ### Unggahan & umpan balik
 
-| Metode | Path                    | Keterangan                                                                                                                                                                                                        |
-| ------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST` | `/uploads`              | multipart `file` + `conversationId`; PDF/PNG/JPG/WEBP (magic bytes), ≤ `UPLOAD_MAX_MB`; kuota `uploads_per_day`; menyimpan 2 pesan dan mengembalikan `{ id, fileName, mimeType, sizeBytes, userText, replyText }` |
-| `GET`  | `/uploads/:id/download` | pemilik saja; `Content-Disposition: attachment`; 404 setelah retensi                                                                                                                                              |
-| `POST` | `/feedback`             | `{ messageId, rating, reason? }`                                                                                                                                                                                  |
+| Metode   | Path                                                | Keterangan                                                                                                                                                                                                        |
+| -------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST`   | `/uploads`                                          | multipart `file` + `conversationId`; PDF/PNG/JPG/WEBP (magic bytes), ≤ `UPLOAD_MAX_MB`; kuota `uploads_per_day`; menyimpan 2 pesan dan mengembalikan `{ id, fileName, mimeType, sizeBytes, userText, replyText }` |
+| `GET`    | `/uploads/:id/download`                             | pemilik saja; `Content-Disposition: attachment`; 404 setelah retensi                                                                                                                                              |
+| `POST`   | `/feedback`                                         | `{ messageId, rating: up\|down, reason?: wrong\|off_topic\|incomplete\|unclear }`; pemilik percakapan saja (tamu boleh); menilai ulang mengganti; 204                                                             |
+| `DELETE` | `/feedback/:messageId`                              | menarik penilaian; 204                                                                                                                                                                                            |
+| `GET`    | `/feedback?conversationId=`                         | penilaian yang sudah diberikan di percakapan itu                                                                                                                                                                  |
+| `GET`    | `/internal/feedback?days=30\|90&view=open\|handled` | `admin`, `domain_expert`; jumlah jempol dan balasan berjempol bawah dengan kontak diredaksi                                                                                                                       |
+| `POST`   | `/internal/feedback/handled`                        | `{ messageId, handled }`                                                                                                                                                                                          |
 
 ### Internal (semua butuh peran + audit)
 

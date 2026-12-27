@@ -22,6 +22,7 @@ import { ProductCatalogModule } from './modules/product-catalog/product-catalog.
 import { ProductKnowledgeModule } from './modules/product-knowledge/product-knowledge.module.js';
 import { RecommendationModule } from './modules/recommendation/recommendation.module.js';
 import { ReportModule } from './modules/report/report.module.js';
+import { FeedbackModule } from './modules/feedback/feedback.module.js';
 import { UnansweredModule } from './modules/unanswered/unanswered.module.js';
 import { SocialVideoModule } from './modules/social-video/social-video.module.js';
 import { UploadsModule } from './modules/uploads/uploads.module.js';
@@ -56,6 +57,7 @@ import { UploadsModule } from './modules/uploads/uploads.module.js';
     MarketIntelligenceModule,
     UploadsModule,
     UnansweredModule,
+    FeedbackModule,
     SocialVideoModule,
   ],
 })

@@ -526,3 +526,28 @@ export const fetchUnanswered = (days: number, view: UnansweredView) =>
 /** Tandanya melekat pada kalimat, bukan pada kelompok: kelompok dibentuk ulang tiap layar dibuka. */
 export const markUnansweredHandled = (sentenceIds: readonly string[], handled: boolean) =>
   send('POST', `${BASE}/unanswered/handled`, { sentenceIds, handled });
+
+// ── Penilaian jawaban (P42-48) ──────────────────────────────────────────────
+
+export type FeedbackReason = 'wrong' | 'off_topic' | 'incomplete' | 'unclear';
+
+export interface FeedbackItem {
+  readonly messageId: string;
+  readonly question: string | null;
+  readonly answer: string;
+  readonly reason: FeedbackReason | null;
+  readonly createdAt: string;
+}
+
+export interface FeedbackReport {
+  readonly days: number;
+  readonly up: number;
+  readonly down: number;
+  readonly items: readonly FeedbackItem[];
+}
+
+export const fetchFeedback = (days: number, view: UnansweredView) =>
+  get<FeedbackReport>(`${BASE}/feedback?days=${days}&view=${view}`);
+
+export const markFeedbackHandled = (messageId: string, handled: boolean) =>
+  send('POST', `${BASE}/feedback/handled`, { messageId, handled });
