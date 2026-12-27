@@ -292,6 +292,6 @@ describe('solutionReply — teks tetap atas solusi yang sudah dihitung (P22-04)'
       'adalah tiang toren 6 m (muka air 7 m, 0,35 bar); di dak atap hanya memberi 0,1 bar.',
     );
     expect(text).toContain('Pipa dari toren 3/4", cabang di dalam rumah 1/2".');
-    expect(text).toContain('Tampilkan detail teknis');
+    expect(text).toContain('Lihat cara hitungnya');
   });
 });

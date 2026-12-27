@@ -159,7 +159,7 @@ describe('runUnderstanding — pertanyaan dasar ukuran', () => {
         { role: 'user', text: 'pipa utamanya ukuran berapa?' },
         {
           role: 'assistant',
-          text: 'Sistem distribusi untuk 10 titik air. Pipa distribusi utama 1¼" (sumber → titik air tertinggi). Dasar tiap angka ada di "Tampilkan detail teknis" pada layar solusi.',
+          text: 'Sistem distribusi untuk 10 titik air. Pipa distribusi utama 1¼" (sumber → titik air tertinggi). Dasar tiap angka ada di "Lihat cara hitungnya" pada layar solusi.',
         },
       ],
     });

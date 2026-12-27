@@ -22,7 +22,7 @@ export const REPLY_COPY = {
     'Halo! Saya SNOUTY dari Pralon. Mau pasang pipa air bersih atau pembuangan? Ceritakan saja bangunannya: berapa lantai, berapa kamar mandi, dan airnya dari mana. Mau tanya soal produk Pralon juga boleh.',
   /** "Kenapa pipa utamanya 1 inci?" — dasar perhitungannya ada di solusi, bukan dikarang di sini. */
   EXPLANATION_REQUEST:
-    'Dasar setiap angka ada di solusi: buka "Tampilkan detail teknis" untuk melihat aturan dan masukan yang dipakai. Bila ada yang terasa keliru, ubah kebutuhannya dan solusinya dihitung ulang.',
+    'Dasar setiap angka ada di solusi: buka "Lihat cara hitungnya" untuk melihat aturan dan masukan yang dipakai. Bila ada yang terasa keliru, ubah kebutuhannya dan solusinya dihitung ulang.',
   /** Model ragu — bertanya lebih murah daripada mengubah kebutuhan yang tidak diminta. */
   CLARIFICATION_NEEDED:
     'Maaf, saya belum menangkap maksudnya. Coba tulis dengan kata lain, misalnya:\n\n- "Pipa buat dapur ukuran berapa?"\n- "Rumah 2 lantai, 3 kamar mandi, airnya dari PDAM"',
@@ -32,7 +32,7 @@ const REPLY_COPY_EN: Readonly<Record<RepliedIntent, string>> = {
   OUT_OF_SCOPE:
     'Hello! I am SNOUTY from Pralon, here to help plan both the clean-water and the drainage pipes for your building. Just tell me about it — how many floors, how many bathrooms, and where the water comes from — or ask about Pralon products.',
   EXPLANATION_REQUEST:
-    'Every number in the solution has its basis: open "Show technical details" to see the rules and inputs used. If something looks off, change the requirement and the solution is recalculated.',
+    'Every number in the solution has its basis: open "See the working" to see the rules and inputs used. If something looks off, change the requirement and the solution is recalculated.',
   CLARIFICATION_NEEDED:
     'Sorry, I did not quite catch that. Try putting it another way, for example:\n\n- "What size pipe for a kitchen sink?"\n- "2 floors, 3 bathrooms, city water"',
 };

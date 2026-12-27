@@ -251,8 +251,8 @@ export function runsReply(
   // Jalur pembuangan tidak punya tekanan sumber; tekanan diucapkan hanya di jawaban air bersih.
   const pressure = drainageOnly ? '' : pressureNote(solution, locale);
   return locale === 'en'
-    ? `The runs in your solution: ${lines.join('; ')}.${pressure} The basis of every figure is under "Show technical details" on the solution screen.`
-    : `Jalur di solusi Anda: ${lines.join('; ')}.${pressure} Dasar tiap angka ada di "Tampilkan detail teknis" pada layar solusi.`;
+    ? `The runs in your solution: ${lines.join('; ')}.${pressure} The basis of every figure is under "See the working" on the solution screen.`
+    : `Jalur di solusi Anda: ${lines.join('; ')}.${pressure} Dasar tiap angka ada di "Lihat cara hitungnya" pada layar solusi.`;
 }
 
 /**
@@ -389,8 +389,8 @@ export function solutionReply(solution: ActiveSolution, locale: Locale): string 
         ? 'The requirement changed after this calculation; press Compose recommendation again for current figures.'
         : 'Kebutuhan sudah berubah setelah hitungan ini; tekan Susun rekomendasi lagi untuk angka terbaru.'
       : en
-        ? 'The basis of every figure is under "Show technical details" on the solution screen.'
-        : 'Dasar tiap angka ada di "Tampilkan detail teknis" pada layar solusi.',
+        ? 'The basis of every figure is under "See the working" on the solution screen.'
+        : 'Dasar tiap angka ada di "Lihat cara hitungnya" pada layar solusi.',
   );
   return parts.join(' ');
 }
