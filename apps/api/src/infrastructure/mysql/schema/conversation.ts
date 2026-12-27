@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
+  boolean,
   char,
   check,
   datetime,
@@ -67,6 +68,8 @@ export const conversations = mysqlTable(
     pinnedAt: datetime('pinned_at', { fsp: 3 }),
     /** Event pasar konsultasi ini sudah dicatat (P26-07) — satu per konsultasi, tanpa id di event. */
     marketRecordedAt: datetime('market_recorded_at', { fsp: 3 }),
+    /** Percakapan uji rutin (0041, P42-52), tidak dihitung sebagai pemakaian. */
+    isCheck: boolean('is_check').notNull().default(false),
 
     createdAt: createdAt(),
     updatedAt: datetime('updated_at', { fsp: 3 })
@@ -81,6 +84,7 @@ export const conversations = mysqlTable(
     index('ix_conversations_owner_updated').on(t.ownerKind, t.ownerId, t.updatedAt),
     index('ix_conversations_status_updated').on(t.status, t.updatedAt),
     index('ix_conversations_project').on(t.projectId, t.updatedAt),
+    index('ix_conversations_created').on(t.createdAt),
     index('ix_conversations_owner_pinned').on(t.ownerKind, t.ownerId, t.pinnedAt),
     check('ck_conversations_owner_kind', sql`\`owner_kind\` IN ('user','guest')`),
     check(

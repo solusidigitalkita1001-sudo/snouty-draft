@@ -1,5 +1,6 @@
 import { Module, type MiddlewareConsumer, type NestModule } from '@nestjs/common';
 import { DatabaseModule } from './shared/database/database.module.js';
+import { CheckTrafficMiddleware } from './shared/http/check-traffic.js';
 import { CorrelationIdMiddleware } from './shared/http/correlation-id.middleware.js';
 import { LoggingModule } from './shared/logging/logging.module.js';
 import { AuditModule } from './shared/audit/audit.module.js';
@@ -22,6 +23,7 @@ import { ProductCatalogModule } from './modules/product-catalog/product-catalog.
 import { ProductKnowledgeModule } from './modules/product-knowledge/product-knowledge.module.js';
 import { RecommendationModule } from './modules/recommendation/recommendation.module.js';
 import { ReportModule } from './modules/report/report.module.js';
+import { UsageModule } from './modules/usage/usage.module.js';
 import { FeedbackModule } from './modules/feedback/feedback.module.js';
 import { UnansweredModule } from './modules/unanswered/unanswered.module.js';
 import { SocialVideoModule } from './modules/social-video/social-video.module.js';
@@ -58,13 +60,14 @@ import { UploadsModule } from './modules/uploads/uploads.module.js';
     UploadsModule,
     UnansweredModule,
     FeedbackModule,
+    UsageModule,
     SocialVideoModule,
   ],
 })
 export class AppModule implements NestModule {
   /** Correlation ID berlaku untuk SELURUH rute, termasuk `/health`. */
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(CorrelationIdMiddleware).forRoutes('*');
+    consumer.apply(CorrelationIdMiddleware, CheckTrafficMiddleware).forRoutes('*');
 
     // Aktor diisi dari Bearer token di SEMUA rute API — termasuk /internal, yang
     // guard-nya justru menunggu isian ini. Tidak pernah menolak; hanya mengisi.

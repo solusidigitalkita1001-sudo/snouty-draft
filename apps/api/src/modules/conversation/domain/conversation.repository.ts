@@ -69,6 +69,8 @@ export interface ConversationRepository {
     owner: ConversationOwner;
     language: Locale;
     projectId?: string | null;
+    /** Percakapan uji rutin, tidak dihitung sebagai pemakaian (P42-52). */
+    isCheck?: boolean;
   }): Promise<void>;
 
   /** Termasuk yang soft-deleted TIDAK ikut — penghapusan harus terlihat terhapus. */

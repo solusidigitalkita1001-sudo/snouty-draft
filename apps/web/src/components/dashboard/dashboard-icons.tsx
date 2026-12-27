@@ -91,6 +91,7 @@ export function sectionIcon(section: BackOfficeSection) {
   if (section === 'rules') return <RulerIcon />;
   if (section === 'unanswered') return <QuestionIcon />;
   if (section === 'feedback') return <ThumbIcon />;
+  if (section === 'targets') return <FlagIcon />;
   if (section === 'email') return <MailIcon />;
   return <InboxIcon />;
 }

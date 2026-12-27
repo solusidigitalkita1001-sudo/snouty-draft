@@ -11,6 +11,7 @@
 import type { Logger } from 'pino';
 import type { TextEncoder } from '../../ai/domain/text-encoder.port.js';
 import type { VectorCache } from '../../understanding/infrastructure/file-vector.cache.js';
+import { isCheckTraffic } from '../../../shared/http/check-traffic.js';
 import { ulid } from '../../../shared/ulid.js';
 import { redactContact, sentenceForStorage } from '../domain/contact-redaction.js';
 import { groupSentences, type SentenceGroup } from '../domain/sentence-groups.js';
@@ -79,6 +80,7 @@ export class UnansweredService implements UnansweredSentenceRecorder {
   }
 
   record(turn: UnansweredTurn): void {
+    if (isCheckTraffic()) return;
     void this.store(turn).catch((error: unknown) => {
       // Kalimatnya sengaja tidak ikut ke log: log tidak punya masa simpan sembilan puluh hari.
       this.logger?.warn({ err: error, reason: turn.reason }, 'kalimat tak terjawab tidak tercatat');

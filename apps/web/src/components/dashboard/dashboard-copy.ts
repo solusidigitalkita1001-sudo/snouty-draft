@@ -378,6 +378,40 @@ export const DASHBOARD_COPY = {
         'Ada keluarga produk yang sudah tidak ada di katalog. Lepaskan pilihannya, lalu simpan lagi.',
     } as Record<string, string>,
   },
+  targets: {
+    title: 'Target',
+    subtitle: 'Pemakaian SNOUTY sebulan dibanding target yang disetujui.',
+    earlier: 'Bulan sebelumnya',
+    later: 'Bulan berikutnya',
+    met: 'Tercapai',
+    unmet: 'Belum tercapai',
+    over: 'Lewat batas',
+    running: 'Bulan ini masih berjalan.',
+    before: 'Target berlaku mulai Januari 2027. Angka bulan ini masih memuat percakapan percobaan.',
+    label: {
+      consultations: 'Percakapan selesai',
+      accounts: 'Tamu yang membuat akun',
+      reports: 'Percakapan yang jadi laporan',
+      won: 'Penawaran yang menang',
+      wrong: 'Jawaban dinilai salah',
+    },
+    detail: {
+      consultations: (_part: string, total: string) =>
+        `Dari ${total} percakapan yang dimulai. Selesai berarti sampai ke solusi atau dikirim ke tim teknis.`,
+      accounts: (part: string, total: string) => `${part} dari ${total} tamu yang sampai ke solusi`,
+      reports: (part: string, total: string) =>
+        `${part} dari ${total} percakapan yang sampai ke solusi`,
+      won: (part: string, total: string) => `${part} dari ${total} penawaran yang keluar bulan ini`,
+      wrong: () => 'Jempol bawah dengan alasan “Isinya salah”',
+    },
+    none: {
+      accounts: 'Belum ada tamu yang sampai ke solusi',
+      reports: 'Belum ada percakapan yang sampai ke solusi',
+      won: 'Belum ada penawaran yang keluar',
+    } as Partial<Record<string, string>>,
+    goal: (value: string) => `Target ${value}`,
+    limit: (value: string) => `Paling banyak ${value}`,
+  },
   feedback: {
     title: 'Penilaian jawaban',
     subtitle:
@@ -871,6 +905,41 @@ export const DASHBOARD_COPY_EN: CopyShape<typeof DASHBOARD_COPY> = {
       untagged: 'Pick at least one topic or product family before approving.',
       unknown_family: 'A product family is no longer in the catalog. Unselect it, then save again.',
     },
+  },
+  targets: {
+    title: 'Targets',
+    subtitle: 'One month of SNOUTY usage against the approved targets.',
+    earlier: 'Previous month',
+    later: 'Next month',
+    met: 'Reached',
+    unmet: 'Not reached',
+    over: 'Over the limit',
+    running: 'This month is still running.',
+    before: 'Targets apply from January 2027. This month still includes trial conversations.',
+    label: {
+      consultations: 'Completed consultations',
+      accounts: 'Guests who signed up',
+      reports: 'Consultations that became a report',
+      won: 'Quotations won',
+      wrong: 'Answers marked wrong',
+    },
+    detail: {
+      consultations: (_part: string, total: string) =>
+        `Of ${total} consultations started. Completed means a solution, or sent to the technical team.`,
+      accounts: (part: string, total: string) =>
+        `${part} of ${total} guests who reached a solution`,
+      reports: (part: string, total: string) =>
+        `${part} of ${total} consultations that reached a solution`,
+      won: (part: string, total: string) => `${part} of ${total} quotations sent this month`,
+      wrong: () => 'Thumbs down with the reason “It is wrong”',
+    },
+    none: {
+      accounts: 'No guest has reached a solution yet',
+      reports: 'No consultation has reached a solution yet',
+      won: 'No quotation has been sent yet',
+    },
+    goal: (value: string) => `Target ${value}`,
+    limit: (value: string) => `At most ${value}`,
   },
   feedback: {
     title: 'Answer ratings',

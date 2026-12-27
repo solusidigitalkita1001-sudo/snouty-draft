@@ -20,7 +20,7 @@ import { internalCopy } from './internal-copy';
 export type BoardSection = 'prospects' | 'leads' | 'market' | 'team';
 /** Alat internal — layarnya masih minimal dan bertanda "menunggu desain" (OQ-21). */
 export type ToolSection =
-  'catalog' | 'videos' | 'rules' | 'unanswered' | 'feedback' | 'email' | 'handoff';
+  'catalog' | 'videos' | 'rules' | 'unanswered' | 'feedback' | 'targets' | 'email' | 'handoff';
 export type BackOfficeSection = BoardSection | ToolSection;
 
 export interface BackOfficeLink {
@@ -44,6 +44,8 @@ const TOOL_ROLES: Readonly<Record<ToolSection, readonly string[]>> = {
   unanswered: ['domain_expert', 'admin'],
   // P42-48: persis yang dituntut `/internal/feedback`.
   feedback: ['domain_expert', 'admin'],
+  // P42-52: persis yang dituntut `/internal/usage`.
+  targets: ['admin'],
   email: ['sales_reviewer', 'admin'],
   handoff: ['technical_team', 'admin'],
 };

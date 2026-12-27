@@ -1,0 +1,47 @@
+/* Lima angka: tiga lalu dua, supaya keterangannya tetap terbaca tanpa dipotong. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+}
+
+.month {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.monthName {
+  min-width: 124px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.month button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--snouty-border);
+  border-radius: var(--snouty-radius-pill);
+  background: var(--snouty-surface);
+  color: var(--snouty-ink);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.month button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.month button:focus-visible {
+  outline: none;
+  box-shadow: var(--snouty-focus-ring);
+}
+
+.goal {
+  display: block;
+  color: var(--snouty-ink);
+  font-weight: 600;
+}

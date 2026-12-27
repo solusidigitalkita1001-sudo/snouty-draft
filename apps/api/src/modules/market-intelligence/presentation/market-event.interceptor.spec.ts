@@ -2,6 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { lastValueFrom, of, throwError } from 'rxjs';
 import type { MarketSignalSpec } from '../../../shared/market/market-signal.js';
+import { asCheckTraffic } from '../../../shared/http/check-traffic.js';
 import { MarketEventInterceptor } from './market-event.interceptor.js';
 
 const ID = '01JC0NV00000000000000000AB';
@@ -27,6 +28,14 @@ describe('MarketEventInterceptor (P26-07)', () => {
     const { market, done } = run({ trigger: 'solution', param: 'id' }, { id: ID });
     await done;
     expect(market.record).toHaveBeenCalledWith(ID, 'solution', '36.66.0.1', null);
+  });
+
+  it('uji rutin tidak menjadi data pasar (P42-52)', async () => {
+    const { market, done } = asCheckTraffic(() =>
+      run({ trigger: 'solution', param: 'id' }, { id: ID }),
+    );
+    await done;
+    expect(market.record).not.toHaveBeenCalled();
   });
 
   it('titik perangkat di header ikut diteruskan, dibulatkan; header yang rusak diabaikan (P40-52)', async () => {

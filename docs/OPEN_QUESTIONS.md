@@ -2044,3 +2044,20 @@ Yang perlu dipastikan tim teknis Pralon:
 
 **Usulan default:** angka di atas. Lebar kavling dan panjang sambungan tidak lagi berpengaruh begitu
 pengguna mengatur denahnya sendiri.
+
+### OQ-113 — Arti tiap angka di layar Target (P42-52, 2026-12-27)
+
+**Status:** terbuka; default di bawah sudah berlaku
+
+Dokumen target menyebut angkanya, tetapi tidak cara menghitungnya.
+
+**Usulan default:**
+
+- Percakapan selesai: sampai ke solusi atau dikirim ke tim teknis. Tanya jawab produk saja tidak
+  dihitung selesai, hanya "dimulai".
+- Tamu yang membuat akun: tamu yang mendaftar sesudah melihat solusi, dibagi semua tamu yang sampai
+  ke solusi. Akun lama yang masuk lagi tidak dihitung.
+- Jadi laporan: percakapan yang laporannya selesai dibuat, dibagi yang sampai ke solusi.
+- Penawaran menang: prospek yang penawarannya keluar bulan itu dan kini berstatus menang.
+- Jawaban salah: jempol bawah dengan alasan "Isinya salah", dari siapa pun.
+- Target percakapan 150 berlaku untuk Januari dan Februari 2027, lalu 300 mulai Maret.

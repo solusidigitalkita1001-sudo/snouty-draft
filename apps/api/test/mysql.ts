@@ -99,8 +99,10 @@ const UP = [
   '0038_unanswered_sentences.sql',
   '0039_social_videos.sql',
   '0040_feedback.sql',
+  '0041_check_traffic.sql',
 ];
 const DOWN = [
+  '0041_check_traffic.down.sql',
   '0040_feedback.down.sql',
   '0039_social_videos.down.sql',
   '0038_unanswered_sentences.down.sql',

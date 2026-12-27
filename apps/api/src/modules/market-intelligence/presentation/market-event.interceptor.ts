@@ -15,6 +15,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
 import { tap, type Observable } from 'rxjs';
+import { isCheckTraffic } from '../../../shared/http/check-traffic.js';
 import { MARKET_SIGNAL, type MarketSignalSpec } from '../../../shared/market/market-signal.js';
 import { MarketEventService } from '../application/market-event.service.js';
 import { parseDevicePoint } from '../domain/region.js';
@@ -35,7 +36,7 @@ export class MarketEventInterceptor implements NestInterceptor {
       MARKET_SIGNAL,
       context.getHandler(),
     );
-    if (spec === undefined) return next.handle();
+    if (spec === undefined || isCheckTraffic()) return next.handle();
     const request = context.switchToHttp().getRequest<Request>();
     return next.handle().pipe(
       tap(() => {

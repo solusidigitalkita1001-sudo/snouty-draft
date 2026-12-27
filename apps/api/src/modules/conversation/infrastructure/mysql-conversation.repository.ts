@@ -39,6 +39,7 @@ export class MysqlConversationRepository implements ConversationRepository {
     owner: ConversationOwner;
     language: Locale;
     projectId?: string | null;
+    isCheck?: boolean;
   }): Promise<void> {
     await this.database.db.insert(conversations).values({
       id: row.id,
@@ -46,6 +47,7 @@ export class MysqlConversationRepository implements ConversationRepository {
       ownerId: row.owner.id,
       language: row.language,
       projectId: row.projectId ?? null,
+      isCheck: row.isCheck ?? false,
     });
   }
 

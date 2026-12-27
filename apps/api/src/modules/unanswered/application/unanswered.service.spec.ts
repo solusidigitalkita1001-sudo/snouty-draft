@@ -14,6 +14,7 @@ import {
   type StoredSentence,
   type UnansweredSentenceRepository,
 } from '../domain/unanswered-sentence.js';
+import { asCheckTraffic } from '../../../shared/http/check-traffic.js';
 import { UnansweredService } from './unanswered.service.js';
 
 const NOW = new Date('2026-12-11T14:37:21.456Z');
@@ -168,6 +169,20 @@ describe('UnansweredService.store', () => {
 });
 
 describe('UnansweredService.record', () => {
+  it('pertanyaan dari uji rutin tidak dicatat (P42-52)', async () => {
+    const { svc, repository } = service();
+    const turn = {
+      sentence: 'pippo itu apa?',
+      reason: 'no_source',
+      intent: null,
+      topic: null,
+    } as const;
+    asCheckTraffic(() => svc.record(turn));
+    svc.record({ ...turn, sentence: 'pipa buat ac ada?' });
+    await vi.waitFor(() => expect(repository.rows).toHaveLength(1));
+    expect(repository.rows[0]?.sentence).toBe('pipa buat ac ada?');
+  });
+
   it('penyimpanan yang gagal tidak melempar, dan kalimatnya tidak masuk log', async () => {
     const repository = new MemoryRepository();
     repository.insert = vi.fn(async () => {

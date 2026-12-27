@@ -14,6 +14,7 @@
 
 import { DEFAULT_LOCALE, type Locale } from '@snouty/shared-types';
 import type { AssistantCard, ConversationStatus } from '@snouty/shared-types';
+import { isCheckTraffic } from '../../../shared/http/check-traffic.js';
 import { ulid } from '../../../shared/ulid.js';
 import {
   ConversationNotFoundError,
@@ -55,7 +56,7 @@ export class ConversationService {
   ): Promise<ConversationRow> {
     if (projectId !== null) await this.ownedProject(projectId, owner);
     const id = ulid();
-    await this.repository.create({ id, owner, language, projectId });
+    await this.repository.create({ id, owner, language, projectId, isCheck: isCheckTraffic() });
     if (projectId !== null) await this.projects?.touch(projectId);
     return this.owned(id, owner);
   }

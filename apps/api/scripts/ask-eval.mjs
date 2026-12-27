@@ -34,7 +34,7 @@ function session() {
   return async (method, path, body) => {
     const r = await fetch(base + path, {
       method,
-      headers: { 'content-type': 'application/json', cookie },
+      headers: { 'content-type': 'application/json', 'x-snouty-check': '1', cookie },
       body: body ? JSON.stringify(body) : undefined,
     });
     const set = r.headers.getSetCookie?.() ?? [];

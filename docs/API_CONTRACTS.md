@@ -176,6 +176,7 @@ dihilangkan dari respons. UI perlu tahu bedanya antara "tidak ada datanya" dan "
 | `GET`    | `/feedback?conversationId=`                         | penilaian yang sudah diberikan di percakapan itu                                                                                                                                                                  |
 | `GET`    | `/internal/feedback?days=30\|90&view=open\|handled` | `admin`, `domain_expert`; jumlah jempol dan balasan berjempol bawah dengan kontak diredaksi                                                                                                                       |
 | `POST`   | `/internal/feedback/handled`                        | `{ messageId, handled }`                                                                                                                                                                                          |
+| `GET`    | `/internal/usage?month=YYYY-MM`                     | `admin`; angka sebulan (WIB) dibanding target. Tanpa `month`: bulan berjalan                                                                                                                                      |
 
 ### Internal (semua butuh peran + audit)
 

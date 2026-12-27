@@ -605,3 +605,29 @@ export const fetchFeedback = (days: number, view: UnansweredView) =>
 
 export const markFeedbackHandled = (messageId: string, handled: boolean) =>
   send('POST', `${BASE}/feedback/handled`, { messageId, handled });
+
+// ── Target (P42-52) ─────────────────────────────────────────────────────────
+
+export type TargetKey = 'consultations' | 'accounts' | 'reports' | 'won' | 'wrong';
+
+export interface TargetResult {
+  readonly key: TargetKey;
+  readonly unit: 'count' | 'percent';
+  /** `null` = belum ada pembaginya bulan itu. */
+  readonly value: number | null;
+  readonly target: number;
+  readonly met: boolean | null;
+  readonly part: number;
+  readonly total: number | null;
+}
+
+export interface UsageReport {
+  readonly month: string;
+  readonly currentMonth: string;
+  readonly beforeTargets: boolean;
+  readonly targets: readonly TargetResult[];
+}
+
+/** Tanpa bulan: bulan berjalan menurut server. */
+export const fetchUsage = (month: string | null) =>
+  get<UsageReport>(`${BASE}/usage${month === null ? '' : `?month=${month}`}`);

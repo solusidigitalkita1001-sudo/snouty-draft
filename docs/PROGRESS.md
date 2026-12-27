@@ -52,7 +52,7 @@ Last updated: 2026-12-26 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 51/51        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 52/52        |
 
 ## Blockers
 
@@ -7376,6 +7376,14 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       Manual book memuat cari konsultasi, menilai jawaban, Penilaian jawaban, dan memuat katalog,
       dengan foto layar baru. Daftar endpoint di FRD dicocokkan dengan controller: yang tidak ada
       di kode dihapus, yang belum tertulis ditambahkan.
+
+- [x] P42-52 Percakapan uji tidak dihitung, dan layar Target
+
+      Uji rutin sesudah rilis menghasilkan ribuan percakapan yang tercampur dengan pelanggan di data
+      pasar dan pertanyaan tak terjawab. Sekarang uji mengirim header `x-snouty-check: 1`:
+      percakapannya ditandai (`conversations.is_check`, migration 0041) dan tidak dicatat di mana pun.
+      Layar `/internal/targets` (admin) membandingkan lima angka sebulan dengan target yang disetujui
+      2026-12-27. Percakapan akun internal juga tidak dihitung. Arti tiap angka: OQ-113.
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU

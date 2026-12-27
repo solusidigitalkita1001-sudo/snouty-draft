@@ -22,7 +22,7 @@ export function Kpi({
   share?: string;
   /** Porsi yang sama sebagai pita tipis; tanpa ini kartunya tidak berpita. */
   ratio?: number;
-  detail?: string;
+  detail?: ReactNode;
   /** Kelas tambahan untuk keterangan — mis. kutipan panjang yang dibatasi dua baris. */
   detailClassName?: string | undefined;
   lead?: boolean;
