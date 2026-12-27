@@ -26,6 +26,14 @@ const NUM = String.raw`(\d{1,3}(?:\.\d{3})+(?!\d)|\d+(?:[.,]\d+)?)`;
 /** Tinggi dalam meter dengan dua desimal: 12 × 3,2 m adalah 38,4 m, bukan 38,400000000000006. */
 const metres = (value: number): number => Math.round(value * 100) / 100;
 
+const SOURCE_SUBJECT =
+  /sumber|sungai|sumur|embung|kolam|mata air|pdam|river|source|\bwell\b|pond|spring/;
+const DESTINATION_SUBJECT =
+  /tandon|toren|tujuan|lahan|rumah|reservoir|bak|gedung|atas|tank|destination|\bland\b|field|house|building/;
+/** Memompa air sebagai pekerjaannya, bukan menanyakan atau meniadakan pompanya. */
+const PUMPS_WATER =
+  /\b(?:me|di)?mompa\b|\bdipompa\b|\bpompa(?:in)? air\b|\bpump(?:ing|ed)? (?:the )?water\b/;
+
 /** Satuan panjang sebagai kelompok tangkap — posisinya sama dengan "(m|meter)" yang lama. */
 const M = String.raw`(m|meters?|metres?)`;
 
@@ -99,20 +107,28 @@ export function extractTechnicalContext(
   // Tinggi statis positif = tujuan lebih tinggi dari sumber (harus dinaikkan). Subjek kalimat
   // menentukan tandanya: "sungainya 4 m lebih rendah" dan "tandonnya 12 m lebih tinggi"
   // keduanya positif; "sumbernya 4 m lebih tinggi" negatif (gravitasi).
+  /**
+   * Beda tinggi tanpa subjeknya sendiri di kalimat yang MEMOMPA air: airnya dinaikkan, ke arah mana
+   * pun katanya. "Pump water from a river, 150 m away, 10 m higher" dulu terbaca sungainya yang
+   * lebih tinggi, dan hasilnya aliran gravitasi tanpa pompa (produksi 2026-12-27). Subjek yang
+   * disebut di potongan kalimatnya sendiri ("sumbernya 10 m lebih tinggi") tetap menang.
+   */
+  const lifted = (at: number): boolean => {
+    const soFar = text.slice(0, at);
+    const clause = soFar.slice(Math.max(...[',', ';', '.'].map((c) => soFar.lastIndexOf(c))) + 1);
+    if (SOURCE_SUBJECT.test(clause) || DESTINATION_SUBJECT.test(clause)) return false;
+    return PUMPS_WATER.test(soFar) || (caseId === 'pump_transfer' && !SOURCE_SUBJECT.test(soFar));
+  };
   const staticHead = (
     meters: number,
     lowerWord: boolean,
     before: string,
     fromTo = false,
+    at = 0,
   ): number => {
+    if (lifted(at)) return meters;
     const destinationSubject =
-      (/tandon|toren|tujuan|lahan|rumah|reservoir|bak|gedung|atas|tank|destination|\bland\b|field|house|building/.test(
-        before,
-      ) ||
-        fromTo) &&
-      !/sumber|sungai|sumur|embung|kolam|mata air|pdam|river|source|\bwell\b|pond|spring/.test(
-        before,
-      );
+      (DESTINATION_SUBJECT.test(before) || fromTo) && !SOURCE_SUBJECT.test(before);
     const sourceLower = destinationSubject ? !lowerWord : lowerWord;
     return sourceLower ? meters : -meters;
   };
@@ -126,7 +142,7 @@ export function extractTechnicalContext(
       // Kalimat Inggris "from <sumber> to <tujuan>, … 12 m higher": beda tinggi itu milik tujuan.
       // Urutan itu bisa lebih jauh dari 30 karakter, jadi dibaca dari seluruh awal kalimat.
       const fromTo = /\bfrom\b[^.]*\bto\b/.test(text.slice(0, m.index));
-      add('static_head', staticHead(num(m[1]!), lowerWord, before, fromTo), m[0], 'm');
+      add('static_head', staticHead(num(m[1]!), lowerWord, before, fromTo, m.index), m[0], 'm');
     },
   );
   // Klitik "-nya" dan kata sambung ("jadi", "menjadi", "sekitar") boleh di antara penanda dan angka:
@@ -142,7 +158,12 @@ export function extractTechnicalContext(
       // Penanda netral ("beda tinggi 15 m", "naik 15 m") berarti air dinaikkan sejauh itu: positif.
       if (term === 'lebih rendah' || term === 'lebih tinggi') {
         const before = text.slice(Math.max(0, m.index - 30), m.index);
-        add('static_head', staticHead(num(m[2]!), term === 'lebih rendah', before), m[0], 'm');
+        add(
+          'static_head',
+          staticHead(num(m[2]!), term === 'lebih rendah', before, false, m.index),
+          m[0],
+          'm',
+        );
       } else {
         // Penanda netral berarti air dinaikkan — KECUALI kalimatnya menyebut arahnya tepat
         // setelah angkanya. "Beda tinggi 40 meter turun ke permukiman" adalah jaringan gravitasi;

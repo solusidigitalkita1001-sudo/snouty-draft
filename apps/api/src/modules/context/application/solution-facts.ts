@@ -452,7 +452,7 @@ export function simpleSolutionReason(solution: ActiveSolution, locale: Locale): 
 }
 
 /** Kalimat jejak ENG-501 ("Dicoba 10 ukuran; …"), penanda ukuran yang dipilih dengan mencoba. */
-const TRIED_SIZES = /\b(?:Dicoba|Tried) \d+/;
+const TRIED_SIZES = /\bDicoba \d+|\b\d+ sizes were tried/;
 
 /**
  * Pertanyaan TEKANAN atas solusi yang sudah dihitung ("berapa bar di keran paling atas?"): baris

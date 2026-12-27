@@ -7335,6 +7335,13 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       bila angkanya tidak persis sama, yang tersimpan yang dipakai (`solution-language.ts`). Dari 10
       kalimat bahan yang benar-benar baru, 8 terbaca benar. Uji pemahaman tetap 279 dari 287.
 
+- [x] P42-47 Air yang dipompa ke tempat "10 m lebih tinggi" tidak lagi terbaca turun
+
+      "Pump water from a river, 150 m away, 10 m higher" dibaca sungainya yang lebih tinggi, jadi
+      hasilnya aliran gravitasi tanpa pompa. Beda tinggi tanpa subjek di kalimat yang memompa air
+      kini berarti airnya dinaikkan; "sumbernya 10 m lebih tinggi" tetap gravitasi. Alasan ukuran
+      pipa juga muncul di jawaban Inggris.
+
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.

@@ -177,6 +177,24 @@ describe('extractTechnicalContext — beda tinggi (laporan pemilik 2026-10-08)',
     expect(f).not.toHaveProperty('route_length');
   });
 
+  it('air yang dipompa dinaikkan bila beda tingginya tanpa subjek; subjek yang disebut tetap menang', () => {
+    for (const text of [
+      'I need to pump water from a river, 2 l/s, 150 m away, 10 m higher',
+      'mau pompa air dari sungai, debit 2 l/s, jarak 150 m, 10 m lebih tinggi',
+      'mau mompa dari sungai, jarak 150 m, lebih tinggi 10 m',
+      '10 m lebih tinggi',
+    ]) {
+      expect(facts(text, 'pump_transfer'), text).toMatchObject({ static_head: 10 });
+    }
+    for (const text of [
+      'mau pompa air ke rumah, sumbernya 10 m lebih tinggi',
+      'dari mata air 150 m, 10 m lebih tinggi',
+      'dari mata air 150 m, 10 m lebih tinggi, perlu pompa air ga?',
+    ]) {
+      expect(facts(text, 'pump_transfer'), text).toMatchObject({ static_head: -10 });
+    }
+  });
+
   it('"lebih rendah/lebih tinggi" tetap menentukan arah dari subjek kalimat', () => {
     expect(facts('sungainya 4 m lebih rendah', 'pump_transfer')).toMatchObject({ static_head: 4 });
     expect(facts('sumbernya 6 m lebih tinggi', 'pump_transfer')).toMatchObject({ static_head: -6 });

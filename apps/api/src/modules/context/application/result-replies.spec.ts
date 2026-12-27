@@ -158,6 +158,19 @@ describe('jelaskan hasilnya', () => {
     expect(reply).toContain('melayani semua alat');
     expect(reply).toContain('0,13 bar');
   });
+  it('jejak hitungan berbahasa Inggris juga dijelaskan artinya', () => {
+    const reply = resultReply(
+      'overview',
+      '',
+      house({
+        systemLines: [
+          line('main', 'Main pipe', '1¼"', '10 sizes were tried; 1¼" is the smallest.'),
+        ],
+      }),
+      'en',
+    );
+    expect(reply).toContain('Why 1¼" for the main pipe: it is the smallest size');
+  });
   it('kasus teknis satu jalur: judulnya cukup, dan yang dibawa airnya, bukan alat', () => {
     const reply = ask(
       'overview',
