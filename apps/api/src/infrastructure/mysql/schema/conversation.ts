@@ -70,6 +70,8 @@ export const conversations = mysqlTable(
     marketRecordedAt: datetime('market_recorded_at', { fsp: 3 }),
     /** Percakapan uji rutin (0041, P42-52), tidak dihitung sebagai pemakaian. */
     isCheck: boolean('is_check').notNull().default(false),
+    /** Pertanyaan pertama yang terjawab (0042, P42-53); NULL = belum ada. */
+    answeredAt: datetime('answered_at', { fsp: 3 }),
 
     createdAt: createdAt(),
     updatedAt: datetime('updated_at', { fsp: 3 })

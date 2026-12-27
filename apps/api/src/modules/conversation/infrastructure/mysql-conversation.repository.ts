@@ -174,6 +174,13 @@ export class MysqlConversationRepository implements ConversationRepository {
       .where(eq(conversations.id, message.conversationId));
   }
 
+  async markAnswered(id: string, at: Date): Promise<void> {
+    await this.database.db
+      .update(conversations)
+      .set({ answeredAt: at, updatedAt: sql`${conversations.updatedAt}` })
+      .where(and(eq(conversations.id, id), isNull(conversations.answeredAt)));
+  }
+
   async setMessageIntent(messageId: string, intent: string): Promise<void> {
     await this.database.db.update(messages).set({ intent }).where(eq(messages.id, messageId));
   }

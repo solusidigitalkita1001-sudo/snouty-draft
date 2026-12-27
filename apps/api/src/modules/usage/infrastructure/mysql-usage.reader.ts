@@ -12,7 +12,7 @@ export class MysqlUsageReader implements UsageReader {
   async count(start: Date, end: Date): Promise<UsageCounts> {
     const [from, to] = [utc(start), utc(end)];
     const customers = sql`
-      SELECT c.id, c.owner_kind, c.owner_id, c.created_at FROM conversations c
+      SELECT c.id, c.owner_kind, c.owner_id, c.created_at, c.answered_at FROM conversations c
       WHERE c.created_at >= ${from} AND c.created_at < ${to} AND c.is_check = 0
         AND NOT (c.owner_kind = 'user'
           AND EXISTS (SELECT 1 FROM user_roles r WHERE r.user_id = c.owner_id))`;
@@ -22,7 +22,7 @@ export class MysqlUsageReader implements UsageReader {
       this.one(sql`
         SELECT COUNT(*) AS started,
           COALESCE(SUM(${solved}), 0) AS withSolution,
-          COALESCE(SUM(${solved} OR EXISTS (
+          COALESCE(SUM(b.answered_at IS NOT NULL OR ${solved} OR EXISTS (
             SELECT 1 FROM technical_handoffs h WHERE h.conversation_id = b.id)), 0) AS finished,
           COALESCE(SUM(EXISTS (
             SELECT 1 FROM recommendations r JOIN reports p ON p.recommendation_id = r.id

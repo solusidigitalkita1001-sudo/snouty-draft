@@ -34,6 +34,7 @@ function turn(videos: readonly VideoCardItem[] = [VIDEO]) {
     rename: vi.fn(async () => undefined),
     appendUserMessage: vi.fn(async () => ({ id: 'MSG_USER' })),
     tagIntent: vi.fn(async () => undefined),
+    markAnswered: vi.fn(async () => undefined),
     projectContext: vi.fn(async () => null),
     adoptLanguage: vi.fn(async () => undefined),
     appendAssistantMessage: vi.fn(

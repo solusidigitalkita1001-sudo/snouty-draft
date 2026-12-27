@@ -240,4 +240,25 @@ describe('label intent pesan di MySQL (P26-02, 0026)', () => {
     expect(intentOf(card.id)).toBe('clarification_answer');
     expect(intentOf(typed.id)).toBe('price_question');
   });
+
+  it('waktu terjawab dicatat sekali dan tidak menggeser urutan riwayat (P42-53)', async () => {
+    const conversation = await service.create(GUEST);
+    const read = async () =>
+      (
+        await fixture.db
+          .select({ answeredAt: conversations.answeredAt, updatedAt: conversations.updatedAt })
+          .from(conversations)
+          .where(eq(conversations.id, conversation.id))
+      )[0]!;
+    const before = await read();
+    expect(before.answeredAt).toBeNull();
+
+    await service.markAnswered(conversation.id);
+    const first = await read();
+    expect(first.answeredAt).toBeInstanceOf(Date);
+    await new Promise((done) => setTimeout(done, 20));
+    await service.markAnswered(conversation.id);
+    expect(await read()).toEqual(first);
+    expect(first.updatedAt).toEqual(before.updatedAt);
+  });
 });

@@ -110,6 +110,8 @@ export interface ConversationRepository {
   }): Promise<void>;
 
   /** Label pemahaman ditulis setelah giliran dipahami (P26-02) — tidak mengubah urutan riwayat. */
+  /** Pertanyaan pertama yang terjawab; panggilan berikutnya tidak mengubahnya. */
+  markAnswered(id: string, at: Date): Promise<void>;
   setMessageIntent(messageId: string, intent: string): Promise<void>;
 
   listMessages(conversationId: string): Promise<readonly MessageRow[]>;

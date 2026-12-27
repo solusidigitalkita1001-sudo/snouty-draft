@@ -192,6 +192,11 @@ export class ConversationService {
     await this.repository.setMessageIntent(messageId, intent);
   }
 
+  /** Percakapan ini pernah menjawab sebuah pertanyaan (P42-53). */
+  async markAnswered(id: string): Promise<void> {
+    await this.repository.markAnswered(id, new Date());
+  }
+
   /** Dipakai pipeline Fase 4 — aktor tidak diperiksa karena pemanggilnya sistem. */
   async appendAssistantMessage(
     id: string,

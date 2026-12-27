@@ -85,6 +85,7 @@ it('menghitung percakapan, akun baru, laporan, penawaran, dan jawaban yang dinil
     conversation('C3', 'user', 'NEW'),
     conversation('C4', 'user', 'OLD'),
     conversation('C5', 'guest', 'G3'),
+    conversation('C6', 'guest', 'G7', { answered_at: '2027-01-10 03:01:00' }),
     // Tidak dihitung: uji rutin, akun internal, bulan lain.
     conversation('X1', 'guest', 'G4', { is_check: 1 }),
     conversation('X2', 'user', 'STAFF'),
@@ -145,8 +146,9 @@ it('menghitung percakapan, akun baru, laporan, penawaran, dan jawaban yang dinil
   await insert('feedback', [rated('M1', 'wrong'), rated('M2', 'incomplete'), rated('M3', 'wrong')]);
 
   expect(await new MysqlUsageReader(fixture).count(FROM, TO)).toEqual({
-    started: 5,
-    finished: 4,
+    started: 6,
+    // C1, C3, C4 bersolusi, C2 ke tim teknis, C6 hanya bertanya dan terjawab; C5 tidak selesai.
+    finished: 5,
     withSolution: 3,
     withReport: 1,
     // G1 masih tamu, NEW mendaftar sesudah melihat solusinya; OLD hanya masuk lagi.

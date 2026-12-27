@@ -432,20 +432,24 @@ export class MessageService {
     if (questions !== null) {
       const answers: (readonly AssistantStreamEvent[])[] = [];
       for (const { understanding, kind } of questions) {
-        answers.push(
-          kind === 'company'
-            ? (
-                await runCompanyQuestion(this.company ?? NO_COMPANY_KNOWLEDGE, {
-                  messageId,
-                  understanding,
-                  subject: undefined,
-                  locale,
-                })
-              ).events
-            : await askProduct(understanding.text, understanding, (reason) =>
-                this.noteUnanswered(understanding.text, reason, understanding),
-              ),
-        );
+        let unanswered: UnansweredReason | undefined;
+        if (kind === 'company') {
+          const result = await runCompanyQuestion(this.company ?? NO_COMPANY_KNOWLEDGE, {
+            messageId,
+            understanding,
+            subject: undefined,
+            locale,
+          });
+          unanswered = result.unanswered;
+          answers.push(result.events);
+        } else {
+          answers.push(
+            await askProduct(understanding.text, understanding, (reason) => {
+              unanswered = reason;
+            }),
+          );
+        }
+        this.noteAnswer(conversationId, understanding.text, unanswered, understanding);
       }
       const reply = answers.map(textOf).join('\n\n');
       const cards = uniqueCards(answers.flatMap(cardsOf));
@@ -731,7 +735,7 @@ export class MessageService {
         locale,
       });
       timer.mark('answer');
-      this.noteUnanswered(spoken, result.unanswered, u);
+      this.noteAnswer(conversationId, spoken, result.unanswered, u);
       await this.rememberSubject(conversationId, state, result.subject);
       await this.conversations.appendAssistantMessage(
         conversationId,
@@ -752,7 +756,7 @@ export class MessageService {
         unanswered = reason;
       });
       timer.mark('answer');
-      this.noteUnanswered(spoken, unanswered, u);
+      this.noteAnswer(conversationId, spoken, unanswered, u);
       // Subjek berganti ke produk yang disebut — pergantian topik yang disengaja pengguna.
       const subject = productSubject(
         // Keluarga katalog yang disebut ("fitting hdpe") lebih tepat dari bahan saja ("hdpe"):
@@ -889,6 +893,23 @@ export class MessageService {
       reason,
       intent: u.intent?.label ?? null,
       topic: u.knowledgeTopics[0] ?? u.productAspect ?? u.companyTopic ?? null,
+    });
+  }
+
+  /**
+   * Hasil sebuah pertanyaan produk, perusahaan, atau pengetahuan pipa. `knowledge_gap` tetap
+   * terjawab: yang belum ada hanya data resminya. Percakapannya lalu dihitung selesai (P42-53).
+   */
+  private noteAnswer(
+    conversationId: string,
+    sentence: string,
+    reason: UnansweredReason | undefined,
+    u: MessageUnderstanding,
+  ): void {
+    this.noteUnanswered(sentence, reason, u);
+    if (reason !== undefined && reason !== 'knowledge_gap') return;
+    void this.conversations.markAnswered(conversationId).catch((error: unknown) => {
+      this.logger?.warn({ err: error, conversationId }, 'percakapan terjawab tidak tercatat');
     });
   }
 

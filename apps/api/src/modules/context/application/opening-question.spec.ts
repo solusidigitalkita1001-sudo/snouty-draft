@@ -26,6 +26,7 @@ function chat(intent = 'PRODUCT_LOOKUP') {
         return { id: 'M' };
       }),
       tagIntent: vi.fn(async () => undefined),
+      markAnswered: vi.fn(async () => undefined),
       projectContext: vi.fn(async () => null),
       adoptLanguage: vi.fn(),
       appendAssistantMessage: vi.fn(async (_c: string, text: string) => {

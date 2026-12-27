@@ -54,6 +54,7 @@ function fakes() {
       rows.set(id, { ...rows.get(id)!, title });
     },
     async updateStatus() {},
+    async markAnswered() {},
     async setPinned(id, pinned) {
       rows.set(id, { ...rows.get(id)!, pinnedAt: pinned ? tick() : null });
     },

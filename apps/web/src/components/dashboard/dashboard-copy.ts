@@ -397,7 +397,7 @@ export const DASHBOARD_COPY = {
     },
     detail: {
       consultations: (_part: string, total: string) =>
-        `Dari ${total} percakapan yang dimulai. Selesai berarti sampai ke solusi atau dikirim ke tim teknis.`,
+        `Dari ${total} percakapan yang dimulai. Selesai berarti pertanyaannya terjawab, sampai ke solusi, atau dikirim ke tim teknis.`,
       accounts: (part: string, total: string) => `${part} dari ${total} tamu yang sampai ke solusi`,
       reports: (part: string, total: string) =>
         `${part} dari ${total} percakapan yang sampai ke solusi`,
@@ -925,7 +925,7 @@ export const DASHBOARD_COPY_EN: CopyShape<typeof DASHBOARD_COPY> = {
     },
     detail: {
       consultations: (_part: string, total: string) =>
-        `Of ${total} consultations started. Completed means a solution, or sent to the technical team.`,
+        `Of ${total} consultations started. Completed means a question answered, a solution reached, or sent to the technical team.`,
       accounts: (part: string, total: string) =>
         `${part} of ${total} guests who reached a solution`,
       reports: (part: string, total: string) =>

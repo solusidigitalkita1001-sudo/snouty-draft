@@ -341,6 +341,7 @@ describe('MessageService → pencatat', () => {
       rename: vi.fn(async () => undefined),
       appendUserMessage: vi.fn(async () => ({ id: 'MSG_USER' })),
       tagIntent: vi.fn(async () => undefined),
+      markAnswered: vi.fn(async () => undefined),
       projectContext: vi.fn(async () => null as { name: string; notes: string } | null),
       adoptLanguage: vi.fn(async () => undefined),
       appendAssistantMessage: vi.fn(async () => undefined),
@@ -400,6 +401,25 @@ describe('MessageService → pencatat', () => {
     for (const [turn] of record.mock.calls as [{ sentence: string }][]) {
       expect(turn.sentence).toBe('apa itu xyz?');
     }
+  });
+
+  it('hanya pertanyaan yang terjawab yang menjadikan percakapannya selesai (P42-53)', async () => {
+    const hot = 'Apakah bisa pipa PVC dipakai untuk air panas pengganti PPR?';
+    const { svc, conversations } = await service({
+      makasih: { intent: 'thanks' },
+      'apa itu xyz?': { intent: 'product_concept' },
+      [hot]: {
+        intent: 'knowledge_question',
+        knowledgeTopics: ['air panas'],
+        families: ['pvc', 'ppr'],
+      },
+    });
+    await svc.handle(CONVERSATION, ACTOR, 'makasih', T0);
+    await svc.handle(CONVERSATION, ACTOR, 'apa itu xyz?', T0);
+    expect(conversations.markAnswered).not.toHaveBeenCalled();
+
+    await svc.handle(CONVERSATION, ACTOR, hot, T0);
+    expect(conversations.markAnswered).toHaveBeenCalledWith(CONVERSATION);
   });
 
   it('giliran yang terjawab tidak sampai ke pencatat', async () => {

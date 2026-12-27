@@ -6,7 +6,7 @@ export const USAGE_READER = Symbol('USAGE_READER');
 
 export interface UsageCounts {
   readonly started: number;
-  /** Sampai ke solusi, atau diserahkan ke tim teknis. */
+  /** Pertanyaannya terjawab, sampai ke solusi, atau diserahkan ke tim teknis. */
   readonly finished: number;
   /** Tamu yang sampai ke solusi sebelum punya akun. */
   readonly guestsWithSolution: number;
