@@ -1388,7 +1388,7 @@
     },
     {
       "text": "ukuran pipa buat kloset berapa?",
-      "topics": ["pipa pembuangan"],
+      "topics": ["ukuran pipa wc"],
       "source": "audit 2026-10-19"
     },
     {
@@ -3270,14 +3270,79 @@
       "topics": ["ketahanan kimia"]
     },
     {
-      "source": "daftar pertanyaan tak terjawab, 2026-12-27",
-      "text": "tutup tandon gw pecah, beli di mana ya",
-      "topics": ["toren dan keran"]
-    },
-    {
       "text": "pralon yang dipakai buat air got yang mana",
       "topics": ["pipa got"],
       "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "pipa item itu dipakenya buat apaan",
+      "topics": ["pipa hitam"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "black pipe is for what?",
+      "topics": ["pipa hitam"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "pipa di bawah ubin pecah, perlu ngebobok lantainya ga",
+      "topics": ["bocor di bawah lantai"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "leak below my floor tiles, must I tear them up?",
+      "topics": ["bocor di bawah lantai"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "pipa kotoran di rumah kepasang datar, benerinnya gimana",
+      "topics": ["kemiringan salah pasang"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "my waste pipe was fitted with no slope, can it be fixed?",
+      "topics": ["kemiringan salah pasang"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "rencana ningkat rumah, tandonnya mesti dipindah lebih tinggi ga",
+      "topics": ["toren tambah lantai"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "adding another storey, is my tank still high enough?",
+      "topics": ["toren tambah lantai"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "tutup tandon gw pecah, beli di mana ya",
+      "topics": ["tutup toren"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "lid of my water tank is gone, where to buy",
+      "topics": ["tutup toren"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "mau liat video pemasangannya ada ga",
+      "topics": ["video tutorial"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "any how-to videos I can watch?",
+      "topics": ["video tutorial"],
+      "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "brp ukurn pipa bwt wc",
+      "topics": ["ukuran pipa wc"],
+      "source": "ejaan singkat, 2026-12-28"
+    },
+    {
+      "text": "bang pipa bwt kloset ukrn brp ya",
+      "topics": ["ukuran pipa wc"],
+      "source": "ejaan singkat, 2026-12-28"
     }
   ]
 }

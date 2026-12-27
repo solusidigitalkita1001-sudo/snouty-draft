@@ -21,6 +21,25 @@ const lexicon = new EntityLexicon(
 );
 
 describe('EntityLexicon', () => {
+  it('singkatan ditulis utuh per kata; yang tidak terdaftar dibiarkan', () => {
+    const spelling = new EntityLexicon(
+      VocabularySchema.parse({
+        ownBrand: ['pralon'],
+        productFamilies: {},
+        competitorBrands: [],
+        competitorReferences: [],
+        requirementEntities: [],
+        abbreviations: { brp: 'berapa', bwt: 'buat' },
+      }),
+    );
+    expect(spelling.spellOut('Brp ukuran pipa bwt wc lt 2?')).toBe(
+      'berapa ukuran pipa buat wc lantai 2?',
+    );
+    expect(spelling.spellOut('toren 1000 lt 2 buah')).toBe('toren 1000 lt 2 buah');
+    expect(spelling.spellOut('lt 120 m2 lb 90 m2')).toBe('lt 120 m2 lb 90 m2');
+    expect(spelling.spellOut('bwtan sendiri 1/2"')).toBe('bwtan sendiri 1/2"');
+  });
+
   it('keluarga produk: kanonis, urut kemunculan, alias terpanjang menang ("pvc aw" bukan "pvc" + "aw")', () => {
     expect(lexicon.productFamilies('apa bedanya HDPE sama PVC AW?')).toEqual(['hdpe', 'pvc aw']);
     expect(lexicon.productFamilies('pipa AW ada ukuran 3/4?')).toEqual(['pvc aw']);

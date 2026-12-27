@@ -94,18 +94,19 @@ export class UnderstandingService {
       await this.readiness;
     }
     if (!this.ready) return unavailableUnderstanding(message, this.lexicon);
+    const spelled = this.lexicon.spellOut(message);
     let query: Float32Array;
     let masked: Float32Array;
     try {
-      query = await this.encodeQuery(message);
-      masked = this.anyMasked ? await this.encodeQuery(maskValues(message)) : query;
+      query = await this.encodeQuery(spelled);
+      masked = this.anyMasked ? await this.encodeQuery(maskValues(spelled)) : query;
     } catch (error) {
       // Penyandi tumbang di tengah jalan: giliran ini tanpa pemahaman semantik, bukan gagal.
       this.logger?.warn({ err: error }, 'penyandi teks tidak terjangkau');
       return unavailableUnderstanding(message, this.lexicon);
     }
 
-    const material = await this.materialStance(message);
+    const material = await this.materialStance(spelled);
     const intent = this.verdict('intent', query);
     const knowledge = this.verdict('knowledge-topic', query);
     return {
@@ -179,7 +180,10 @@ export class UnderstandingService {
   ): Promise<{ readonly encoderId: string; readonly vector: Float32Array } | null> {
     if (!this.ready || !this.encoder) return null;
     try {
-      return { encoderId: this.encoder.id, vector: await this.encodeQuery(message) };
+      return {
+        encoderId: this.encoder.id,
+        vector: await this.encodeQuery(this.lexicon.spellOut(message)),
+      };
     } catch {
       return null;
     }
@@ -252,7 +256,11 @@ export class UnderstandingService {
       let exampleCount = 0;
       for (const catalog of this.byName.values()) {
         if (this.rankers.has(catalog.name as CatalogName)) continue; // sudah dari percobaan sebelumnya
-        const examples = examplesOf(catalog);
+        // Contoh ditulis dengan ejaan yang sama dengan kueri, supaya keduanya sebanding.
+        const examples = examplesOf(catalog).map((e) => ({
+          ...e,
+          text: this.lexicon.spellOut(e.text),
+        }));
         const vectors = await this.vectorsFor(
           examples.map((e) => (catalog.maskValues ? maskValues(e.text) : e.text.toLowerCase())),
         );

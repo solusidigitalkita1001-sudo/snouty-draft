@@ -31,6 +31,17 @@ describe('keluhan dijawab dulu, bukan dibalas formulir', () => {
     expect(asksForAnswerFirst(asked)).toBe(true);
   });
 
+  it('letak alat bukan jumlah lantai bangunannya (P42-57)', () => {
+    const asks = (text: string) =>
+      asksForAnswerFirst(
+        understood(text, { intent: 'requirement_building', knowledgeTopics: ['ukuran pipa wc'] }),
+      );
+    expect(asks('ukuran pipa wc lantai dua berapa')).toBe(true);
+    expect(asks('pipa kamar mandi di lantai tiga ukuran berapa')).toBe(true);
+    expect(asks('rumah dua lantai, pipa wc ukuran berapa')).toBe(false);
+    expect(asks('rumah 2 lantai 3 kamar mandi, pipa wc ukuran berapa')).toBe(false);
+  });
+
   it('keluhan yang menyebut lantainya tetap dijawab', () => {
     const u = understood('rumah saya tingkat 2, lantai atas shower ga keluar air', {
       intent: 'knowledge_question',

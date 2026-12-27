@@ -57,6 +57,11 @@ export const VocabularySchema = z.object({
    * jalur): pesan yang menyebutnya membawa kebutuhan — aturan presedensinya di `context`.
    */
   requirementEntities: z.array(z.string().trim().min(1)),
+  /**
+   * Ejaan singkat → kata utuhnya ("bwt" → "buat"). Hanya singkatan yang artinya satu: "lt" bisa
+   * lantai maupun liter, jadi tidak ikut.
+   */
+  abbreviations: z.record(z.string().trim().min(1), z.string().trim().min(1)).default({}),
 });
 export type Vocabulary = z.infer<typeof VocabularySchema>;
 
@@ -64,6 +69,9 @@ interface Alias {
   readonly canonical: string;
   readonly pattern: RegExp;
 }
+
+/** "lt 2" adalah lantai 2; "1000 lt" liter dan "lt 120 m2" luas tanah, jadi hanya satu angka sesudahnya. */
+const FLOOR_NUMBER = /(?<![\p{L}\d]|\d\s)lt\.?\s?(?=[1-9](?![\d.,]|\s*(?:m\b|m2|m²|x)))/giu;
 
 function escape(alias: string): string {
   return alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*');
@@ -90,6 +98,7 @@ export class EntityLexicon {
   private readonly aliases: ReadonlyMap<string, readonly string[]>;
   private readonly representatives: ReadonlyMap<string, string>;
   private readonly siblings: readonly (readonly Alias[])[];
+  private readonly abbreviations: ReadonlyMap<string, string>;
 
   constructor(vocabulary: Vocabulary) {
     this.families = Object.entries(vocabulary.productFamilies)
@@ -107,6 +116,9 @@ export class EntityLexicon {
           pattern: new RegExp(`(?<![\\d°]\\s?)${bounded(alias)}`, 'i'),
         })),
       ),
+    );
+    this.abbreviations = new Map(
+      Object.entries(vocabulary.abbreviations).map(([k, v]) => [k.toLowerCase(), v]),
     );
     this.knowledgeOnly = new Set(vocabulary.knowledgeOnlyFamilies.map((f) => f.toLowerCase()));
     this.fittings = new Set(vocabulary.fittingFamilies.map((f) => f.toLowerCase()));
@@ -163,6 +175,16 @@ export class EntityLexicon {
       remaining = remaining.replace(new RegExp(pattern.source, 'gi'), ' ');
     }
     return remaining.replace(/\s+/g, ' ').trim();
+  }
+
+  /**
+   * Singkatan ditulis utuh sebelum disandikan. Penyandi tidak mengenal ejaan yang vokalnya dibuang:
+   * "berapa ukuran pipa buat wc" mirip topiknya 0,97, "brp ukurn pipa bwt wc" hanya 0,63 (P42-57).
+   */
+  spellOut(text: string): string {
+    return text
+      .replace(FLOOR_NUMBER, 'lantai ')
+      .replace(/\p{L}+/gu, (word) => this.abbreviations.get(word.toLowerCase()) ?? word);
   }
 
   /** Pesan yang isinya nama produk saja. Tanda tanya dihitung isi: "hdpe?" bertanya. */

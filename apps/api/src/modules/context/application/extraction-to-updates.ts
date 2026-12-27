@@ -1082,6 +1082,20 @@ export function fixturesOnNamedFloor(
   return locatedFixtures(message, floors, nouns);
 }
 
+/** Alat yang letaknya disebut dengan nomor lantai: "wc lantai dua", "keran di lantai 3". */
+const FIXTURE_ON_FLOOR = new RegExp(
+  String.raw`\b(${Object.values(BREAKDOWN_NOUNS).join('|')}|wc|kloset|shower)(?:nya)?\s+(?:di\s+)?(?:lantai|lt)\s*(?:\d{1,2}|${Object.values(NUMBER_WORDS).join('|')})\b`,
+  'gi',
+);
+
+/**
+ * Pesan tanpa letak alatnya. "ukuran pipa wc lantai dua berapa" menyebut wc yang mana, bukan
+ * bangunan berlantai dua, jadi letak itu bukan bukti bahwa pesannya bercerita tentang bangunan.
+ */
+export function withoutFixtureFloors(message: string): string {
+  return message.replace(FIXTURE_ON_FLOOR, '$1');
+}
+
 /** Lantai yang disebut sebagai letak, apa pun yang diletakkan di sana. */
 export function floorNamedAsPlace(
   message: string,

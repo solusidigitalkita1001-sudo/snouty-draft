@@ -12,13 +12,14 @@ import type { TextEncoder } from '../../ai/domain/text-encoder.port.js';
 import { rank } from '../domain/classifier.js';
 import { EntityLexicon } from '../domain/vocabulary.js';
 import { findDataDir, loadUnderstandingData } from '../infrastructure/catalog-files.js';
+import { FileVectorCache } from '../infrastructure/file-vector.cache.js';
 import { UnderstandingService } from './understanding.service.js';
 
 const BASE_URL = process.env['UNDERSTANDING_EVAL_URL'] ?? 'http://127.0.0.1:11434/v1';
 const MODEL = process.env['UNDERSTANDING_EVAL_MODEL'] ?? 'bge-m3';
 
 class OllamaEncoder implements TextEncoder {
-  readonly id = `probe:${MODEL}`;
+  readonly id = `eval:${MODEL}`;
   async encode(texts: readonly string[]): Promise<readonly Float32Array[]> {
     const out: Float32Array[] = [];
     for (let i = 0; i < texts.length; i += 32) {
@@ -84,6 +85,8 @@ it.skipIf(!process.env['PROBE'])(
       data.catalogs,
       new EntityLexicon(data.vocabulary),
       encoder,
+      // Contoh yang tidak berubah tidak disandikan ulang: putaran kedua hitungan detik, bukan menit.
+      new FileVectorCache(process.env['UNDERSTANDING_CACHE_DIR']),
     );
     await service.whenReady();
     const rankUseCase = await useCaseRanker(data, encoder);

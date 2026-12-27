@@ -581,7 +581,11 @@
       "ukuran kolam renang 8x4",
       "gw bingung mau nanya apa",
       "kok dapetnya 1 1/4 inch",
-      "kenapa hasil ukurannya segitu"
+      "kenapa hasil ukurannya segitu",
+      "torennya pindahin ke atap aja",
+      "tolong naikin torennya 2 meter",
+      "toren ditaruh di lantai 3 aja",
+      "move the tank to the third floor"
     ],
     "vp vu": [
       "pipa vp itu apa?",
@@ -1176,7 +1180,6 @@
       "bagaimana memperbaiki pipa bocor?",
       "how do i repair a leaking pipe?",
       "sambungan t bocor dikit dikit",
-      "pipa pecah ketanem di lantai, bongkar ga ya",
       "pipa kena paku gimana",
       "pipa kebor waktu masang rak",
       "pipa di tembok bolong kena bor",
@@ -1263,9 +1266,7 @@
       "pipa wc ke septic tank miringnya berapa cm?",
       "jarak 10 meter ke septic tank turunnya berapa cm",
       "berapa kemiringan pipa buangan?",
-      "what slope does a drain pipe need?",
-      "tukang gw salah pasang kemiringan gimana",
-      "pipa buangan kurang miring dibenerin gimana"
+      "what slope does a drain pipe need?"
     ],
     "bau saluran": [
       "kenapa kamar mandi bau selokan",
@@ -1514,9 +1515,7 @@
       "do you sell water tanks?",
       "does pralon make taps?",
       "apakah pralon menjual toren dan keran?",
-      "does pralon sell tanks and taps?",
-      "tutup toren hilang bisa beli dimana",
-      "beli tutup tandon di mana"
+      "does pralon sell tanks and taps?"
     ],
     "sni vs jis": [
       "apa bedanya sni dan jis?",
@@ -1725,8 +1724,7 @@
       "kalo toren dinaikin?",
       "kalau posisi torennya dinaikkan gimana?",
       "apakah toren yang lebih tinggi menambah tekanan?",
-      "does a higher tank give more pressure?",
-      "nambah lantai 3 toren harus dinaikin?"
+      "does a higher tank give more pressure?"
     ],
     "pralon vs paralon": [
       "bedanya pralon sama paralon apa?",
@@ -2142,7 +2140,9 @@
       "pipa 2 inch cukup buat wc ga",
       "wc jongkok pake pipa berapa inci",
       "kloset duduk pipanya berapa inch",
-      "pipa wc jongkok ukuran berapa"
+      "pipa wc jongkok ukuran berapa",
+      "pipa buat kloset ukuran berapa ya",
+      "ukuran pipa untuk wc di lantai atas berapa"
     ],
     "tutup pipa": [
       "dop pipa 4 inch",
@@ -2590,6 +2590,75 @@
       "pipa bunyi sendiri pas panas terik",
       "kenapa pipa bunyi kretek saat siang?",
       "why do my pipes tick when it gets hot?"
+    ],
+    "pipa hitam": [
+      "pipa hitam buat apa",
+      "pipa hitam itu buat apa",
+      "kegunaan pipa hitam apa",
+      "pipa yang warnanya hitam dipakai di mana",
+      "pipa hitam gulungan itu untuk apa",
+      "what is black pipe used for?",
+      "where do you use black pipe?",
+      "pipa hitam dipakai untuk apa?",
+      "pipa item buat apa",
+      "pipa item tuh gunanya apa"
+    ],
+    "bocor di bawah lantai": [
+      "pipa pecah ketanem di lantai, bongkar ga ya",
+      "pipa bocor di bawah keramik harus bongkar lantai ga",
+      "bocor di dalam lantai, mesti dibobok?",
+      "pipa pecah di bawah cor lantai gimana",
+      "pipa yang tertanam di lantai bocor, harus dibongkar?",
+      "pipe leaking under the floor, do I have to break the tiles?",
+      "a pipe burst under the slab, what now?",
+      "pipa bocor di bawah lantai, harus dibongkar?",
+      "does the floor have to come up for a leaking pipe?"
+    ],
+    "kemiringan salah pasang": [
+      "tukang gw salah pasang kemiringan gimana",
+      "pipa buangan kurang miring dibenerin gimana",
+      "saluran wc miringnya kebalik, harus dibongkar?",
+      "pipa buangan yang sudah dipasang ternyata datar, gimana",
+      "tukang masang pipa pembuangannya kurang miring",
+      "kemiringan pipa buangan salah, perlu bongkar ulang ga",
+      "the drain pipe slopes the wrong way, how do I fix it?",
+      "installer laid the waste pipe too flat, what now?",
+      "kemiringan pipa buangan salah pasang, gimana?",
+      "the drain was laid with the wrong slope, what now?"
+    ],
+    "toren tambah lantai": [
+      "nambah lantai 3 toren harus dinaikin?",
+      "kalau rumah ditingkat torennya harus pindah ke atas ga",
+      "mau nambah lantai, torennya perlu ikut dinaikkan?",
+      "toren sejajar lantai baru, airnya masih nyampe ga",
+      "rumah ditambah satu lantai, toren lama masih cukup tinggi?",
+      "if I add a storey does the tank have to move up?",
+      "will the old tank still reach the new top floor?",
+      "kalau menambah lantai, toren harus dinaikkan?",
+      "if i add a floor, must the tank go higher?"
+    ],
+    "tutup toren": [
+      "tutup toren hilang bisa beli dimana",
+      "beli tutup tandon di mana",
+      "tutup toren pecah, gantinya cari di mana",
+      "penutup tangki air rusak beli di mana",
+      "tutup toren terbang kena angin",
+      "where can I buy a tank lid?",
+      "my water tank cover is broken, where do I get a new one?",
+      "tutup toren hilang, beli di mana?",
+      "where do i buy a replacement tank lid?"
+    ],
+    "video tutorial": [
+      "ada video tutorialnya dimana ?",
+      "ada videonya ga",
+      "bisa lihat videonya di mana",
+      "ada video cara pasangnya?",
+      "punya video tutorial ga",
+      "kirim videonya dong",
+      "is there a video tutorial?",
+      "do you have a video of this?",
+      "where can I watch the video?",
+      "ada video tutorialnya?"
     ]
   }
 }

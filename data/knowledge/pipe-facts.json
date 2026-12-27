@@ -1598,6 +1598,66 @@
       "answerFirst": "always",
       "question": "Kenapa pipa bunyi kretek saat siang?",
       "questionEn": "Why do my pipes tick when it gets hot?"
+    },
+    {
+      "topic": "pipa hitam",
+      "text": "Pipa hitam biasanya HDPE. Yang cocok untuknya:\n\n- **Jalur panjang yang ditanam,** misalnya pipa air ke perumahan atau antar kampung. Pipanya lentur dan sambungannya dilas menyatu.\n- **Jalur terbuka di luar rumah,** karena warna hitamnya tahan matahari.\n\nUntuk di dalam rumah, PVC lebih gampang karena cukup dilem. Sebelum dipakai di jalur bertekanan, cek angka PN yang tertulis di pipanya.",
+      "textEn": "Black pipe is usually HDPE. It suits:\n\n- **Long buried runs,** such as water mains to a housing area or between villages. It is flexible and its joints are fused into one piece.\n- **Exposed outdoor runs,** because the black colour stands up to sunlight.\n\nInside a house PVC is easier because it is simply cemented. Before using it under pressure, check the PN figure printed on the pipe.",
+      "source": "pipe-facts pipa tanam, sinar matahari, sambungan hdpe, tekanan kerja; pipe-knowledge.ts HDPE",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Pipa hitam dipakai untuk apa?",
+      "questionEn": "What is black pipe used for?"
+    },
+    {
+      "topic": "bocor di bawah lantai",
+      "text": "Kalau bocornya pasti di pipa itu, lantainya memang perlu dibuka, tapi cukup di titik bocornya.\n\n1. Tutup stop kran utama supaya air tidak terus keluar. Kalau yang pecah pipa buangan, jangan dipakai dulu.\n2. Cari titiknya sebelum membongkar, misalnya keramik yang paling lembap atau kopong. Kalau ragu, panggil jasa pelacak kebocoran.\n3. Buka di titik itu, potong bagian yang pecah, lalu sambung lagi.\n4. Setelah lemnya kering, nyalakan air dan pastikan tidak rembes. Baru tutup lantainya.\n\nKalau bocornya di banyak tempat, sering lebih praktis menutup jalur lama dan menarik pipa baru lewat dinding atau plafon.",
+      "textEn": "If the leak is definitely in that pipe, the floor does need opening, but only at the leak.\n\n1. Close the main valve so water stops running out. If it is a drain pipe, stop using it for now.\n2. Find the spot before breaking anything, for example the dampest or hollow-sounding tile. If unsure, call a leak detection service.\n3. Open that spot, cut out the broken piece, and join the pipe again.\n4. Once the cement has cured, turn the water on and check it is dry. Only then close the floor.\n\nIf it leaks in many places, it is often easier to cap the old run and lay new pipe through the wall or ceiling.",
+      "source": "pipe-facts perbaikan bocor, waktu kering lem; Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Pipa bocor di bawah lantai, harus dibongkar?",
+      "questionEn": "Does the floor have to come up for a leaking pipe?"
+    },
+    {
+      "topic": "kemiringan salah pasang",
+      "text": "Cek dulu seberapa salah, baru putuskan perlu dibongkar atau tidak.\n\n1. Ukur pakai waterpass. Pipa buangan perlu turun sekitar 2 cm tiap meter ke arah pembuangan.\n2. Tuang seember air. Kalau airnya tertahan atau balik, bagian itu perlu dibetulkan.\n\nCara membetulkannya:\n\n- **Pipanya belum ditutup:** atur lagi klem atau ganjalnya sampai miringnya pas.\n- **Sudah dicor atau miringnya terbalik:** bagian itu harus dipotong dan dipasang ulang, karena sambungan lem tidak bisa dilepas.\n\nMinta tukangnya mengetes dengan air sebelum lantainya ditutup lagi. Angka 2 cm itu acuan International Plumbing Code, belum divalidasi tim teknis Pralon.",
+      "textEn": "Check how far off it is before deciding to break anything.\n\n1. Measure with a spirit level. A drain should fall about 2 cm per metre toward the outlet.\n2. Pour in a bucket of water. If it stands or comes back, that section needs fixing.\n\nHow to fix it:\n\n- **Pipe still open:** adjust the clips or supports until the slope is right.\n- **Already cast in, or sloping backwards:** cut that section out and lay it again, because cemented joints do not come apart.\n\nHave the installer test it with water before the floor is closed. The 2 cm figure is an International Plumbing Code reference, not yet validated by the Pralon technical team.",
+      "source": "pipe-facts kemiringan buangan, membongkar sambungan (kemiringan 2 % dari ENG-602, IPC Tabel 710.1(1)) — REQUIRES_DOMAIN_VALIDATION; Praktik umum instalasi pipa rumah",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Kemiringan pipa buangan salah pasang, gimana?",
+      "questionEn": "The drain was laid with the wrong slope, what now?"
+    },
+    {
+      "topic": "toren tambah lantai",
+      "text": "Perlu, kalau lantai barunya jadi sejajar atau lebih tinggi dari torennya. Air dari toren turun sendiri, jadi toren harus ada di atas keran yang paling tinggi.\n\n- Tiap 1 meter jarak ke bawah menambah kira-kira 0,1 bar. Kalau torennya cuma sedikit di atas lantai baru, shower di sana tetap kecil.\n- Kalau torennya tidak bisa dinaikkan, pasang pompa pendorong untuk lantai atas.\n- Pastikan dudukannya kuat, sebab 1.000 liter air beratnya 1 ton.\n\nMau saya hitungkan? Sebutkan jumlah lantai, kamar mandi, dan tinggi torennya nanti.",
+      "textEn": "Yes, if the new floor ends up level with the tank or above it. Tank water falls by itself, so the tank has to sit above the highest tap.\n\n- Each metre of drop adds roughly 0.1 bar. If the tank is only slightly above the new floor, the shower there stays weak.\n- If the tank cannot be raised, fit a booster pump for the top floor.\n- Make sure the stand is strong, since 1,000 litres of water weighs 1 tonne.\n\nWant me to calculate it? Tell me the number of floors and bathrooms, and how high the tank will be.",
+      "source": "Hidrostatika (1 bar ≈ 10,2 m kolom air; massa jenis air 1 kg/liter); pipe-facts tinggi toren",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Kalau menambah lantai, toren harus dinaikkan?",
+      "questionEn": "If I add a floor, must the tank go higher?"
+    },
+    {
+      "topic": "tutup toren",
+      "text": "Tutup toren bukan produk Pralon. Carinya di toko bangunan atau toko yang menjual merek toren Anda.\n\nCatat merek dan kapasitas yang tertulis di badan torennya, lalu ukur garis tengah lubangnya, karena tiap merek beda ukuran.\n\nSelama belum dapat, tutup rapat dengan penutup sementara dan ikat supaya tidak terbang. Toren yang terbuka cepat berlumut dan jadi tempat nyamuk.",
+      "textEn": "Tank lids are not a Pralon product. Look for one at a building supply store or a shop that sells your tank brand.\n\nNote the brand and capacity printed on the tank and measure the opening, because each brand has its own size.\n\nUntil you have one, cover it tightly with something temporary and tie it down. An open tank grows algae and breeds mosquitoes.",
+      "source": "Katalog aktif Pralon erp-2026-10-06 (tidak memuat toren atau tutupnya); pipe-facts lumut di pipa; Praktik umum instalasi pipa rumah",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Tutup toren hilang, beli di mana?",
+      "questionEn": "Where do I buy a replacement tank lid?"
+    },
+    {
+      "topic": "video tutorial",
+      "text": "Kalau ada video Pralon yang cocok, videonya muncul di bawah jawaban saya. Kalau tidak muncul, berarti belum ada.\n\nLangkahnya bisa saya tuliskan. Mau yang mana?\n\n- Menyambung pipa PVC dengan lem\n- Memasang seal tape di sambungan drat\n- Memperbaiki pipa yang bocor\n- Menambah keran baru",
+      "textEn": "If there is a matching Pralon video, it appears below my answer. If none appears, there is not one yet.\n\nI can write the steps out instead. Which one do you need?\n\n- Joining PVC pipe with cement\n- Wrapping thread tape on a threaded joint\n- Repairing a leaking pipe\n- Adding a new tap",
+      "source": "Layar jawaban SNOUTY (docs/VIDEO_RECOMMENDATION.md); pipe-facts sambungan lem, seal tape, perbaikan bocor, nambah keran",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Ada video tutorialnya?",
+      "questionEn": "Is there a video tutorial?"
     }
   ]
 }

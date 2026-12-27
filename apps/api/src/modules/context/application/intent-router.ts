@@ -35,7 +35,7 @@ import {
 } from '../domain/subject.js';
 import type { ReplyTurn } from './reply-writer.js';
 import { CORE_REQUIREMENT_FIELDS } from '@snouty/shared-types';
-import { extractionToUpdates } from './extraction-to-updates.js';
+import { extractionToUpdates, withoutFixtureFloors } from './extraction-to-updates.js';
 import { extractTechnicalContext, isCaseId } from '@snouty/engineering';
 import { knowledgeFacts } from '../infrastructure/knowledge-facts.js';
 import { EXAMPLES_ONLY_AI } from './examples-only-ai.js';
@@ -75,7 +75,7 @@ function coreFactsInText(message: string): number {
  * "sudah saya catat: pembuangan" berikut formulir.
  */
 function buildingFactsInText(message: string): number {
-  return extractionToUpdates({}, message).filter(
+  return extractionToUpdates({}, withoutFixtureFloors(message)).filter(
     (u) =>
       (CORE_REQUIREMENT_FIELDS as readonly string[]).includes(u.path) &&
       u.path !== 'water.installationType',

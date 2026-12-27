@@ -16,6 +16,7 @@ import { describe, expect, it } from 'vitest';
 import type { TextEncoder } from '../../ai/domain/text-encoder.port.js';
 import { EntityLexicon } from '../domain/vocabulary.js';
 import { findDataDir, loadUnderstandingData } from '../infrastructure/catalog-files.js';
+import { FileVectorCache } from '../infrastructure/file-vector.cache.js';
 import { UnderstandingService } from './understanding.service.js';
 import type { MessageUnderstanding } from './message-understanding.js';
 
@@ -84,6 +85,8 @@ describe.skipIf(!ENABLED)('evaluasi pemahaman terhadap golden dataset (Ollama bg
       data.catalogs,
       new EntityLexicon(data.vocabulary),
       new OllamaEncoder(),
+      // Contoh yang tidak berubah tidak disandikan ulang: putaran kedua hitungan detik, bukan menit.
+      new FileVectorCache(process.env['UNDERSTANDING_CACHE_DIR']),
     );
     await service.whenReady();
     expect(service.available).toBe(true);

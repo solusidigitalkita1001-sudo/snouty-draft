@@ -52,7 +52,7 @@ Last updated: 2026-12-28 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 56/56        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 57/57        |
 
 ## Blockers
 
@@ -7416,6 +7416,15 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       38 catatan (33 kalimat) tetap terbuka: angka resmi yang belum ada (tekanan kerja PVC, umur
       pakai, pipa dicor di tembok, pipa untuk solar), jawaban yang belum kena, kalimat yang
       terpotong dari konteksnya, kasus untuk tim teknis, dan pertanyaan di luar bidang.
+
+- [x] P42-57 Jawaban yang belum kena, dan ejaan singkat
+
+      Singkatan ("brp ukurn pipa bwt wc") ditulis utuh sebelum disandikan; daftarnya data
+      (`abbreviations` di `vocabulary.json`), dan "lt 2" dibaca lantai 2. Letak alat ("wc lantai
+      dua") tidak lagi dianggap jumlah lantai bangunan. Enam topik baru: pipa hitam, bocor di bawah
+      lantai, kemiringan salah pasang, toren saat menambah lantai, tutup toren, video tutorial.
+      Uji pemahaman tetap 279 dari 287. Vektor contoh kini disimpan antar putaran uji, jadi
+      uji ulang selesai sekitar satu setengah menit, dulu lima menit.
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU

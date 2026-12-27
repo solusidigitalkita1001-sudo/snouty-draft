@@ -2,6 +2,42 @@
   "$comment": "Penjelasan versi gampang (audit live 2026-12-25): dipakai ketika pengguna bilang tidak paham sesudah sebuah jawaban. Satu entri = satu pokok bahasan, dicocokkan lewat topik `knowledge-topic` atau keluarga produk pertanyaan sebelumnya. Isinya hanya menyederhanakan fakta yang sudah ada di pipe-facts.json atau pipe-knowledge.ts — tidak menambah klaim atau angka baru. Entri paling khusus ditulis lebih dulu.",
   "answers": [
     {
+      "topics": ["video tutorial"],
+      "text": "Gampangnya, kalau ada videonya, munculnya di bawah jawaban saya. Kalau tidak, saya tuliskan langkahnya.",
+      "textEn": "Put simply, if there is a video it shows below my answer. If not, I will write the steps.",
+      "source": "pipe-facts: video tutorial"
+    },
+    {
+      "topics": ["tutup toren"],
+      "text": "Gampangnya, cari di toko bangunan. Bawa merek toren dan ukuran lubangnya.",
+      "textEn": "Put simply, try a building supply store with the tank brand and opening size.",
+      "source": "pipe-facts: tutup toren"
+    },
+    {
+      "topics": ["toren tambah lantai"],
+      "text": "Gampangnya, toren harus lebih tinggi dari keran paling atas. Kalau tidak bisa, pakai pompa pendorong.",
+      "textEn": "Put simply, the tank must sit above the highest tap. If it cannot, use a booster pump.",
+      "source": "pipe-facts: toren tambah lantai"
+    },
+    {
+      "topics": ["kemiringan salah pasang"],
+      "text": "Gampangnya, tuang air seember. Kalau airnya tertahan, bagian itu dipasang ulang dengan miring yang benar.",
+      "textEn": "Put simply, pour in a bucket of water. If it stands, lay that section again with the right slope.",
+      "source": "pipe-facts: kemiringan salah pasang"
+    },
+    {
+      "topics": ["bocor di bawah lantai"],
+      "text": "Gampangnya, buka lantainya hanya di titik bocor, potong yang pecah, lalu sambung lagi.",
+      "textEn": "Put simply, open the floor only at the leak, cut out the break, and join it again.",
+      "source": "pipe-facts: bocor di bawah lantai"
+    },
+    {
+      "topics": ["pipa hitam"],
+      "text": "Gampangnya, pipa hitam itu HDPE: untuk jalur panjang yang ditanam atau yang kena matahari.",
+      "textEn": "Put simply, black pipe is HDPE: for long buried runs or pipe left in the sun.",
+      "source": "pipe-facts: pipa hitam"
+    },
+    {
       "topics": ["pipa bunyi panas"],
       "text": "Gampangnya, pipanya memuai karena panas. Tidak berbahaya kalau tidak ada yang bocor.",
       "textEn": "Put simply, the pipe is expanding in the heat. It is harmless if nothing leaks.",
