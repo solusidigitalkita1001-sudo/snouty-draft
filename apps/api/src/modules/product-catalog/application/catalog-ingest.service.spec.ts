@@ -71,6 +71,14 @@ class RecordingWriter implements CatalogWriter {
 
   constructor(private readonly stored: CatalogImportRun | null) {}
 
+  async createImportRun(): Promise<string> {
+    throw new Error('run-nya sudah dibuat sebelum ingest dipanggil');
+  }
+
+  async abandonRun(): Promise<void> {
+    throw new Error('ingest tidak membuang run; pemanggilnya yang memutuskan');
+  }
+
   async findImportRun(): Promise<CatalogImportRun | null> {
     this.calls.push('findImportRun');
     return this.stored;

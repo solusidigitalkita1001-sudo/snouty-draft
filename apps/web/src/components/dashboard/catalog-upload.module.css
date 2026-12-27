@@ -1,0 +1,63 @@
+/* Formulir unggah katalog (P42-50). Tombol dan galatnya dari `dashboard.module.css`. */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 16px;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--snouty-ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  min-height: var(--snouty-tap-min);
+  padding: 0 12px;
+  border: 1px solid var(--snouty-border);
+  border-radius: var(--snouty-radius-control);
+  background: var(--snouty-surface);
+  color: var(--snouty-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.field input[type='file'] {
+  padding: 9px 12px;
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--snouty-focus-border);
+  box-shadow: var(--snouty-focus-ring);
+}
+
+.done {
+  margin: 0;
+  color: var(--snouty-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.issues {
+  margin: 8px 0;
+  padding-left: 18px;
+  color: var(--snouty-ink);
+  font-size: 13px;
+  line-height: 1.6;
+}

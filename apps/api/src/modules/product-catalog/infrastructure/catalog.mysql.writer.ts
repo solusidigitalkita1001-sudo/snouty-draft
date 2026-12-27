@@ -15,7 +15,7 @@
  */
 
 import { Injectable } from '@nestjs/common';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { specHasValue, type CatalogVersionKind } from '@snouty/shared-types';
 import {
   catalogImportRuns,
@@ -51,6 +51,34 @@ const INSERT_CHUNK = 200;
 @Injectable()
 export class MysqlCatalogWriter implements CatalogWriter {
   constructor(private readonly database: QueryRunner) {}
+
+  async createImportRun(
+    input: Pick<CatalogImportRun, 'label' | 'sourceDocument' | 'requestedBy'>,
+  ): Promise<string> {
+    const id = ulid();
+    await this.database.db.insert(catalogImportRuns).values({ id, ...input, status: 'pending' });
+    return id;
+  }
+
+  async abandonRun(importRunId: string): Promise<void> {
+    await this.database.db.transaction(async (tx) => {
+      const [run] = await tx
+        .select({ versionId: catalogImportRuns.catalogVersionId })
+        .from(catalogImportRuns)
+        .where(eq(catalogImportRuns.id, importRunId))
+        .limit(1);
+      await tx
+        .update(catalogImportRuns)
+        .set({ status: 'failed', catalogVersionId: null, finishedAt: new Date() })
+        .where(eq(catalogImportRuns.id, importRunId));
+      if (run?.versionId) {
+        // Hanya draft: versi yang sudah dipakai tidak pernah dihapus lewat jalur ini.
+        await tx
+          .delete(catalogVersions)
+          .where(and(eq(catalogVersions.id, run.versionId), eq(catalogVersions.status, 'draft')));
+      }
+    });
+  }
 
   async findImportRun(importRunId: string): Promise<CatalogImportRun | null> {
     const rows = await this.database.db

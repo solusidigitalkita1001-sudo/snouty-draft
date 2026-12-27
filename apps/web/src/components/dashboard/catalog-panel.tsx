@@ -21,6 +21,7 @@ import {
 import { dashboardCopy } from './dashboard-copy';
 import { EmptyState } from './empty-state';
 import { BoxIcon, InboxIcon } from './dashboard-icons';
+import { CatalogUpload } from './catalog-upload';
 import styles from './dashboard.module.css';
 import { Panel } from './panel';
 import panel from './panel.module.css';
@@ -148,7 +149,7 @@ export function CatalogPanel() {
         )}
 
         <Panel icon={<InboxIcon />} title={COPY.uploadTitle}>
-          <p className={panel.quiet}>{COPY.uploadBody}</p>
+          <CatalogUpload onLoaded={load} />
         </Panel>
       </div>
     </>

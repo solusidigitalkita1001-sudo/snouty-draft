@@ -47,7 +47,15 @@ export interface PromotedVersion {
 }
 
 export interface CatalogWriter {
+  /** Run baru berstatus `pending`; mengembalikan id-nya. */
+  createImportRun(
+    input: Pick<CatalogImportRun, 'label' | 'sourceDocument' | 'requestedBy'>,
+  ): Promise<string>;
+
   findImportRun(importRunId: string): Promise<CatalogImportRun | null>;
+
+  /** Run yang putus di tengah: draft kosongnya dibuang dan run-nya ditandai `failed`. */
+  abandonRun(importRunId: string): Promise<void>;
 
   /**
    * Membuat versi `draft` dan menautkannya ke run **dalam satu transaksi**.

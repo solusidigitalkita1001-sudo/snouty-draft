@@ -6,7 +6,8 @@
  * memilikinya (`CATALOG_IMPORT_MULTI_VALUE_SEPARATOR`), supaya bentuk berkas tidak merembes ke
  * aturan. Kontrak tidak berubah; adapter Excel/ERP berikutnya menghasilkan bentuk yang sama.
  *
- * Yang diterima: koma sebagai pemisah, sel berkutip ganda dengan `""` sebagai escape, baris baru
+ * Yang diterima: koma sebagai pemisah, atau titik koma bila headernya memakai itu (Excel berbahasa
+ * Indonesia menyimpan CSV begitu), sel berkutip ganda dengan `""` sebagai escape, baris baru
  * di dalam sel berkutip, CRLF maupun LF, BOM UTF-8 di awal berkas. Kolom yang tidak dikenal ikut
  * dibawa (validator mengabaikannya; sidik jari baris memasukkannya, dan itu benar: ia bagian data).
  */
@@ -49,7 +50,8 @@ export function parseCsvCatalog(
   label: string,
   sourceDocument: string,
 ): CatalogImportSource {
-  const records = parseRecords(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text);
+  const body = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+  const records = parseRecords(body, separatorOf(body));
   const header = records[0];
   if (header === undefined || header.fields.every((cell) => cell.trim() === '')) {
     throw new CsvCatalogImportError(1, 'header kosong — baris pertama harus nama kolom.');
@@ -88,8 +90,14 @@ interface CsvRecord {
   readonly fields: readonly string[];
 }
 
+/** Nama kolom tidak pernah memuat koma atau titik koma, jadi baris header cukup untuk memutuskan. */
+function separatorOf(text: string): ',' | ';' {
+  const header = text.slice(0, Math.max(0, text.search(/[\r\n]|$/)));
+  return header.split(';').length > header.split(',').length ? ';' : ',';
+}
+
 /** Pembaca RFC 4180 satu lintasan; kutip ganda hanya bermakna di awal sel. */
-function parseRecords(text: string): CsvRecord[] {
+function parseRecords(text: string, separator: ',' | ';'): CsvRecord[] {
   const records: CsvRecord[] = [];
   let fields: string[] = [];
   let cell = '';
@@ -135,7 +143,7 @@ function parseRecords(text: string): CsvRecord[] {
       i += 1;
       continue;
     }
-    if (ch === ',') {
+    if (ch === separator) {
       endField();
       i += 1;
       continue;

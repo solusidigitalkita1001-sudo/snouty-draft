@@ -16,6 +16,10 @@ import {
   type CatalogPromotionOutcome,
   type PromoteCatalogVersionCommand,
 } from '../application/catalog-promotion.service.js';
+import type {
+  CatalogUploadCommand,
+  CatalogUploadService,
+} from '../application/catalog-upload.service.js';
 import { InvalidCatalogQueryError } from '../domain/catalog.errors.js';
 import type { CatalogImportRun } from '../domain/catalog-writer.repository.js';
 import { InternalCatalogController } from './internal-catalog.controller.js';
@@ -68,15 +72,33 @@ class FakePromotion {
   }
 }
 
+class FakeUploads {
+  lastCommand: CatalogUploadCommand | null = null;
+
+  async upload(command: CatalogUploadCommand) {
+    this.lastCommand = command;
+    return {
+      id: RUN_ID,
+      catalogVersionId: VERSION_ID,
+      rowsAccepted: 1,
+      rowsRejected: 0,
+      issues: [],
+    };
+  }
+}
+
 function controllerWith(promotion: FakePromotion = new FakePromotion()): {
   controller: InternalCatalogController;
   promotion: FakePromotion;
+  uploads: FakeUploads;
 } {
+  const uploads = new FakeUploads();
   const controller = new InternalCatalogController(
     new FakeAdmin() as unknown as CatalogAdminService,
     promotion as unknown as CatalogPromotionService,
+    uploads as unknown as CatalogUploadService,
   );
-  return { controller, promotion };
+  return { controller, promotion, uploads };
 }
 
 function requestFrom(actor: { id: string; roles: readonly string[] } | undefined) {
@@ -116,6 +138,52 @@ describe('GET /internal/catalog/imports/:id', () => {
     await expect(controller.findImportRun({ id: 'pendek' })).rejects.toThrow(
       InvalidCatalogQueryError,
     );
+  });
+});
+
+describe('POST /internal/catalog/imports', () => {
+  const file = {
+    originalname: 'katalog.csv',
+    mimetype: 'text/csv',
+    buffer: Buffer.from('sku\n'),
+  };
+  const admin = () => requestFrom({ id: 'ADMIN', roles: [INTERNAL_ROLES.catalogAdmin] });
+
+  it('meneruskan berkas, nama versi yang dirapikan, dan pengunggahnya', async () => {
+    const { controller, uploads } = controllerWith();
+
+    await controller.upload(file, { label: ' v2.6 ', sourceDocument: 'Ekspor ERP' }, admin());
+
+    expect(uploads.lastCommand).toMatchObject({
+      label: 'v2.6',
+      sourceDocument: 'Ekspor ERP',
+      fileName: 'katalog.csv',
+      requestedBy: 'ADMIN',
+    });
+  });
+
+  it.each([
+    [{ label: '', sourceDocument: 'Ekspor ERP' }],
+    [{ label: 'x'.repeat(33), sourceDocument: 'Ekspor ERP' }],
+    [{ label: 'v2.6' }],
+  ])('menolak isian yang tidak muat di kolomnya: %j', async (body) => {
+    const { controller, uploads } = controllerWith();
+    await expect(controller.upload(file, body, admin())).rejects.toMatchObject({
+      code: 'VALIDATION_FAILED',
+    });
+    expect(uploads.lastCommand).toBeNull();
+  });
+
+  it('tanpa berkas atau tanpa pengunggah: ditolak', async () => {
+    const { controller, uploads } = controllerWith();
+    const body = { label: 'v2.6', sourceDocument: 'Ekspor ERP' };
+    await expect(controller.upload(undefined, body, admin())).rejects.toMatchObject({
+      details: { reason: 'file_missing' },
+    });
+    await expect(controller.upload(file, body, requestFrom(undefined))).rejects.toThrow(
+      UnauthenticatedError,
+    );
+    expect(uploads.lastCommand).toBeNull();
   });
 });
 

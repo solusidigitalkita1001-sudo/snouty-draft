@@ -190,6 +190,12 @@ dihilangkan dari respons. UI perlu tahu bedanya antara "tidak ada datanya" dan "
 | `/internal/dashboard/*`          | `sales_reviewer`, `admin`                      |
 | `/internal/users/*`              | `admin`                                        |
 
+`POST /internal/catalog/imports` (P42-50, multipart: `file` CSV ≤ 10 MB, `label` ≤ 32, `sourceDocument` ≤ 255) →
+`200 { id, catalogVersionId, rowsAccepted, rowsRejected, issues[] }`. Versinya selalu `draft`; ada galat →
+`catalogVersionId: null` dan tidak ada yang dimuat. Ditolak sebelum dibaca → `400` dengan
+`details.reason`: `file_missing`, `file_too_large`, `file_not_csv`, `file_unreadable` (+ `line`), `file_empty`,
+`label_taken`.
+
 ### Kesehatan
 
 | Path                | Isi                                                              |

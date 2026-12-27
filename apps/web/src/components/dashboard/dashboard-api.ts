@@ -342,6 +342,60 @@ export interface CatalogVersionRow {
 export const fetchCatalogVersions = () =>
   get<{ readonly items: readonly CatalogVersionRow[] }>(`${BASE}/catalog/versions`);
 
+export interface CatalogUploadIssue {
+  /** 0 = berkasnya, bukan satu baris. */
+  readonly rowNumber: number;
+  readonly column: string;
+  readonly message: string;
+}
+
+export type CatalogUploadResult =
+  | { readonly kind: 'loaded'; readonly rows: number }
+  | {
+      readonly kind: 'issues';
+      readonly rowsRejected: number;
+      readonly issues: readonly CatalogUploadIssue[];
+    }
+  | { readonly kind: 'refused'; readonly reason: string; readonly line: number | null };
+
+export async function uploadCatalog(input: {
+  readonly file: File;
+  readonly label: string;
+  readonly sourceDocument: string;
+}): Promise<CatalogUploadResult> {
+  const form = new FormData();
+  form.append('label', input.label);
+  form.append('sourceDocument', input.sourceDocument);
+  form.append('file', input.file);
+  try {
+    // Tanpa `content-type`: browser yang menulis batas multipart-nya.
+    const response = await apiFetch(`${BASE}/catalog/imports`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: authHeaders(),
+      body: form,
+    });
+    const body = (await response.json().catch(() => ({}))) as {
+      catalogVersionId?: string | null;
+      rowsAccepted?: number;
+      rowsRejected?: number;
+      issues?: readonly CatalogUploadIssue[];
+      error?: { details?: { reason?: string; line?: number } };
+    };
+    if (!response.ok) {
+      return {
+        kind: 'refused',
+        reason: body.error?.details?.reason ?? 'generic',
+        line: body.error?.details?.line ?? null,
+      };
+    }
+    if (body.catalogVersionId) return { kind: 'loaded', rows: body.rowsAccepted ?? 0 };
+    return { kind: 'issues', rowsRejected: body.rowsRejected ?? 0, issues: body.issues ?? [] };
+  } catch {
+    return { kind: 'refused', reason: 'generic', line: null };
+  }
+}
+
 export const promoteCatalogVersion = (id: string) =>
   send('POST', `${BASE}/catalog/versions/${id}/promote`);
 

@@ -55,6 +55,8 @@ export const USER_AUDIT = {
   unansweredHandled: { action: 'unanswered.handled', entityType: 'unanswered_sentence' },
   /** Balasan berjempol bawah ditandai sudah ditangani atau dibuka lagi (P42-48). */
   feedbackHandled: { action: 'feedback.handled', entityType: 'message' },
+  /** Berkas katalog diunggah sebagai draft (P42-50); promosinya diaudit tersendiri. */
+  catalogUpload: { action: 'catalog.upload', entityType: 'catalog_import' },
   /** Keputusan orang atas satu video Instagram, dan penarikan yang dipicu tangan (P41-02). */
   videoReview: { action: 'video.review', entityType: 'video' },
   videoSync: { action: 'video.sync', entityType: 'video' },

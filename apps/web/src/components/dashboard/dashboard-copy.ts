@@ -299,8 +299,33 @@ export const DASHBOARD_COPY = {
     promoteHint: 'Mengganti versi mengubah jawaban yang diterima semua pengguna saat itu juga.',
     olderHidden: (n: number) => `${n} versi lama tidak ditampilkan.`,
     uploadTitle: 'Memuat katalog baru',
-    uploadBody:
-      'Berkas katalog masih dimuat lewat tim pengembang. Begitu bentuk berkasnya dipastikan, unggahannya pindah ke layar ini.',
+    upload: {
+      hint: 'Satu berkas CSV berisi seluruh katalog. Kolom yang wajib ada: sku, name, family, category, source_page. Hasilnya masuk sebagai draft dan baru dipakai setelah Anda memilih “Pakai versi ini”.',
+      file: 'Berkas CSV',
+      label: 'Nama versi',
+      labelExample: 'Katalog Januari 2027',
+      source: 'Asal datanya',
+      sourceExample: 'Ekspor ERP 5 Januari 2027',
+      submit: 'Muat katalog',
+      busy: 'Memuat…',
+      loaded: (rows: number) => `${rows.toLocaleString('id-ID')} produk masuk sebagai draft.`,
+      issuesTitle: (rows: number) =>
+        rows > 0
+          ? `${rows.toLocaleString('id-ID')} baris perlu dibetulkan. Belum ada yang dimuat.`
+          : 'Berkasnya perlu dibetulkan. Belum ada yang dimuat.',
+      row: (n: number) => `Baris ${n}`,
+      moreIssues: (n: number) => `${n.toLocaleString('id-ID')} catatan lain belum ditampilkan.`,
+      refused: {
+        file_missing: 'Pilih berkas katalognya dulu.',
+        file_too_large: 'Berkasnya lebih dari 10 MB.',
+        file_not_csv: 'Berkasnya harus CSV. Di Excel: Simpan sebagai, lalu pilih “CSV UTF-8”.',
+        file_unreadable:
+          'Berkasnya tidak terbaca. Simpan ulang dari Excel dengan pilihan “CSV UTF-8”.',
+        file_empty: 'Berkasnya tidak memuat satu produk pun.',
+        label_taken: 'Nama versi itu sudah dipakai. Pakai nama lain.',
+        generic: 'Katalognya belum berhasil dimuat. Coba lagi.',
+      } as Record<string, string>,
+    },
   },
   videos: {
     title: 'Video',
@@ -771,8 +796,32 @@ export const DASHBOARD_COPY_EN: CopyShape<typeof DASHBOARD_COPY> = {
     promoteHint: 'Switching the version changes the answers every user gets, immediately.',
     olderHidden: (n: number) => `${n} older versions are not shown.`,
     uploadTitle: 'Loading a new catalog',
-    uploadBody:
-      'Catalog files are still loaded by the development team. Once the file format is settled, uploading moves to this screen.',
+    upload: {
+      hint: 'One CSV file holding the whole catalog. Required columns: sku, name, family, category, source_page. It comes in as a draft and is only used once you choose “Use this version”.',
+      file: 'CSV file',
+      label: 'Version name',
+      labelExample: 'Catalog January 2027',
+      source: 'Where the data comes from',
+      sourceExample: 'ERP export, 5 January 2027',
+      submit: 'Load catalog',
+      busy: 'Loading…',
+      loaded: (rows: number) => `${rows.toLocaleString('en-US')} products loaded as a draft.`,
+      issuesTitle: (rows: number) =>
+        rows > 0
+          ? `${rows.toLocaleString('en-US')} rows need fixing. Nothing was loaded.`
+          : 'The file needs fixing. Nothing was loaded.',
+      row: (n: number) => `Row ${n}`,
+      moreIssues: (n: number) => `${n.toLocaleString('en-US')} more notes are not shown.`,
+      refused: {
+        file_missing: 'Choose the catalog file first.',
+        file_too_large: 'The file is larger than 10 MB.',
+        file_not_csv: 'The file must be CSV. In Excel: Save As, then choose “CSV UTF-8”.',
+        file_unreadable: 'The file could not be read. Save it again from Excel as “CSV UTF-8”.',
+        file_empty: 'The file holds no products.',
+        label_taken: 'That version name is already used. Choose another.',
+        generic: 'The catalog could not be loaded. Try again.',
+      },
+    },
   },
   videos: {
     title: 'Videos',

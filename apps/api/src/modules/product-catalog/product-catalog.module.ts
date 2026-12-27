@@ -5,6 +5,7 @@ import { CatalogAdminService } from './application/catalog-admin.service.js';
 import { CatalogIngestService } from './application/catalog-ingest.service.js';
 import { CatalogPromotionService } from './application/catalog-promotion.service.js';
 import { CatalogQueryService } from './application/catalog-query.service.js';
+import { CatalogUploadService } from './application/catalog-upload.service.js';
 import { CATALOG_CACHE, type CatalogCache } from './domain/catalog-cache.port.js';
 import { sampleCatalogAllowed } from './domain/catalog-visibility.js';
 import { CATALOG_REPOSITORY, type CatalogRepository } from './domain/catalog.repository.js';
@@ -12,6 +13,7 @@ import { CATALOG_WRITER, type CatalogWriter } from './domain/catalog-writer.repo
 import { catalogRepositoryProvider } from './infrastructure/catalog.mysql.repository.js';
 import { catalogWriterProvider } from './infrastructure/catalog.mysql.writer.js';
 import { catalogCacheProvider } from './infrastructure/catalog.redis.cache.js';
+import { CsvCatalogImportAdapter } from './infrastructure/csv-catalog-import.adapter.js';
 import { CatalogController } from './presentation/catalog.controller.js';
 import { InternalCatalogController } from './presentation/internal-catalog.controller.js';
 
@@ -43,6 +45,13 @@ const catalogAdminProvider = {
     new CatalogAdminService(repository, writer),
 };
 
+const catalogUploadProvider = {
+  provide: CatalogUploadService,
+  inject: [CATALOG_REPOSITORY, CATALOG_WRITER, CatalogIngestService],
+  useFactory: (versions: CatalogRepository, writer: CatalogWriter, ingest: CatalogIngestService) =>
+    new CatalogUploadService(versions, writer, new CsvCatalogImportAdapter(), ingest),
+};
+
 const catalogPromotionProvider = {
   provide: CatalogPromotionService,
   inject: [CATALOG_REPOSITORY, CATALOG_WRITER, CATALOG_CACHE],
@@ -70,6 +79,7 @@ const catalogPromotionProvider = {
     catalogQueryProvider,
     catalogAdminProvider,
     catalogIngestProvider,
+    catalogUploadProvider,
     catalogPromotionProvider,
     InternalRoleGuard,
   ],
