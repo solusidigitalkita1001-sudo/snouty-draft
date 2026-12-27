@@ -52,7 +52,7 @@ Last updated: 2026-12-28 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 55/55        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 56/56        |
 
 ## Blockers
 
@@ -7408,6 +7408,14 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       Manual book bagian 12.7 menjelaskan lima angka Target, cara menghitungnya, dan kapan dibaca.
       FRD memuat F-BO-12, F-BO-13, dan endpoint `/internal/usage`; PRD dan BRD menyebut sumber
       angkanya. Foto layar internal lain diambil sebelum menu Target ada.
+
+- [x] P42-56 Catatan "Pertanyaan tak terjawab" yang sudah terjawab ditandai ditangani
+
+      Atas izin pemilik 2026-12-28. 104 kalimat ditanyakan ulang ke situs; 71 terjawab dan 81
+      catatannya ditandai (daftar id di server, `~/backups/marks/unanswered-handled-20261228.txt`).
+      38 catatan (33 kalimat) tetap terbuka: angka resmi yang belum ada (tekanan kerja PVC, umur
+      pakai, pipa dicor di tembok, pipa untuk solar), jawaban yang belum kena, kalimat yang
+      terpotong dari konteksnya, kasus untuk tim teknis, dan pertanyaan di luar bidang.
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU
