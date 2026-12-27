@@ -52,7 +52,7 @@ Last updated: 2026-12-26 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 50/50        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 51/51        |
 
 ## Blockers
 
@@ -7356,8 +7356,9 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
 - [x] P42-49 Gedung dengan beban air di atas 100 unit dihitung (OQ-87, keputusan pemilik 2026-12-27)
 
       Tabel debit puncak disalin utuh sampai 5.000 unit dari naskah kodenya, edisi 2009 dan 2021.
-      Kantor 18 toilet, sekolah 30 toilet, dan sejenisnya kini dihitung sampai 500 unit beban dan 4
-      lantai; di atasnya tetap ke tim teknis karena tabel kapasitas pembuangan berhenti di pipa 6".
+      Kantor 18 toilet, sekolah 30 toilet, dan sejenisnya kini dihitung. Sampai 4 lantai
+      batasnya 500 unit beban; di atasnya ke tim teknis karena tabel kapasitas pembuangan berhenti
+      di pipa 6". Gedung 5 lantai ke atas tetap memakai jalur gedung bertingkat (riser, zona, pompa).
       Setiap jenis bangunan diuji di batas itu untuk semua sumber air. ENG-420 (cluster) naik ke v2:
       titik kurvanya lengkap, jadi 120 rumah 11,59 l/s, bukan 11,43.
       Ikut ditemukan: jumlah tiga angka ("150 toilet") tidak terbaca dan gedungnya diam-diam dihitung
@@ -7369,6 +7370,12 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       setelah admin memilih "Pakai versi ini". Baris yang salah disebut nomornya dan tidak ada yang
       dimuat. CSV bertitik koma dari Excel berbahasa Indonesia terbaca. Impor yang putus tidak
       meninggalkan draft kosong. Berkas ERP 2.644 baris masuk dalam 1,1 detik di database uji.
+
+- [x] P42-51 BRD, PRD, FRD, dan manual book v3.1 (Word + PDF) sesuai fitur 27 Desember
+
+      Manual book memuat cari konsultasi, menilai jawaban, Penilaian jawaban, dan memuat katalog,
+      dengan foto layar baru. Daftar endpoint di FRD dicocokkan dengan controller: yang tidak ada
+      di kode dihapus, yang belum tertulis ditambahkan.
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU
