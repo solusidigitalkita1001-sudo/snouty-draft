@@ -1,6 +1,6 @@
 # SNOUTY — Progress
 
-Last updated: 2026-12-26 · Current phase: **42 — audit produksi dan pertanyaan sehari-hari**
+Last updated: 2026-12-28 · Current phase: **42 — audit produksi dan pertanyaan sehari-hari**
 
 ## Summary
 
@@ -52,7 +52,7 @@ Last updated: 2026-12-26 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 54/54        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 55/55        |
 
 ## Blockers
 
@@ -7402,6 +7402,12 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       balasan ke Inggris, dan "tambah 1 keran" sesudah hitungan tetap mengubah hitungannya.
       Kalimat yang belum pernah dicoba: 17 dari 25 benar sekali tanya. Belum terjawab: video
       tutorial (belum ada satu video pun), debit cuci mobil, "nambah lantai 3 toren harus dinaikin?".
+
+- [x] P42-55 BRD, PRD, FRD, dan manual book v3.2 (Word + PDF): layar Target
+
+      Manual book bagian 12.7 menjelaskan lima angka Target, cara menghitungnya, dan kapan dibaca.
+      FRD memuat F-BO-12, F-BO-13, dan endpoint `/internal/usage`; PRD dan BRD menyebut sumber
+      angkanya. Foto layar internal lain diambil sebelum menu Target ada.
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU
