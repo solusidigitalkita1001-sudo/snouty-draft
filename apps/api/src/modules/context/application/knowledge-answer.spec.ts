@@ -5,7 +5,7 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 import type { AiService } from '../../ai/domain/ai.port.js';
-import { understood } from '../../understanding/testing/understood.js';
+import { TEST_LEXICON, understood } from '../../understanding/testing/understood.js';
 import { factTopics } from '../infrastructure/knowledge-facts.js';
 import { answersFromKnowledge, asksSolutionQuantity } from './intent-router.js';
 import {
@@ -683,6 +683,30 @@ describe('isCaseStatement (MA-06 / MA-07)', () => {
         }),
       ),
     ).toBe(true);
+  });
+});
+
+describe('air minum ternak yang menyebut jumlah ekor (P42-44)', () => {
+  // Produksi 2026-12-27: "air minum kandang 50 ekor sapi" dijawab pengetahuan umum tentang kandang.
+  it.each([
+    'air minum kandang 50 ekor sapi',
+    'peternakan ayam 2000 ekor, butuh pipa air minum dari toren 60 m',
+    'need a water line to troughs for 40 cows, 120 m from the well',
+  ])('"%s" membuka kasusnya, bukan pelajaran umum', async (text) => {
+    const { isCaseStatement } = await import('./intent-router.js');
+    const u = understood(text, {
+      intent: 'requirement_technical',
+      useCase: 'livestock_water',
+      knowledgeTopics: ['kandang ternak'],
+      mentionsRequirement: TEST_LEXICON.mentionsRequirementEntity(text),
+    });
+    expect(isCaseStatement(u)).toBe(true);
+    expect(answersFromKnowledge(u)).toBe(false);
+    expect(TEST_LEXICON.mentionsOutOfScopeFluid(text)).toBe(false);
+  });
+
+  it('limbah peternakan tetap diserahkan ke tim teknis', () => {
+    expect(TEST_LEXICON.mentionsOutOfScopeFluid('limbah peternakan sapi 50 ekor')).toBe(true);
   });
 });
 

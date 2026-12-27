@@ -222,7 +222,18 @@
     "roof",
     "hidroponik",
     "hydroponic",
-    "hydroponics"
+    "hydroponics",
+    "ternak",
+    "peternakan",
+    "kandang",
+    "tempat minum",
+    "palung",
+    "livestock",
+    "barn",
+    "cattle",
+    "poultry",
+    "trough",
+    "troughs"
   ],
   "knowledgeOnlyFamilies": ["galvanis"],
   "representativeFamilies": {
@@ -238,7 +249,7 @@
   ],
   "fittingFamilies": ["tee", "elbow", "reducer", "socket"],
   "outOfScopeFluids": [
-    "peternakan",
+    "limbah peternakan",
     "air panas",
     "air proses",
     "uap",
@@ -249,7 +260,7 @@
     "gas",
     "minyak",
     "bahan bakar",
-    "livestock",
+    "livestock waste",
     "hot water",
     "process water",
     "steam",

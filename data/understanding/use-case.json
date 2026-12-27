@@ -164,14 +164,13 @@
       "kandang bebek 2 hektar butuh jaringan air",
       "rumah bebek seluas 1 hektar mau dipasang pipa",
       "kandang sapi di lahan 5000 m2 butuh air",
-      "pipa air buat peternakan kambing",
       "water lines for a 2 hectare duck farm",
-      "piping for a poultry house",
       "irigasi tetes kebun 2 hektar, pipa utamanya ukuran berapa",
       "pipa induk irigasi tetes lahan cabai berapa inci",
       "drip irrigation for 2 hectares, what size main line",
-      "mau bikin peternakan ayam, perlu pipa air minum ternak",
-      "sprinkler kebun 500 m2"
+      "sprinkler kebun 500 m2",
+      "peternakan kambing 3 hektar butuh pipa air",
+      "peternakan ayam di lahan 2 hektar, mau pasang jaringan pipa"
     ],
     "pump_transfer": [
       "ganti pipa transfer lama dari sumur ke tandon, 300 m",
@@ -223,7 +222,13 @@
       "pembuangan air limbah hotel 6 lantai ke ipal di belakang gedung",
       "air kotor gedung sekolah dialirkan ke ipal sendiri",
       "wastewater from a four-storey hospital to its own treatment plant",
-      "buangan air limbah satu gedung kantor ke ipal milik sendiri"
+      "buangan air limbah satu gedung kantor ke ipal milik sendiri",
+      "buangan air cucian kandang ayam ke selokan 30 meter",
+      "saluran buangan kotoran kandang kambing 40 ekor",
+      "drain for washing down a cow barn",
+      "air cucian kandang sapi 10 ekor dibuang lewat pipa",
+      "limbah kandang ternak dialirkan ke bak penampung",
+      "pipa buangan air kotor dari kandang ayam"
     ],
     "sewerage": [
       "perluasan jaringan air limbah, tambah 100 sambungan ke pipa induk lama",
@@ -444,7 +449,24 @@
       "palung minum bebek 500 ekor, pipa dari sumur ke kandang",
       "drinking water line for 3000 broilers",
       "nipple drinker pipe size for a layer house with 5000 birds",
-      "water pipe for cattle troughs, 60 head"
+      "water pipe for cattle troughs, 60 head",
+      "mau bikin peternakan ayam, perlu pipa air minum ternak",
+      "pipa air buat peternakan kambing",
+      "piping for a poultry house",
+      "jaringan air minum ternak 30 ekor sapi, jarak dari sumur 80 m",
+      "mau bikin air minum kandang sapi, sumurnya 150 meter dari kandang",
+      "peternakan ayam 8000 ekor, air minumnya dari toren 50 m",
+      "peternakan sapi 25 ekor butuh air minum",
+      "air minum kandang 200 ekor kambing",
+      "kandang ayam butuh pipa air minum, jaraknya 30 meter dari toren",
+      "kandang bebek dialiri air minum dari tandon",
+      "pasang air minum di kandang domba, sumbernya sumur",
+      "punya 6 ekor sapi, mau sambung pipa ke palung minumnya",
+      "ternak kambing 60 ekor, pipa minumnya ukuran berapa",
+      "air minum kuda dan sapi dari sumur bor",
+      "farm ayam petelur, jalur air minum dari tandon 120 meter",
+      "water line to the troughs for 25 cows, 80 m from the well",
+      "drinking water for 200 goats from a tank 60 m away"
     ]
   }
 }

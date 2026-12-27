@@ -801,10 +801,24 @@ export function asksForAnswerFirst(u: MessageUnderstanding): boolean {
   const rule = knowledgeFacts().find((f) => f.topic === nearest)?.answerFirst;
   if (rule === undefined || rule === 'always') return rule === 'always';
   // "air wastafel turunnya lambat" terbaca mirip perubahan kebutuhan, padahal tidak membawa satu
-  // nilai pun: yang membuatnya kebutuhan adalah data bangunan yang disebut bersamanya.
+  // nilai pun: yang membuatnya kebutuhan adalah data bangunan atau data kasusnya sendiri yang
+  // disebut bersamanya ("air minum kandang 50 ekor sapi", produksi 2026-12-27).
   const statesRequirement =
-    u.intent !== null && isRequirement(u.intent.label) && buildingFactsInText(u.text) > 0;
+    u.intent !== null &&
+    isRequirement(u.intent.label) &&
+    (buildingFactsInText(u.text) > 0 || caseFiguresInText(u) > 0);
   return !statesRequirement;
+}
+
+/**
+ * Angka milik kasus teknis yang dikenali. Ukuran pipa menerangkan pipanya, dan panjang jalur bisa
+ * milik pertanyaan umum mana pun, jadi keduanya bukan bukti bahwa pesannya menyatakan kasus.
+ */
+function caseFiguresInText(u: MessageUnderstanding): number {
+  if (u.useCase === null || !isCaseId(u.useCase)) return 0;
+  return extractTechnicalContext(u.text, u.useCase).filter(
+    (f) => typeof f.value === 'number' && f.unit !== 'inci' && f.key !== 'route_length',
+  ).length;
 }
 
 /** Topik pertanyaan hitung yang menang atas bentuk kalimat kebutuhan. */

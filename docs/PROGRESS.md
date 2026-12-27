@@ -7295,11 +7295,25 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
 - [x] P42-42 BRD, PRD, FRD, dan manual book v3 (Word + PDF) sesuai fitur 26 Desember
 
       Berkasnya di Downloads pemilik, sumbernya di `SNOUTY_dokumen_src`. Ditemukan saat menulisnya
-      dan masih terbuka: (1) balasan menyebut tombol "Tampilkan detail teknis", di layar namanya
+      (1 dan 2 beres di P42-43 dan P42-44, 3 menunggu keputusan pemilik): (1) balasan menyebut tombol "Tampilkan detail teknis", di layar namanya
       "Lihat cara hitungnya" (`reply-copy.ts`, `solution-facts.ts`); (2) "mau bikin jaringan air
       minum ternak, 50 ekor sapi, jarak dari sumur 100 m" malah ditanya jumlah lantai, dan
       "peternakan ayam 2000 ekor …" dijawab pengetahuan umum; (3) lampiran denah, jempol, cari
       riwayat, kirim laporan ke email, dan unduh ringkasan handoff punya API tanpa tombol di layar.
+
+- [x] P42-43 Balasan menyebut nama tombol yang benar
+
+      Balasan chat kini menyebut "Lihat cara hitungnya" ("See the working"), sama dengan di layar.
+
+- [x] P42-44 Air minum ternak dikenali dari cara orang menuliskannya
+
+      Dari 12 kalimat baru, 4 yang dikenali sebelum perubahan dan semuanya sesudahnya. Sebabnya
+      empat: contohnya hanya 9 dan tiga kalimat ternak berlabel irigasi, "peternakan" masih
+      terdaftar sebagai fluida di luar cakupan, "kandang" dan "ternak" bukan kosakata kebutuhan,
+      dan topik "kandang ternak" menang walau pesannya membawa jumlah ekor. Kandang yang disebut
+      luas lahannya tetap irigasi; buangan kandang punya contohnya sendiri; limbah peternakan
+      tetap ke tim teknis. Jawaban umum kandang tidak lagi menjanjikan hitungan kebutuhan minum
+      per ekor, karena angkanya tidak ada (OQ-109). Uji pemahaman 279 dari 287.
 
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data

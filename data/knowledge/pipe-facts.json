@@ -1146,8 +1146,8 @@
     },
     {
       "topic": "kandang ternak",
-      "text": "Untuk kandang, ada dua jalur:\n\n- **Air minum ternak:** PVC AW kecil dari toren ke tempat minum.\n- **Buangan kotoran dan air cucian:** PVC D dengan kemiringan yang cukup.\n\nSebutkan jenis dan jumlah ternaknya, serta jarak dari sumber air, nanti saya hitung kebutuhan airnya.",
-      "textEn": "A livestock pen has two lines:\n\n- **Drinking water:** small PVC AW from a tank to the drinkers.\n- **Waste and washing water:** PVC D with enough slope.\n\nTell me the kind and number of animals and the distance to the water source, and I will work out the water needed.",
+      "text": "Untuk kandang, ada dua jalur:\n\n- **Air minum ternak:** PVC AW kecil dari toren ke tempat minum.\n- **Buangan kotoran dan air cucian:** PVC D dengan kemiringan yang cukup.\n\nSebutkan jaraknya dari sumber air, beda tingginya, dan kebutuhan airnya per jam, nanti saya hitung ukuran pipanya.",
+      "textEn": "A livestock pen has two lines:\n\n- **Drinking water:** small PVC AW from a tank to the drinkers.\n- **Waste and washing water:** PVC D with enough slope.\n\nTell me the distance to the water source, the height difference, and how much water they need per hour, and I will size the pipe.",
       "source": "pipe-facts pipa rumah dan bertekanan vs gravitasi; kasus livestock_water",
       "complete": true,
       "answerFirst": "unless_requirement",
