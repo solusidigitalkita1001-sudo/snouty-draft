@@ -58,6 +58,26 @@ const lexicon = new EntityLexicon(
   }),
 );
 
+describe('bahan yang dipilih', () => {
+  const choice = CatalogSchema.parse({
+    name: 'material-choice',
+    threshold: 0.9,
+    labels: { choose: ['hdpe dong', 'pvc dong'], none: ['hdpe apa', 'pvc apa'] },
+  });
+  const service = new UnderstandingService([...catalogs, choice], lexicon, new WordEncoder());
+  const chosen = async (text: string) => (await service.understand(text)).chosenMaterial;
+
+  it('dibaca dari potongan kalimat yang menyebut bahannya', async () => {
+    expect(await chosen('hdpe dong')).toBe('hdpe');
+    expect(await chosen('jaraknya 1.500 m, hdpe dong')).toBe('hdpe');
+  });
+  it('bertanya, tidak menyebut bahan, atau memilih dua bahan: tidak ada yang dipilih', async () => {
+    expect(await chosen('hdpe apa')).toBeNull();
+    expect(await chosen('lengkap dong')).toBeNull();
+    expect(await chosen('hdpe dong, pvc dong')).toBeNull();
+  });
+});
+
 describe('UnderstandingService', () => {
   it('mengenali dari contoh; yang tidak mirip apa pun dibiarkan null; kosakata selalu terisi', async () => {
     const service = new UnderstandingService(catalogs, lexicon, new WordEncoder());

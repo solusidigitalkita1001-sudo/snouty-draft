@@ -58,6 +58,10 @@ export interface MessageUnderstanding {
   readonly reasonRequest: ReasonRequestLabel | null;
   /** Pembicaraan tentang hasil hitungan yang sudah keluar; hanya berarti bila solusinya ada. */
   readonly resultQuestion: ResultQuestionLabel | null;
+  /** Bahan pipa yang DIPILIH pesan ini (keluarga kanonis: "hdpe"), bukan sekadar disebut (P42-45). */
+  readonly chosenMaterial: string | null;
+  /** Isinya nama produk saja ("hdpe"): jawaban bila bahannya sedang ditanya, selain itu pertanyaan. */
+  readonly onlyNames: boolean;
   /** Menyebut fluida/kondisi di luar cakupan (air panas, uap, kimia — kosakata). */
   readonly mentionsOutOfScopeFluid: boolean;
   readonly mentionsOutOfScopeSystem: boolean;
@@ -78,6 +82,7 @@ export function unavailableUnderstanding(
   text: string,
   lexicon: {
     productFamilies(text: string): readonly string[];
+    isOnlyNames(text: string): boolean;
     mentionsCompetitor(text: string): boolean;
     mentionsOwnBrand(text: string): boolean;
     mentionsRequirementEntity(text: string): boolean;
@@ -102,6 +107,8 @@ export function unavailableUnderstanding(
     savingRequest: null,
     reasonRequest: null,
     resultQuestion: null,
+    chosenMaterial: null,
+    onlyNames: lexicon?.isOnlyNames(text) ?? false,
     mentionsOutOfScopeFluid: lexicon?.mentionsOutOfScopeFluid(text) ?? false,
     mentionsOutOfScopeSystem: lexicon?.mentionsOutOfScopeSystem(text) ?? false,
     families: lexicon?.productFamilies(text) ?? [],

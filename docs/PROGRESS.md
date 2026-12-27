@@ -7315,12 +7315,15 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       tetap ke tim teknis. Jawaban umum kandang tidak lagi menjanjikan hitungan kebutuhan minum
       per ekor, karena angkanya tidak ada (OQ-109). Uji pemahaman 279 dari 287.
 
-Masih terbuka (ditemukan di produksi 2026-12-27): di semua kasus teknis, bahan pipa yang DIKETIK
-tidak tercatat ("pakai pvc", "pipanya pvc" ditanya ulang; "pvc aja" dan "PVC (uPVC)" dijawab lain).
-Memilih di kartu, "pipa pvc", dan tombol Susun rekomendasi berjalan. Pembetulannya butuh contoh yang
-membedakan memilih ("pakai hdpe deh") dari bertanya ("bisa pakai hdpe ngga"), bukan pola di kode. Selain itu,
-"jelasin hasilnya" setelah kasus teknis dihitung masih menyuruh menekan Susun rekomendasi atau
-menanyakan data tambahan, padahal "kenapa ukurannya segitu" dijawab dari hasilnya.
+- [x] P42-45 Kasus teknis: bahan yang diketik tercatat, dan "jelasin hasilnya" menjelaskan hasilnya
+
+      Memilih bahan ("pakai hdpe aja") dibedakan dari bertanya ("bisa pakai hdpe ngga") lewat
+      katalog contoh baru `material-choice`, dibaca per potongan kalimat yang menyebut bahannya.
+      Nama bahan saja ("hdpe") dan label pilihan yang diketik ("PVC (uPVC)") diterima selagi
+      ditanya. "Jelasin hasilnya", "ringkasin", dan sejenisnya jadi label `overview` di
+      `result-question`: hasilnya dulu, lalu arti ukurannya; diminta lagi, dasar hitungannya.
+      Dulu kalimat itu menagih data lagi, bahkan menghitung ulang. Dari 18 kalimat baru, 17
+      terbaca benar ("bacain ringkasannya" belum). Uji pemahaman tetap 279 dari 287.
 
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data

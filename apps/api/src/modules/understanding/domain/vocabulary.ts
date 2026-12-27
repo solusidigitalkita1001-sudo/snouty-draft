@@ -165,6 +165,14 @@ export class EntityLexicon {
     return remaining.replace(/\s+/g, ' ').trim();
   }
 
+  /** Pesan yang isinya nama produk saja. Tanda tanya dihitung isi: "hdpe?" bertanya. */
+  isOnlyNames(text: string): boolean {
+    return (
+      this.productFamilies(text).length > 0 &&
+      this.withoutNames(text).replace(/[\s.,!()]/g, '') === ''
+    );
+  }
+
   mentionsCompetitor(text: string): boolean {
     return this.competitors.test(text);
   }

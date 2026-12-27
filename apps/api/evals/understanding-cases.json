@@ -1,6 +1,22 @@
 {
   "$comment": "Golden dataset pemahaman pertanyaan (P16-11). Kalimat di sini SENGAJA bukan salinan contoh di data/understanding — yang diukur adalah generalisasi penyandi + ambang, bukan hafalan. `intent: null` berarti kode harus ragu (lalu bertanya ke model generatif). Kasus dari laporan pemilik ditandai `source`.",
   "cases": [
+    { "text": "pakenya hdpe aja bang", "chosenMaterial": "hdpe", "source": "P42-45" },
+    { "text": "kayaknya pvc aja deh", "chosenMaterial": "pvc", "source": "P42-45" },
+    { "text": "gue ambil yang ppr", "chosenMaterial": "ppr", "source": "P42-45" },
+    { "text": "jarak 80 m pakenya pvc", "chosenMaterial": "pvc", "source": "P42-45" },
+    { "text": "i think we'll go with hdpe", "chosenMaterial": "hdpe", "source": "P42-45" },
+    { "text": "bisa pakai hdpe ngga", "chosenMaterial": null, "source": "P42-45" },
+    { "text": "kenapa ga pake hdpe aja", "chosenMaterial": null, "source": "P42-45" },
+    { "text": "hdpe bagus ga sih", "chosenMaterial": null, "source": "P42-45" },
+    { "text": "gw ogah pake pvc", "chosenMaterial": null, "source": "P42-45" },
+    { "text": "is hdpe better for this?", "chosenMaterial": null, "source": "P42-45" },
+    { "text": "ringkasin hasilnya dong", "resultQuestion": "overview", "source": "P42-45" },
+    { "text": "tolong jelaskan hasilnya", "resultQuestion": "overview", "source": "P42-45" },
+    { "text": "bisa dijelasin itungan tadi", "resultQuestion": "overview", "source": "P42-45" },
+    { "text": "kesimpulannya apa", "resultQuestion": "overview", "source": "P42-45" },
+    { "text": "jelasin lagi dong", "resultQuestion": null, "source": "P42-45" },
+    { "text": "hasilnya bisa dikirim ga", "resultQuestion": null, "source": "P42-45" },
     {
       "text": "pipa galvanis di kamar mandi udah karatan, sebaiknya diganti pipa apa?",
       "intent": "advice_request",

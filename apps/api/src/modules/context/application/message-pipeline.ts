@@ -51,12 +51,14 @@ import {
   useCasePolicy,
 } from '../../policy/scope.js';
 import {
+  applyTechnicalAnswers,
   applyTechnicalFacts,
   assumeTechnicalUnknowns,
   BUILDING_ASPECTS,
   carryBuildingFloors,
   detectTechnicalCase,
   technicalNudge,
+  typedAnswers,
   isTechnicalComplete,
   planTechnicalClarification,
   statesOwnCase,
@@ -628,7 +630,20 @@ export async function runUnderstanding(
       : ((lowRiseHint(detected, input.state, input.message) ? null : detected) ??
         tallBuildingCase(input.state, input.message));
   if (technicalCase !== null) {
-    const read = applyTechnicalFacts(caseState, technicalCase, input.message);
+    const stated = applyTechnicalFacts(caseState, technicalCase, input.message);
+    // Bahan yang diketik ("pakai hdpe aja"); yang sudah terbaca parser nilai ("pipa hdpe") menang.
+    const typed = typedAnswers(
+      stated.state,
+      technicalCase,
+      input.message,
+      input.understanding ?? null,
+    ).filter((answer) => !stated.captured.includes(answer.key));
+    const answered = applyTechnicalAnswers(stated.state, typed);
+    const read = {
+      state: answered.state,
+      changed: stated.changed || answered.changed,
+      captured: [...stated.captured, ...typed.map((answer) => answer.key)],
+    };
     const facts = { ...read, changed: read.changed || caseSwitch?.kind === 'switch' };
     const carried = carryBuildingFloors(facts.state, technicalCase);
     // Pengguna meminta menghitung: yang belum diketahui tetapi punya anggapan diisi anggapan

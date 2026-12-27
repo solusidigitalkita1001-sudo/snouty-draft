@@ -1184,3 +1184,92 @@ describe('solusi tetap terpakai setelah subjek percakapan berubah', () => {
     expect(reply).toContain('Susun rekomendasi');
   });
 });
+
+/** P42-45 — kasus teknis: bahan yang diketik dan "jelasin hasilnya" sampai ke jalurnya. */
+describe('kasus teknis: jawaban yang diketik dan penjelasan hasil', () => {
+  const T = '2026-12-27T00:00:00Z';
+  const livestock = applyTechnicalFacts(
+    emptyRequirementState(T),
+    'livestock_water',
+    'air minum ternak, debit 900 liter per jam, jarak dari sumur 100 m, beda tinggi 4 m',
+  ).state;
+  const recommendation = {
+    kind: 'technical',
+    snapshotId: 'S1',
+    headline: 'Pipa PVC AW 1/2" untuk 0,25 l/s sejauh 100 m',
+    needs: [],
+    systemLines: [
+      {
+        role: 'main',
+        name: 'Pipa utama',
+        size: '1/2"',
+        path: 'Sumber → tujuan',
+        reason: 'Dicoba 10 ukuran; 1/2" yang terkecil. Air mengalir 1,2 m/s.',
+      },
+    ],
+    bom: [],
+  };
+
+  const talk = async (
+    message: string,
+    script: Parameters<typeof scriptedUnderstanding>[0],
+    { computed = false, lastReply = 'Oke.' } = {},
+  ) => {
+    const assistant: string[] = [];
+    const conversations = {
+      find: vi.fn(async () => ({ title: 'Air minum ternak' })),
+      messages: vi.fn(async () => [{ role: 'assistant', text: lastReply, cards: [] }]),
+      rename: vi.fn(async () => undefined),
+      appendUserMessage: vi.fn(async () => ({ id: 'MSG_USER' })),
+      tagIntent: vi.fn(async () => undefined),
+      projectContext: vi.fn(async () => null),
+      adoptLanguage: vi.fn(async () => undefined),
+      appendAssistantMessage: vi.fn(async (_id: string, text: string) => {
+        assistant.push(text);
+      }),
+    };
+    const store = {
+      current: vi.fn(async () => ({ id: 'S1', state: livestock })),
+      append: vi.fn(async () => ({})),
+    };
+    const route = vi.fn(() => Promise.reject(new Error('router tidak boleh dipanggil')));
+    const service = new MessageService(
+      conversations as never,
+      store as never,
+      { route } as never,
+      {} as never,
+      {} as never,
+      null,
+      {} as never,
+      null,
+      null,
+      scriptedUnderstanding(script) as never,
+      null,
+      { latestFor: vi.fn(async () => (computed ? recommendation : null)) } as never,
+    );
+    await service.handle('C'.repeat(26), ACTOR, message, T);
+    return { reply: assistant.at(-1) ?? '', store };
+  };
+
+  it('bahan yang dipilih tercatat walau kalimatnya mirip pertanyaan produk atau basa-basi', async () => {
+    for (const intent of ['product_spec', 'ack'] as const) {
+      const { reply, store } = await talk('pvc aja', {
+        'pvc aja': { intent, chosenMaterial: 'pvc' },
+      });
+      expect(reply, intent).toContain('bahan pipa PVC (uPVC)');
+      expect(store.append).toHaveBeenCalledOnce();
+    }
+  });
+
+  it('"jelasin hasilnya" dijawab dari hasilnya; diminta lagi, dasar hitungannya', async () => {
+    const script = { 'jelasin hasilnya': { resultQuestion: 'overview' as const } };
+    const first = await talk('jelasin hasilnya', script, { computed: true });
+    expect(first.reply).toContain('Pipa PVC AW 1/2"');
+    expect(first.reply).not.toMatch(/Susun rekomendasi|masih saya perlukan/);
+    const again = await talk('jelasin hasilnya', script, {
+      computed: true,
+      lastReply: first.reply,
+    });
+    expect(again.reply).toContain('Hitungannya:');
+  });
+});

@@ -440,9 +440,15 @@ export function simpleSolutionReason(solution: ActiveSolution, locale: Locale): 
       ? `You chose this size yourself. The calculation needs ${line.calculatedSize}, so there is spare capacity.`
       : `Ukuran ini pilihan Anda sendiri. Hitungannya cukup ${line.calculatedSize}, jadi ada cadangan.`;
   }
+  // Jalur pompa atau transfer tidak melayani "alat": yang dibawanya debit yang disebut pengguna.
+  const kind = solution.recommendation.kind;
+  const fixtures = kind === undefined || kind === 'building';
+  const [does, doesEn] = fixtures
+    ? ['melayani semua alat', 'serve every fixture']
+    : ['membawa airnya', 'carry the flow'];
   return locale === 'en'
-    ? 'It is the smallest size that can still serve every fixture. A smaller pipe makes the water run too fast and lose too much pressure on the way; a bigger one also works, but costs more.'
-    : 'Itu ukuran paling kecil yang masih sanggup melayani semua alat. Kalau lebih kecil, airnya terlalu kencang di dalam pipa dan tekanannya banyak hilang di jalan; kalau lebih besar tetap bisa, tapi pipanya lebih mahal.';
+    ? `It is the smallest size that can still ${doesEn}. A smaller pipe makes the water run too fast and lose too much pressure on the way; a bigger one also works, but costs more.`
+    : `Itu ukuran paling kecil yang masih sanggup ${does}. Kalau lebih kecil, airnya terlalu kencang di dalam pipa dan tekanannya banyak hilang di jalan; kalau lebih besar tetap bisa, tapi pipanya lebih mahal.`;
 }
 
 /** Kalimat jejak ENG-501 ("Dicoba 10 ukuran; …"), penanda ukuran yang dipilih dengan mencoba. */

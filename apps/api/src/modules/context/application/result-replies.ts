@@ -44,6 +44,8 @@ export function resultReply(
       return pressureAnswer(solution, locale);
     case 'included':
       return includedReply(r, locale);
+    case 'overview':
+      return overviewReply(solution, locale);
   }
 }
 
@@ -86,6 +88,31 @@ function shortfall(r: Recommendation, locale: Locale): string | null {
         ? `Fit a booster pump, or raise the tank to ${number(booster.minimumStandM, locale)} m above the roof.`
         : `Pasang pompa pendorong, atau naikkan toren sampai ${number(booster.minimumStandM, locale)} m di atas atap.`;
   return [figure, fix].filter((part) => part !== null).join(' ');
+}
+
+/** "Jelasin hasilnya": hasilnya dulu, tiap jalur satu poin, lalu arti ukuran pipa utamanya. */
+function overviewReply(solution: ActiveSolution, locale: Locale): string | null {
+  const r = solution.recommendation;
+  if (r.systemLines.length === 0) return null;
+  const en = locale === 'en';
+  const plain = simpleSolutionReason(solution, locale);
+  const main = mainLine(r);
+  return paragraphs(
+    `${r.headline.replace(/\.$/, '')}.`,
+    // Judul yang sudah menyebut satu-satunya jalurnya tidak diulang sebagai daftar satu poin.
+    r.systemLines.length === 1
+      ? null
+      : bullets(r.systemLines.map((l) => `**${l.name}:** ${l.size}`)),
+    main === undefined || plain === null
+      ? null
+      : en
+        ? `Why ${main.size} for the main pipe: ${lower(plain)}`
+        : `Kenapa pipa utamanya ${main.size}: ${lower(plain)}`,
+    shortfall(r, locale),
+    en
+      ? 'The basis of every figure is under "See the working" on the solution screen.'
+      : 'Dasar tiap angka ada di "Lihat cara hitungnya" pada layar solusi.',
+  );
 }
 
 function enoughReply(r: Recommendation, locale: Locale): string | null {

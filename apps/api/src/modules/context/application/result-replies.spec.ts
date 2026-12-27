@@ -148,3 +148,29 @@ describe('pompa dan tekanan', () => {
     expect(ask('pump', '', mains)).toContain('Kalau minimal 1,27 bar, tidak perlu pompa');
   });
 });
+
+describe('jelaskan hasilnya', () => {
+  it('hasilnya, tiap jalur satu poin, arti ukurannya, dan kekurangan tekanannya', () => {
+    const reply = ask('overview');
+    expect(reply).toMatch(/^Sistem distribusi untuk 10 titik air\./);
+    expect(reply).toContain('- **Cabang 2 kamar mandi:** 1"');
+    expect(reply).toContain('Kenapa pipa utamanya 1¼": itu ukuran paling kecil');
+    expect(reply).toContain('melayani semua alat');
+    expect(reply).toContain('0,13 bar');
+  });
+  it('kasus teknis satu jalur: judulnya cukup, dan yang dibawa airnya, bukan alat', () => {
+    const reply = ask(
+      'overview',
+      '',
+      house({
+        ...enoughPressure,
+        kind: 'technical',
+        headline: 'Pipa PVC AW 1/2" sejauh 100 m',
+        systemLines: [line('main', 'Pipa utama', '1/2"', 'Dicoba 10 ukuran; 1/2" yang terkecil.')],
+      }),
+    );
+    expect(reply).not.toContain('- **');
+    expect(reply).toContain('membawa airnya');
+    expect(reply).not.toMatch(/alat|Susun rekomendasi/);
+  });
+});

@@ -41,6 +41,8 @@ import { unavailableUnderstanding, type MessageUnderstanding } from './message-u
 const QUERY_CACHE_MAX = 500;
 /** Jeda sebelum pemanasan yang gagal dicoba lagi — cukup untuk Ollama bangun, tidak membanjirinya. */
 const RETRY_MS = 60_000;
+/** Batas potongan kalimat; titik dan tanda tanya hanya di akhir kata supaya "1.500" tetap utuh. */
+const CLAUSE_END = /(?<=[,;\n])|(?<=[.?!])(?=\s)/;
 
 export class UnderstandingService {
   private readonly rankers = new Map<CatalogName, TrainedRanker>();
@@ -103,6 +105,7 @@ export class UnderstandingService {
       return unavailableUnderstanding(message, this.lexicon);
     }
 
+    const chosenMaterial = await this.chosenMaterial(message);
     const intent = this.verdict('intent', query);
     const knowledge = this.verdict('knowledge-topic', query);
     return {
@@ -145,6 +148,8 @@ export class UnderstandingService {
       resultQuestion:
         (this.verdict('result-question', query).best?.label as ResultQuestionLabel | undefined) ??
         null,
+      chosenMaterial,
+      onlyNames: this.lexicon.isOnlyNames(message),
       intentRanking: intent.ranked,
       topicRanking: knowledge.ranked.slice(0, 5),
     };
@@ -178,6 +183,28 @@ export class UnderstandingService {
     } catch {
       return null;
     }
+  }
+
+  /**
+   * Bahan yang dipilih pesan ini. Dibaca per potongan kalimat yang menyebut bahan, karena pilihannya
+   * sering menumpang pada data lain ("jaraknya 150 m, beda tinggi 10 m, pakai hdpe"). Lebih dari satu
+   * bahan yang terpilih berarti pilihannya belum jelas, jadi tidak ada yang dicatat.
+   */
+  private async chosenMaterial(message: string): Promise<string | null> {
+    const chosen = new Set<string>();
+    for (const clause of message.split(CLAUSE_END)) {
+      const families = this.lexicon.productFamilies(clause);
+      if (families.length !== 1) continue;
+      try {
+        const vector = await this.encodeQuery(clause.replace(/[,;]\s*$/, ''));
+        if (this.verdict('material-choice', vector).best?.label === 'choose') {
+          chosen.add(families[0]!);
+        }
+      } catch {
+        return null;
+      }
+    }
+    return chosen.size === 1 ? [...chosen][0]! : null;
   }
 
   private verdict(name: CatalogName, query: Float32Array, masked: Float32Array = query): Verdict {

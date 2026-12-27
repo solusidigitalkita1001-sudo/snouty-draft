@@ -71,12 +71,14 @@ import {
   subjectContinuation,
 } from './intent-router.js';
 import { answerableTopics } from './knowledge-answer.js';
-import { pondSupplyQuestion, simpleSolutionReason } from './solution-facts.js';
+import { pondSupplyQuestion, simpleSolutionReason, solutionReasonReply } from './solution-facts.js';
 import { simpleAnswerFor } from '../infrastructure/simple-answers.js';
 import {
   applyTechnicalAnswers,
+  detectTechnicalCase,
   technicalAnswerValue,
   technicalGuidance,
+  typedAnswers,
 } from '../domain/technical.js';
 import {
   applyEdit,
@@ -305,7 +307,17 @@ export class MessageService {
 
     // Pembicaraan tentang hasil hitungan ("yakin cukup?", "masa cuma segini") dijawab dari hasilnya,
     // sebelum pesan sosial: kalimat seperti itu mirip keluhan dan pamitan (P42-36).
-    const aboutResult = await this.resultAnswer(conversationId, actor, u, text, solution, locale);
+    // Jawaban yang diketik atas pertanyaan kasus teknis ("pakai hdpe aja") didahulukan: tanpa ini
+    // "pvc aja" terbaca pesan lepas dan "hdpe" dijawab penjelasan produk (produksi 2026-12-27).
+    const technicalCase = detectTechnicalCase(null, state);
+    const answersCase =
+      technicalCase !== null &&
+      // "pakai hdpe aja, harganya berapa?" menunggu jawaban harganya.
+      u.intent?.label !== 'price_question' &&
+      typedAnswers(state, technicalCase, text, u).length > 0;
+    const aboutResult = answersCase
+      ? null
+      : await this.resultAnswer(conversationId, actor, u, text, solution, locale);
     if (aboutResult !== null) {
       const events: AssistantStreamEvent[] = [
         { type: 'message.start', messageId },
@@ -328,7 +340,7 @@ export class MessageService {
       previousReply === null
         ? null
         : await this.simplerAnswer(conversationId, actor, solution, locale, previousReply);
-    const social = simpler ?? socialReply(u, locale, previousReply);
+    const social = answersCase ? null : (simpler ?? socialReply(u, locale, previousReply));
     // Keluhan ("jawab ulang", "dongo"): pertanyaan sebelumnya direncanakan ulang dengan konteks
     // keluhannya — dulu permintaan maaf yang sama diulang (laporan pemilik 2026-10-09). Hanya bila
     // jawabannya BERBEDA dari yang dikeluhkan; selain itu tetap minta diperjelas.
@@ -472,39 +484,40 @@ export class MessageService {
         state.useCase?.kind === 'technical' ? state.useCase.caseId : undefined,
         u.knowledgeTopics,
       ) !== null && extractionToUpdates({}, text).length === 0;
-    const continuation = placesFixture
-      ? ({
-          intent: 'REQUIREMENT_STATEMENT',
-          confidence: 1,
-          shouldExtract: true,
-          mutatesState: true,
-        } satisfies RoutingDecision)
-      : aboutSolution || aboutRequirement || aboutPondSupply
+    const continuation =
+      placesFixture || answersCase
         ? ({
-            intent: 'EXPLANATION_REQUEST',
+            intent: 'REQUIREMENT_STATEMENT',
             confidence: 1,
-            shouldExtract: false,
-            mutatesState: false,
+            shouldExtract: true,
+            mutatesState: true,
           } satisfies RoutingDecision)
-        : // Pertanyaan yang punya FAKTA BERSUMBER tidak ikut lanjutan kasus: "pompanya apa" di kasus
-          // sumur dijawab 22,5 detik oleh model, yang balik menanyakan merek pompa dan menyelipkan
-          // satu kata Rusia (produksi 2026-10-26). Pesan yang membawa DATA ("bahannya pvc",
-          // "jaraknya 150 m") tetap lanjutan kebutuhan — yang dialihkan hanya pertanyaannya.
-          (state.useCase?.kind === 'technical' ||
-              state.useCase?.kind === 'irrigation' ||
-              handedOff) &&
-            !sourcedQuestionOverCase(u, hasExisting) &&
-            (fine === undefined ||
-              isRequirement(fine) ||
-              isFollowUp(fine) ||
-              CASE_QUESTIONS.has(fine))
+        : aboutSolution || aboutRequirement || aboutPondSupply
           ? ({
-              intent: 'REQUIREMENT_STATEMENT',
+              intent: 'EXPLANATION_REQUEST',
               confidence: 1,
-              shouldExtract: true,
-              mutatesState: true,
+              shouldExtract: false,
+              mutatesState: false,
             } satisfies RoutingDecision)
-          : null;
+          : // Pertanyaan yang punya FAKTA BERSUMBER tidak ikut lanjutan kasus: "pompanya apa" di kasus
+            // sumur dijawab 22,5 detik oleh model, yang balik menanyakan merek pompa dan menyelipkan
+            // satu kata Rusia (produksi 2026-10-26). Pesan yang membawa DATA ("bahannya pvc",
+            // "jaraknya 150 m") tetap lanjutan kebutuhan — yang dialihkan hanya pertanyaannya.
+            (state.useCase?.kind === 'technical' ||
+                state.useCase?.kind === 'irrigation' ||
+                handedOff) &&
+              !sourcedQuestionOverCase(u, hasExisting) &&
+              (fine === undefined ||
+                isRequirement(fine) ||
+                isFollowUp(fine) ||
+                CASE_QUESTIONS.has(fine))
+            ? ({
+                intent: 'REQUIREMENT_STATEMENT',
+                confidence: 1,
+                shouldExtract: true,
+                mutatesState: true,
+              } satisfies RoutingDecision)
+            : null;
     timer.mark('load');
 
     // Perencana giliran (P16-29): untuk pesan di tengah percakapan (atau yang tidak dikenali dari
@@ -976,12 +989,13 @@ export class MessageService {
     if (!NAMES_ITS_VALUE.has(u.resultQuestion) && extractionToUpdates({}, text).length > 0) {
       return null;
     }
-    const reply = resultReply(u.resultQuestion, text, solution, locale);
-    if (reply === null) return null;
     const last = (await this.conversations.messages(conversationId, actor)).findLast(
       (message) => message.role === 'assistant',
     )?.text;
-    return last === reply ? null : reply;
+    const reply = resultReply(u.resultQuestion, text, solution, locale);
+    if (last !== reply) return reply;
+    // Hasil yang diminta dijelaskan sekali lagi: dasar hitungannya, bukan teks yang sama.
+    return u.resultQuestion === 'overview' ? solutionReasonReply(solution, locale) : null;
   }
 
   /**

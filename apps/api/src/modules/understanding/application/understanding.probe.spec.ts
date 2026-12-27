@@ -104,6 +104,7 @@ it.skipIf(!process.env['PROBE'])(
           `req=${u.mentionsRequirement}`,
           `hemat=${u.savingRequest ?? '-'}`,
           `hasil=${u.resultQuestion ?? '-'}`,
+          `bahan=${u.chosenMaterial ?? '-'}`,
         ].join(' | '),
       );
     }

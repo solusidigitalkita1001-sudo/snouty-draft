@@ -398,8 +398,16 @@ export const RESULT_QUESTIONS = [
   'pump',
   'pressure',
   'included',
+  'overview',
 ] as const;
 export type ResultQuestionLabel = (typeof RESULT_QUESTIONS)[number];
+
+/**
+ * Potongan pesan yang MEMILIH bahan pipa yang disebutnya (P42-45): "pakai hdpe aja" memilih, "bisa
+ * pakai hdpe ngga" bertanya. Nama bahannya dari kosakata; katalog ini hanya membedakan keduanya.
+ */
+export const MATERIAL_CHOICES = ['choose'] as const;
+export type MaterialChoiceLabel = (typeof MATERIAL_CHOICES)[number];
 
 /** Nama katalog data → label yang sah di dalamnya. */
 export const CATALOG_LABELS: Readonly<Record<string, readonly string[]>> = {
@@ -417,6 +425,7 @@ export const CATALOG_LABELS: Readonly<Record<string, readonly string[]>> = {
   'saving-request': SAVING_REQUESTS,
   'reason-request': REASON_REQUESTS,
   'result-question': RESULT_QUESTIONS,
+  'material-choice': MATERIAL_CHOICES,
 };
 export type CatalogName = keyof typeof CATALOG_LABELS;
 

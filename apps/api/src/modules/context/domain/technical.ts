@@ -11,6 +11,7 @@
  * rapi diteruskan ke tim teknis, bukan angka yang dikarang.
  */
 import {
+  activeParameters,
   caseProfile,
   extractTechnicalContext,
   isCaseId,
@@ -255,6 +256,56 @@ export function technicalAnswerValue(
     return index >= 0 ? { key, value: options[index]! } : null;
   }
   return option.trim() ? { key, value: option.trim() } : null;
+}
+
+/** Bahan pilihan pengguna (keluarga kosakata) → nilai parameter `material`. Kelas PVC tetap PVC. */
+function materialOption(family: string): string | null {
+  switch (family.split(' ')[0]) {
+    case 'pvc':
+      return 'PVC (uPVC)';
+    case 'hdpe':
+      return 'HDPE';
+    case 'ppr':
+      return 'PPR';
+    case 'galvanis':
+      return 'Galvanis';
+    default:
+      return null;
+  }
+}
+
+/**
+ * Jawaban yang DIKETIK, bukan dipilih di kartu (P42-45): label pilihan apa adanya ("PVC (uPVC)",
+ * "Sumur"), nama bahan saja selagi bahannya ditanya ("hdpe"), atau kalimat yang memilih bahan
+ * ("pakai hdpe aja"). Kosong bila tidak ada, atau bila dua pertanyaan punya label yang sama.
+ */
+export function typedAnswers(
+  state: RequirementState,
+  caseId: CaseId,
+  message: string,
+  understanding: {
+    readonly chosenMaterial: string | null;
+    readonly onlyNames: boolean;
+    readonly families: readonly string[];
+  } | null,
+): ReadonlyArray<{ readonly key: ParameterKey; readonly value: number | string | boolean }> {
+  const asked = technicalMissing(state).filter((m) => parameterDefinition(m.key).kind === 'enum');
+  const picked = asked
+    .map((m) => technicalAnswerValue(m.key, message.trim()))
+    .filter((answer) => answer !== null && answer.value !== UNKNOWN);
+  if (picked.length > 0) return picked.length === 1 ? [picked[0]!] : [];
+  if (understanding === null || !activeParameters(caseProfile(caseId)).includes('material')) {
+    return [];
+  }
+  const named =
+    understanding.onlyNames &&
+    understanding.families.length === 1 &&
+    asked.some((m) => m.key === 'material')
+      ? understanding.families[0]!
+      : null;
+  const family = understanding.chosenMaterial ?? named;
+  const value = family === null ? null : materialOption(family);
+  return value === null ? [] : [{ key: 'material', value }];
 }
 
 function normalize(label: string): string {

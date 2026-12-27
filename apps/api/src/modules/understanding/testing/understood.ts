@@ -33,6 +33,7 @@ type Over = Partial<Omit<MessageUnderstanding, 'text' | 'intent'>> & {
 export function understood(text: string, over: Over = {}): MessageUnderstanding {
   return understandingOf(text, {
     families: TEST_LEXICON.productFamilies(text),
+    onlyNames: TEST_LEXICON.isOnlyNames(text),
     mentionsCompetitor: TEST_LEXICON.mentionsCompetitor(text),
     mentionsOwnBrand: TEST_LEXICON.mentionsOwnBrand(text),
     mentionsRequirement: TEST_LEXICON.mentionsRequirementEntity(text),
