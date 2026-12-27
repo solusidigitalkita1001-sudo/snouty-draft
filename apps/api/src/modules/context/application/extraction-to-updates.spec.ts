@@ -434,3 +434,35 @@ describe('sumur resapan bukan sumber air (produksi 2026-12-14)', () => {
     expect(value(message, 'water.greyWaterDestination')).toBe('soakaway');
   });
 });
+
+describe('jumlah tiga angka (P42-49)', () => {
+  // Dulu "150 toilet" tidak terbaca dan gedungnya dihitung satu kamar mandi per lantai.
+  const bathrooms = (message: string) =>
+    extractionToUpdates({}, message).find((u) => u.path === 'fixtures.bathrooms')?.value;
+
+  it.each([
+    ['hotel 4 lantai, 120 kamar mandi, air pdam', 120],
+    ['sekolah 3 lantai 150 toilet', 150],
+    ['sekolah 3 lantai, toilet: 150', 150],
+    ['a 4-storey hotel with 110 bathrooms', 110],
+    ['kantor 3 lantai, 40 toilet per lantai', 120],
+  ])('%s → %i', (message, expected) => {
+    expect(bathrooms(message)).toBe(expected);
+  });
+
+  it.each([
+    'rumah 2 lantai, lokasinya 120 km dari kota',
+    'mau bikin kamar mandi 100 juta cukup ngga',
+    'rumah 1 lantai dengan toilet 150 cm x 200 cm',
+  ])('bukan jumlah: %s', (message) => {
+    expect(bathrooms(message) ?? 1).toBeLessThan(100);
+  });
+
+  it('angka dari model yang tersurat di pesan diterima apa adanya', () => {
+    const updates = extractionToUpdates(
+      { fixtures: { bathrooms: 150 } },
+      'sekolah 3 lantai, 150 toilet',
+    );
+    expect(updates.find((u) => u.path === 'fixtures.bathrooms')?.value).toBe(150);
+  });
+});

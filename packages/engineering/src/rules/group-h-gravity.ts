@@ -12,7 +12,7 @@ import type { EngineeringLocale } from '../parameters/locale.js';
 import { localized, requireInt, requireNumber, RuleInputError, type RuleVersion } from '../rule.js';
 import { barToHeadM, headMToBar, round1, round2, round3 } from '../units.js';
 import { NOMINAL_SIZES } from './group-e-irrigation.js';
-import { HUNTER_NETWORK_MAX_WSFU, networkSimultaneousLs } from './group-k-house-supply.js';
+import { HUNTER_TABLE_MAX_WSFU, networkSimultaneousLs } from './group-k-house-supply.js';
 import { PVC_LARGE_SIZES } from '../parameters/size-tables.js';
 
 const PENDING = 'REQUIRES_DOMAIN_VALIDATION' as const;
@@ -1693,7 +1693,8 @@ export interface ClusterPeakResult {
 
 export const ENG_420: RuleVersion<ClusterPeakInput, ClusterPeakResult> = {
   ruleId: 'ENG-420',
-  version: 1,
+  // v2 (P42-49): titik kurva lengkap sampai 5.000 unit, bukan tujuh titik sampai 3.000.
+  version: 2,
   category: 'load_sizing',
   parseInput: (raw) => {
     const o = (raw ?? {}) as Record<string, unknown>;
@@ -1716,7 +1717,7 @@ export const ENG_420: RuleVersion<ClusterPeakInput, ClusterPeakResult> = {
       totalWsfu,
       simultaneousFlowLs,
       designFlowLs: Math.max(simultaneousFlowLs, i.dailyPeakFlowLs),
-      beyondCurve: totalWsfu > HUNTER_NETWORK_MAX_WSFU,
+      beyondCurve: totalWsfu > HUNTER_TABLE_MAX_WSFU,
     };
   },
   sourceReference:
@@ -1736,8 +1737,8 @@ export const ENG_420: RuleVersion<ClusterPeakInput, ClusterPeakResult> = {
     },
     {
       name: '1000 rumah: di atas kurva, pemakaian harian yang lebih besar dipakai',
-      input: { connections: 1000, wsfuPerConnection: 7, dailyPeakFlowLs: 30 },
-      expected: { totalWsfu: 7000, simultaneousFlowLs: 27.32, designFlowLs: 30, beyondCurve: true },
+      input: { connections: 1000, wsfuPerConnection: 7, dailyPeakFlowLs: 40 },
+      expected: { totalWsfu: 7000, simultaneousFlowLs: 37.41, designFlowLs: 40, beyondCurve: true },
     },
   ],
   explain: (i, o, locale) => {

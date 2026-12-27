@@ -273,7 +273,7 @@ export function computeHouseDrainage(
 
   const fixtures: FixtureDrain[] = [
     ...(soil && counts.waterClosets > 0
-      ? [{ fixture: 'water_closet' as const, count: counts.waterClosets, size: soil.size }]
+      ? [{ fixture: 'water_closet' as const, count: counts.waterClosets, size: soilMin }]
       : []),
     ...(urinals > 0
       ? [{ fixture: 'urinal' as const, count: urinals, size: FIXTURE_MIN.urinal }]

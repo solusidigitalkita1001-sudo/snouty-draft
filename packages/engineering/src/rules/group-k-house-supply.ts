@@ -60,14 +60,34 @@ const HUNTER_FLUSH_TANK: readonly (readonly [number, number])[] = [
   [80, 38.0],
   [90, 41.0],
   [100, 43.5],
+  [120, 48.0],
+  [140, 52.5],
+  [160, 57.0],
+  [180, 61.0],
+  [200, 65.0],
+  [225, 70.0],
+  [250, 75.0],
+  [275, 80.0],
+  [300, 85.0],
+  [400, 105.0],
+  [500, 124.0],
+  [750, 170.0],
+  [1000, 208.0],
+  [1250, 239.0],
+  [1500, 269.0],
+  [1750, 297.0],
+  [2000, 325.0],
+  [2500, 380.0],
+  [3000, 433.0],
+  [4000, 525.0],
+  [5000, 593.0],
 ];
 /**
- * Beban alat terbesar yang tercakup kurva Hunter yang dipakai di sini (IPC Tabel E103.3(3)).
- * Di atas ini debit puncaknya tidak ada di tabel — dan tidak boleh dikarang, jadi kasusnya
- * diteruskan ke tim teknis Pralon (produksi 2026-10-27: sekolah 3 lantai 24 toilet = 156 WSFU
- * membuat analisisnya gagal tanpa penjelasan).
+ * Beban alat terbesar di Tabel E103.3(3). Sampai P42-49 salinannya di sini berhenti di 100, jadi
+ * kantor 18 toilet diteruskan ke tim teknis; naskah tabelnya sendiri sampai 5.000 (dicocokkan di
+ * edisi 2009 dan 2021). Di atas ini debit puncaknya tidak ada di tabel dan tidak boleh dikarang.
  */
-export const HUNTER_TABLE_MAX_WSFU = 100;
+export const HUNTER_TABLE_MAX_WSFU = 5000;
 
 export function hunterGpm(wsfu: number): number {
   if (wsfu <= 0) return 0;
@@ -81,31 +101,9 @@ export function hunterGpm(wsfu: number): number {
   return HUNTER_FLUSH_TANK.at(-1)![1];
 }
 
-/**
- * Kelanjutan kurva yang sama untuk banyak rumah sekaligus (jaringan cluster, ENG-420). Hanya titik
- * yang nilainya bisa dirujuk; di antaranya interpolasi linear. Rumah tunggal tetap berhenti di
- * `HUNTER_TABLE_MAX_WSFU`.
- */
-const HUNTER_NETWORK: readonly (readonly [number, number])[] = [
-  [100, 43.5],
-  [120, 48],
-  [200, 65],
-  [300, 85],
-  [500, 124],
-  [1000, 208],
-  [3000, 433],
-];
-export const HUNTER_NETWORK_MAX_WSFU = 3000;
-
 /** Debit bersamaan (l/s) untuk beban gabungan banyak rumah; di atas tabel ditahan di titik akhir. */
 export function networkSimultaneousLs(wsfu: number): number {
-  if (wsfu <= HUNTER_TABLE_MAX_WSFU) return round2(hunterGpm(wsfu) * GPM_TO_LS);
-  for (let k = 1; k < HUNTER_NETWORK.length; k++) {
-    const [x1, y1] = HUNTER_NETWORK[k]!;
-    const [x0, y0] = HUNTER_NETWORK[k - 1]!;
-    if (wsfu <= x1) return round2((y0 + ((y1 - y0) * (wsfu - x0)) / (x1 - x0)) * GPM_TO_LS);
-  }
-  return round2(HUNTER_NETWORK.at(-1)![1] * GPM_TO_LS);
+  return round2(hunterGpm(wsfu) * GPM_TO_LS);
 }
 
 // ── ENG-701 · Kebutuhan puncak dari unit beban suplai ───────────────────────
@@ -152,7 +150,7 @@ export const ENG_701: RuleVersion<SupplyDemandInput, SupplyDemandResult> = {
   category: 'load_sizing',
   parseInput: (raw) => {
     const o = (raw ?? {}) as Record<string, unknown>;
-    const count = (f: string) => requireInt('ENG-701', f, o[f], { min: 0, max: 200 });
+    const count = (f: string) => requireInt('ENG-701', f, o[f], { min: 0, max: 500 });
     const unit = (f: string) => requireNumber('ENG-701', f, o[f], { min: 0, max: 10 });
     return {
       waterClosets: count('waterClosets'),
@@ -174,7 +172,6 @@ export const ENG_701: RuleVersion<SupplyDemandInput, SupplyDemandResult> = {
   compute: (i) => {
     const wsfu = houseSupplyWsfu(i);
     if (wsfu > HUNTER_TABLE_MAX_WSFU) {
-      // Di atas tabel bukan lagi rumah: kasus gedung bertingkat punya metodenya sendiri.
       throw new RuleInputError('ENG-701', `wsfu ${round1(wsfu)} > ${HUNTER_TABLE_MAX_WSFU}`);
     }
     const gpm = hunterGpm(wsfu);

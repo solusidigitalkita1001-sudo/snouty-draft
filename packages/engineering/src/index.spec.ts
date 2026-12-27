@@ -5,7 +5,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   ALL_RULES,
-  HUNTER_TABLE_MAX_WSFU,
+  AUTOMATIC_SUPPLY_MAX_WSFU,
+  computeHouseDrainage,
+  computeSolution,
   ruleStandard,
   RULE_REGISTRY,
   RuleInputError,
@@ -60,14 +62,12 @@ describe('kutipan sumber hitungan', () => {
 });
 
 describe('beban alat suplai dari kebutuhan (WSFU)', () => {
-  // Produksi 2026-10-27: sekolah 3 lantai dengan 24 toilet. Debit puncaknya di luar kurva
-  // Hunter, dan sampai P31-69 itu muncul sebagai analisis yang gagal tanpa penjelasan.
-  // Dengan beban alat UPC (kolom umum: kloset 2,5 + keran 1,0 per toilet) batas itu
-  // tercapai di 29 toilet, bukan 20 — sekolah sedang kini dihitung, bukan diserahkan.
-  it('toilet umum: 30 toilet = 105 WSFU, di atas tabel; 24 toilet masih di dalamnya', () => {
+  // Produksi 2026-10-27: beban di luar tabel muncul sebagai analisis yang gagal tanpa penjelasan.
+  // Beban alat UPC kolom umum: kloset 2,5 + keran 1,0 per toilet.
+  it('toilet umum: 143 toilet di atas batas otomatis; 30 toilet (105 WSFU) di dalamnya', () => {
     expect(supplyLoadWsfu({ buildingType: 'public_building', bathrooms: 30 })).toBe(105);
-    expect(supplyLoadWsfu({ buildingType: 'public_building', bathrooms: 30 })).toBeGreaterThan(
-      HUNTER_TABLE_MAX_WSFU,
+    expect(supplyLoadWsfu({ buildingType: 'public_building', bathrooms: 143 })).toBeGreaterThan(
+      AUTOMATIC_SUPPLY_MAX_WSFU,
     );
     expect(supplyLoadWsfu({ buildingType: 'public_building', bathrooms: 24 })).toBe(84);
     // Rumah: 3 kamar mandi (kloset 2,5 + shower 2,0), 3 wastafel 1,0, 1 dapur 1,5 = 18.
@@ -83,6 +83,84 @@ describe('beban alat suplai dari kebutuhan (WSFU)', () => {
       urinals: 2,
     });
     expect(withUrinals - base).toBe(6); // 2 × 3 WSFU urinoir kolom pertemuan
+  });
+});
+
+describe('bangunan sampai batas otomatis selalu selesai dihitung (P42-49)', () => {
+  // Gedung yang diterima cakupan tidak boleh gagal di tengah: air bersih DAN pembuangannya.
+  const types = [
+    'residential',
+    'boarding_house',
+    'light_commercial',
+    'industrial',
+    'public_building',
+    'place_of_worship',
+  ] as const;
+  const largest = (buildingType: (typeof types)[number]) => {
+    let bathrooms = 1;
+    while (
+      supplyLoadWsfu({ buildingType, bathrooms: bathrooms + 1 }) <= AUTOMATIC_SUPPLY_MAX_WSFU
+    ) {
+      bathrooms += 1;
+    }
+    return bathrooms;
+  };
+
+  it.each(types)('%s di 1, 2, dan 4 lantai, semua sumber air', (buildingType) => {
+    const bathrooms = largest(buildingType);
+    for (const floors of [1, 2, 4]) {
+      for (const waterSource of ['rooftop_tank', 'ground_tank', 'pump', 'municipal'] as const) {
+        const solution = computeSolution({
+          buildingType,
+          floors,
+          bathrooms,
+          basins: null,
+          kitchens: null,
+          waterSource,
+          installationType: 'both',
+          floorHeightM: null,
+          mainRunMeters: null,
+          planLengthM: 40,
+          planWidthM: 20,
+        });
+        expect(solution.mainSize).toBeTruthy();
+        expect(solution.overallProvenance).not.toBe('VERIFIED');
+      }
+      const perFloor = Array.from({ length: floors }, (_, k) => ({
+        bathrooms: Math.floor(bathrooms / floors) + (k === 0 ? bathrooms % floors : 0),
+        basins: Math.floor(bathrooms / floors) + (k === 0 ? bathrooms % floors : 0),
+        kitchens: k === 0 ? 1 : 0,
+      }));
+      const drainage = computeHouseDrainage({
+        bathrooms,
+        basins: bathrooms,
+        kitchens: 1,
+        floors: perFloor,
+      } as Parameters<typeof computeHouseDrainage>[0]);
+      expect(drainage.soil).not.toBeNull();
+      expect(drainage.waste).not.toBeNull();
+    }
+  });
+
+  it('kantor 18 toilet dan 6 pantry: 108 WSFU → 45,3 gpm = 2,858 l/s', () => {
+    expect(supplyLoadWsfu({ buildingType: 'light_commercial', bathrooms: 18, kitchens: 6 })).toBe(
+      108,
+    );
+    const demand = RULE_REGISTRY.latest('ENG-701')!;
+    expect(
+      demand.compute(
+        demand.parseInput({
+          waterClosets: 18,
+          showers: 18,
+          lavatories: 18,
+          kitchenSinks: 6,
+          wsfuWaterCloset: 2.5,
+          wsfuShower: 2,
+          wsfuLavatory: 1,
+          wsfuKitchenSink: 1.5,
+        }),
+      ),
+    ).toEqual({ wsfu: 108, peakFlowGpm: 45.3, peakFlowLs: 2.858 });
   });
 });
 
@@ -239,4 +317,12 @@ describe('masukan di luar domain ditolak sebagai RuleInputError', () => {
       }
     });
   }
+});
+
+describe('sambungan kloset di gedung besar (P42-49)', () => {
+  it('80 kamar mandi: jalurnya 5", tiap kloset tetap 4"', () => {
+    const drainage = computeHouseDrainage({ bathrooms: 80, basins: 80, kitchens: 1 });
+    expect(drainage.soil?.size).toBe('5"');
+    expect(drainage.fixtures.find((f) => f.fixture === 'water_closet')?.size).toBe('4"');
+  });
 });

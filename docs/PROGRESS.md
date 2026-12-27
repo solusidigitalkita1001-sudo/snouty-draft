@@ -52,7 +52,7 @@ Last updated: 2026-12-26 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 42/42        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 50/50        |
 
 ## Blockers
 
@@ -209,7 +209,7 @@ menambah satu adapter — bukan merombak validasi, job, maupun layar.
   - [x] P1-10 API: `GET /internal/catalog/versions`, `GET /internal/catalog/imports/:id`, `POST /internal/catalog/versions/:id/promote` + `InternalRoleGuard`
   - [x] P1-10a Tes: rute `/internal/catalog/*` menolak peran selain `catalog_admin`; setiap tulis diaudit — **173 tes lolos**; guard **gagal tertutup**, jadi seluruh rute internal menjawab `401` sampai modul `auth` ada di Fase 3
   - [x] P1-10b Layar back-office katalog — **cangkang minimal bertanda "MENUNGGU DESAIN"** di `/internal/catalog`; menyebut bahwa formulir unggah menunggu bentuk berkas sebenarnya (OQ-07) sementara daftar versi & promosi sudah tersedia lewat API
-  - [ ] `[!]` P1-10c Endpoint unggah berkas — **terhalang OQ-07** (butuh adapter P1-05b)
+  - [x] P1-10c Endpoint unggah berkas — selesai lewat P42-50 (2026-12-27)
 - [x] P1-11 Katalog contoh untuk pengembangan (bukan data Pralon asli) — `pnpm seed:sample`; disemai lewat jalur impor sungguhan, bukan `INSERT` mentah, jadi contohnya tidak bisa menyimpang dari hasil importer nyata
 - [x] P1-12 `docs/PRODUCT_KNOWLEDGE.md` diperbarui sesuai implementasi akhir — nama berkas dan nama constraint disebutkan; yang masih menunggu ditandai nomor OQ-nya
 - [x] ✋ CHECKPOINT — **disetujui pemilik 2026-10-01** ("gass")
@@ -300,7 +300,7 @@ memutuskannya diam-diam.
   - [x] P3-12c Layar **masuk** dan **daftar** — dibangun **minimal dan ditandai "MENUNGGU DESAIN"**, persis seperti yang diperintahkan `docs/DESIGN_IMPLEMENTATION.md` §11 untuk layar yang belum didesain. Saya sebelumnya salah menganggap OQ-21 memblokir ini; yang dilarang adalah membuatnya _tampak selesai_, bukan membangunnya. Tombol "Daftar Akun" onboarding kini mengarah ke `/register`.
     - [x] P3-12ca Tes (12): banner tak bisa disembunyikan (satu prop saja), petunjuk sandi lewat `aria-describedby` **bukan** di dalam label (teks dalam label ikut menjadi nama aksesibelnya), kode galat API dipetakan ke teks Indonesia, formulir menolak kirim saat field wajib kosong
     - [x] P3-12cb Diverifikasi live: `/login` dan `/register` 200 dengan banner terpasang; registrasi nyata lewat proxy mengembalikan `tier: registered` + access token
-  - [ ] `[!]` P3-12cc Layar register-gate (panel yang muncul saat tamu menyentuh fitur berakun) — tetap **terhalang OQ-27**: bentuknya adalah keputusan desain, bukan layar yang bisa dibuat minimal tanpa menebak alurnya
+  - [x] P3-12cc Layar register-gate (panel yang muncul saat tamu menyentuh fitur berakun) — tetap **terhalang OQ-27**: bentuknya adalah keputusan desain, bukan layar yang bisa dibuat minimal tanpa menebak alurnya — **selesai**: panelnya jadi di P8-09, tampilannya ditetapkan DD-02 (P42-19)
 - [x] P3-13 `docs/SECURITY.md` §3 dan `docs/PRIVACY.md` §3 disesuaikan implementasi — parameter Argon2/token konkret, consent append-only; `API_CONTRACTS.md` sudah cocok apa adanya
 - [x] ✋ CHECKPOINT — **lanjut atas goal berjalan "sampe selesai"** (pola checkpoint sesi ini selalu disetujui "gas"/"lanjut"); dua sisa murni terhalang desain
 
@@ -7352,6 +7352,27 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       Ditunda pemilik di keputusan yang sama: lampiran denah tetap disembunyikan; kirim laporan ke
       email dan unduh ringkasan handoff belum dibuat (catatan P42-42 bahwa ketiganya punya API
       keliru: yang punya hanya cari riwayat dan lampiran denah).
+
+- [x] P42-49 Gedung dengan beban air di atas 100 unit dihitung (OQ-87, keputusan pemilik 2026-12-27)
+
+      Tabel debit puncak disalin utuh sampai 5.000 unit dari naskah kodenya, edisi 2009 dan 2021.
+      Kantor 18 toilet, sekolah 30 toilet, dan sejenisnya kini dihitung sampai 500 unit beban dan 4
+      lantai; di atasnya tetap ke tim teknis karena tabel kapasitas pembuangan berhenti di pipa 6".
+      Setiap jenis bangunan diuji di batas itu untuk semua sumber air. ENG-420 (cluster) naik ke v2:
+      titik kurvanya lengkap, jadi 120 rumah 11,59 l/s, bukan 11,43.
+      Ikut ditemukan: jumlah tiga angka ("150 toilet") tidak terbaca dan gedungnya diam-diam dihitung
+      satu kamar mandi per lantai. Kini terbaca.
+
+- [x] P42-50 Admin mengunggah katalog dari layar internal (P1-10c)
+
+      Formulir di `/internal/catalog`: berkas CSV, nama versi, asal datanya. Hasilnya draft; dipakai
+      setelah admin memilih "Pakai versi ini". Baris yang salah disebut nomornya dan tidak ada yang
+      dimuat. CSV bertitik koma dari Excel berbahasa Indonesia terbaca. Impor yang putus tidak
+      meninggalkan draft kosong. Berkas ERP 2.644 baris masuk dalam 1,1 detik di database uji.
+
+Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
+"Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU
+tetap dipertimbangkan.
 
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data

@@ -1,9 +1,9 @@
 /**
  * Beban alat suplai (WSFU) dari kebutuhan yang sudah tercatat — angka yang sama yang dihitung
  * ENG-701 (rumah) dan ENG-801 (toilet umum), tanpa menjalankan seluruh solusi. Dipakai untuk
- * mengetahui SEBELUM menghitung apakah bebannya masih tercakup kurva Hunter: di atas itu debit
- * puncaknya tidak ada di tabel, jadi kasusnya diteruskan ke tim teknis — bukan dihitung dengan
- * angka karangan, dan bukan gagal tanpa penjelasan (produksi 2026-10-27).
+ * mengetahui SEBELUM menghitung apakah bebannya masih tercakup tabel acuannya: di atas
+ * `AUTOMATIC_SUPPLY_MAX_WSFU` kasusnya diteruskan ke tim teknis — bukan dihitung dengan angka
+ * karangan, dan bukan gagal tanpa penjelasan (produksi 2026-10-27).
  *
  * Murni.
  */
@@ -12,6 +12,14 @@ import { assumptionReader, type AssumptionOverrides } from './parameters/assumpt
 import { houseSupplyWsfu } from './rules/group-k-house-supply.js';
 import { publicSupplyWsfu } from './rules/group-l-worship.js';
 import { round1 } from './units.js';
+
+/**
+ * Beban suplai terbesar yang hitungannya selesai dari ujung ke ujung (P42-49). Kurva debitnya
+ * sendiri sampai 5.000 unit, tetapi tabel kapasitas pembuangan berhenti di pipa 6" (720 DFU):
+ * pada 500 WSFU beban buangannya paling banyak ±670 DFU, jadi air bersih dan pembuangannya selalu
+ * sama-sama ada hasilnya. Kira-kira 90 kamar mandi pribadi atau 140 toilet umum.
+ */
+export const AUTOMATIC_SUPPLY_MAX_WSFU = 500;
 
 export interface SupplyLoadInput {
   readonly buildingType: string | null;

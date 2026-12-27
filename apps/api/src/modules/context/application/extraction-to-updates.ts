@@ -781,12 +781,37 @@ function nounMentions(message: string, noun: string): number {
   return (message.toLowerCase().match(new RegExp(`\\b(?:${noun})\\b`, 'g')) ?? []).length;
 }
 
+/**
+ * Jumlah tiga angka: "hotel 120 kamar mandi" (P42-49). Sebelumnya hanya dua angka yang terbaca, dan
+ * bangunannya diam-diam dihitung satu kamar mandi per lantai. Lebih ketat daripada angka kecil:
+ * "km" di sini kilometer, dan sesudah kata bendanya angka itu harus menutup daftarnya — "kamar
+ * mandi 100 juta" dan "toren 500 liter" bukan jumlah.
+ */
+function largeCountOf(nouns: string, message: string): number | undefined {
+  const named = nouns
+    .split('|')
+    .filter((noun) => noun !== 'km')
+    .join('|');
+  return (
+    intAfter(new RegExp(`(?<![\\d.,/])(\\d{3})\\s*(?:buah\\s+)?(?:${named})\\b`, 'i'), message) ??
+    intAfter(
+      new RegExp(
+        `\\b(?:${named})(?:nya)?\\s*(?:ada|sebanyak|berjumlah|jadi|menjadi|:|=)?\\s*(\\d{3})(?:\\s*(?:buah|unit))?\\s*(?=$|[,;.\\n](?!\\d))`,
+        'i',
+      ),
+      message,
+    )
+  );
+}
+
 /** Semua angka yang menempel pada kata benda itu, sesuai urutan munculnya. */
 export function statedCounts(message: string, noun: string): number[] {
   const out: number[] = [];
   for (let n = 1; n <= 99; n++) {
     if (mentionsCount(message, n, noun)) out.push(n);
   }
+  const large = largeCountOf(noun, message);
+  if (large !== undefined) out.push(large);
   return out;
 }
 
@@ -916,6 +941,8 @@ function negatedZero(message: string, noun: string): number | undefined {
  * 2 lantai") bukan jumlah.
  */
 function countOf(nouns: string, message: string, digits = 2): number | undefined {
+  const large = largeCountOf(nouns, message);
+  if (large !== undefined) return large;
   const before = intAfter(
     new RegExp(`\\b(\\d{1,${digits}})\\s*-?\\s*(?:${nouns})\\b`, 'i'),
     message,
@@ -975,7 +1002,9 @@ function countInSegment(segment: string, kind: FloorPlacementKind): number {
       new RegExp(`(?<![\\d.,/])(\\d{1,2})\\s*(?:buah\\s+)?(?:${nouns})\\b`, 'gi'),
     ),
   ].map((match) => Number(match[1]));
-  if (numbered.length > 0) return numbered.reduce((sum, n) => sum + n, 0);
+  if (numbered.length > 0) {
+    return numbered.reduce((sum, n) => sum + n, largeCountOf(nouns, segment) ?? 0);
+  }
   const counted = countOf(nouns, segment);
   if (counted !== undefined) return counted;
   const mentions = segment.match(new RegExp(`\\b(?:${nouns})(?:nya)?\\b`, 'gi'))?.length ?? 0;

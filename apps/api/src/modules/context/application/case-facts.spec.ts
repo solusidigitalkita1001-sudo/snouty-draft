@@ -25,7 +25,7 @@ const handedOff = withCompleteness(
       // (keputusan pemilik 2026-11-04).
       { path: 'building.type', value: 'light_commercial', source: 'user_stated' },
       { path: 'building.floors', value: 3, source: 'user_stated' },
-      { path: 'fixtures.bathrooms', value: 30, source: 'user_stated' },
+      { path: 'fixtures.bathrooms', value: 150, source: 'user_stated' },
       { path: 'water.source', value: 'ground_tank', source: 'user_stated' },
       { path: 'water.installationType', value: 'both', source: 'user_stated' },
     ],

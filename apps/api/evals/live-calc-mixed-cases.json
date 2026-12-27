@@ -9,8 +9,14 @@
       ],
       "expect": "Ganti sebagian: material hanya untuk 12 m yang diganti (+10 %), ukuran dicek terhadap beban rumah.",
       "checks": [
-        { "path": "kind", "equals": "building" },
-        { "path": "headline", "exists": true }
+        {
+          "path": "kind",
+          "equals": "building"
+        },
+        {
+          "path": "headline",
+          "exists": true
+        }
       ]
     },
     {
@@ -20,14 +26,24 @@
         "jaringan SPAM desa 200 sambungan rumah, sumber mata air, pipa transmisi 2 km, beda tinggi 40 meter turun ke desa"
       ],
       "expect": "Debit dari 200 SR, pipa transmisi 2 km gravitasi 40 m; HDPE/PVC AW dari katalog.",
-      "checks": [{ "path": "headline", "exists": true }]
+      "checks": [
+        {
+          "path": "headline",
+          "exists": true
+        }
+      ]
     },
     {
       "id": "CM-03",
       "category": "air limbah kawasan",
       "messages": ["jaringan pipa air limbah perumahan 100 rumah, pipa utama 600 meter, gravitasi"],
       "expect": "Debit air limbah 100 rumah, pipa gravitasi dengan kemiringan; tidak dipakai pipa bertekanan.",
-      "checks": [{ "path": "headline", "exists": true }]
+      "checks": [
+        {
+          "path": "headline",
+          "exists": true
+        }
+      ]
     },
     {
       "id": "CM-04",
@@ -38,8 +54,14 @@
       ],
       "expect": "Sama dengan C-14 dalam bahasa Inggris.",
       "checks": [
-        { "path": "headline", "matches": "2 new" },
-        { "path": "headline", "none": "titik air|rumah" }
+        {
+          "path": "headline",
+          "matches": "2 new"
+        },
+        {
+          "path": "headline",
+          "none": "titik air|rumah"
+        }
       ]
     },
     {
@@ -49,8 +71,14 @@
       "messages": ["rainwater downpipe for a 100 m2 roof, rainfall intensity 120 mm/h"],
       "expect": "0,6 × 120 × 100 / 3,6e6 = 2 l/s; bahasa Inggris.",
       "checks": [
-        { "path": "headline", "exists": true },
-        { "path": "headline", "none": "atap|talang" }
+        {
+          "path": "headline",
+          "exists": true
+        },
+        {
+          "path": "headline",
+          "none": "atap|talang"
+        }
       ]
     },
     {
@@ -60,8 +88,14 @@
       "messages": ["borehole 30 m deep pumping to the rooftop tank of a 2-storey house, 10 m away"],
       "expect": "Tinggi toren 2 × 3,5 + 1 = 8 m; statis 38 m; pengisian 0,25 l/s.",
       "checks": [
-        { "path": "headline", "exists": true },
-        { "path": "headline", "none": "sumur|toren" }
+        {
+          "path": "headline",
+          "exists": true
+        },
+        {
+          "path": "headline",
+          "none": "sumur|toren"
+        }
       ]
     },
     {
@@ -72,7 +106,12 @@
         "please calculate the drainage pipes too"
       ],
       "expect": "Air bersih + pembuangan; giliran kedua bahasa Inggris, hasil Inggris.",
-      "checks": [{ "path": "headline", "exists": true }]
+      "checks": [
+        {
+          "path": "headline",
+          "exists": true
+        }
+      ]
     },
     {
       "id": "CM-08",
@@ -82,6 +121,40 @@
       ],
       "expect": "Jenis renovasi tidak ditebak: ditanya; 'Belum tahu' → tidak dikarang (VALIDATION_FAILED atau hitung sebagai baru dengan catatan).",
       "checks": []
+    },
+    {
+      "id": "CM-09",
+      "category": "gedung besar — kantor",
+      "messages": [
+        "kantor 3 lantai, 18 toilet, 6 pantry, 18 wastafel, toren di atap, ukuran 40 x 20 m, air bersih dan pembuangan"
+      ],
+      "expect": "Dihitung, tidak diserahkan ke tim teknis (P42-49).",
+      "checks": [
+        {
+          "path": "kind",
+          "equals": "building"
+        },
+        {
+          "path": "stats.outletCount",
+          "equals": 60
+        }
+      ]
+    },
+    {
+      "id": "CM-10",
+      "category": "gedung besar — hotel",
+      "messages": ["hotel 4 lantai, 80 kamar mandi, toren di atap, air bersih dan air kotor"],
+      "expect": "441,5 unit beban: pipa utama 2½\", jumlah kamar mandi tidak menyusut.",
+      "checks": [
+        {
+          "path": "stats.outletCount",
+          "equals": 241
+        },
+        {
+          "path": "stats.mainSize",
+          "equals": "2½\""
+        }
+      ]
     }
   ]
 }

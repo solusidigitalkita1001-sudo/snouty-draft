@@ -228,7 +228,7 @@ export type {
 } from './compute-gravity.js';
 export { SEWER_MINIMUM_SIZE } from './compute-gravity.js';
 export { HUNTER_TABLE_MAX_WSFU } from './rules/group-k-house-supply.js';
-export { supplyLoadWsfu } from './supply-load.js';
+export { AUTOMATIC_SUPPLY_MAX_WSFU, supplyLoadWsfu } from './supply-load.js';
 export type { SupplyLoadInput } from './supply-load.js';
 export { computeNetwork } from './compute-network.js';
 export {

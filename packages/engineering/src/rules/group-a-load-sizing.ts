@@ -37,12 +37,12 @@ function parseFixtures(ruleId: string) {
   return (raw: unknown): FixtureCounts => {
     const o = (raw ?? {}) as Record<string, unknown>;
     return {
-      bathrooms: requireInt(ruleId, 'bathrooms', o['bathrooms'], { max: 200 }),
-      basins: requireInt(ruleId, 'basins', o['basins'], { max: 200 }),
-      kitchens: requireInt(ruleId, 'kitchens', o['kitchens'], { max: 100 }),
+      bathrooms: requireInt(ruleId, 'bathrooms', o['bathrooms'], { max: 500 }),
+      basins: requireInt(ruleId, 'basins', o['basins'], { max: 500 }),
+      kitchens: requireInt(ruleId, 'kitchens', o['kitchens'], { max: 500 }),
       ...(o['bathroomHasTap'] === true ? { bathroomHasTap: true } : {}),
       ...(o['urinals'] !== undefined
-        ? { urinals: requireInt(ruleId, 'urinals', o['urinals'], { max: 200 }) }
+        ? { urinals: requireInt(ruleId, 'urinals', o['urinals'], { max: 500 }) }
         : {}),
       ...(o['taps'] !== undefined
         ? { taps: requireInt(ruleId, 'taps', o['taps'], { max: 100 }) }

@@ -90,7 +90,8 @@ the expert.
 
 ### OQ-07 — Product catalog source
 
-**Status:** open · **Blocks:** 1
+**Status:** **answered** (2026-12-27) · CSV dari ekspor ERP, bentuk yang sama dengan katalog yang sekarang dipakai;
+admin katalog mengunggahnya di `/internal/catalog` (P42-50)
 **Question:** Where does the real Pralon catalog come from — Excel, ERP export, PDF catalog, other?
 The design cites "Katalog produk Pralon 2026 · hal. 14" and "KATALOG PRALON v2.4".
 **Proposed default:** Excel/CSV import through the Phase 1 catalog-admin screen, with
@@ -602,9 +603,11 @@ daftar angka di atas 100 unit yang diminta OQ-87.
 
 ### OQ-87 — Beban alat di atas kurva debit puncak: diserahkan atau dihitung (P31-69, 2026-10-27)
 
-**Status:** diputuskan 2026-10-27 (pemilik: lanjutkan tabelnya) · **Menunggu:** daftar angka
-dari tim teknis Pralon, diminta sesudah tiga angka `docs/TIGA_ANGKA_PLAMBING.md` dijawab; sampai
-itu ada, kasusnya diserahkan dengan kalimat yang jelas
+**Status:** **answered** (pemilik, 2026-12-27: hitung sekarang) · dikerjakan di P42-49. Tabel IPC E103.3(3)
+disalin utuh sampai 5.000 unit dari naskahnya (edisi 2009 dan 2021, angkanya sama); contoh IAPMO di
+bawah memberi 64 dan 270 gpm, tabelnya 65 dan 269. Hitungan otomatis berhenti di 500 unit, tempat tabel
+kapasitas pembuangan habis. Hasilnya tetap bertanda perlu validasi; pengesahannya ikut OQ-06 dan OQ-65.
+Catatan di bawah adalah keadaan sebelum keputusan itu.
 **Konteks:** "sekolah 3 lantai, 24 toilet, airnya dari pdam" menghasilkan beban alat 156 unit.
 Kurva debit puncak yang dipakai aturan ENG-701 dan ENG-801 berhenti di 100 unit (43,5 gpm),
 jadi debit puncaknya tidak ada di tabel. Sampai P31-69 itu muncul sebagai "layanan tidak
@@ -1993,7 +1996,7 @@ selama belum ada, jumlah ekor dan kebutuhan per hari tidak diubah menjadi debit.
 
 ### OQ-110 — Default Fase 41 yang menunggu konfirmasi pemilik (P41, 2026-12-11)
 
-**Status:** terbuka; default di bawah sudah berlaku di kode
+**Status:** **answered** (pemilik, 2026-12-27: setuju semuanya)
 
 Sudah diputuskan pemilik 2026-12-11: kalimat tak terjawab disimpan tanpa identitas selama 90 hari;
 video ditarik otomatis dari akun Instagram Pralon.
@@ -2015,7 +2018,7 @@ Default yang dipakai sampai pemilik memilih lain:
 
 ### OQ-111 — Kapan "rumah tinggal" terlalu luas untuk ditanyakan balik (P42-11, 2026-12-23)
 
-**Status:** terbuka; default di bawah sudah berlaku di kode
+**Status:** **answered** (pemilik, 2026-12-27: setuju, 500 m² per kamar mandi)
 
 Laporan SNTY-2026-12-0004 menghitung bangunan 70 × 70 m, 4 lantai, 7 kamar mandi sebagai satu rumah
 tinggal karena jenis bangunannya tidak pernah disebut. Kini rumah tinggal (atau jenis yang belum
@@ -2036,7 +2039,7 @@ Yang perlu dipastikan tim teknis Pralon:
 - Sambungan 5 m dari pipa utama ke meteran (`CLUSTER_SERVICE_LENGTH_5M`).
 - Satu kamar mandi dan satu dapur per rumah bila tidak disebut (`CLUSTER_BATHROOMS_PER_HOUSE_1`).
 - Debit bersamaan memakai kurva unit beban alat untuk jaringan (ENG-420). Titik kurvanya dibaca dari
-  sumber sekunder yang mengutip Tabel E103.3(3); naskah aslinya belum bisa dibuka.
+  naskah Tabel E103.3(3) sejak P42-49.
 - Satu tee, satu elbow, dan satu stop kran per rumah; dua katup pipa utama (ENG-421).
 
 **Usulan default:** angka di atas. Lebar kavling dan panjang sambungan tidak lagi berpengaruh begitu

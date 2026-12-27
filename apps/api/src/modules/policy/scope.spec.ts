@@ -112,16 +112,16 @@ describe('Policy 5 — scope routing', () => {
   });
 
   // Produksi 2026-10-27: sekolah 3 lantai dengan 24 toilet — di bawah batas lantai, tetapi
-  // beban alatnya di luar kurva debit puncak, dan analisisnya gagal tanpa penjelasan.
-  it('beban alat di atas kurva debit puncak: validasi teknis, dengan angkanya disebut', () => {
-    const outcome = scopePolicy({ ...base, floors: 3, supplyLoadWsfu: 156 });
+  // beban alatnya di luar tabel acuan, dan analisisnya gagal tanpa penjelasan.
+  it('beban alat di atas batas tabel acuan: validasi teknis, dengan angkanya disebut', () => {
+    const outcome = scopePolicy({ ...base, floors: 3, supplyLoadWsfu: 660 });
     expect(outcome).toMatchObject({ code: 'TECHNICAL_VALIDATION_REQUIRED' });
-    expect(outcome.kind === 'policy' && outcome.reasons[0]).toContain('156 unit');
+    expect(outcome.kind === 'policy' && outcome.reasons[0]).toContain('660 unit');
     expect(outcome.kind === 'policy' && outcome.reasons[0]).toContain('tim teknis Pralon');
-    const en = scopePolicy({ ...base, floors: 3, supplyLoadWsfu: 156 }, 'en');
-    expect(en.kind === 'policy' && en.reasons[0]).toContain('156 units');
+    const en = scopePolicy({ ...base, floors: 3, supplyLoadWsfu: 660 }, 'en');
+    expect(en.kind === 'policy' && en.reasons[0]).toContain('660 units');
     // Di dalam tabel: dihitung seperti biasa.
-    expect(scopePolicy({ ...base, supplyLoadWsfu: 100 }).kind).toBe('supported');
+    expect(scopePolicy({ ...base, supplyLoadWsfu: 500 }).kind).toBe('supported');
     expect(scopePolicy({ ...base, supplyLoadWsfu: null }).kind).toBe('supported');
   });
 

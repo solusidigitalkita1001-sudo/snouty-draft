@@ -1071,37 +1071,37 @@ describe('gerbang kebijakan di pipeline (P5-05)', () => {
     expect(JSON.stringify(events)).not.toContain('"product"');
   });
 
-  // Produksi 2026-10-27: "sekolah 3 lantai, 24 toilet, airnya dari pdam" dijanjikan dihitung,
-  // lalu Susun rekomendasi berhenti dengan galat layanan — beban alatnya 156 unit, di luar
-  // kurva debit puncak. Yang benar: diserahkan ke tim teknis, dengan angkanya disebut.
-  it('beban alat di atas kurva debit puncak: tim teknis, bukan janji menghitung', async () => {
+  // Produksi 2026-10-27: beban alat di luar tabel dijanjikan dihitung, lalu Susun rekomendasi
+  // berhenti dengan galat layanan. Yang benar: diserahkan ke tim teknis, dengan angkanya disebut.
+  // Sejak P42-49 batasnya 500 unit, jadi sekolah 30 toilet dihitung.
+  it('beban alat di atas batas tabel acuan: tim teknis, bukan janji menghitung', async () => {
     const ai = aiExtracting({
       building: { type: 'public_building', floors: 3 },
-      fixtures: { bathrooms: 30 },
+      fixtures: { bathrooms: 150 },
       water: { source: 'municipal', installationType: 'clean_water' },
     });
     const { events } = await runUnderstanding(
       ai,
-      input({ message: 'sekolah 3 lantai, 30 toilet, airnya dari pdam' }),
+      input({ message: 'sekolah 3 lantai, 150 toilet, airnya dari pdam' }),
     );
     const card = events.find((e) => e.type === 'card') as {
       card: { kind: string; reasons?: readonly string[] };
     };
     expect(card.card.kind).toBe('unsupported');
-    expect(card.card.reasons?.[0]).toContain('105 unit');
+    expect(card.card.reasons?.[0]).toContain('525 unit');
     const text = events
       .filter((e) => e.type === 'token')
       .map((e) => (e as { text: string }).text)
       .join('');
     expect(text).not.toContain('saya hitung sekarang');
-    // Sekolah dengan toilet sedikit tetap dihitung seperti biasa.
+    // Sekolah 30 toilet (105 unit) dihitung.
     const small = await runUnderstanding(
       aiExtracting({
         building: { type: 'public_building', floors: 3 },
-        fixtures: { bathrooms: 4 },
+        fixtures: { bathrooms: 30 },
         water: { source: 'municipal', installationType: 'clean_water' },
       }),
-      input({ message: 'sekolah 3 lantai, 4 toilet, airnya dari pdam' }),
+      input({ message: 'sekolah 3 lantai, 30 toilet, airnya dari pdam' }),
     );
     const smallCard = small.events.find((e) => e.type === 'card') as { card: { kind: string } };
     expect(smallCard.card.kind).not.toBe('unsupported');
@@ -1110,12 +1110,12 @@ describe('gerbang kebijakan di pipeline (P5-05)', () => {
   it('di luar jangkauan hitungan: kartu unsupported dengan kebutuhan terkumpul, bukan CTA analisis', async () => {
     const ai = aiExtracting({
       building: { type: 'industrial', floors: 2 },
-      fixtures: { bathrooms: 30 },
+      fixtures: { bathrooms: 150 },
       water: { source: 'pump', installationType: 'clean_water' },
     });
     const { events } = await runUnderstanding(
       ai,
-      input({ message: 'pabrik 2 lantai, 30 kamar mandi, pompa, air bersih' }),
+      input({ message: 'pabrik 2 lantai, 150 kamar mandi, pompa, air bersih' }),
     );
 
     const card = events.find((e) => e.type === 'card') as {
@@ -1499,7 +1499,7 @@ describe('kasus yang sudah diserahkan ke tim teknis (P31-26)', () => {
     [
       { path: 'building.type', value: 'industrial', source: 'user_stated' },
       { path: 'building.floors', value: 2, source: 'user_stated' },
-      { path: 'fixtures.bathrooms', value: 30, source: 'user_stated' },
+      { path: 'fixtures.bathrooms', value: 150, source: 'user_stated' },
       { path: 'water.source', value: 'pump', source: 'user_stated' },
       { path: 'water.installationType', value: 'clean_water', source: 'user_stated' },
     ],
@@ -1524,12 +1524,12 @@ describe('kasus yang sudah diserahkan ke tim teknis (P31-26)', () => {
   it('giliran pertama tetap mengatakan kasusnya diserahkan', async () => {
     const ai = aiExtracting({
       building: { type: 'industrial', floors: 2 },
-      fixtures: { bathrooms: 30 },
+      fixtures: { bathrooms: 150 },
       water: { source: 'pump', installationType: 'clean_water' },
     });
     const { events } = await runUnderstanding(
       ai,
-      input({ message: 'pabrik 2 lantai, 30 kamar mandi, pompa, air bersih' }),
+      input({ message: 'pabrik 2 lantai, 150 kamar mandi, pompa, air bersih' }),
     );
 
     const text = (events.find((e) => e.type === 'token') as { text: string }).text;
