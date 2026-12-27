@@ -7322,8 +7322,13 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       Nama bahan saja ("hdpe") dan label pilihan yang diketik ("PVC (uPVC)") diterima selagi
       ditanya. "Jelasin hasilnya", "ringkasin", dan sejenisnya jadi label `overview` di
       `result-question`: hasilnya dulu, lalu arti ukurannya; diminta lagi, dasar hitungannya.
-      Dulu kalimat itu menagih data lagi, bahkan menghitung ulang. Dari 18 kalimat baru, 17
+      Mengganti pilihan bahan ("ganti ke hdpe aja") tidak lagi dianggap renovasi.
+      Dulu "jelasin hasilnya" menagih data lagi, bahkan menghitung ulang. Dari 18 kalimat baru, 17
       terbaca benar ("bacain ringkasannya" belum). Uji pemahaman tetap 279 dari 287.
+
+Masih terbuka (produksi 2026-12-27), di kasus teknis: "bisa pakai hdpe ngga" dibalas daftar data
+yang sama, bukan jawaban boleh tidaknya; dan "explain the result" sesudah dihitung dalam bahasa
+Indonesia masih memuat judul dan nama jalur berbahasa Indonesia, karena hasilnya disimpan satu bahasa.
 
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data

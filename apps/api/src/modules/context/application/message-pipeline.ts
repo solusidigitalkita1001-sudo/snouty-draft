@@ -630,7 +630,15 @@ export async function runUnderstanding(
       : ((lowRiseHint(detected, input.state, input.message) ? null : detected) ??
         tallBuildingCase(input.state, input.message));
   if (technicalCase !== null) {
-    const stated = applyTechnicalFacts(caseState, technicalCase, input.message);
+    // Bahan yang diganti sesudah pernah dipilih atau dihitung: yang berganti pilihannya, bukan
+    // pipa yang sudah terpasang.
+    const switchesMaterial =
+      !!input.understanding?.chosenMaterial &&
+      caseState.useCase?.kind === 'technical' &&
+      (!!input.solution || caseState.useCase.parameters['material'] !== undefined);
+    const stated = applyTechnicalFacts(caseState, technicalCase, input.message, {
+      switchesMaterial,
+    });
     // Bahan yang diketik ("pakai hdpe aja"); yang sudah terbaca parser nilai ("pipa hdpe") menang.
     const typed = typedAnswers(
       stated.state,

@@ -140,6 +140,8 @@ export function applyTechnicalFacts(
   state: RequirementState,
   caseId: CaseId,
   message: string,
+  /** Pesan mengganti pilihan bahan untuk pipa BARU: "ganti ke hdpe aja" bukan isyarat renovasi. */
+  { switchesMaterial = false }: { readonly switchesMaterial?: boolean } = {},
 ): {
   readonly state: RequirementState;
   readonly changed: boolean;
@@ -170,7 +172,7 @@ export function applyTechnicalFacts(
     changed = true;
   }
   const wasHinted = state.useCase?.kind === 'technical' && state.useCase.renovationHinted === true;
-  const hinted = wasHinted || renovationCue(message);
+  const hinted = wasHinted || (!switchesMaterial && renovationCue(message));
   if (hinted && next['work_type'] === undefined && !wasHinted) changed = true;
   return { state: withParameters(state, caseId, next, hinted), changed, captured };
 }

@@ -65,6 +65,14 @@ describe('bahan pipa yang diketik', () => {
     const switched = await turn('ganti ke hdpe aja', { chosenMaterial: 'hdpe' }, chosen);
     expect(materialOf(switched.nextState)).toBe('HDPE');
     expect(switched.changed).toBe(true);
+    // Mengganti pilihan bukan renovasi: hitungannya langsung bisa dibuat lagi.
+    expect(JSON.stringify(switched.events)).not.toContain('work_type');
+    expect(JSON.stringify(switched.events)).toContain('ANALYZE');
+  });
+
+  it('"ganti" sebelum ada bahan yang dipilih tetap isyarat renovasi', async () => {
+    const { events } = await turn('mau ganti pakai hdpe', { chosenMaterial: 'hdpe' });
+    expect(JSON.stringify(events)).toContain('work_type');
   });
 
   it('ikut tercatat di giliran pertama yang membuka kasusnya', async () => {
