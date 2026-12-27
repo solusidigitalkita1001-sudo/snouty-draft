@@ -11,6 +11,7 @@ import { typesMadeInSize } from './dimension-answer.js';
 import { extractionToUpdates } from './extraction-to-updates.js';
 import {
   answersFromKnowledge,
+  asksForAnswerFirst,
   asksGeneralKnowledge,
   certainIntent,
   withRequirementPrecedence,
@@ -22,6 +23,14 @@ const value = (message: string, path: string) =>
   extractionToUpdates({}, message).find((u) => u.path === path)?.value;
 
 describe('keluhan dijawab dulu, bukan dibalas formulir', () => {
+  it('jumlah alat adalah isi hitungan; tanpa jumlah yang ditanya caranya (P42-54)', () => {
+    const topic = { intent: null, knowledgeTopics: ['nambah keran'] } as const;
+    const counted = understood('tambah 1 keran di taman', { ...topic });
+    const asked = understood('mau nambah keran di halaman depan caranya gimana', { ...topic });
+    expect(asksForAnswerFirst(counted)).toBe(false);
+    expect(asksForAnswerFirst(asked)).toBe(true);
+  });
+
   it('keluhan yang menyebut lantainya tetap dijawab', () => {
     const u = understood('rumah saya tingkat 2, lantai atas shower ga keluar air', {
       intent: 'knowledge_question',

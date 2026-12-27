@@ -31,7 +31,7 @@ describe('jawaban dimensi dari standar Pralon', () => {
 
   it('VP ½": ukuran inci, OD 22 mm, tebal 2,7 mm', () => {
     const { text } = ask('tebal pipa vp 1/2 inch?');
-    expect(text).toContain('Pipa uPVC JIS VP 1/2": tebal dinding 2,7 mm');
+    expect(text).toContain('Pipa uPVC JIS VP 1/2": diameter luar 22 mm, tebal dinding 2,7 mm');
     expect(text).toContain('PROD/STD-003 Rev. 05');
   });
 
@@ -49,7 +49,7 @@ describe('jawaban dimensi dari standar Pralon', () => {
   it('PRALON AW ½" dari PROD/STD-04: tebal 1,5 mm, dalam ±18,9 mm (OD rata-rata 22,1), 0,162 kg/m', () => {
     const { text, cards } = ask('tebal pipa aw 1/2', ['pvc aw']);
     expect(text).toBe(
-      'Pipa PRALON uPVC 1/2" kelas AW: tebal dinding 1,5 mm (+0,2 mm), diameter dalam ±18,9 mm, berat 0,162 kg/m. Mengacu standar Pralon PROD/STD-04 Rev. 11.',
+      'Pipa PRALON uPVC 1/2" kelas AW: diameter luar 22 mm, tebal dinding 1,5 mm (+0,2 mm), diameter dalam ±18,9 mm, berat 0,162 kg/m. Mengacu standar Pralon PROD/STD-04 Rev. 11.',
     );
     expect(cards).toEqual([]);
   });

@@ -52,7 +52,7 @@ Last updated: 2026-12-26 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 53/53        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 54/54        |
 
 ## Blockers
 
@@ -7392,6 +7392,16 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       yang tidak terjawab tidak mengisinya. Percakapan sebelum rilis ini tidak punya penandanya.
       Atas izin pemilik, 423 catatan uji berulang di "Pertanyaan tak terjawab" ditandai ditangani;
       daftar id-nya di server, `~/backups/marks/unanswered-handled-20261227.txt`.
+
+- [x] P42-54 Sisa daftar pertanyaan tak terjawab
+
+      104 kalimat yang tersisa ditanyakan ulang ke situs; 27 masih gagal atau keliru, 22 di antaranya
+      beres. Tambahannya 12 topik sehari-hari (toren luber, bau kaporit, tanah miring, menambah keran,
+      dan lain-lain), semuanya data. Perbaikan kode: ukuran yang tidak dibuat tidak lagi dijawab
+      dengan fitting sembarang, diameter luar ikut disebut, bukti bahasa yang tipis tidak memindahkan
+      balasan ke Inggris, dan "tambah 1 keran" sesudah hitungan tetap mengubah hitungannya.
+      Kalimat yang belum pernah dicoba: 17 dari 25 benar sekali tanya. Belum terjawab: video
+      tutorial (belum ada satu video pun), debit cuci mobil, "nambah lantai 3 toren harus dinaikin?".
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU

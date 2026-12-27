@@ -57,6 +57,9 @@ export function replyLanguageOf(
     // Satu-dua kata ("great", "thanks") tidak punya bahan untuk n-gram mana pun: tinyld yang
     // memutuskan, seperti sebelumnya.
     if (words < FRANC_MIN_WORDS) return best.lang;
+    // Jejak tinyld yang tipis di kalimat yang bagi franc sama kuatnya di dua bahasa bukan bukti:
+    // "bikinin kode python dong" (0,048; franc 1 lawan 0,977) dibalas bahasa Inggris (2026-12-25).
+    if (best.accuracy < FAINT_EVIDENCE && francLocale(signal) === null) return null;
     const emphatic = francLocale(signal, FRANC_EMPHATIC);
     // Dua pengenal yang sama-sama yakin dan tidak sepakat bukan keputusan: gilirannya tetap di
     // bahasa percakapan. Pada kalimat berlabel, bacaan franc yang SALAH selalu punya pesaing
@@ -89,6 +92,8 @@ const TIED_MARGIN = 0.1;
 /** Kata (dua huruf atau lebih) setelah nilai dan nama disisihkan — batas pembatalan franc. */
 const VETO_MIN_WORDS = 8;
 const wordsIn = (signal: string) => signal.split(/\s+/).filter((w) => /\p{L}{2,}/u.test(w)).length;
+/** Akurasi tinyld di bawah ini hanya didengar bila franc punya pendapat. */
+const FAINT_EVIDENCE = 0.1;
 /** Pesaing franc di bawah ini = bacaan franc tegas; di kalimat pendek hanya yang tegas didengar. */
 const FRANC_EMPHATIC = 0.7;
 /** Kalimat di bawah ini terlalu pendek untuk n-gram franc ('great'): tinyld yang memutuskan. */

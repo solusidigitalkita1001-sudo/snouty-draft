@@ -2,6 +2,78 @@
   "$comment": "Penjelasan versi gampang (audit live 2026-12-25): dipakai ketika pengguna bilang tidak paham sesudah sebuah jawaban. Satu entri = satu pokok bahasan, dicocokkan lewat topik `knowledge-topic` atau keluarga produk pertanyaan sebelumnya. Isinya hanya menyederhanakan fakta yang sudah ada di pipe-facts.json atau pipe-knowledge.ts — tidak menambah klaim atau angka baru. Entri paling khusus ditulis lebih dulu.",
   "answers": [
     {
+      "topics": ["pipa bunyi panas"],
+      "text": "Gampangnya, pipanya memuai karena panas. Tidak berbahaya kalau tidak ada yang bocor.",
+      "textEn": "Put simply, the pipe is expanding in the heat. It is harmless if nothing leaks.",
+      "source": "pipe-facts: pipa bunyi panas"
+    },
+    {
+      "topics": ["toren luber"],
+      "text": "Gampangnya, pelampungnya rusak, jadi air tidak mau berhenti. Ganti pelampungnya.",
+      "textEn": "Put simply, the float valve is worn, so the water never stops. Replace it.",
+      "source": "pipe-facts: toren luber"
+    },
+    {
+      "topics": ["air bau kaporit"],
+      "text": "Gampangnya, itu kaporit dari PDAM. Diamkan airnya beberapa jam, baunya berkurang.",
+      "textEn": "Put simply, that is chlorine from the water company. Let the water stand and the smell fades.",
+      "source": "pipe-facts: air bau kaporit"
+    },
+    {
+      "topics": ["shower air panas dingin"],
+      "text": "Gampangnya, pipanya dua: air dingin boleh PVC, air panas jangan.",
+      "textEn": "Put simply, use two pipes: cold can be PVC, hot must not be.",
+      "source": "pipe-facts: shower air panas dingin"
+    },
+    {
+      "topics": ["pipa got"],
+      "text": "Gampangnya, pakai pipa kelas D, dipasang miring, dan diberi saringan.",
+      "textEn": "Put simply, use class D pipe, laid on a fall, with a strainer.",
+      "source": "pipe-facts: pipa got"
+    },
+    {
+      "topics": ["pipa akuarium"],
+      "text": "Gampangnya, yang paling kecil 1/2 inci. Untuk akuarium kecil pakai selang saja.",
+      "textEn": "Put simply, the smallest is 1/2 inch. For a small tank just use hose.",
+      "source": "pipe-facts: pipa akuarium"
+    },
+    {
+      "topics": ["rumus hitungan"],
+      "text": "Gampangnya, kebutuhan air tiap alat dijumlahkan, lalu dipilih pipa yang cukup besar untuk itu.",
+      "textEn": "Put simply, the water each fixture needs is added up, then a pipe big enough for it is chosen.",
+      "source": "pipe-facts: rumus hitungan"
+    },
+    {
+      "topics": ["tanah miring"],
+      "text": "Gampangnya, pipa air bersih boleh ikut tanah. Pipa buangan dibuat turun bertahap.",
+      "textEn": "Put simply, clean-water pipe can follow the ground. Waste pipe steps down gradually.",
+      "source": "pipe-facts: tanah miring"
+    },
+    {
+      "topics": ["lem di pipa basah"],
+      "text": "Gampangnya, keringkan dulu pipanya, baru dilem.",
+      "textEn": "Put simply, dry the pipe first, then cement it.",
+      "source": "pipe-facts: lem di pipa basah"
+    },
+    {
+      "topics": ["nambah keran"],
+      "text": "Gampangnya, potong pipa terdekat, pasang tee, tarik pipa ke tempat kerannya.",
+      "textEn": "Put simply, cut the nearest pipe, fit a tee, and run a pipe to the new tap.",
+      "source": "pipe-facts: nambah keran"
+    },
+    {
+      "topics": ["belanja kamar mandi"],
+      "text": "Gampangnya, beli pipa AW untuk air bersih, pipa D untuk buangan, sambungannya, lem, seal tape, dan klem.",
+      "textEn": "Put simply, buy AW pipe for clean water, D pipe for waste, the fittings, cement, thread tape, and clips.",
+      "source": "pipe-facts: belanja kamar mandi"
+    },
+    {
+      "topics": ["clean out dan floor drain"],
+      "text": "Gampangnya, floor drain untuk membuang air dari lantai. Clean out untuk membersihkan pipa kalau mampet.",
+      "textEn": "Put simply, a floor drain takes water off the floor. A clean-out is for clearing a blocked pipe.",
+      "source": "pipe-facts: clean out dan floor drain"
+    },
+    {
       "topics": ["jarak air bersih dan kotor"],
       "text": "Gampangnya, di dalam tanah beri jarak sekitar 1,5 meter, atau pasang pipa air bersih di atas pipa air kotor.",
       "textEn": "Put simply, underground keep them about 1.5 metres apart, or lay clean water above the sewer.",

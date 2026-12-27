@@ -807,7 +807,14 @@ export function asksForAnswerFirst(u: MessageUnderstanding): boolean {
     u.intent !== null &&
     isRequirement(u.intent.label) &&
     (buildingFactsInText(u.text) > 0 || caseFiguresInText(u) > 0);
-  return !statesRequirement;
+  // "tambah 1 keran di taman" sesudah hitungan menambah titik airnya, bukan menanyakan cara memasang
+  // keran: jumlah alat adalah isi kasusnya selama maksudnya tidak jelas-jelas bertanya (P42-54).
+  const countsFixtures =
+    (u.intent === null || isRequirement(u.intent.label)) &&
+    extractionToUpdates({}, u.text).some(
+      (f) => f.path.startsWith('fixtures.') && typeof f.value === 'number',
+    );
+  return !statesRequirement && !countsFixtures;
 }
 
 /**

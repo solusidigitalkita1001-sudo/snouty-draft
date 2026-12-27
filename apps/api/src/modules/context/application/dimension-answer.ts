@@ -106,8 +106,8 @@ export function dimensionAnswer(
     const weight =
       r.kgPerM === null ? '' : en ? `, ${n(r.kgPerM, 3)} kg/m` : `, berat ${n(r.kgPerM, 3)} kg/m`;
     return en
-      ? `wall ${n(r.wallMm)} mm (+${n(r.wallToleranceMm)} mm), inside diameter about ${n(meanInnerMm(r))} mm${weight}`
-      : `tebal dinding ${n(r.wallMm)} mm (+${n(r.wallToleranceMm)} mm), diameter dalam ±${n(meanInnerMm(r))} mm${weight}`;
+      ? `outside diameter ${n(r.outerMm)} mm, wall ${n(r.wallMm)} mm (+${n(r.wallToleranceMm)} mm), inside diameter about ${n(meanInnerMm(r))} mm${weight}`
+      : `diameter luar ${n(r.outerMm)} mm, tebal dinding ${n(r.wallMm)} mm (+${n(r.wallToleranceMm)} mm), diameter dalam ±${n(meanInnerMm(r))} mm${weight}`;
   };
 
   if (size === null) {

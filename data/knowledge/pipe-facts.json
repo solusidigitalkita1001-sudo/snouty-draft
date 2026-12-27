@@ -88,7 +88,8 @@
       "source": "Snouty Product Knowledge Master §3.1, §25 (tabel ketahanan kimia belum tersedia, §32.5)",
       "gap": "tabel ketahanan kimia per bahan",
       "question": "Apakah pipa PVC tahan bahan kimia?",
-      "questionEn": "Is PVC pipe resistant to chemicals?"
+      "questionEn": "Is PVC pipe resistant to chemicals?",
+      "answerFirst": "unless_requirement"
     },
     {
       "topic": "umur pakai",
@@ -437,8 +438,8 @@
     },
     {
       "topic": "warna pipa",
-      "text": "Warna itu penanda lini produknya, bukan kelas tekanannya.\n\nMau abu-abu atau coklat, yang menentukan boleh dipakai di jalur bertekanan atau tidak adalah kelas yang tertulis di pipanya: AW, D, C, atau kelas PN/SDR kalau HDPE.\n\nDua pipa sewarna bisa beda kelas, jadi baca tulisan di badan pipanya.",
-      "textEn": "The colour marks the product line, not the pressure class.\n\nWhat decides whether a pipe may go into a pressurised run is the CLASS written on it — AW, D, C, or the PN/SDR class on HDPE — not whether it is grey or brown. Two pipes of the same colour can be different classes, and one class can come in more than one colour.\n\nSo read the marking on the pipe body, not its colour.",
+      "text": "Warna itu penanda lini produknya, bukan kelas tekanannya.\n\nMau abu-abu atau coklat, yang menentukan boleh dipakai di jalur bertekanan atau tidak adalah kelas yang tertulis di pipanya: AW, D, C, atau kelas PN/SDR kalau HDPE.\n\nDua pipa sewarna bisa beda kelas, jadi baca tulisan di badan pipanya.\n\nKhusus pipa hitam, biasanya itu HDPE.",
+      "textEn": "The colour marks the product line, not the pressure class.\n\nWhat decides whether a pipe may go into a pressurised run is the CLASS written on it — AW, D, C, or the PN/SDR class on HDPE — not whether it is grey or brown. Two pipes of the same colour can be different classes, and one class can come in more than one colour.\n\nSo read the marking on the pipe body, not its colour.\n\nBlack pipe is usually HDPE.",
       "source": "Katalog aktif Pralon (warna dan kelas tercantum terpisah pada nama produk)",
       "gap": "standar warna resmi per lini produk",
       "catalog": {
@@ -542,12 +543,12 @@
     },
     {
       "topic": "grease trap",
-      "text": "Pipa keluar dari grease trap itu saluran buangan biasa: mengalir sendiri tanpa tekanan, jadi pakai uPVC kelas D atau pipa SNI air buangan. Ukurannya ikut beban alat yang masuk ke jalur itu, dan jalur mendatarnya harus turun terus.\n\nYang bikin jalur dapur beda itu lemaknya, karena mengeras di dinding pipa dan lama-lama menyempit. Jadi bak penangkapnya dipasang sebelum pipa keluar dan dikuras berkala. Membesarkan pipa tidak menyelesaikan masalahnya.\n\nAngka itu belum divalidasi tim teknis Pralon.",
-      "textEn": "The outlet of a grease trap is an ordinary waste line: it flows by gravity, carries no pressure, so it runs in a non-pressure class — uPVC class D or the SNI waste-water pipe. Its size follows the fixture load on that line, and the horizontal run has to fall along its whole length.\n\nWhat makes a kitchen line different from a bathroom line is the grease: it hardens on the pipe wall and narrows it. That is the trap's job — fitted ahead of the outlet and emptied on a schedule — not the job of a pipe made oversize to get around it.\n\nThat figure is not yet validated by the Pralon technical team.",
-      "source": "Snouty Product Knowledge Master (kelas D dan pipa SNI air buangan untuk saluran tak bertekanan); beban alat dan kemiringan dari dasar perhitungan solusi (ENG-601/ENG-602) — REQUIRES_DOMAIN_VALIDATION",
+      "text": "Grease trap itu bak penangkap lemak. Dipasang setelah bak cuci dapur supaya lemak tidak ikut masuk pipa, mengeras, lalu bikin mampet.\n\n- **Pipa keluarnya:** uPVC kelas D atau pipa SNI air buangan, karena airnya mengalir sendiri tanpa tekanan.\n- **Pemasangannya:** harus turun terus.\n- **Perawatannya:** kuras secara berkala. Membesarkan pipa tidak menyelesaikan masalah lemak.",
+      "textEn": "A grease trap is a box that catches grease. It sits after the kitchen sink so grease does not enter the pipe, harden, and block it.\n\n- **Outlet pipe:** uPVC class D or SNI waste-water pipe, because the water runs by itself without pressure.\n- **Laying it:** it must keep falling.\n- **Upkeep:** empty it regularly. A bigger pipe does not solve a grease problem.",
+      "source": "Snouty Product Knowledge Master (kelas D dan pipa SNI air buangan untuk saluran tak bertekanan); Praktik umum instalasi pipa rumah",
       "gap": "panduan Pralon untuk jalur dapur komersial dan grease trap",
-      "question": "Pipa untuk grease trap pakai apa?",
-      "questionEn": "What pipe is used for a grease trap?"
+      "question": "Apa itu grease trap?",
+      "questionEn": "What is a grease trap?"
     },
     {
       "topic": "buangan ac",
@@ -1477,6 +1478,126 @@
       "answerFirst": "always",
       "question": "Air sumur bau besi, kenapa?",
       "questionEn": "Why does my well water smell of iron?"
+    },
+    {
+      "topic": "clean out dan floor drain",
+      "text": "Beda tugas:\n\n- **Floor drain** itu lubang buangan di lantai, tempat air kamar mandi masuk ke pipa. Selalu terbuka, ada saringannya.\n- **Clean out** itu lubang untuk membersihkan pipa. Selalu tertutup, dibuka hanya kalau salurannya mampet.\n\nRumah butuh dua-duanya: floor drain di tiap kamar mandi, clean out di ujung jalur dan di belokan.",
+      "textEn": "They do different jobs:\n\n- **A floor drain** is the opening in the floor where bathroom water enters the pipe. It stays open and has a strainer.\n- **A clean-out** is an opening for clearing the pipe. It stays capped and is opened only when the line blocks.\n\nA house needs both: a floor drain in each bathroom, a clean-out at the end of the run and at bends.",
+      "source": "pipe-facts membersihkan pipa (clean out); Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Apa beda clean out dan floor drain?",
+      "questionEn": "What is the difference between a clean-out and a floor drain?"
+    },
+    {
+      "topic": "belanja kamar mandi",
+      "text": "Untuk satu kamar mandi, siapkan:\n\n- **Air bersih:** pipa kelas AW, elbow, tee, dan elbow berdrat untuk keran.\n- **Air buangan:** pipa kelas D 4\" untuk kloset dan 2\" untuk floor drain, plus elbow dan tee-nya.\n- **Pelengkap:** lem PVC, seal tape, klem, floor drain, dan stop kran.\n\nUkuran itu belum divalidasi tim teknis Pralon.\n\nJumlahnya bisa saya hitungkan. Sebutkan berapa lantai rumahnya, berapa kamar mandi, dan airnya dari mana.",
+      "textEn": "For one bathroom, get:\n\n- **Clean water:** class AW pipe, elbows, tees, and threaded elbows for the taps.\n- **Waste:** class D pipe, 4\" for the toilet and 2\" for the floor drain, with matching elbows and tees.\n- **Extras:** PVC cement, thread tape, clips, a floor drain, and a stop valve.\n\nThose sizes are not yet validated by the Pralon technical team.\n\nI can work out the quantities. Tell me how many floors and bathrooms the house has, and where the water comes from.",
+      "source": "pipe-facts pipa pembuangan (kloset 4\", floor drain 2\") dan alat pasang pipa; Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon — REQUIRES_DOMAIN_VALIDATION",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Apa saja yang harus dibeli untuk pipa kamar mandi?",
+      "questionEn": "What do I need to buy for bathroom piping?"
+    },
+    {
+      "topic": "nambah keran",
+      "text": "Keran baru bisa dicabang dari pipa air bersih yang terdekat:\n\n1. Matikan airnya dari stop kran utama.\n2. Potong pipanya, lalu pasang tee dengan lem PVC.\n3. Tarik pipa AW ke titik keran. Kalau lewat tanah, tanam supaya tidak terinjak atau kena matahari.\n4. Di ujungnya pasang elbow berdrat, lilit seal tape, lalu pasang kerannya.\n5. Tunggu lemnya kering, baru nyalakan air dan cek rembesan.\n\nKalau pipa di rumah Anda besi atau HDPE, cara mencabangnya beda.",
+      "textEn": "Branch the new tap from the nearest clean-water pipe:\n\n1. Shut the water off at the main valve.\n2. Cut the pipe and cement in a tee.\n3. Run AW pipe to the tap. If it crosses soil, bury it so it is not stepped on or left in the sun.\n4. Fit a threaded elbow at the end, wrap thread tape, and screw in the tap.\n5. Let the cement cure, then turn the water on and check for seepage.\n\nIf your pipe is iron or HDPE, it is branched differently.",
+      "source": "pipe-facts sambungan lem, sambungan drat, seal tape; Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Bagaimana cara menambah keran baru?",
+      "questionEn": "How do I add a new tap?"
+    },
+    {
+      "topic": "lem di pipa basah",
+      "text": "Jangan. Lem PVC tidak menempel sempurna di permukaan yang basah, dan sambungannya gampang rembes.\n\n1. Matikan air dan buang sisa air di dalam pipa.\n2. Lap pipa dan sambungannya sampai kering dan bersih.\n3. Baru oleskan lemnya.\n\nKalau airnya masih menetes terus, buka keran yang paling rendah supaya air di pipa habis dulu.",
+      "textEn": "No. PVC cement does not bond properly on a wet surface, and the joint tends to seep.\n\n1. Shut the water off and drain the pipe.\n2. Wipe the pipe and fitting until dry and clean.\n3. Then apply the cement.\n\nIf water keeps dripping, open the lowest tap so the line empties first.",
+      "source": "pipe-facts sambungan lem dan kesalahan umum; Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Boleh mengelem pipa yang masih basah?",
+      "questionEn": "Can I cement a wet pipe?"
+    },
+    {
+      "topic": "tanah miring",
+      "text": "Bisa, tinggal beda perlakuannya:\n\n- **Air bersih:** ikuti saja tanahnya. Titik yang lebih rendah dapat tekanan lebih besar, kira-kira 1 bar tiap turun 10 meter.\n- **Air buangan:** pipanya harus terus turun, tapi jangan ikut securam tanahnya. Buat bertahap, dengan bak kontrol di tiap penurunan.\n\nDi lereng, beri penahan supaya pipa tidak melorot, dan tanam cukup dalam supaya tidak tergerus hujan.",
+      "textEn": "It works, but the two lines are treated differently:\n\n- **Clean water:** just follow the ground. Lower points get more pressure, about 1 bar for every 10 metres of drop.\n- **Waste:** the pipe must keep falling, but not as steeply as the ground. Step it down, with an inspection chamber at each drop.\n\nOn a slope, anchor the pipe so it cannot slide, and bury it deep enough that rain does not wash it out.",
+      "source": "Hidrostatika (1 bar ≈ 10,2 m kolom air); pipe-facts kemiringan buangan dan bak kontrol; Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Bagaimana memasang pipa di tanah miring?",
+      "questionEn": "How do I lay pipe on sloping land?"
+    },
+    {
+      "topic": "rumus hitungan",
+      "text": "Urutannya begini:\n\n1. Tiap alat, misalnya kloset atau shower, punya angka beban air sendiri. Semuanya dijumlahkan jadi debit.\n2. Ukuran pipa air bersih dipilih supaya airnya tidak terlalu kencang dan tekanan di titik tertinggi masih cukup.\n3. Pipa buangan dipilih dari beban alat yang masuk, dengan kemiringan 2 %.\n4. Jumlah pipa dan sambungan dihitung dari panjang jalurnya.\n\nAcuannya International Plumbing Code, dan angkanya belum divalidasi tim teknis Pralon. Dasar tiap angka bisa dibuka di layar hasil hitungan.",
+      "textEn": "It goes like this:\n\n1. Each fixture, such as a toilet or shower, has its own water load. They add up to a flow.\n2. The clean-water pipe is sized so the water does not run too fast and the highest point still has enough pressure.\n3. Waste pipe is sized from the fixtures draining into it, at a 2% slope.\n4. Pipe and fitting quantities come from the length of the runs.\n\nIt follows the International Plumbing Code, and the figures are not yet validated by the Pralon technical team. The basis for each one can be opened on the result screen.",
+      "source": "packages/engineering: beban alat dan debit (kelompok A), sisa tekanan ENG-701, buangan ENG-602 — REQUIRES_DOMAIN_VALIDATION",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Hitungannya memakai rumus apa?",
+      "questionEn": "What method does the calculation use?"
+    },
+    {
+      "topic": "pipa akuarium",
+      "text": "Pipa Pralon paling kecil **1/2 inci**, cukup untuk filter atau saluran buang akuarium besar.\n\nUntuk akuarium kecil atau selang udara, yang dipakai biasanya selang plastik, dan itu bukan produk Pralon.\n\nKalau pakai pipa PVC, bilas dulu sampai bau lemnya hilang sebelum ikannya masuk.",
+      "textEn": "The smallest Pralon pipe is **1/2 inch**, enough for the filter or drain of a large aquarium.\n\nSmall tanks and air lines normally use plastic hose, which Pralon does not make.\n\nIf you use PVC pipe, rinse it until the cement smell is gone before the fish go in.",
+      "source": "Tabel ukuran pipa Pralon (PROD/STD-04, ukuran terkecil 1/2\"); Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Pipa untuk akuarium pakai apa?",
+      "questionEn": "What pipe can I use for an aquarium?"
+    },
+    {
+      "topic": "pipa got",
+      "text": "Untuk got pakai uPVC kelas D atau pipa SNI air buangan. Airnya mengalir sendiri tanpa tekanan, jadi tidak perlu kelas AW.\n\n- Pasang miring terus ke arah buangannya.\n- Beri saringan di ujung masuk supaya sampah tidak ikut.\n- Kalau dilewati kendaraan, pipanya perlu ditanam lebih dalam atau dilindungi beton.\n\nUkurannya tergantung luas lahan dan hujan yang ditampung. Sebutkan luasnya kalau mau dihitung.",
+      "textEn": "For a gutter or ditch line use uPVC class D or SNI waste-water pipe. The water runs by itself without pressure, so class AW is not needed.\n\n- Keep it falling towards the outlet.\n- Put a strainer at the inlet to keep rubbish out.\n- Where vehicles cross, bury it deeper or protect it with concrete.\n\nThe size depends on the area and rain it has to take. Tell me the area if you want it calculated.",
+      "source": "pipe-facts pipa pembuangan dan bertekanan vs gravitasi; Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Pipa untuk got pakai apa?",
+      "questionEn": "What pipe is used for a roadside ditch?"
+    },
+    {
+      "topic": "shower air panas dingin",
+      "text": "Shower campur butuh dua jalur yang terpisah:\n\n1. Tarik pipa air dingin dari jalur biasa. Ini boleh PVC kelas AW.\n2. Tarik pipa air panas dari pemanasnya. Jangan pakai PVC. Yang lazim **PPR**, dan itu bukan produk Pralon.\n3. Pasang keduanya ke keran campur, biasanya panas di kiri dan dingin di kanan.\n4. Beri stop kran di tiap jalur supaya mudah diperbaiki.\n\nTekanan kedua jalur sebaiknya mirip, supaya suhunya tidak berubah-ubah.",
+      "textEn": "A mixer shower needs two separate lines:\n\n1. Run the cold pipe from the normal line. This one can be class AW PVC.\n2. Run the hot pipe from the heater. Do not use PVC. **PPR** is the usual choice, and Pralon does not make it.\n3. Connect both to the mixer, normally hot on the left and cold on the right.\n4. Put a stop valve on each line so it is easy to service.\n\nKeep the two pressures similar so the temperature stays steady.",
+      "source": "pipe-facts air panas dan bahan di luar katalog; Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Bagaimana memasang shower air panas dan dingin?",
+      "questionEn": "How do I install a hot and cold shower?"
+    },
+    {
+      "topic": "air bau kaporit",
+      "text": "Bau kaporit datang dari PDAM, yang memakainya untuk membunuh kuman. Bukan dari pipanya.\n\n- Tampung airnya di toren atau ember terbuka beberapa jam, baunya akan berkurang.\n- Kalau untuk minum, rebus dulu atau pakai filter karbon.\n- Kalau baunya tiba-tiba sangat tajam atau perih di mata, laporkan ke PDAM.",
+      "textEn": "The chlorine smell comes from the water company, which uses it to kill germs. It is not from the pipe.\n\n- Let the water stand in a tank or open bucket for a few hours and the smell fades.\n- For drinking, boil it or use a carbon filter.\n- If the smell suddenly gets very sharp or stings your eyes, report it to the water company.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Kenapa air keran bau kaporit?",
+      "questionEn": "Why does my tap water smell of chlorine?"
+    },
+    {
+      "topic": "toren luber",
+      "text": "Toren yang luber terus biasanya karena pelampungnya rusak, jadi airnya tidak berhenti waktu sudah penuh.\n\n1. Tutup dulu stop kran ke toren, atau matikan pompanya.\n2. Buka tutup toren dan angkat pelampungnya. Kalau air tetap mengalir, ganti pelampungnya.\n3. Kalau pakai pelampung listrik, cek kabel dan bandulnya, bisa jadi tersangkut.\n\nPastikan juga pipa luapannya tidak mampet, supaya airnya tidak merembes ke atap.",
+      "textEn": "A tank that keeps overflowing usually has a faulty float valve, so the water does not stop when it is full.\n\n1. Close the valve to the tank, or switch the pump off.\n2. Open the lid and lift the float. If water still flows, replace the float valve.\n3. If it uses an electric float switch, check the cable and weights for snags.\n\nCheck the overflow pipe is clear too, so water does not soak into the roof.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Kenapa toren luber terus?",
+      "questionEn": "Why does my water tank keep overflowing?"
+    },
+    {
+      "topic": "pipa bunyi panas",
+      "text": "Bunyi kretek waktu siang biasanya karena pipanya memuai kena panas lalu bergeser di klem atau dinding. Kalau tidak ada yang rembes, itu tidak berbahaya.\n\nSupaya berkurang:\n\n- Longgarkan klem yang terlalu menjepit, supaya pipa bisa bergeser.\n- Beri karet atau busa di titik pipa menyentuh dinding atau rangka atap.\n- Lindungi pipa yang kena matahari langsung.\n\nKalau bunyinya keras seperti dipukul waktu keran ditutup, itu pukulan air, dan penanganannya beda.",
+      "textEn": "Ticking during the day is usually the pipe expanding in the heat and slipping against its clips or the wall. If nothing is leaking, it is harmless.\n\nTo reduce it:\n\n- Loosen clips that grip too hard so the pipe can move.\n- Put rubber or foam where the pipe touches a wall or roof frame.\n- Shade any pipe in direct sun.\n\nIf it is a loud bang when a tap closes, that is water hammer and is handled differently.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Kenapa pipa bunyi kretek saat siang?",
+      "questionEn": "Why do my pipes tick when it gets hot?"
     }
   ]
 }

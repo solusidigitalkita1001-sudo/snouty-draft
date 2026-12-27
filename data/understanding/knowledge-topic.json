@@ -693,7 +693,10 @@
       "pipa untuk oli bekas pakai apa?",
       "can pvc pipe carry diesel or petrol?",
       "apakah pipa pvc tahan bahan kimia?",
-      "is pvc pipe resistant to chemicals?"
+      "is pvc pipe resistant to chemicals?",
+      "pipa buat ngalirin solar",
+      "ngalirin bensin pakai pipa pvc",
+      "pipa pvc buat nyalurin solar ke genset"
     ],
     "umur pakai": [
       "berapa lama umur pipa hdpe?",
@@ -1177,7 +1180,8 @@
       "pipa kena paku gimana",
       "pipa kebor waktu masang rak",
       "pipa di tembok bolong kena bor",
-      "sambungan pipa di dapur ngerembes"
+      "sambungan pipa di dapur ngerembes",
+      "sambungan pvc rembes, lemnya kurang rata?"
     ],
     "warna pipa": [
       "pipa abu-abu sama coklat bedanya apa",
@@ -1441,7 +1445,9 @@
       "what pipe goes out of a grease trap?",
       "grease trap outlet pipe for a restaurant kitchen?",
       "pipa untuk grease trap pakai apa?",
-      "what pipe is used for a grease trap?"
+      "what pipe is used for a grease trap?",
+      "apa itu grease trap?",
+      "what is a grease trap?"
     ],
     "buangan ac": [
       "pipa buangan ac pakai apa?",
@@ -1486,7 +1492,9 @@
       "sudah pasang pompa tapi airnya tetap kecil",
       "udah pake pompa kok air masih kecil",
       "kenapa air di keran kecil?",
-      "why is the water flow at my tap weak?"
+      "why is the water flow at my tap weak?",
+      "mesin cuci ga dapet air kenceng",
+      "air masuk ke mesin cuci pelan banget"
     ],
     "ukuran lebih besar": [
       "kenapa ngga pakai pipa yang lebih besar aja?",
@@ -1506,7 +1514,9 @@
       "do you sell water tanks?",
       "does pralon make taps?",
       "apakah pralon menjual toren dan keran?",
-      "does pralon sell tanks and taps?"
+      "does pralon sell tanks and taps?",
+      "tutup toren hilang bisa beli dimana",
+      "beli tutup tandon di mana"
     ],
     "sni vs jis": [
       "apa bedanya sni dan jis?",
@@ -1671,7 +1681,9 @@
       "why does my toilet keep clogging?",
       "toilet drains slowly, is the pipe too small?",
       "kenapa wc sering mampet?",
-      "why does the toilet keep clogging?"
+      "why does the toilet keep clogging?",
+      "kloset gw kalo disiram airnya naik dulu",
+      "kloset disiram airnya naik baru turun pelan"
     ],
     "keaslian produk": [
       "cara bedain pralon asli sama palsu",
@@ -2455,6 +2467,129 @@
       "airnya bau besi trus jadi kuning",
       "my well water smells like metal",
       "well water smells of iron"
+    ],
+    "clean out dan floor drain": [
+      "beda clean out sama floor drain",
+      "clean out itu apa",
+      "floor drain sama clean out fungsinya beda ya",
+      "floor drain itu buat apa",
+      "clean out dipasang di mana",
+      "is a cleanout the same as a floor drain?",
+      "apa beda clean out dan floor drain?",
+      "what is the difference between a clean-out and a floor drain?"
+    ],
+    "belanja kamar mandi": [
+      "apa aja yang harus dibeli buat pasang pipa kamar mandi",
+      "daftar belanja pipa kamar mandi",
+      "bahan yang perlu dibeli buat bikin kamar mandi baru",
+      "material pipa buat satu kamar mandi apa aja",
+      "mau belanja pipa buat kamar mandi, beli apa aja",
+      "shopping list for bathroom plumbing",
+      "apa saja yang harus dibeli untuk pipa kamar mandi?",
+      "what do i need to buy for bathroom piping?"
+    ],
+    "nambah keran": [
+      "mau nambah keran di halaman depan caranya gimana",
+      "cara nambah keran baru di taman",
+      "pengen pasang kran tambahan di garasi, gimana caranya",
+      "nyabang pipa buat keran baru gimana",
+      "bikin titik keran baru dari pipa yang ada",
+      "how do i add an outdoor tap?",
+      "bagaimana cara menambah keran baru?",
+      "how do i add a new tap?"
+    ],
+    "lem di pipa basah": [
+      "is it ok to glue wet pipe",
+      "ngelem pipa pas masih basah boleh ga",
+      "pipanya masih basah, langsung dilem gapapa?",
+      "lem pvc di pipa basah bisa nempel ngga",
+      "can pvc cement be used on a wet pipe?",
+      "boleh mengelem pipa yang masih basah?",
+      "can i cement a wet pipe?",
+      "pipanya belum kering boleh dilem",
+      "should the pipe be dry before gluing?"
+    ],
+    "tanah miring": [
+      "kalo tanah gw miring pipanya gimana",
+      "tanahnya lereng, pasang pipanya gimana",
+      "pasang pipa di tanah yang ngga rata",
+      "rumah di bukit, jalur pipanya gimana",
+      "kontur tanah miring pengaruh ke pipa ngga",
+      "laying pipe on a hillside, how?",
+      "bagaimana memasang pipa di tanah miring?",
+      "how do i lay pipe on sloping land?"
+    ],
+    "rumus hitungan": [
+      "ngitungnya pake rumus apa",
+      "cara ngitung ukuran pipanya gimana sih",
+      "rumus buat nentuin ukuran pipa apa",
+      "metode perhitungannya pakai apa",
+      "dasar perhitungan ukuran pipa dari mana",
+      "what formula do you use to size the pipes?",
+      "hitungannya memakai rumus apa?",
+      "what method does the calculation use?"
+    ],
+    "pipa akuarium": [
+      "pipa kecil banget buat aquarium",
+      "pipa buat akuarium ukuran berapa",
+      "filter akuarium pakai pipa apa",
+      "bikin saluran buang akuarium pakai pvc bisa ga",
+      "aquascape pakai pipa ukuran apa",
+      "pvc pipe for a fish tank filter",
+      "pipa untuk akuarium pakai apa?",
+      "what pipe can i use for an aquarium?"
+    ],
+    "pipa got": [
+      "pipa pralon yang buat got yang mana",
+      "pipa buat got pakai kelas apa",
+      "pipa untuk got pakai apa?",
+      "what pipe is used for a roadside ditch?",
+      "pipa got pakai kelas d boleh ga",
+      "pipa yang cocok buat air got"
+    ],
+    "shower air panas dingin": [
+      "shower air panas dingin gimana pasangnya",
+      "cara pasang keran campur panas dingin",
+      "jalur pipa shower panas sama dingin dipisah ga",
+      "air panas dingin nyatu gimana",
+      "masang mixer shower pipanya gimana",
+      "how do i plumb a hot and cold mixer shower?",
+      "bagaimana memasang shower air panas dan dingin?",
+      "how do i install a hot and cold shower?"
+    ],
+    "air bau kaporit": [
+      "air keran bau kaporit",
+      "air pdam bau kaporit kenapa",
+      "air rumah gw baunya kayak kolam renang",
+      "bau kaporit di air dari pipa ya?",
+      "ngilangin bau kaporit gimana",
+      "my tap water smells like chlorine",
+      "kenapa air keran bau kaporit?",
+      "why does my tap water smell of chlorine?",
+      "tap water smells of bleach",
+      "air pam nyengat bau pemutih"
+    ],
+    "toren luber": [
+      "toren gw luber terus",
+      "air toren meluap terus kenapa",
+      "tandon penuh tapi air ngga berhenti ngisi",
+      "toren tumpah tumpah padahal udah penuh",
+      "pelampung toren rusak ya kalau luber",
+      "my water tank keeps overflowing",
+      "kenapa toren luber terus?",
+      "why does my water tank keep overflowing?",
+      "tandon di atas luber",
+      "tandon luber terus tiap diisi"
+    ],
+    "pipa bunyi panas": [
+      "kenapa pipa gw bunyi kretek kretek siang siang",
+      "pipa di atap bunyi krek krek kalo panas",
+      "pipa bunyi tek tek pas siang hari",
+      "suara kretek dari pipa waktu cuaca panas",
+      "pipes make a ticking noise in the heat",
+      "pipa bunyi sendiri pas panas terik",
+      "kenapa pipa bunyi kretek saat siang?",
+      "why do my pipes tick when it gets hot?"
     ]
   }
 }

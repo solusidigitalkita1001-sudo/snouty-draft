@@ -1107,12 +1107,24 @@ describe('runProductQuestion — dimensi didahulukan dari harga (QA smoke 2026-1
       }),
     );
     const out = text(events);
-    expect(out).toContain('kelas D: tebal dinding 1,5 mm');
+    expect(out).toContain('tebal dinding 1,5 mm');
     expect(out).not.toContain('Harga');
   });
 });
 
 describe('runProductQuestion — ukuran satu keluarga (QA smoke 2026-10-14)', () => {
+  it('bahan tanpa kelas dan ukuran yang tidak dibuat: bilang tidak ada, bukan fitting sembarang', async () => {
+    const events = await runProductQuestion(
+      failingAi,
+      catalog({ pvc: [] }),
+      noQuestions,
+      input('ada pipa pvc ukuran 7 inch?', { ...SPEC('size_availability'), families: ['pvc'] }),
+    );
+    expect(text(events)).toBe(
+      'Pipa 7" tidak dibuat Pralon; ukuran itu tidak ada di tabel ukuran pipa Pralon. Ukuran terdekat 6" dan 8".',
+    );
+  });
+
   it('"pipa pvc aw ada ukuran apa saja?" → rentang ukuran keluarga, bukan ukuran satu produk teratas', async () => {
     const pipe = (id: string, size: string): Product => ({
       ...AW,

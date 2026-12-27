@@ -823,6 +823,17 @@ export async function runProductQuestion(
   // sembarang ("Pipa ... Lon 4\" tidak tersedia dalam ukuran 7\"", simulasi 2026-10-19).
   if (aspect === 'size_availability' && size !== null && continued === null && oneFamily !== null) {
     const family = await catalogFamily(catalog, oneFamily);
+    // "ada pipa pvc 7 inch?": bahannya disebut, kelasnya tidak, dan ukurannya tidak dibuat sama
+    // sekali. Jalur produk mewakilkannya ke fitting sembarang (daftar tak terjawab 2026-12-27).
+    const absent =
+      family === null && query === oneFamily ? absentInchSize(input.message, locale) : null;
+    if (absent !== null) {
+      return [
+        { type: 'message.start', messageId: input.messageId },
+        { type: 'token', text: absent },
+        endEvent(input.messageId),
+      ];
+    }
     const sized =
       family === null ? null : await familySizeAvailability(catalog, family, size, locale);
     if (sized !== null) {

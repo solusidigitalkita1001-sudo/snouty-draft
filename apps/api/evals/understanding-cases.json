@@ -1,31 +1,131 @@
 {
   "$comment": "Golden dataset pemahaman pertanyaan (P16-11). Kalimat di sini SENGAJA bukan salinan contoh di data/understanding — yang diukur adalah generalisasi penyandi + ambang, bukan hafalan. `intent: null` berarti kode harus ragu (lalu bertanya ke model generatif). Kasus dari laporan pemilik ditandai `source`.",
   "cases": [
-    { "text": "bisa pakai hdpe ngga", "askedMaterials": ["hdpe"], "source": "P42-46" },
-    { "text": "hdpe bagus ga sih", "askedMaterials": ["hdpe"], "source": "P42-46" },
-    { "text": "is hdpe better for this?", "askedMaterials": ["hdpe"], "source": "P42-46" },
-    { "text": "pvc kuat ga buat ini", "askedMaterials": ["pvc"], "source": "P42-46" },
-    { "text": "mending ppr apa pvc nih", "askedMaterials": ["ppr", "pvc"], "source": "P42-46" },
-    { "text": "hdpe disambung pake apa", "askedMaterials": [], "source": "P42-46" },
-    { "text": "pipa pvc harganya brp", "askedMaterials": [], "source": "P42-46" },
-    { "text": "pakenya hdpe aja bang", "askedMaterials": [], "source": "P42-46" },
-    { "text": "hdpe itu apaan", "askedMaterials": [], "source": "P42-46" },
-    { "text": "pakenya hdpe aja bang", "chosenMaterial": "hdpe", "source": "P42-45" },
-    { "text": "kayaknya pvc aja deh", "chosenMaterial": "pvc", "source": "P42-45" },
-    { "text": "gue ambil yang ppr", "chosenMaterial": "ppr", "source": "P42-45" },
-    { "text": "jarak 80 m pakenya pvc", "chosenMaterial": "pvc", "source": "P42-45" },
-    { "text": "i think we'll go with hdpe", "chosenMaterial": "hdpe", "source": "P42-45" },
-    { "text": "bisa pakai hdpe ngga", "chosenMaterial": null, "source": "P42-45" },
-    { "text": "kenapa ga pake hdpe aja", "chosenMaterial": null, "source": "P42-45" },
-    { "text": "hdpe bagus ga sih", "chosenMaterial": null, "source": "P42-45" },
-    { "text": "gw ogah pake pvc", "chosenMaterial": null, "source": "P42-45" },
-    { "text": "is hdpe better for this?", "chosenMaterial": null, "source": "P42-45" },
-    { "text": "ringkasin hasilnya dong", "resultQuestion": "overview", "source": "P42-45" },
-    { "text": "tolong jelaskan hasilnya", "resultQuestion": "overview", "source": "P42-45" },
-    { "text": "bisa dijelasin itungan tadi", "resultQuestion": "overview", "source": "P42-45" },
-    { "text": "kesimpulannya apa", "resultQuestion": "overview", "source": "P42-45" },
-    { "text": "jelasin lagi dong", "resultQuestion": null, "source": "P42-45" },
-    { "text": "hasilnya bisa dikirim ga", "resultQuestion": null, "source": "P42-45" },
+    {
+      "text": "bisa pakai hdpe ngga",
+      "askedMaterials": ["hdpe"],
+      "source": "P42-46"
+    },
+    {
+      "text": "hdpe bagus ga sih",
+      "askedMaterials": ["hdpe"],
+      "source": "P42-46"
+    },
+    {
+      "text": "is hdpe better for this?",
+      "askedMaterials": ["hdpe"],
+      "source": "P42-46"
+    },
+    {
+      "text": "pvc kuat ga buat ini",
+      "askedMaterials": ["pvc"],
+      "source": "P42-46"
+    },
+    {
+      "text": "mending ppr apa pvc nih",
+      "askedMaterials": ["ppr", "pvc"],
+      "source": "P42-46"
+    },
+    {
+      "text": "hdpe disambung pake apa",
+      "askedMaterials": [],
+      "source": "P42-46"
+    },
+    {
+      "text": "pipa pvc harganya brp",
+      "askedMaterials": [],
+      "source": "P42-46"
+    },
+    {
+      "text": "pakenya hdpe aja bang",
+      "askedMaterials": [],
+      "source": "P42-46"
+    },
+    {
+      "text": "hdpe itu apaan",
+      "askedMaterials": [],
+      "source": "P42-46"
+    },
+    {
+      "text": "pakenya hdpe aja bang",
+      "chosenMaterial": "hdpe",
+      "source": "P42-45"
+    },
+    {
+      "text": "kayaknya pvc aja deh",
+      "chosenMaterial": "pvc",
+      "source": "P42-45"
+    },
+    {
+      "text": "gue ambil yang ppr",
+      "chosenMaterial": "ppr",
+      "source": "P42-45"
+    },
+    {
+      "text": "jarak 80 m pakenya pvc",
+      "chosenMaterial": "pvc",
+      "source": "P42-45"
+    },
+    {
+      "text": "i think we'll go with hdpe",
+      "chosenMaterial": "hdpe",
+      "source": "P42-45"
+    },
+    {
+      "text": "bisa pakai hdpe ngga",
+      "chosenMaterial": null,
+      "source": "P42-45"
+    },
+    {
+      "text": "kenapa ga pake hdpe aja",
+      "chosenMaterial": null,
+      "source": "P42-45"
+    },
+    {
+      "text": "hdpe bagus ga sih",
+      "chosenMaterial": null,
+      "source": "P42-45"
+    },
+    {
+      "text": "gw ogah pake pvc",
+      "chosenMaterial": null,
+      "source": "P42-45"
+    },
+    {
+      "text": "is hdpe better for this?",
+      "chosenMaterial": null,
+      "source": "P42-45"
+    },
+    {
+      "text": "ringkasin hasilnya dong",
+      "resultQuestion": "overview",
+      "source": "P42-45"
+    },
+    {
+      "text": "tolong jelaskan hasilnya",
+      "resultQuestion": "overview",
+      "source": "P42-45"
+    },
+    {
+      "text": "bisa dijelasin itungan tadi",
+      "resultQuestion": "overview",
+      "source": "P42-45"
+    },
+    {
+      "text": "kesimpulannya apa",
+      "resultQuestion": "overview",
+      "source": "P42-45"
+    },
+    {
+      "text": "jelasin lagi dong",
+      "resultQuestion": null,
+      "source": "P42-45"
+    },
+    {
+      "text": "hasilnya bisa dikirim ga",
+      "resultQuestion": null,
+      "source": "P42-45"
+    },
     {
       "text": "pipa galvanis di kamar mandi udah karatan, sebaiknya diganti pipa apa?",
       "intent": "advice_request",
@@ -3043,6 +3143,141 @@
       "text": "mau bikin peternakan sapi 4 hektar, butuh pipa air",
       "useCase": "irrigation",
       "source": "laporan P42-42, produksi 2026-12-27"
+    },
+    {
+      "text": "bedain floor drain dan clean out dong",
+      "topics": ["clean out dan floor drain"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "what does a cleanout do compared to a floor drain",
+      "topics": ["clean out dan floor drain"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "bikin kamar mandi baru perlu beli pipa sama apa aja",
+      "topics": ["belanja kamar mandi"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "what materials should i buy to plumb a bathroom",
+      "topics": ["belanja kamar mandi"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "gimana cara bikin keran tambahan di teras",
+      "topics": ["nambah keran"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "how to branch off a new garden tap",
+      "topics": ["nambah keran"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "kalau pipa belum kering terus dilem bahaya ga",
+      "topics": ["lem di pipa basah"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "do i have to dry the pipe before gluing it",
+      "topics": ["lem di pipa basah"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "lahan gw berlereng, masang pipanya harus gimana",
+      "topics": ["tanah miring"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "how should pipe be installed on steep ground",
+      "topics": ["tanah miring"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "pakai metode apa buat nentuin diameter pipanya",
+      "topics": ["rumus hitungan"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "which calculation method is behind the pipe sizes",
+      "topics": ["rumus hitungan"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "mau bikin filter aquarium, pipanya yang mana",
+      "topics": ["pipa akuarium"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "which pipe works for an aquarium drain",
+      "topics": ["pipa akuarium"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "pasang shower yang ada panas dinginnya caranya gimana",
+      "topics": ["shower air panas dingin"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "connecting hot and cold lines to a shower mixer",
+      "topics": ["shower air panas dingin"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "kok air pam baunya kaporit banget",
+      "topics": ["air bau kaporit"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "tap water has a bleach smell, is it the pipe",
+      "topics": ["air bau kaporit"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "tandon di atap luber mulu tiap pagi",
+      "topics": ["toren luber"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "roof tank overflows every night",
+      "topics": ["toren luber"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "tiap siang pipa di plafon bunyi kretek",
+      "topics": ["pipa bunyi panas"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "text": "clicking sound from pipes on hot afternoons",
+      "topics": ["pipa bunyi panas"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
+    },
+    {
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27",
+      "text": "kloset pas disiram airnya naik dulu baru turun",
+      "topics": ["wc mampet"]
+    },
+    {
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27",
+      "text": "mesin cuci gw ngisi airnya lama, alirannya kecil",
+      "topics": ["tekanan rendah"]
+    },
+    {
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27",
+      "text": "mau ngalirin solar dari tangki ke genset pakai pipa pvc",
+      "topics": ["ketahanan kimia"]
+    },
+    {
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27",
+      "text": "tutup tandon gw pecah, beli di mana ya",
+      "topics": ["toren dan keran"]
+    },
+    {
+      "text": "pralon yang dipakai buat air got yang mana",
+      "topics": ["pipa got"],
+      "source": "daftar pertanyaan tak terjawab, 2026-12-27"
     }
   ]
 }
