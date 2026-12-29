@@ -91,6 +91,22 @@ describe('toren yang dinaikkan atau dipindah', () => {
     expect(above.said).toContain('belum ada lantai 5');
   });
 
+  it('pengandaian dijawab simulasi tanpa mengubah kasusnya', async () => {
+    const ok = await turn('kalau toren dinaikin 5 meter gimana?', { caseChange: 'tank_what_if' });
+    expect(ok.said).toMatch(
+      /^Kalau torennya 5 m di atas atap, titik air tertinggi dapat 0,\d+ bar/,
+    );
+    expect(ok.said).toContain('cukup tanpa pompa pendorong');
+    expect(standOf(ok.nextState)).toBeUndefined();
+    expect(ok.recalculates).toBe(false);
+    const low = await turn('kalau dudukannya cuma 1,5 meter?', { caseChange: 'tank_what_if' });
+    expect(low.said).toContain('masih kurang');
+    const floor = await turn('kalau torennya di lantai 3?', { caseChange: 'tank_what_if' });
+    expect(floor.said).toContain('dak atapnya');
+    expect(floor.nextState.building.floors.value).toBe(2);
+    expect(tankChangeOf(house, 'tank_what_if', 'kalau toren ditinggiin gimana?')).toBeNull();
+  });
+
   it('tanpa angka ditanya; pertanyaan dan rumah tanpa toren atap tidak diubah', async () => {
     expect((await turn('naikin torennya', { caseChange: 'tank_set' })).said).toContain(
       'berapa meter',

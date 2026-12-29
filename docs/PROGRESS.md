@@ -52,7 +52,7 @@ Last updated: 2026-12-29 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 59/59        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 60/60        |
 
 ## Blockers
 
@@ -7444,6 +7444,11 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       produk. Debit 1,025 l/s ditulis 1,03 di semua tempat. Anggapan elbow pengisi toren tidak lagi
       muncul di rumah tanpa toren. "Mau tambah 2 titik air di rumah yang sudah ada" tidak lagi
       dijawab dengan "1 titik air" yang tidak pernah disebut.
+
+- [x] P42-60 Pengandaian tinggi toren dijawab simulasi
+
+      "Kalau toren dinaikin 5 meter gimana?" dulu mengulang hasil lama. Kini tekanannya dihitung
+      dengan tinggi itu dan disebut cukup atau tidaknya, tanpa mengubah kasus yang tersimpan.
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU

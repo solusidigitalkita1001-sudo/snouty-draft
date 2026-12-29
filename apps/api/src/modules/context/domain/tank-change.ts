@@ -23,6 +23,12 @@ export type TankChange =
       readonly previousM: number;
       readonly fromGroundM: number;
     }
+  | {
+      readonly kind: 'trial';
+      /** Kasus dengan tinggi yang ditanyakan — untuk dihitung, tidak untuk disimpan. */
+      readonly state: RequirementState;
+      readonly standM: number;
+    }
   | { readonly kind: 'same'; readonly standM: number }
   | { readonly kind: 'height_missing' }
   | { readonly kind: 'out_of_range'; readonly maxM: number }
@@ -35,16 +41,25 @@ const TANK_CHANGES: ReadonlySet<CaseChangeLabel> = new Set([
   'tank_raise',
   'tank_lower',
   'tank_floor',
+  'tank_what_if',
 ]);
 
 /** Ubahan toren yang berlaku untuk kasus ini: bangunan dengan toren atap. */
-export function changesRoofTank(state: RequirementState, change: CaseChangeLabel | null): boolean {
+export function changesRoofTank(
+  state: RequirementState,
+  change: CaseChangeLabel | null,
+  message: string,
+): boolean {
   return (
     change !== null &&
     TANK_CHANGES.has(change) &&
     state.useCase === undefined &&
     state.water.source.value === 'rooftop_tank' &&
-    typeof state.building.floors.value === 'number'
+    typeof state.building.floors.value === 'number' &&
+    // Pertanyaan tanpa tinggi dan tanpa lantai tidak punya apa pun untuk disimulasikan.
+    (change !== 'tank_what_if' ||
+      metresIn(message) !== null ||
+      floorNamedAsPlace(message, ANY_FLOOR) !== undefined)
   );
 }
 
@@ -63,11 +78,12 @@ export function tankChangeOf(
   change: CaseChangeLabel | null,
   message: string,
 ): TankChange | null {
-  if (!changesRoofTank(state, change)) return null;
+  if (!changesRoofTank(state, change, message)) return null;
   const floors = state.building.floors.value!;
   const standM = state.assumptionOverrides?.[STAND_ID] ?? (assumption(STAND_ID).value as number);
 
-  if (change === 'tank_floor') {
+  const asks = change === 'tank_what_if';
+  if (change === 'tank_floor' || (asks && metresIn(message) === null)) {
     const level = floorNamedAsPlace(message, ANY_FLOOR)?.level;
     if (level === undefined) return { kind: 'height_missing' };
     if (level <= floors) return { kind: 'inside_building', level };
@@ -93,12 +109,14 @@ export function tankChangeOf(
   if (!(next > 0 && next <= MAX_STAND_M)) return { kind: 'out_of_range', maxM: MAX_STAND_M };
   const stand = round2(next);
   if (stand === standM) return { kind: 'same', standM };
+  const raised: RequirementState = {
+    ...state,
+    assumptionOverrides: { ...state.assumptionOverrides, [STAND_ID]: stand },
+  };
+  if (asks) return { kind: 'trial', state: raised, standM: stand };
   return {
     kind: 'moved',
-    state: {
-      ...state,
-      assumptionOverrides: { ...state.assumptionOverrides, [STAND_ID]: stand },
-    },
+    state: raised,
     standM: stand,
     previousM: standM,
     fromGroundM: round2(roofM + stand),

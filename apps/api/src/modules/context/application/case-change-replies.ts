@@ -2,9 +2,11 @@
  * Balasan atas ubahan yang diketik setelah hitungannya ada (P42-58): toren yang dinaikkan atau
  * dipindah, dan bahan pipa yang dipilih untuk sebuah bangunan. Angkanya dari state dan hitungan.
  */
+import { computeSolution, type SolutionResult } from '@snouty/engineering';
 import type { Locale, RequirementState } from '@snouty/shared-types';
 import type { MessageUnderstanding } from '../../understanding/application/message-understanding.js';
 import type { ActiveSolution } from '../domain/active-solution.port.js';
+import { solutionInputFrom } from '../domain/solution-input.js';
 import type { TankChange } from '../domain/tank-change.js';
 import { materialFitReply, materialsFor } from './pipe-knowledge.js';
 
@@ -22,6 +24,38 @@ function neededStand(solution: ActiveSolution | null, locale: Locale): string {
     : ` Supaya tekanannya cukup tanpa pompa pendorong, dudukannya perlu ${number(needed, locale)} m di atas atap.`;
 }
 
+function computed(state: RequirementState, locale: Locale): SolutionResult | null {
+  try {
+    return computeSolution(solutionInputFrom(state), locale, state.assumptionOverrides ?? {});
+  } catch {
+    return null;
+  }
+}
+
+/** Simulasi tinggi toren: tekanan dan ukuran pipanya dari engine yang sama dengan layar solusi. */
+function trialReply(state: RequirementState, standM: number, locale: Locale): string {
+  const en = locale === 'en';
+  const height = `${number(standM, locale)} m`;
+  const offer = en
+    ? `If you want to use it, write "raise the tank to ${height}" and I will recalculate.`
+    : `Kalau mau dipakai, tulis "naikin torennya jadi ${height}", nanti saya hitung ulang.`;
+  const result = computed(state, locale);
+  const bar = result?.supply.gravityResidualBar ?? null;
+  if (result === null || bar === null) return offer;
+  const pressure = en
+    ? `With the tank ${height} above the roof, the highest outlet gets ${number(bar, locale)} bar.`
+    : `Kalau torennya ${height} di atas atap, titik air tertinggi dapat ${number(bar, locale)} bar.`;
+  const needed = result.supply.gravityRemedy?.minimumStandM;
+  const verdict = !result.boosterPumpNeeded
+    ? en
+      ? `That is enough without a booster pump, with a ${result.mainSize} main pipe.`
+      : `Itu cukup tanpa pompa pendorong, dengan pipa utama ${result.mainSize}.`
+    : en
+      ? `That is still not enough: ${needed === undefined ? 'it needs a booster pump' : `raise it to ${number(needed, locale)} m or fit a booster pump`}.`
+      : `Itu masih kurang: ${needed === undefined ? 'perlu pompa pendorong' : `naikkan sampai ${number(needed, locale)} m atau pasang pompa pendorong`}.`;
+  return `${pressure} ${verdict}\n\n${offer}`;
+}
+
 export function tankChangeReply(
   change: TankChange,
   solution: ActiveSolution | null,
@@ -30,6 +64,8 @@ export function tankChangeReply(
   const en = locale === 'en';
   const m = (n: number) => `${number(n, locale)} m`;
   switch (change.kind) {
+    case 'trial':
+      return trialReply(change.state, change.standM, locale);
     case 'moved':
       return en
         ? `Done: the tank now stands ${m(change.standM)} above the roof (it was ${m(change.previousM)}), about ${m(change.fromGroundM)} from the ground. I'm recalculating with that.`

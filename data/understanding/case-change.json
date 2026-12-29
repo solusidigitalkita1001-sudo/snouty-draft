@@ -1,6 +1,6 @@
 {
   "name": "case-change",
-  "description": "Pesan ini MEMINTA kasus yang sedang dihitung diubah: tinggi atau letak toren, atau pekerjaannya ternyata mengganti sebagian, mengganti semua, atau menambah dari pipa yang sudah ada. Tanpa katalog ini 'torennya pindahin ke lantai 3' hanya mengulang hasil lama, dan 'ganti pipanya sebagian yang sambungannya' dijawab jalur pipa yang lama (uji tim 2026-12-28). Angkanya dibaca parser nilai, bukan dari sini. `tank_set` menetapkan tingginya ('jadi 3 meter'), `tank_raise` menambah dari yang sekarang ('2 meter lagi'), `tank_lower` mengurangi, `tank_floor` memindahkan ke sebuah lantai. Contoh harus membawa kata ubahannya (naikin, pindahin, jadi, ganti sebagian). Sisi `none` memuat pertanyaan tentang toren dan penggantian pipa, volume toren, keluhan, dan ubahan lain (kamar mandi, lantai).",
+  "description": "Pesan ini MEMINTA kasus yang sedang dihitung diubah: tinggi atau letak toren, atau pekerjaannya ternyata mengganti sebagian, mengganti semua, atau menambah dari pipa yang sudah ada. Tanpa katalog ini 'torennya pindahin ke lantai 3' hanya mengulang hasil lama, dan 'ganti pipanya sebagian yang sambungannya' dijawab jalur pipa yang lama (uji tim 2026-12-28). Angkanya dibaca parser nilai, bukan dari sini. `tank_set` menetapkan tingginya ('jadi 3 meter'), `tank_raise` menambah dari yang sekarang ('2 meter lagi'), `tank_lower` mengurangi, `tank_floor` memindahkan ke sebuah lantai. `tank_what_if` MENANYAKAN akibat tinggi atau letak tertentu ('kalau toren 5 meter gimana'): dijawab simulasi, kasusnya tidak diubah. Contoh harus membawa kata ubahannya (naikin, pindahin, jadi, ganti sebagian). Sisi `none` memuat pertanyaan tentang toren dan penggantian pipa, volume toren, keluhan, dan ubahan lain (kamar mandi, lantai).",
   "threshold": 0.66,
   "margin": 0.02,
   "labels": {
@@ -84,18 +84,28 @@
       "tinggal nerusin pipa yang lama ke dapur baru",
       "extend from the existing pipe"
     ],
+    "tank_what_if": [
+      "kalau toren dinaikin 3 meter gimana?",
+      "kalau torennya di lantai 3 pengaruhnya apa",
+      "boleh ngga toren di lantai 2?",
+      "toren setinggi 3 meter cukup ga",
+      "what if I raise the tank to 5 meters?",
+      "misal torennya setinggi 4 meter, airnya lebih kenceng ga",
+      "kalau dudukan toren cuma 2 meter cukup ngga",
+      "seandainya toren saya taruh 6 meter di atas atap gimana",
+      "toren dinaikkan 2 meter ngaruh ke tekanan ga?",
+      "kalau tandonnya di lantai 2 bisa ngga",
+      "apa yang berubah kalau toren jadi 5 meter",
+      "would a 4 m tank stand be enough?",
+      "is it ok to put the tank on floor 2?"
+    ],
     "none": [
       "toren harus setinggi berapa?",
       "tinggi toren yang bagus berapa",
-      "kalau toren dinaikin 3 meter gimana?",
-      "kalau torennya di lantai 3 pengaruhnya apa",
       "perlu naikin toren ngga",
-      "boleh ngga toren di lantai 2?",
       "kenapa torennya harus dinaikin",
       "tinggi torennya berapa meter?",
-      "toren setinggi 3 meter cukup ga",
       "how high should the tank be?",
-      "what if I raise the tank to 5 meters?",
       "torennya 1000 liter",
       "toren gw 2 kubik",
       "airnya dari toren",
@@ -131,7 +141,13 @@
       "hitung ulang dong",
       "daftar fittingnya apa aja",
       "oke lanjut",
-      "makasih ya"
+      "makasih ya",
+      "kalau tambah kamar mandi gimana?",
+      "kalau rumahnya 3 lantai gimana?",
+      "kalau pakai hdpe gimana?",
+      "kalau pipanya 2 inci cukup ga?",
+      "toren 1000 liter cukup ga?",
+      "what if I add a bathroom?"
     ]
   }
 }

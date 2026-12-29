@@ -3416,7 +3416,7 @@
     },
     {
       "text": "emang kalo toren ditinggiin 3 meter ngaruh?",
-      "caseChange": null,
+      "caseChange": "tank_what_if",
       "source": "uji tim 2026-12-28"
     },
     {
@@ -3443,6 +3443,26 @@
       "text": "ongkos ganti pipa sebagian brp",
       "caseChange": null,
       "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "klo toren gw 4 meter cukup ga ya",
+      "caseChange": "tank_what_if",
+      "source": "pengandaian toren, 2026-12-29"
+    },
+    {
+      "text": "what happens if the tank sits 3 m higher?",
+      "caseChange": "tank_what_if",
+      "source": "pengandaian toren, 2026-12-29"
+    },
+    {
+      "text": "gimana klo kamar mandinya jadi 4",
+      "caseChange": null,
+      "source": "pengandaian toren, 2026-12-29"
+    },
+    {
+      "text": "toren 2000 liter cukup buat 5 orang?",
+      "caseChange": null,
+      "source": "pengandaian toren, 2026-12-29"
     }
   ]
 }

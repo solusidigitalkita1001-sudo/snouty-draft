@@ -337,7 +337,7 @@ export class MessageService {
     const changesBuilding =
       hasExisting &&
       !asksPriceToo &&
-      (changesRoofTank(state, u.caseChange) ||
+      (changesRoofTank(state, u.caseChange, text) ||
         changesWorkType(state, u.caseChange) ||
         houseMaterialReply(state, u, locale) !== null);
     const staysInCase = answersCase || asksMaterial || changesBuilding;

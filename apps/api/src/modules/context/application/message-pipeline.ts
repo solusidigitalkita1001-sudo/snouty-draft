@@ -100,7 +100,7 @@ import {
 } from '../domain/requirement-labels.js';
 import type { MessageUnderstanding } from '../../understanding/application/message-understanding.js';
 import { applyRelativeCounts } from '../domain/relative-counts.js';
-import { tankChangeOf, type TankChange } from '../domain/tank-change.js';
+import { changesRoofTank, tankChangeOf, type TankChange } from '../domain/tank-change.js';
 import { workTypeUpdates } from '../domain/work-type-change.js';
 import {
   addedWaterPoint,
@@ -891,8 +891,12 @@ export async function runUnderstanding(
             floorNamedAsPlace(input.message, input.state.building.floors.value ?? undefined),
           )
         : placed;
+    // Pengandaian ("kalau torennya di lantai 3 gimana") tidak mencatat apa pun.
+    const supposes =
+      input.understanding?.caseChange === 'tank_what_if' &&
+      changesRoofTank(input.state, 'tank_what_if', input.message);
     const updates = [
-      ...counted,
+      ...(supposes ? [] : counted),
       ...workTypeUpdates(input.state, input.understanding?.caseChange ?? null, counted),
     ];
     if (extractionFailed && updates.length === 0) {

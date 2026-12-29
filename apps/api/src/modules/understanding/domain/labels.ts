@@ -437,6 +437,7 @@ export const CASE_CHANGES = [
   'tank_raise',
   'tank_lower',
   'tank_floor',
+  'tank_what_if',
   'replace_partial',
   'replace_all',
   'extend',
