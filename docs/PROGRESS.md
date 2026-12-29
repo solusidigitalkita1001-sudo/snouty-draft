@@ -7449,6 +7449,8 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
 
       "Kalau toren dinaikin 5 meter gimana?" dulu mengulang hasil lama. Kini tekanannya dihitung
       dengan tinggi itu dan disebut cukup atau tidaknya, tanpa mengubah kasus yang tersimpan.
+      Uji di situs menemukan dua bentuk kalimat yang belum dikenali ("kalau torennya di lantai 3?",
+      "kalau dudukannya cuma 1,5 meter cukup ga?"); contohnya ditambahkan.
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU

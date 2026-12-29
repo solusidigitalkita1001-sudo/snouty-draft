@@ -3463,6 +3463,21 @@
       "text": "toren 2000 liter cukup buat 5 orang?",
       "caseChange": null,
       "source": "pengandaian toren, 2026-12-29"
+    },
+    {
+      "text": "kalau torennya di lantai 3?",
+      "caseChange": "tank_what_if",
+      "source": "uji situs 2026-12-29"
+    },
+    {
+      "text": "kalau dudukannya cuma 1,5 meter cukup ga?",
+      "caseChange": "tank_what_if",
+      "source": "uji situs 2026-12-29"
+    },
+    {
+      "text": "klo dapurnya pindah lantai 2 gmn",
+      "caseChange": null,
+      "source": "uji situs 2026-12-29"
     }
   ]
 }
