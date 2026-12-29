@@ -151,15 +151,16 @@ describe('regresi laporan SNTY-2026-10-0002 (Tomo)', () => {
     expect(size('Pipa ventilasi air bekas')).toBe('1¼"');
   });
 
-  it('material tanpa ukuran rumah: tidak ada panjang pipa, tee, atau reducer; fitting dari asumsi registry saja; tidak ada SKU ganda', async () => {
+  it('material tanpa ukuran rumah: tidak ada panjang pipa; tee dan fitting dari jumlah cabang dan asumsi registry; tidak ada SKU ganda', async () => {
     const { rec } = await analyse();
-    // Panjang pipa dan sambungan cabang butuh ukuran rumah — tetap tidak ada angka (laporan 0002).
+    // Panjang pipa butuh ukuran rumah — tetap tidak ada angka (laporan 0002).
     // Baris yang belum dihitung (sok, dop, stop kran, lem — review 0015) tidak punya angka.
     const counted = rec.bom.filter((b) => !b.pending);
     expect(counted.some((b) => b.unit !== 'pcs')).toBe(false);
-    // Tee cabang dihitung dari panjang jalur, jadi tanpa ukuran rumah tidak ada; reducer di
-    // pangkal cabang datang dari jumlah cabang (ENG-708), bukan dari ukuran rumah.
-    expect(rec.bom.some((b) => /^Tee/.test(b.item))).toBe(false);
+    // Tee satu per cabang di pipa utama kecuali di ujungnya (ENG-704 v2, ENG-708): jumlahnya dari
+    // banyaknya cabang, sama seperti elbow dan reducernya, jadi ia tidak menunggu ukuran rumah
+    // (P42-59; laporan SNTY-2026-12-0006 memuat tee di daftar produk tetapi tidak di BOQ).
+    expect(rec.bom.some((b) => /^Tee/.test(b.item))).toBe(true);
     // Fitting P18-01 (keputusan pemilik 2026-10-13): dari jumlah jalur dan titik, asumsi registry,
     // dengan dasar perhitungannya — bukan rumus prototipe ENG-009 yang dibuang.
     for (const row of counted) {

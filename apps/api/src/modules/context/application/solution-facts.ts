@@ -316,6 +316,9 @@ export function solutionReply(solution: ActiveSolution, locale: Locale): string 
   }
   const booster = (r.needs ?? []).find((n) => n.kind === 'booster_pump');
   const stand = r.tankStand;
+  // Tiang toren yang tersedia tidak ada yang cukup, tetapi dudukan setinggi ini cukup: yang diucapkan
+  // jalan keluarnya, sama dengan yang tertulis di layar solusi (P42-58).
+  const raisedStandM = booster?.minimumStandM;
   if (stand) {
     const rec = stand.recommendedIndex === null ? null : stand.options[stand.recommendedIndex];
     const label = (o: NonNullable<typeof rec>) =>
@@ -332,9 +335,13 @@ export function solutionReply(solution: ActiveSolution, locale: Locale): string 
         ? en
           ? `Without a booster pump the lowest support that still gives ${num(stand.minimumBar)} bar at the highest outlet is ${label(rec)} (water level ${num(rec.waterLevelM)} m, ${num(rec.residualBar)} bar)${roof && roof !== rec ? `; ${label(roof)} gives only ${num(roof.residualBar)} bar` : ''}.`
           : `Tanpa pompa pendorong, dudukan terendah yang masih memberi ${num(stand.minimumBar)} bar di titik air tertinggi adalah ${label(rec)} (muka air ${num(rec.waterLevelM)} m, ${num(rec.residualBar)} bar)${roof && roof !== rec ? `; ${label(roof)} hanya memberi ${num(roof.residualBar)} bar` : ''}.`
-        : en
-          ? `None of the tank supports reaches ${num(stand.minimumBar)} bar without a booster pump.`
-          : `Tidak ada dudukan toren yang mencapai ${num(stand.minimumBar)} bar tanpa pompa pendorong.`,
+        : raisedStandM !== undefined
+          ? en
+            ? `The highest outlet needs at least ${num(stand.minimumBar)} bar: raise the tank to ${num(raisedStandM)} m above the roof, or fit a booster pump.`
+            : `Titik air tertinggi butuh minimal ${num(stand.minimumBar)} bar: naikkan toren sampai ${num(raisedStandM)} m di atas atap, atau pasang pompa pendorong.`
+          : en
+            ? `None of the tank supports reaches ${num(stand.minimumBar)} bar without a booster pump.`
+            : `Tidak ada dudukan toren yang mencapai ${num(stand.minimumBar)} bar tanpa pompa pendorong.`,
     );
     parts.push(
       en

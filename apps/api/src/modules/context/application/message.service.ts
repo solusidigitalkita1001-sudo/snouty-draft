@@ -13,6 +13,9 @@
 
 import { resultReply } from './result-replies.js';
 import { sameRequirement } from '../domain/same-requirement.js';
+import { changesRoofTank } from '../domain/tank-change.js';
+import { changesWorkType } from '../domain/work-type-change.js';
+import { houseMaterialReply } from './case-change-replies.js';
 import { confirmOutliers, isOutlierAnswerId, outlierAnswer } from '../domain/plausibility.js';
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import type {
@@ -328,7 +331,16 @@ export class MessageService {
       !asksPriceToo &&
       !sourcedQuestionOverCase(u, hasExisting) &&
       materialFitFor(u, technicalCase, locale) !== null;
-    const staysInCase = answersCase || asksMaterial;
+    // Ubahan atas bangunan yang sudah tercatat — toren dinaikkan, pipanya diganti sebagian, bahannya
+    // dipilih — mengubah kebutuhannya. Dulu hanya hasil lamanya yang dibacakan lagi (uji tim
+    // 2026-12-28: "masih pakai struktur pipa lamanya").
+    const changesBuilding =
+      hasExisting &&
+      !asksPriceToo &&
+      (changesRoofTank(state, u.caseChange) ||
+        changesWorkType(state, u.caseChange) ||
+        houseMaterialReply(state, u, locale) !== null);
+    const staysInCase = answersCase || asksMaterial || changesBuilding;
     const aboutResult = staysInCase
       ? null
       : await this.resultAnswer(conversationId, actor, u, text, solution, locale);

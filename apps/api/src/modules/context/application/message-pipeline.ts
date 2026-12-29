@@ -100,6 +100,8 @@ import {
 } from '../domain/requirement-labels.js';
 import type { MessageUnderstanding } from '../../understanding/application/message-understanding.js';
 import { applyRelativeCounts } from '../domain/relative-counts.js';
+import { tankChangeOf, type TankChange } from '../domain/tank-change.js';
+import { workTypeUpdates } from '../domain/work-type-change.js';
 import {
   addedWaterPoint,
   joinPlacement,
@@ -117,6 +119,7 @@ import {
   perFloorKeepsTotal,
   type KeptTotal,
 } from './extraction-to-updates.js';
+import { houseMaterialReply, tankChangeReply } from './case-change-replies.js';
 import { existingPipeReply } from './existing-pipe-answer.js';
 import {
   asksSolutionQuantity,
@@ -833,6 +836,7 @@ export async function runUnderstanding(
   let changed: boolean;
   let changedPaths: readonly RequirementFieldPath[];
   let keptTotals: readonly KeptTotal[];
+  let tankChange: TankChange | null;
   {
     // Pesan pembuka tanpa satu pun fakta ("mau nanya2 dong", "boleh tanya?"): model kecil kerap
     // memberinya label REQUIREMENT_STATEMENT, dan formulir klarifikasi adalah jawaban yang salah
@@ -879,7 +883,7 @@ export async function runUnderstanding(
           : (input.state.building.floors.value ?? undefined),
       ),
     );
-    const updates =
+    const counted =
       mutationOp === 'add'
         ? addedWaterPoint(
             input.state,
@@ -887,6 +891,10 @@ export async function runUnderstanding(
             floorNamedAsPlace(input.message, input.state.building.floors.value ?? undefined),
           )
         : placed;
+    const updates = [
+      ...counted,
+      ...workTypeUpdates(input.state, input.understanding?.caseChange ?? null, counted),
+    ];
     if (extractionFailed && updates.length === 0) {
       // Model gagal dan teksnya tidak memuat fakta yang bisa dibaca kode: tanya yang kurang.
       events.push({ type: 'stage', stage: 'UNDERSTANDING', status: 'failed' });
@@ -957,14 +965,24 @@ export async function runUnderstanding(
     merged = withCompleteness(result.state);
     changed = result.changed.length > 0;
     changedPaths = result.changed;
+    tankChange = tankChangeOf(merged, input.understanding?.caseChange ?? null, input.message);
+    if (tankChange?.kind === 'moved') {
+      merged = tankChange.state;
+      changed = true;
+    }
     // Bangunan yang lantainya sudah disebut: sisa data inti dianggap dulu, lalu langsung dihitung.
     // Industri saja yang tidak ikut. Pengguna yang memintanya menghitung ikut, jenis bangunan apa
     // pun: di percakapan ruko 3 lantai "udah, itung aja" dijawab pertanyaan jenis instalasi yang
     // sama persis dua kali, padahal jawabannya punya anggapan (air bersih) dan pengguna baru saja
     // mengizinkannya (produksi 2026-10-26).
-    const assumable = asksToCompute
-      ? assumableUpdates(merged, true)
-      : computeFirstAssumptionUpdates(merged);
+    // Penggantian sebagian yang baru disebut: pipa lamanya ditanya dulu, karena segmennya mengikuti
+    // ukuran itu. Kalimatnya sendiri mirip permintaan menghitung, tetapi bukan izin menganggapnya.
+    const startsPartial =
+      changedPaths.includes('water.workType') && merged.water.workType?.value === 'replace_partial';
+    const assumable =
+      asksToCompute && !startsPartial
+        ? assumableUpdates(merged, true)
+        : computeFirstAssumptionUpdates(merged);
     // Pesan yang isinya HANYA toren tanpa letaknya ("airnya dari sumur bor pakai toren", tidak
     // mengubah apa pun): letaknya ditanyakan, bukan dianggap di atap — itu menjawab penggunanya
     // dengan tebakan atas kalimatnya sendiri (P32-31). Anggapan lain tetap jalan, jadi yang
@@ -1024,8 +1042,16 @@ export async function runUnderstanding(
     events.push({ type: 'card', card: { kind: 'cta', action: 'CONTACT_SALES' } });
   }
 
+  // Bahan yang DIPILIH untuk bangunan yang tercatat dijawab langsung, bukan dengan nasihat umum.
+  const houseMaterial = changedPaths.includes('water.existingPipeMaterial')
+    ? null
+    : houseMaterialReply(merged, input.understanding, locale);
+  if (houseMaterial !== null) {
+    events.push({ type: 'token', text: houseMaterial });
+    events.push({ type: 'card', card: { kind: 'cta', action: 'CONTACT_TECHNICAL' } });
+  }
   const materials =
-    input.understanding?.intent?.label === 'advice_request'
+    houseMaterial === null && input.understanding?.intent?.label === 'advice_request'
       ? materialsFor(input.understanding.families)
       : [];
   if (materials.length > 0) {
@@ -1083,7 +1109,8 @@ export async function runUnderstanding(
     materials.length === 0 &&
     merged.useCase === undefined &&
     !policyCardShown &&
-    !asksExistingPipe
+    !asksExistingPipe &&
+    (houseMaterial === null || changed)
   ) {
     // Ubahan ("jadi 3 lantai") cukup menyebut yang berubah, bukan mengulang semua kebutuhan.
     const only = input.decision.mutatesState && changedPaths.length > 0 ? changedPaths : undefined;
@@ -1152,7 +1179,9 @@ export async function runUnderstanding(
       merged.water.source.value === null && mentionsTankWithoutLocation(input.message)
         ? tankLocationQuestion(locale)
         : null;
-    if (answer !== null || verdict !== null) {
+    const tankSaid =
+      tankChange === null ? null : tankChangeReply(tankChange, input.solution ?? null, locale);
+    if (answer !== null || verdict !== null || tankSaid !== null) {
       // Permintaan melanjutkan atas kebutuhan yang hitungannya memang berjalan giliran ini:
       // yang diucapkan bahwa ia berjalan, bukan ringkasan yang sama atau "tetap tercatat".
       const computing =
@@ -1161,6 +1190,7 @@ export async function runUnderstanding(
           : null;
       const spoken =
         keptTotalSaid ??
+        tankSaid ??
         (same && answer === text
           ? (computing ?? tankAsked ?? requirementUnchangedReply(locale))
           : answer);

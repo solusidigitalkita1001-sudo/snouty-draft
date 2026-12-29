@@ -101,6 +101,10 @@ export function applyRelativeCounts(
     // Data renovasi (titik air lama, tambahan) hanya dari angka yang tersurat: "tambah keran air"
     // dulu mencatat "1 titik air yang sudah ada".
     if (path.startsWith('water.') && !stated.has(path)) continue;
+    // "tambah 2 titik air" pada pipa yang sudah ada tercatat sebagai titik tambahan; jumlah titik
+    // rumahnya tidak ikut naik satu (uji ulang 2026-12-29: balasannya menyebut "1 titik air").
+    if (path === 'fixtures.outletCount' && updates.some((u) => u.path === 'water.addedOutlets'))
+      continue;
     const absolute = updates.find((u) => u.path === path);
     const literal =
       absolute !== undefined &&

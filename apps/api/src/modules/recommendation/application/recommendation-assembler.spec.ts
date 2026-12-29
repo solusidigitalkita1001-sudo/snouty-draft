@@ -133,9 +133,10 @@ describe('invarian T-1 — setiap nilai punya trace', () => {
     expect(recommendation.bom[0]!.basis).not.toContain('Penjelasan');
   });
 
-  it('tanpa ukuran rumah tidak ada baris material', async () => {
+  it('tanpa ukuran rumah tidak ada panjang pipa, hanya tee yang jumlahnya dari cabang', async () => {
     const { recommendation } = await assembleRecommendation(BASE, null);
-    expect(recommendation.bom).toEqual([]);
+    expect(recommendation.bom.length).toBeGreaterThan(0);
+    expect(recommendation.bom.every((b) => b.item === 'Tee cabang' && b.unit === 'pcs')).toBe(true);
   });
 });
 

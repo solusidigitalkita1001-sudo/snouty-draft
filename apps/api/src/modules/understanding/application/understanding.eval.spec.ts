@@ -28,6 +28,7 @@ interface GoldenCase {
   readonly companyTopic?: string;
   readonly productAspect?: string;
   readonly mutationOp?: string | null;
+  readonly caseChange?: string | null;
   readonly useCase?: string | null;
   readonly extreme?: string | null;
   readonly computeRequest?: string | null;
@@ -161,6 +162,9 @@ function compare(c: GoldenCase, u: MessageUnderstanding): string[] {
   }
   if (c.mutationOp !== undefined && u.mutationOp !== c.mutationOp) {
     problems.push(`mutationOp: diharapkan ${c.mutationOp}, dapat ${u.mutationOp ?? 'null'}`);
+  }
+  if (c.caseChange !== undefined && u.caseChange !== c.caseChange) {
+    problems.push(`caseChange: diharapkan ${c.caseChange}, dapat ${u.caseChange ?? 'null'}`);
   }
   if (c.extreme !== undefined && u.extreme !== c.extreme) {
     problems.push(`extreme: diharapkan ${c.extreme}, dapat ${u.extreme ?? 'null'}`);

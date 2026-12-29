@@ -8,6 +8,7 @@
  */
 import type { LabelScore } from '../domain/classifier.js';
 import type {
+  CaseChangeLabel,
   CompanyTopicLabel,
   DepthLabel,
   FineIntent,
@@ -41,6 +42,8 @@ export interface MessageUnderstanding {
   readonly knowledgeTopics: readonly KnowledgeTopicLabel[];
   /** Arah mutasi kebutuhan (P16-12): tambah/kurangi atas state; `null` = nilai absolut. */
   readonly mutationOp: MutationOpLabel | null;
+  /** Ubahan toren atau jenis pekerjaan yang diminta atas kasus yang sedang dihitung (P42-58). */
+  readonly caseChange: CaseChangeLabel | null;
   /** Jenis kasus instalasi yang diceritakan (P16-14); `null` = tidak menceritakan instalasi. */
   readonly useCase: UseCaseLabel | null;
   /** Ukuran paling ujung yang diminta (P31-01): terkecil/terbesar; `null` = pertanyaan ukuran biasa. */
@@ -102,6 +105,7 @@ export function unavailableUnderstanding(
     productAspect: null,
     knowledgeTopics: [],
     mutationOp: null,
+    caseChange: null,
     useCase: null,
     extreme: null,
     computeRequest: null,

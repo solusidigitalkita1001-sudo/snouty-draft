@@ -630,6 +630,59 @@ export function withRenovation(
     }
   }
 
+  // Panjang yang diganti dan ukuran rumahnya sama-sama belum disebut: yang dikerjakan tetap hanya
+  // satu segmen, jadi material seluruh rumah tidak boleh tampil sebagai daftar belanjanya (uji tim
+  // 2026-12-28: "masih pakai struktur pipa lamanya").
+  if (facts.mode === 'replace_partial' && result.partial === null) {
+    const size = facts.existingSize ?? ctx.newMainSize;
+    const family = ctx.existingFamily ?? ctx.family;
+    const couplings = applyAssumption('RENOV_COUPLINGS_PER_SEGMENT_2').value as number;
+    const joints = result.tieIn?.fittings.length
+      ? result.tieIn.fittings
+      : result.tieIn === null
+        ? [{ kind: 'socket' as const, size, quantity: couplings }]
+        : [];
+    bom = joints.map((joint) => {
+      const productId = ctx.productFor?.(joint.kind, joint.size);
+      return {
+        item: jointNameOf(joint.kind, family, locale),
+        system: ctx.system ?? 'clean_water',
+        size: joint.size,
+        quantity: joint.quantity,
+        unit: bomUnitLabel('pcs', locale),
+        basis: explain('ENG-902') || assumptionDescription('RENOV_COUPLINGS_PER_SEGMENT_2', locale),
+        provenance: provenanceFor(allTraces, idsOf('ENG-902')),
+        traceIds: idsOf('ENG-902'),
+        ...(productId ? { productId } : {}),
+      };
+    });
+    highlights.push({
+      label: en ? 'Replaced' : 'Yang diganti',
+      value: en ? 'length not given yet' : 'panjangnya belum disebut',
+    });
+    sentences.push(
+      en
+        ? `${label}: only the replaced segment is bought, joined to the existing pipe at both ends; tell me its length in metres so the pipe can be added to the material list.`
+        : `${label}: yang dibeli hanya segmen yang diganti, disambung ke pipa lama di kedua ujungnya; sebutkan panjangnya dalam meter supaya pipanya bisa masuk daftar material.`,
+    );
+  }
+
+  // Produk mengikuti material: pipa dan fitting seluruh rumah yang tidak ikut diganti tidak boleh
+  // muncul lagi sebagai baris "jumlah menyusul".
+  let products = recommendation.products;
+  if (facts.mode === 'replace_partial') {
+    const bought = new Set(bom.map((row) => row.productId).filter((id) => id !== undefined));
+    const segment = facts.existingSize ?? ctx.newMainSize;
+    products = products.filter(
+      (p) =>
+        bought.has(p.productId) ||
+        (result.partial === null &&
+          p.role === 'main' &&
+          p.size === segment &&
+          (p.system ?? 'clean_water') === (ctx.system ?? 'clean_water')),
+    );
+  }
+
   if (facts.mode === 'replace_all' && !houseCase) {
     sentences.push(
       en
@@ -670,6 +723,7 @@ export function withRenovation(
       systemLines: [...recommendation.systemLines, ...systemLines],
       existingPipe,
       bom,
+      products,
       assumptions,
     },
     traces: allTraces,

@@ -343,6 +343,7 @@ export {
   lsToM3h,
   m3hToLs,
   parseInchLabel,
+  shown2,
 } from './units.js';
 export { computeIrrigation } from './compute-irrigation.js';
 export type { IrrigationInput, IrrigationResult } from './compute-irrigation.js';

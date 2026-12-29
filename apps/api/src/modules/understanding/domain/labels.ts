@@ -427,6 +427,22 @@ export type ResultQuestionLabel = (typeof RESULT_QUESTIONS)[number];
 export const MATERIAL_CHOICES = ['choose', 'ask'] as const;
 export type MaterialChoiceLabel = (typeof MATERIAL_CHOICES)[number];
 
+/**
+ * Ubahan atas kasus bangunan yang sedang dihitung (P42-58): tinggi atau letak toren, dan jenis
+ * pekerjaan pada pipa yang sudah terpasang. Angkanya dibaca parser nilai; katalog ini hanya
+ * mengatakan apa yang diminta berubah.
+ */
+export const CASE_CHANGES = [
+  'tank_set',
+  'tank_raise',
+  'tank_lower',
+  'tank_floor',
+  'replace_partial',
+  'replace_all',
+  'extend',
+] as const;
+export type CaseChangeLabel = (typeof CASE_CHANGES)[number];
+
 /** Nama katalog data → label yang sah di dalamnya. */
 export const CATALOG_LABELS: Readonly<Record<string, readonly string[]>> = {
   intent: FINE_INTENTS,
@@ -444,6 +460,7 @@ export const CATALOG_LABELS: Readonly<Record<string, readonly string[]>> = {
   'reason-request': REASON_REQUESTS,
   'result-question': RESULT_QUESTIONS,
   'material-choice': MATERIAL_CHOICES,
+  'case-change': CASE_CHANGES,
 };
 export type CatalogName = keyof typeof CATALOG_LABELS;
 

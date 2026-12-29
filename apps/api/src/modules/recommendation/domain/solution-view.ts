@@ -20,6 +20,7 @@ import { DEFAULT_LOCALE, type Locale } from '@snouty/shared-types';
 import {
   applyAssumption,
   assumptionDescription,
+  shown2,
   type CalculationTrace,
   type PressurizedResult,
   type SolutionResult,
@@ -386,6 +387,80 @@ const BOM_PURPOSE = {
   teeJoint: { id: 'Sambungan cabang', en: 'Branch take-off' },
 } as const;
 
+/**
+ * Tee tempat cabang keluar dari pipa utama. Jumlahnya dari banyaknya cabang, jadi ia tetap masuk
+ * daftar belanja walau ukuran rumahnya belum disebut — sebelumnya hilang bersama panjang pipanya,
+ * sementara daftar produknya memuat tee itu (uji tim 2026-12-28, SNTY-2026-12-0006).
+ */
+function branchJointRows(
+  solution: SolutionResult,
+  traces: readonly IdentifiedTrace[],
+  locale: Locale,
+  stocks: HouseStocks,
+  ids: readonly string[],
+): readonly BomItem[] {
+  const en = locale === 'en';
+  const rows: BomItem[] = [];
+  // Sambungan cabang per ukuran cabang: satu tee (sama sisi atau reduksi), atau tee + reducer, per
+  // cabang (temuan laporan 0009). Tanpa produk katalog jumlahnya tetap diketahui.
+  const ITEM: Readonly<Record<TeeBom['kind'], { id: string; en: string }>> = {
+    tee: { id: 'Tee cabang', en: 'Branch tee' },
+    reducing_tee: { id: 'Tee reduksi cabang', en: 'Reducing branch tee' },
+    reducer: { id: 'Reducer cabang', en: 'Branch reducer' },
+  };
+  for (const group of solution.branchGroups) {
+    // Cabang di ujung pipa utama disambung elbow, bukan tee (ENG-704 v2, review laporan 0015).
+    const atEnd = solution.mainEndBranchSize === group.size ? 1 : 0;
+    const branch = { ...group, count: group.count - atEnd };
+    if (branch.count <= 0) continue;
+    const fittings = stocks.teeFor?.(branch.size) ?? [];
+    const basis = en
+      ? `One per branch on the main line${atEnd ? ', except the branch at its end' : ''}: ${branch.count} branches of ${branch.size}.`
+      : `Satu per cabang di pipa utama${atEnd ? ', kecuali cabang di ujungnya' : ''}: ${branch.count} cabang ${branch.size}.`;
+    const teeCalc = {
+      method: en ? 'One per branch on the main line' : 'Satu per cabang di pipa utama',
+      working: en
+        ? `${branch.count} branches of ${branch.size}`
+        : `${branch.count} cabang ${branch.size}`,
+      result: `${branch.count} pcs`,
+    };
+    const fitRows: BomItem[] =
+      fittings.length > 0
+        ? fittings.map((f) => ({
+            item: en ? ITEM[f.kind].en : ITEM[f.kind].id,
+            system: 'clean_water' as const,
+            purpose: en ? BOM_PURPOSE.teeJoint.en : BOM_PURPOSE.teeJoint.id,
+            size: f.size,
+            productId: f.productId,
+            quantity: branch.count,
+            unit: 'pcs',
+            basis,
+            calc: teeCalc,
+            provenance: provenanceFor(traces, ids),
+            traceIds: ids,
+          }))
+        : [
+            {
+              item: en ? ITEM.tee.en : ITEM.tee.id,
+              system: 'clean_water' as const,
+              purpose: en ? BOM_PURPOSE.teeJoint.en : BOM_PURPOSE.teeJoint.id,
+              size:
+                branch.size === solution.mainSize
+                  ? solution.mainSize
+                  : `${solution.mainSize} × ${branch.size}`,
+              quantity: branch.count,
+              unit: 'pcs',
+              basis,
+              calc: teeCalc,
+              provenance: provenanceFor(traces, ids),
+              traceIds: ids,
+            },
+          ];
+    rows.push(...fitRows);
+  }
+  return rows;
+}
+
 export function bomItemsFrom(
   solution: SolutionResult,
   traces: readonly IdentifiedTrace[],
@@ -393,7 +468,9 @@ export function bomItemsFrom(
   stock: StockLength | null = null,
   stocks: HouseStocks = {},
 ): readonly BomItem[] {
-  if (solution.mainRunNetM === null) return [];
+  const jointIds = traceIdsFor(traces, 'ENG-708');
+  if (solution.mainRunNetM === null)
+    return branchJointRows(solution, traces, locale, stocks, jointIds);
   const en = locale === 'en';
   const ids = traceIdsFor(traces, 'ENG-702');
   const pipeRow = (
@@ -489,7 +566,8 @@ export function bomItemsFrom(
   }
 
   const layout = solution.branchLayout;
-  if (layout === null) return rows;
+  if (layout === null)
+    return [...rows, ...branchJointRows(solution, traces, locale, stocks, jointIds)];
   const layoutIds = traceIdsFor(traces, 'ENG-704');
   rows.push(
     ...layout.bySize.map((branch) =>
@@ -517,63 +595,7 @@ export function bomItemsFrom(
       solution.outletCount,
     ),
   );
-  // Sambungan cabang per ukuran cabang: satu tee (sama sisi atau reduksi), atau tee + reducer, per
-  // cabang (temuan laporan 0009). Tanpa produk katalog jumlahnya tetap diketahui.
-  const ITEM: Readonly<Record<TeeBom['kind'], { id: string; en: string }>> = {
-    tee: { id: 'Tee cabang', en: 'Branch tee' },
-    reducing_tee: { id: 'Tee reduksi cabang', en: 'Reducing branch tee' },
-    reducer: { id: 'Reducer cabang', en: 'Branch reducer' },
-  };
-  for (const group of layout.bySize) {
-    // Cabang di ujung pipa utama disambung elbow, bukan tee (ENG-704 v2, review laporan 0015).
-    const atEnd = solution.mainEndBranchSize === group.size ? 1 : 0;
-    const branch = { ...group, count: group.count - atEnd };
-    if (branch.count <= 0) continue;
-    const fittings = stocks.teeFor?.(branch.size) ?? [];
-    const basis = en
-      ? `One per branch on the main line${atEnd ? ', except the branch at its end' : ''}: ${branch.count} branches of ${branch.size}.`
-      : `Satu per cabang di pipa utama${atEnd ? ', kecuali cabang di ujungnya' : ''}: ${branch.count} cabang ${branch.size}.`;
-    const teeCalc = {
-      method: en ? 'One per branch on the main line' : 'Satu per cabang di pipa utama',
-      working: en
-        ? `${branch.count} branches of ${branch.size}`
-        : `${branch.count} cabang ${branch.size}`,
-      result: `${branch.count} pcs`,
-    };
-    const fitRows: BomItem[] =
-      fittings.length > 0
-        ? fittings.map((f) => ({
-            item: en ? ITEM[f.kind].en : ITEM[f.kind].id,
-            system: 'clean_water' as const,
-            purpose: en ? BOM_PURPOSE.teeJoint.en : BOM_PURPOSE.teeJoint.id,
-            size: f.size,
-            productId: f.productId,
-            quantity: branch.count,
-            unit: 'pcs',
-            basis,
-            calc: teeCalc,
-            provenance: provenanceFor(traces, layoutIds),
-            traceIds: layoutIds,
-          }))
-        : [
-            {
-              item: en ? ITEM.tee.en : ITEM.tee.id,
-              system: 'clean_water' as const,
-              purpose: en ? BOM_PURPOSE.teeJoint.en : BOM_PURPOSE.teeJoint.id,
-              size:
-                branch.size === solution.mainSize
-                  ? solution.mainSize
-                  : `${solution.mainSize} × ${branch.size}`,
-              quantity: branch.count,
-              unit: 'pcs',
-              basis,
-              calc: teeCalc,
-              provenance: provenanceFor(traces, layoutIds),
-              traceIds: layoutIds,
-            },
-          ];
-    rows.push(...fitRows);
-  }
+  rows.push(...branchJointRows(solution, traces, locale, stocks, layoutIds));
   return rows;
 }
 
@@ -670,7 +692,7 @@ export function allowedNumbersFrom(
     solution.targetVelocityMs.min,
     solution.targetVelocityMs.max,
     s.wsfu,
-    Math.round(s.peakFlowLs * 100) / 100,
+    shown2(s.peakFlowLs),
     s.routeLengthM,
     s.main.velocityMs,
     s.main.frictionLossM,

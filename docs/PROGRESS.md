@@ -1,6 +1,6 @@
 # SNOUTY — Progress
 
-Last updated: 2026-12-28 · Current phase: **42 — audit produksi dan pertanyaan sehari-hari**
+Last updated: 2026-12-29 · Current phase: **42 — audit produksi dan pertanyaan sehari-hari**
 
 ## Summary
 
@@ -52,7 +52,7 @@ Last updated: 2026-12-28 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 57/57        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 59/59        |
 
 ## Blockers
 
@@ -7426,6 +7426,24 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       "Naikin torennya jadi 3 meter" tidak lagi tercatat sebagai panjang jalur 3 m.
       Uji pemahaman tetap 279 dari 287. Vektor contoh kini disimpan antar putaran uji, jadi
       uji ulang selesai sekitar satu setengah menit, dulu lima menit.
+
+- [x] P42-58 Ubahan yang diketik setelah hitungannya ada benar-benar mengubah kasusnya
+
+      "Naikin torennya jadi 3 meter", "torennya pindahin ke lantai 3", dan "ganti pipa nya sebagian
+      yang sambungannyaa" dulu hanya mengulang hasil lama. Ubahannya kini dikenali dari contoh
+      (`data/understanding/case-change.json`), angkanya dibaca parser nilai. Tinggi toren menjadi
+      dudukan di atas atap lalu dihitung ulang; lantai yang disebut dijawab menurut bangunannya.
+      Ganti sebagian mengubah jenis pekerjaan dan menanyakan pipa lamanya; tanpa panjang yang
+      diganti, material seluruh rumah tidak lagi tampil sebagai daftar belanjanya. "Pakai hdpe aja"
+      untuk rumah dijawab bahwa hitungannya tetap PVC (OQ-114). Chat dan layar solusi kini menyebut
+      tinggi dudukan yang sama saat tekanannya kurang.
+
+- [x] P42-59 Temuan uji tim di papan Bagspace (laporan SNTY-2026-12-0006 dan kasus kos 12 KM)
+
+      Tee cabang masuk daftar belanja walau ukuran rumahnya belum disebut; dulu hanya ada di daftar
+      produk. Debit 1,025 l/s ditulis 1,03 di semua tempat. Anggapan elbow pengisi toren tidak lagi
+      muncul di rumah tanpa toren. "Mau tambah 2 titik air di rumah yang sudah ada" tidak lagi
+      dijawab dengan "1 titik air" yang tidak pernah disebut.
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU

@@ -254,6 +254,27 @@ describe('withRenovation', () => {
     expect(r.existingPipe).toMatchObject({ size: '25 mm', sufficient: false });
   });
 
+  it('ganti sebagian tanpa panjang dan tanpa ukuran rumah: material seluruh rumah tidak tampil (uji tim 2026-12-28)', () => {
+    const out = withRenovation(
+      base(undefined),
+      {
+        mode: 'replace_partial',
+        existingSize: '3/4"',
+        existingMaterial: 'PVC',
+        existingLoad: null,
+        replacementLengthM: null,
+      },
+      [],
+      { newMainSize: '1"', family: 'PVC AW', routeLengthM: null },
+      'id',
+    );
+    const r = out.recommendation;
+    expect(r.bom).toHaveLength(1);
+    expect(r.bom[0]).toMatchObject({ size: '3/4"', quantity: 2 });
+    expect(r.body).toMatch(/^Penggantian sebagian: yang dibeli hanya segmen yang diganti/);
+    expect(r.products.every((p) => p.role === 'main' && p.size === '3/4"')).toBe(true);
+  });
+
   it('ganti semua: kasus teknis mendapat judul + kalimat; rumah memakai judul templatnya sendiri', () => {
     const facts = {
       mode: 'replace_all' as const,

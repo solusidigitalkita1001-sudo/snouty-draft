@@ -18,7 +18,7 @@
  */
 
 import { localized, requireInt, requireNumber, RuleInputError, type RuleVersion } from '../rule.js';
-import { barToHeadM, headMToBar, round1, round2, round3 } from '../units.js';
+import { barToHeadM, headMToBar, round1, round2, round3, shown2 } from '../units.js';
 import { frictionLossOf } from './group-f-pressurized.js';
 
 const PENDING = 'REQUIRES_DOMAIN_VALIDATION' as const;
@@ -241,8 +241,8 @@ export const ENG_701: RuleVersion<SupplyDemandInput, SupplyDemandResult> = {
       ] as const
     ).filter(([n]) => n > 0);
     return localized(locale, {
-      id: `Beban suplai ${o.wsfu} unit = ${parts.map(([n, u, l]) => `${n} ${l} × ${u}`).join(' + ')}. Karena tidak semua alat dipakai bersamaan, debit puncaknya ${round2(o.peakFlowLs)} l/s (${o.peakFlowGpm} gpm) menurut kurva Hunter.`,
-      en: `Supply load ${o.wsfu} units = ${parts.map(([n, u, , l]) => `${n} ${l} × ${u}`).join(' + ')}. Because not every fixture runs at once, the peak flow is ${round2(o.peakFlowLs)} l/s (${o.peakFlowGpm} gpm) from the Hunter curve.`,
+      id: `Beban suplai ${o.wsfu} unit = ${parts.map(([n, u, l]) => `${n} ${l} × ${u}`).join(' + ')}. Karena tidak semua alat dipakai bersamaan, debit puncaknya ${shown2(o.peakFlowLs)} l/s (${o.peakFlowGpm} gpm) menurut kurva Hunter.`,
+      en: `Supply load ${o.wsfu} units = ${parts.map(([n, u, , l]) => `${n} ${l} × ${u}`).join(' + ')}. Because not every fixture runs at once, the peak flow is ${shown2(o.peakFlowLs)} l/s (${o.peakFlowGpm} gpm) from the Hunter curve.`,
     });
   },
 };

@@ -49,6 +49,14 @@ export function round1(n: number): number {
 export function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
+/**
+ * Dua desimal untuk DITAMPILKAN, setengah ke atas: 1,025 l/s ditulis 1,03 di mana pun. `round2`
+ * menghasilkan 1,02 karena 1,025 tersimpan sedikit di bawahnya, sementara langkah hitungnya menulis
+ * 1,03 (uji tim 2026-12-28).
+ */
+export function shown2(n: number): number {
+  return Math.round(n * 100 * (1 + Number.EPSILON)) / 100;
+}
 export function round3(n: number): number {
   return Math.round(n * 1000) / 1000;
 }

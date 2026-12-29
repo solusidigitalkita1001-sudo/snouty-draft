@@ -2062,3 +2062,15 @@ Dokumen target menyebut angkanya, tetapi tidak cara menghitungnya.
 - Penawaran menang: prospek yang penawarannya keluar bulan itu dan kini berstatus menang.
 - Jawaban salah: jempol bawah dengan alasan "Isinya salah", dari siapa pun.
 - Target percakapan 150 berlaku untuk Januari dan Februari 2027, lalu 300 mulai Maret.
+
+### OQ-114 — Menghitung pipa rumah dengan bahan selain PVC (P42-58, 2026-12-29)
+
+**Status:** terbuka; default di bawah sudah berlaku
+
+Hitungan bangunan memakai PVC: AW untuk air bersih, D untuk pembuangan. Pengguna bisa meminta "pakai
+hdpe aja" setelah hasilnya keluar. Kasus teknis (jalur panjang, irigasi, perpompaan) sudah bisa
+memilih bahannya; bangunan belum.
+
+**Usulan default:** hitungannya tetap PVC, dan itu dikatakan beserta kapan HDPE cocok, lalu
+ditawarkan ke tim teknis. Menghitung pipa di dalam rumah dengan HDPE butuh keputusan tim teknis
+tentang kelas pipa, fitting, dan cara sambungnya.

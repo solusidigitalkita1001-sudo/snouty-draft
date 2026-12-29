@@ -810,7 +810,8 @@ export function computeSolution(
     outletCount: load.outletCount,
     hasTankFill: tankFill !== null,
     mainElbows: use('FITTING_MAIN_ELBOWS_2'),
-    tankFillElbows: use('FITTING_TANK_FILL_ELBOWS_2'),
+    // Tanpa toren tidak ada pengisinya, jadi anggapannya tidak ikut dicatat.
+    tankFillElbows: tankFill === null ? 0 : use('FITTING_TANK_FILL_ELBOWS_2'),
     elbowsPerBranch: use('FITTING_BRANCH_ELBOW_1'),
     elbowsPerOutlet: use('FITTING_OUTLET_ELBOW_1'),
     faucetElbowsPerOutlet: use('FITTING_OUTLET_FAUCET_ELBOW_1'),

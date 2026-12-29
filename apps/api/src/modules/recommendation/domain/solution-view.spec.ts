@@ -72,7 +72,12 @@ describe('baris sistem rumah', () => {
 
 describe('material rumah', () => {
   it('tanpa ukuran rumah: tidak ada jumlah pipa karangan', () => {
-    expect(bomItemsFrom(solution, traces, 'id')).toEqual([]);
+    const bom = bomItemsFrom(solution, traces, 'id');
+    // Panjang pipa menunggu ukuran rumah; tee per cabang jumlahnya sudah pasti (P42-59).
+    expect(bom.every((b) => b.unit === 'pcs' && b.item === 'Tee cabang')).toBe(true);
+    const branches = solution.branchGroups.reduce((n, g) => n + g.count, 0);
+    expect(bom.reduce((n, b) => n + b.quantity, 0)).toBe(branches - 1);
+    expect(bom[0]!.traceIds.length).toBeGreaterThan(0);
   });
 
   // Sisa potong 10% (PIPE_CUTTING_ALLOWANCE_10PCT, review laporan 0015) sebelum dibulatkan ke batang.

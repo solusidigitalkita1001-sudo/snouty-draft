@@ -18,6 +18,7 @@ import { examplesOf, type Catalog } from '../domain/catalog.js';
 import { decide, type EmbeddedExample, type Verdict } from '../domain/classifier.js';
 import type {
   CatalogName,
+  CaseChangeLabel,
   CompanyTopicLabel,
   DepthLabel,
   FineIntent,
@@ -125,6 +126,8 @@ export class UnderstandingService {
       knowledgeTopics: knowledge.matched.map((m) => m.label as KnowledgeTopicLabel),
       mutationOp:
         (this.verdict('mutation-op', query).best?.label as MutationOpLabel | undefined) ?? null,
+      caseChange:
+        (this.verdict('case-change', query).best?.label as CaseChangeLabel | undefined) ?? null,
       families: this.lexicon.productFamilies(message),
       mentionsCompetitor: this.lexicon.mentionsCompetitor(message),
       mentionsOwnBrand: this.lexicon.mentionsOwnBrand(message),

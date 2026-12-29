@@ -3363,6 +3363,86 @@
       "text": "gw mau tingkatin rumah, posisi toren gmn",
       "topics": ["toren tambah lantai"],
       "source": "jawaban yang belum kena, 2026-12-28"
+    },
+    {
+      "text": "ganti pipa nya sebagian yang sambungannyaa",
+      "caseChange": "replace_partial",
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "gausah semua pipanya, yg rusak aja diganti",
+      "caseChange": "replace_partial",
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "swap only the leaking part, keep the rest",
+      "caseChange": "replace_partial",
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "sekalian aja semua pipanya diganti baru",
+      "caseChange": "replace_all",
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "torennya geser ke lt 3 dong",
+      "caseChange": "tank_floor",
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "bikin torennya 3 meter",
+      "caseChange": "tank_set",
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "dudukannya ganti jadi 4 meter ya",
+      "caseChange": "tank_set",
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "torennya angkat 2 m lagi",
+      "caseChange": "tank_raise",
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "raise it one more metre, the tank",
+      "caseChange": "tank_raise",
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "toren enaknya setinggi apa ya",
+      "caseChange": null,
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "emang kalo toren ditinggiin 3 meter ngaruh?",
+      "caseChange": null,
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "toren saya kapasitas 1200 liter",
+      "caseChange": null,
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "bisa ga diganti sebagian doang?",
+      "caseChange": null,
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "nambah kamar mandi satu lagi",
+      "caseChange": null,
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "jarak toren ke dapur 6 meter",
+      "caseChange": null,
+      "source": "uji tim 2026-12-28"
+    },
+    {
+      "text": "ongkos ganti pipa sebagian brp",
+      "caseChange": null,
+      "source": "uji tim 2026-12-28"
     }
   ]
 }
