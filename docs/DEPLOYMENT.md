@@ -64,7 +64,7 @@ Ollama (pilihan yang dipakai, gratis — keputusan pemilik 2026-10-07): di `.env
 `COMPOSE_PROFILES=ollama`, `OPENROUTER_BASE_URL=http://ollama:11434/v1`, `OPENROUTER_API_KEY=ollama`, dan
 **satu model untuk ketiga tingkat** (`FAST`/`BALANCED`/`STRONG` di `model-routing.ts`): `qwen2.5:7b-instruct`.
 Tarik sekali: `docker compose --env-file .env.production -f deploy/docker-compose.prod.yml exec ollama ollama pull qwen2.5:7b-instruct`
-(4,7 GB ke volume `ollama-data`). RAM saat model dimuat ±5 GB; `OLLAMA_KEEP_ALIVE=24h` menahannya di RAM.
+(4,7 GB ke volume `ollama-data`). RAM saat model dimuat ±5 GB; `OLLAMA_KEEP_ALIVE=10m` melepasnya setelah 10 menit menganggur (embedding tetap 24 jam).
 
 Model EMBEDDING untuk pemahaman pertanyaan (P16-11, `docs/AI_BEHAVIOR.md` §4a): `bge-m3` (±1,2 GB, 567M
 parameter; puluhan milidetik per kalimat di CPU, dan Ollama menjalankannya di runner terpisah dari 7B).

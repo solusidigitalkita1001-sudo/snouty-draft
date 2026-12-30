@@ -119,8 +119,10 @@ services:
     profiles: ['ollama']
     environment:
       # Model tetap di RAM: memuat ulang 7B dari disk setelah idle memakan 1–2 menit di CPU (checkpoint
-      # Fase 15: giliran pertama setelah jeda 152 s, giliran berikutnya 10–30 s). 24 jam ≈ selalu.
-      OLLAMA_KEEP_ALIVE: 24h
+      # Fase 15: giliran pertama setelah jeda 152 s, giliran berikutnya 10–30 s). Sejak 30 Des 2026
+      # dilepas setelah 10 menit menganggur: dengan 24 jam prosesnya menahan ±11,7 GB dari 24 GB RAM.
+      # Muat ulang qwen3.5:4b terukur 11,5 s; naikkan ke 1h bila giliran pertama terasa lambat.
+      OLLAMA_KEEP_ALIVE: 10m
       OLLAMA_NUM_PARALLEL: '1'
     volumes: ['ollama-data:/root/.ollama']
 
