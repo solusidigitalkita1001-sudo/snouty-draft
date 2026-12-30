@@ -52,7 +52,7 @@ Last updated: 2026-12-30 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 66/66        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 67/67        |
 
 ## Blockers
 
@@ -7507,3 +7507,11 @@ tetap dipertimbangkan.
 Masih terbuka: P8-12 "kenapa ngga 3 inch aja biar hemat?" kehabisan waktu karena tiga panggilan
 model berturut-turut lewat batas 15 detik — diukur lagi setelah semua tingkat pindah ke 4b. Data
 katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.
+
+- [x] P42-67 Riwayat rapat dan jawaban tentang Pralon yang enak dipindai (masukan pemilik 2026-12-30)
+  - Riwayat di samping: satu baris per topik, dikelompokkan per waktu (Hari ini, Kemarin, 7 hari
+    terakhir, 30 hari terakhir, lalu per bulan). Judul panjang dipotong; judul utuh dan tanggalnya
+    muncul saat baris diarahkan. Di layar sentuh barisnya tetap 44 px.
+  - Jawaban tentang perusahaan: ikhtisar satu kalimat, lalu produk, pemakaian, mutu, dan sertifikasi
+    sebagai poin; proses produksi sebagai langkah bernomor. Faktanya tidak ditambah.
+  - Jarak paragraf dan poin dirapatkan untuk semua jawaban.

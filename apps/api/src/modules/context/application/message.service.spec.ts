@@ -400,7 +400,7 @@ describe('MessageService — subjek percakapan & pertanyaan perusahaan (Fase 16)
     const { say, subject, ai } = await conversation();
 
     const first = await say('pralon itu apa?');
-    expect(first).toContain('Pralon adalah produsen sistem perpipaan');
+    expect(first).toContain('Pralon adalah produsen **sistem perpipaan**');
     expect(first).toContain('Kalau yang Anda maksud produk Pralon tertentu');
     expect(first).not.toContain('Produk mana yang Anda maksud');
     expect(subject()?.kind).toBe('company');
@@ -418,7 +418,7 @@ describe('MessageService — subjek percakapan & pertanyaan perusahaan (Fase 16)
     expect(ok).not.toContain('PT Pralon adalah produsen');
     expect(ok).toContain('Situs resminya www.pralon.com.');
     expect(ok).toContain('tim Pralon bisa mengirimkan profil perusahaan resminya');
-    expect(ok).not.toContain('**');
+    expect(ok).not.toMatch(/^\*\*[^*]+\*\*$|^#/m);
     expect(subject()?.depth).toBe('comprehensive');
 
     // Sudah semuanya: dikatakan begitu, tidak diulang seluruhnya lagi.
@@ -499,10 +499,10 @@ describe('MessageService — subjek percakapan & pertanyaan perusahaan (Fase 16)
     const { say, subject } = await conversation();
     await say('pralon itu apa?');
     const about = await say('PT nya jo');
-    expect(about).toContain('Kantor pusatnya di Synergy Building');
+    expect(about).toContain('berkantor pusat di **Synergy Building**');
     expect(about).toContain('ISO 9001');
     expect(about).not.toContain('PT Pralon adalah produsen');
-    expect(about).not.toContain('uPVC standar PRALON');
+    expect(about).not.toContain('Pipa uPVC PRALON');
     expect(subject()).toMatchObject({ kind: 'company', topic: 'corporate' });
     expect(await say('boleh')).toContain('Mutunya dijaga');
   });

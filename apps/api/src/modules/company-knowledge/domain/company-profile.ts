@@ -87,64 +87,64 @@ export const SECTIONS: readonly CompanySection[] = [
   {
     id: 'overview',
     text: {
-      id: 'PT Pralon adalah produsen sistem perpipaan di Indonesia: pipa uPVC (merek PRALON dan PIPPO), pipa HDPE, pipa conduit dan subduct, pipa jacking, fitting injeksi uPVC, serta solvent cement — untuk air bersih, air minum, air buangan, dan kebutuhan instalasi lainnya.',
-      en: 'PT Pralon is a piping-system manufacturer in Indonesia: uPVC pipe (PRALON and PIPPO brands), HDPE pipe, conduit and subduct, jacking pipe, injection-moulded uPVC fittings, and solvent cement — for clean water, drinking water, drainage, and other installation needs.',
+      id: 'PT Pralon adalah produsen **sistem perpipaan** di Indonesia, untuk air bersih, air minum, air buangan, dan kebutuhan instalasi lainnya.',
+      en: 'PT Pralon is a **piping-system** manufacturer in Indonesia, for clean water, drinking water, drainage, and other installation needs.',
     },
     source: `${KNOWLEDGE_MASTER} §5, §29; katalog produk Pralon aktif (impor ERP 2026-10-06)`,
   },
   {
     id: 'business_focus',
     text: {
-      id: 'Produknya mencakup pipa uPVC standar PRALON (kelas AW, D, C), pipa uPVC JIS (VP, VU), pipa uPVC SNI untuk air minum dan untuk air buangan/drainase, pipa PIPPO (AW, D), pipa High Impact Conduit (HIC), pipa jacking, solvent cement, dan fitting injeksi uPVC. Pipanya dari uPVC — PVC tanpa plasticizer — sehingga kaku, ringan, tahan karat, licin di bagian dalam, dan tidak menghantarkan listrik.',
-      en: 'The range covers PRALON standard uPVC pipe (classes AW, D, C), JIS uPVC pipe (VP, VU), SNI uPVC pipe for drinking water and for drainage, PIPPO pipe (AW, D), High Impact Conduit (HIC), jacking pipe, solvent cement, and injection-moulded uPVC fittings. The pipes are uPVC — PVC without plasticizer — so they are rigid, light, rust-free, smooth inside, and do not conduct electricity.',
+      id: 'Produknya:\n\n- **Pipa uPVC PRALON**: standar (kelas AW, D, C), JIS (VP, VU), dan SNI untuk air minum serta air buangan\n- **Pipa uPVC PIPPO**: kelas AW dan D\n- **Pipa HDPE**\n- **Conduit dan subduct**: untuk listrik dan telekomunikasi, termasuk High Impact Conduit (HIC)\n- **Pipa jacking**\n- **Fitting injeksi uPVC** dan **solvent cement**\n\nuPVC adalah PVC tanpa plasticizer: kaku, ringan, tahan karat, licin di bagian dalam, dan tidak menghantarkan listrik.',
+      en: 'The products:\n\n- **PRALON uPVC pipe**: standard (classes AW, D, C), JIS (VP, VU), and SNI for drinking water and drainage\n- **PIPPO uPVC pipe**: classes AW and D\n- **HDPE pipe**\n- **Conduit and subduct**: for electrical and telecom lines, including High Impact Conduit (HIC)\n- **Jacking pipe**\n- **Injection-moulded uPVC fittings** and **solvent cement**\n\nuPVC is PVC without plasticizer: rigid, light, rust-free, smooth inside, and it does not conduct electricity.',
     },
     source: `${KNOWLEDGE_MASTER} §3, §5, §6`,
   },
   {
     id: 'markets',
     text: {
-      id: 'Pipanya dipakai untuk air bersih dan air minum, air buangan dan drainase, pertanian dan irigasi, bangunan dan perumahan, saluran air hujan, telekomunikasi dan listrik (conduit/subduct), serta industri.',
-      en: 'The pipes are used for clean and drinking water, drainage and sewerage, agriculture and irrigation, buildings and housing, stormwater, telecom and electrical conduit (conduit/subduct), and industry.',
+      id: 'Pipanya dipakai untuk:\n\n- air bersih dan air minum\n- air buangan, drainase, dan saluran air hujan\n- pertanian dan irigasi\n- bangunan dan perumahan\n- telekomunikasi dan listrik (conduit/subduct)\n- industri',
+      en: 'The pipes are used for:\n\n- clean and drinking water\n- drainage, sewerage, and stormwater\n- agriculture and irrigation\n- buildings and housing\n- telecom and electrical lines (conduit/subduct)\n- industry',
     },
     source: `${KNOWLEDGE_MASTER} §25`,
   },
   {
     id: 'manufacturing',
     text: {
-      id: 'Pipa uPVC dibuat bertahap: bahan diterima dan diperiksa, diformulasikan oleh R&D, ditimbang dan dicampur, lalu diekstrusi. Setelah itu pipa melewati vacuum tank, pendinginan spray, marking, haul-off, dan pemotongan, kemudian ujungnya dibentuk menjadi TS End (sambungan lem) atau Bell End (sambungan rubber ring). Sebelum masuk gudang barang jadi, setiap pipa melewati quality control. Fittingnya dibuat dengan injection moulding.',
-      en: 'uPVC pipe is made in stages: incoming material is inspected, formulated by R&D, weighed and mixed, then extruded. The pipe then passes a vacuum tank, spray cooling, marking, haul-off, and cutting, and its end is formed into a TS End (solvent-cement socket) or a Bell End (rubber-ring socket). Every pipe goes through quality control before finished-goods storage. Fittings are injection-moulded.',
+      id: 'Pipa uPVC dibuat bertahap:\n\n1. Bahan diperiksa, diformulasikan oleh R&D, ditimbang, lalu dicampur.\n2. Campurannya diekstrusi menjadi pipa.\n3. Pipa melewati vacuum tank, pendinginan spray, marking, haul-off, dan pemotongan.\n4. Ujungnya dibentuk menjadi TS End (sambungan lem) atau Bell End (sambungan rubber ring).\n5. Setiap pipa melewati quality control sebelum masuk gudang.\n\nFittingnya dibuat dengan injection moulding.',
+      en: 'uPVC pipe is made in stages:\n\n1. Material is inspected, formulated by R&D, weighed, and mixed.\n2. The mix is extruded into pipe.\n3. The pipe passes a vacuum tank, spray cooling, marking, haul-off, and cutting.\n4. Its end is formed into a TS End (solvent-cement socket) or a Bell End (rubber-ring socket).\n5. Every pipe goes through quality control before storage.\n\nFittings are injection-moulded.',
     },
     source: `${KNOWLEDGE_MASTER} §4, §20.3`,
   },
   {
     id: 'quality',
     text: {
-      id: 'Mutunya dijaga lewat inspeksi visual dan pemeriksaan dimensi — diameter luar, ovalitas, tebal dinding, dan panjang — ditambah uji laboratorium: hidrostatik/burst, ketahanan methylene chloride, longitudinal reversion, tensile dan elongation, flattening, impact, serta Vicat softening point.',
-      en: 'Quality is kept through visual inspection and dimensional checks — outside diameter, ovality, wall thickness, and length — plus laboratory tests: hydrostatic/burst, methylene-chloride resistance, longitudinal reversion, tensile and elongation, flattening, impact, and Vicat softening point.',
+      id: 'Mutunya dijaga dengan:\n\n- **Pemeriksaan visual dan dimensi**: diameter luar, ovalitas, tebal dinding, dan panjang\n- **Uji laboratorium**: hidrostatik/burst, ketahanan methylene chloride, longitudinal reversion, tensile dan elongation, flattening, impact, serta Vicat softening point',
+      en: 'Quality is kept through:\n\n- **Visual and dimensional checks**: outside diameter, ovality, wall thickness, and length\n- **Laboratory tests**: hydrostatic/burst, methylene-chloride resistance, longitudinal reversion, tensile and elongation, flattening, impact, and Vicat softening point',
     },
     source: `${KNOWLEDGE_MASTER} §8, §9`,
   },
   {
     id: 'certifications',
     text: {
-      id: 'Sertifikasi Pralon mencakup ISO 9001, ISO 14001, ISO 45001, SNI, TKDN, Green Label Indonesia, formulasi Calcium-Zinc (bebas timbal), dan SJPH. Nomor sertifikat dan masa berlakunya bisa diminta ke tim Pralon.',
-      en: 'Pralon certifications include ISO 9001, ISO 14001, ISO 45001, SNI, TKDN, Green Label Indonesia, Calcium-Zinc (lead-free) formulation, and SJPH. Certificate numbers and validity dates can be requested from the Pralon team.',
+      id: 'Sertifikasi Pralon mencakup:\n\n- **Manajemen**: ISO 9001, ISO 14001, ISO 45001\n- **Produk**: SNI, TKDN, Green Label Indonesia, SJPH\n- **Bahan**: formulasi Calcium-Zinc (bebas timbal)\n\nNomor sertifikat dan masa berlakunya bisa diminta ke tim Pralon.',
+      en: 'Pralon certifications include:\n\n- **Management**: ISO 9001, ISO 14001, ISO 45001\n- **Product**: SNI, TKDN, Green Label Indonesia, SJPH\n- **Material**: Calcium-Zinc (lead-free) formulation\n\nCertificate numbers and validity dates can be requested from the Pralon team.',
     },
     source: `${KNOWLEDGE_MASTER} §29.3 (menunggu Certificate Register resmi)`,
   },
   {
     id: 'milestones',
     text: {
-      id: 'Perjalanan Pralon mencakup awal produksi pipa uPVC di Indonesia, joint venture, mulai memproduksi HDPE, ekspansi pabrik, produksi conduit dan subduct, serta fitting injeksi. Tahun dan urutan pastinya ada di profil perusahaan resmi yang bisa dikirimkan tim Pralon.',
-      en: "Pralon's journey includes early uPVC pipe production in Indonesia, a joint venture, the start of HDPE production, plant expansion, conduit and subduct production, and injection-moulded fittings. Exact years and order are in the official company profile, which the Pralon team can send.",
+      id: 'Perjalanan Pralon mencakup:\n\n- awal produksi pipa uPVC di Indonesia\n- joint venture\n- mulai memproduksi HDPE\n- ekspansi pabrik\n- produksi conduit, subduct, dan fitting injeksi\n\nTahun dan urutan pastinya ada di profil perusahaan resmi yang bisa dikirimkan tim Pralon.',
+      en: "Pralon's journey includes:\n\n- early uPVC pipe production in Indonesia\n- a joint venture\n- the start of HDPE production\n- plant expansion\n- conduit, subduct, and injection-moulded fitting production\n\nExact years and order are in the official company profile, which the Pralon team can send.",
     },
     source: `${KNOWLEDGE_MASTER} §29.2 (menunggu validasi korporat)`,
   },
   {
     id: 'contact',
     text: {
-      id: 'Kantor pusatnya di Synergy Building, Alam Sutera, dan emailnya info@pralon.com.',
-      en: 'The head office is at Synergy Building, Alam Sutera, and the email is info@pralon.com.',
+      id: 'PT Pralon berkantor pusat di **Synergy Building**, Alam Sutera. Emailnya info@pralon.com.',
+      en: 'PT Pralon has its head office at **Synergy Building**, Alam Sutera. The email is info@pralon.com.',
     },
     source: `${KNOWLEDGE_MASTER} §29.1`,
   },

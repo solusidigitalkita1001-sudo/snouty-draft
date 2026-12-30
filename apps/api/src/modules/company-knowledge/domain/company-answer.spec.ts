@@ -26,11 +26,11 @@ const answer = (over: Partial<Parameters<typeof composeCompanyAnswer>[0]> = {}) 
   });
 
 describe('composeCompanyAnswer — bentuk obrolan', () => {
-  it('tidak ada judul tebal, metatext verifikasi, atau "materi internal" di kedalaman apa pun', () => {
+  it('tidak ada judul bagian, metatext verifikasi, atau "materi internal" di kedalaman apa pun', () => {
     for (const depth of ['brief', 'standard', 'detailed', 'comprehensive'] as const) {
       for (const locale of ['id', 'en'] as const) {
         const a = answer({ depth, locale, topic: 'company_profile' });
-        expect(a.text).not.toContain('**');
+        expect(a.text).not.toMatch(/^\*\*[^*]+\*\*$|^#/m);
         expect(a.text).not.toMatch(
           /verifikasi|verify|Materi internal|Internal material|mengarang|make it up/i,
         );
@@ -40,7 +40,7 @@ describe('composeCompanyAnswer — bentuk obrolan', () => {
 
   it('singkat: ikhtisar saja, lalu tawaran lanjutan', () => {
     const a = answer({ depth: 'brief' });
-    expect(a.text).toMatch(/^PT Pralon adalah produsen sistem perpipaan/);
+    expect(a.text).toMatch(/^PT Pralon adalah produsen \*\*sistem perpipaan/);
     expect(a.text).toMatch(/Mau saya lanjutkan dengan ragam produknya dan pemakaiannya\?$/);
     expect(a.needsTeam).toBe(false);
   });
@@ -107,7 +107,7 @@ describe('composeCompanyAnswer — bentuk obrolan', () => {
       topic: 'products',
       locale: 'id',
     });
-    expect(a.text).toContain('Produknya mencakup pipa uPVC standar PRALON');
+    expect(a.text).toContain('- **Pipa uPVC PRALON**: standar (kelas AW, D, C)');
     expect(a.text).not.toContain('Produk mana');
     const withProducts = answer({ topic: 'products' });
     expect(withProducts.text).toContain(
@@ -124,7 +124,7 @@ describe('composeCompanyAnswer — bentuk obrolan', () => {
   it('en: kalimat Inggris, jumlah paragraf sama dengan Indonesia', () => {
     const id = answer({ depth: 'comprehensive', topic: 'company_profile' });
     const en = answer({ depth: 'comprehensive', topic: 'company_profile', locale: 'en' });
-    expect(en.text).toMatch(/^PT Pralon is a piping-system manufacturer/);
+    expect(en.text).toMatch(/^PT Pralon is a \*\*piping-system\*\* manufacturer/);
     expect(en.text).toContain('the Pralon team can send the official company profile');
     expect(en.text.split('\n\n').length).toBe(id.text.split('\n\n').length);
   });

@@ -5,7 +5,7 @@
  */
 .md {
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--snouty-ink);
   text-wrap: pretty;
 }
@@ -20,7 +20,7 @@
 
 /* Ganti baris tunggal dari penulis jawaban ikut tampil; Markdown sendiri menelannya. */
 .md p {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   white-space: pre-line;
 }
 
@@ -40,7 +40,7 @@
 
 .md ul,
 .md ol {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   padding-left: 24px;
 }
 
@@ -53,13 +53,12 @@
 }
 
 .md li {
-  margin: 7px 0;
+  margin: 4px 0;
   padding-left: 4px;
 }
 
 .md li::marker {
-  color: var(--snouty-action-text);
-  font-weight: 600;
+  color: var(--snouty-muted);
 }
 
 /* Kursor tulis di ujung blok terakhir selama teksnya masih muncul. */

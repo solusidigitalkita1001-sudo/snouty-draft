@@ -21,8 +21,8 @@
   border-right: 1px solid var(--snouty-border);
   display: flex;
   flex-direction: column;
-  padding: 18px 14px;
-  gap: 18px;
+  padding: 16px 12px 12px;
+  gap: 12px;
   /* Tinggi penuh dan tidak meluap: daftar riwayat yang menggulir, footer tetap di dasar. */
   height: 100%;
   min-height: 0;
@@ -352,7 +352,7 @@
 
 .assistantBubble {
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: var(--snouty-ink);
   text-wrap: pretty;
 }
@@ -1521,12 +1521,9 @@
 
 /* Item riwayat adalah tombol: membuka kembali percakapannya (layar 12). */
 .historyItem {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 8px 9px;
-  border-radius: 5px;
+  display: block;
+  padding: 6px 9px;
+  border-radius: 7px;
   border: none;
   background: none;
   font: inherit;
@@ -1541,44 +1538,46 @@
 
 /* Percakapan aktif: latar merah lembut + garis kiri merek + status mono merah (prototipe). */
 .historyActive {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 8px 9px;
+  padding: 6px 9px;
   background: var(--snouty-action-row);
   border-left: 2px solid var(--snouty-action);
   border-radius: 0 5px 5px 0;
 }
 
+.historyActiveTitle,
+.historyTitleText {
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .historyActiveTitle {
-  font-size: 13px;
   font-weight: 500;
-  line-height: 1.35;
   color: var(--snouty-ink);
 }
 
-.historyActiveStatus {
-  font-variant-numeric: tabular-nums;
-  font-size: 12px;
-  color: var(--snouty-action-text);
-}
-
 .historyTitleText {
-  font-size: 13px;
-  line-height: 1.35;
   color: var(--snouty-ink-4);
 }
 
-.historyMeta {
-  font-variant-numeric: tabular-nums;
+.historyGroup {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.historyGroupLabel {
+  padding: 4px 9px;
   font-size: 12px;
-  color: var(--snouty-disabled);
+  color: var(--snouty-muted);
 }
 
 .sidebarLinks {
   display: flex;
   flex-direction: column;
-  gap: 2px;
 }
 
 .sidebarLink {
@@ -1596,8 +1595,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 9px;
-  border-radius: 5px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  line-height: 20px;
   font-size: 14px;
   color: var(--snouty-ink-4);
   background: none;
@@ -2446,6 +2446,7 @@
   }
 
   .historyRow > :first-child {
+    padding-block: 12px;
     padding-right: 44px;
   }
 }

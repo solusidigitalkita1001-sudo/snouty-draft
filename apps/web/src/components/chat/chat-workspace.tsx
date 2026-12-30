@@ -39,6 +39,7 @@ import { ThemeToggle } from '../theme-toggle';
 import { LocaleToggle, useLocale } from '../locale';
 import { AnswerRatingBar } from './answer-rating';
 import { AssistantMarkdown } from './assistant-markdown';
+import { groupHistory } from './history-groups';
 import { HistorySearchField, useHistorySearch } from './history-search';
 import { autoAnalysisStart } from './auto-analysis';
 import { ComposerField } from './composer-field';
@@ -1053,6 +1054,7 @@ export function ChatWorkspace() {
       <button
         type="button"
         className={itemClass}
+        title={`${item.title ?? COPY.titleFor(null, null)} · ${historyDate(item.updatedAt)}`}
         onClick={() => {
           setMenuOpen(false);
           openHistory(item);
@@ -1066,7 +1068,6 @@ export function ChatWorkspace() {
           )}
           {item.title ?? COPY.titleFor(null, null)}
         </span>
-        <span className={styles.historyMeta}>{historyDate(item.updatedAt)}</span>
       </button>
       <RowMenu
         title={item.title ?? COPY.titleFor(null, null)}
@@ -1080,15 +1081,19 @@ export function ChatWorkspace() {
     </div>
   );
   const historyList = (itemClass: string) =>
-    otherHistory.map((item) => historyRow(item, itemClass));
+    groupHistory(otherHistory, new Date(), locale).map((group) => (
+      <section key={group.label} className={styles.historyGroup} aria-label={group.label}>
+        <div className={styles.historyGroupLabel}>{group.label}</div>
+        {group.items.map((item) => historyRow(item, itemClass))}
+      </section>
+    ));
   const activePinned = conversationId !== null && pinnedIds.has(conversationId);
   const activeRow = (
     <div className={[styles.historyRow, lib.menuHost].join(' ')}>
-      <div className={styles.historyActive} aria-current="true">
+      <div className={styles.historyActive} aria-current="true" title={activeStatus}>
         <span className={styles.historyActiveTitle}>
           {activeTitle ?? COPY.titleFor(null, null)}
         </span>
-        <span className={styles.historyActiveStatus}>{activeStatus}</span>
       </div>
       {/* Hanya akun yang punya riwayat; percakapan tamu tidak tercantum di mana pun. */}
       {history.kind === 'list' && conversationId !== null && (

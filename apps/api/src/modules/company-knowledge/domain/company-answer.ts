@@ -2,8 +2,8 @@
  * Penyusun jawaban perusahaan — fungsi murni. Kedalaman mengatur BERAPA BANYAK bagian yang
  * diceritakan, bukan apa yang boleh dikarang: teks hanya berisi bagian yang punya sumber.
  *
- * Bentuknya obrolan, bukan dokumen (aturan teks proyek; audit keterbacaan 2026-10-08): prosa per
- * paragraf tanpa judul tebal, tanpa kalimat tentang "verifikasi" atau "materi internal", dan
+ * Bentuknya obrolan yang enak dipindai (keputusan pemilik 2026-12-25 dan 2026-12-30): kalimat
+ * jawabannya dulu, hal sejajar jadi poin, tanpa judul bagian, tanpa kalimat tentang "verifikasi" atau "materi internal", dan
  * lanjutan ("boleh", "lengkap dong") hanya menambah bagian yang BELUM diceritakan — lalu satu
  * tawaran lanjutan yang wajar, seperti teknisi yang menjelaskan sambil menawarkan detail berikutnya.
  */
@@ -182,8 +182,8 @@ export function composeCompanyAnswer(input: CompanyAnswerInput): CompanyAnswer {
   if (input.ambiguous) {
     parts.push(
       en
-        ? 'If you meant a specific Pralon product, name the type — for example PVC AW or HDPE.'
-        : 'Kalau yang Anda maksud produk Pralon tertentu, sebutkan tipenya — misalnya PVC AW atau HDPE.',
+        ? 'If you meant a specific Pralon product, name the type, for example PVC AW or HDPE.'
+        : 'Kalau yang Anda maksud produk Pralon tertentu, sebutkan tipenya, misalnya PVC AW atau HDPE.',
     );
   } else if (remaining.length > 0) {
     const next = joinPhrases(
