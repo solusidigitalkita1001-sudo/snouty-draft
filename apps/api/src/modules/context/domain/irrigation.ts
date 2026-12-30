@@ -10,6 +10,7 @@
  * Nilai disimpan sebagai LABEL yang dipilih/disebut pengguna, bukan enum: tidak ada mesin yang
  * membacanya selain manusia di tim teknis, dan label lebih jujur daripada enum yang dipaksakan.
  */
+import { spellOutHectares } from '@snouty/engineering';
 import {
   DEFAULT_LOCALE,
   type ClarificationQuestion,
@@ -129,7 +130,7 @@ export function isIrrigationField(id: string): id is IrrigationField {
  * "jaraknya 300 meter". Hanya yang bentuknya tidak bisa salah baca; sisanya ditanya.
  */
 export function irrigationFactsFrom(message: string): Partial<Record<IrrigationField, string>> {
-  const m = message.toLowerCase();
+  const m = spellOutHectares(message.toLowerCase());
   const facts: Partial<Record<IrrigationField, string>> = {};
 
   // Dua bahasa (Fase 15): kalimat Inggris dibaca dengan pola yang sama; nilai yang disimpan tetap

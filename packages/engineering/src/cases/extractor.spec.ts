@@ -217,6 +217,23 @@ describe('extractTechnicalContext — beda tinggi (laporan pemilik 2026-10-08)',
     ).toMatchObject({ static_head: -30 });
   });
 
+  it('"turun 30 meter" dari sumbernya berarti gravitasi (uji 2026-12-30)', () => {
+    expect(
+      facts('jaringan air dari mata air, jarak 2 km turun 30 meter', 'water_supply_network'),
+    ).toMatchObject({ static_head: -30, route_length: 2000 });
+    expect(facts('talang turun 4 meter', 'stormwater')['static_head']).toBeUndefined();
+  });
+
+  it('luas yang ditulis dengan kata dan jumlah baris hidroponik terbaca (uji 2026-12-30)', () => {
+    expect(facts('kebun setengah hektar', 'irrigation')).toMatchObject({ total_area: 0.5 });
+    expect(facts('sawah satu setengah hektar', 'irrigation')).toMatchObject({ total_area: 1.5 });
+    expect(facts('lahan sehektar', 'irrigation')).toMatchObject({ total_area: 1 });
+    expect(facts('hidroponik 6 baris panjang 10 meter', 'hydroponic')).toMatchObject({
+      gully_count: 6,
+      gully_length: 10,
+    });
+  });
+
   it('penanda netral tanpa arah tetap berarti dinaikkan', () => {
     expect(facts('beda tinggi 12,5 meter', 'pump_transfer')).toMatchObject({ static_head: 12.5 });
     expect(facts('beda tinggi 20 meter ke tandon atas', 'pump_transfer')).toMatchObject({

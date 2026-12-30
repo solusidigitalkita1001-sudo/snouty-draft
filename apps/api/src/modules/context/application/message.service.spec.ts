@@ -158,7 +158,9 @@ describe('MessageService.answerClarification — semua jawaban sekaligus, tanpa 
     expect(result.state.water.source.value).toBe('rooftop_tank');
     expect(result.state.building.floors.value).toBe(2);
     expect(result.state.missingInformation).toEqual([]);
-    expect(result.card).toEqual({ kind: 'cta', action: 'ANALYZE' });
+    // Lengkap lewat kartu dihitung langsung, sama seperti lengkap lewat pesan.
+    expect(result.card).toEqual({ kind: 'cta', action: 'ANALYZE', auto: true });
+    expect(result.text).toContain('saya hitung sekarang');
     expect(store.append).toHaveBeenCalledWith('C'.repeat(26), result.state, 'clarification_answer');
     expect(conversations.appendUserMessage).toHaveBeenCalledWith(
       'C'.repeat(26),
@@ -179,6 +181,31 @@ describe('MessageService.answerClarification — semua jawaban sekaligus, tanpa 
       // Id yang sampai ke layar = id yang tersimpan, supaya balasannya bisa dinilai (P42-48).
       result.messageId,
     );
+  });
+
+  it('jawaban penyempurna dihitung ulang; "Belum tahu" yang tidak menambah apa pun tidak', async () => {
+    const { service, store } = serviceWith({ route: async () => undefined });
+    const now = '2026-12-30T00:00:00.000Z';
+    const house = withCompleteness(
+      mergeRequirement(
+        emptyRequirementState(now),
+        extractionToUpdates({}, 'rumah 3 lantai 3 kamar mandi 1 dapur air bersih toren atap'),
+        now,
+      ).state,
+    );
+    const answers = [{ id: 'fixtures.outdoorTaps', option: '1' }];
+    store.current.mockResolvedValueOnce({ state: house } as never);
+    const first = await service.answerClarification('C'.repeat(26), ACTOR, answers, now);
+    expect(first.card).toMatchObject({ action: 'ANALYZE', auto: true });
+
+    store.current.mockResolvedValueOnce({ state: first.state } as never);
+    const again = await service.answerClarification(
+      'C'.repeat(26),
+      ACTOR,
+      [{ id: 'fixtures.upperFloorTaps', option: 'Belum tahu' }],
+      now,
+    );
+    expect(again.card).toEqual({ kind: 'cta', action: 'ANALYZE' });
   });
 
   it('jawaban irigasi masuk jalur gunanya: lengkap → kartu handoff dengan data terbaca', async () => {

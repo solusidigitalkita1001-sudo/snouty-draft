@@ -195,7 +195,9 @@ const TEMPLATES: Readonly<Partial<Record<RequirementFieldPath, QuestionTemplate>
     options: ['0', '1', '2'],
   },
   'fixtures.basins': {
-    question: 'Ada berapa wastafel total, termasuk yang di kamar mandi?',
+    // Kamar mandi dan dapur tidak disebut di sini: yang jumlahnya sudah ditulis pengguna terbaca
+    // seperti ditanyakan lagi (temuan tim 2026-12-30).
+    question: 'Ada berapa wastafel di seluruh bangunan?',
     options: ['0', '1', '2', '3'],
     inputs: countInputs({ id: 'Lebih dari 3', en: 'More than 3' }),
     inputValue: 'number',
@@ -215,7 +217,7 @@ const TEMPLATES: Readonly<Partial<Record<RequirementFieldPath, QuestionTemplate>
     inputValue: 'number',
   },
   'fixtures.upperFloorTaps': {
-    question: 'Ada keran tambahan di lantai atas (ruang cuci, dapur atas)?',
+    question: 'Ada keran tambahan di lantai atas (ruang cuci, balkon)?',
     options: ['Tidak ada', '1', '2'],
     inputs: countInputs({ id: 'Jumlah lain', en: 'Other number' }),
     inputValue: 'number',
@@ -340,11 +342,10 @@ const QUESTION_EN: Readonly<Partial<Record<RequirementFieldPath, string>>> = {
   'fixtures.bathroomsPerRoom': 'Does each room have its own bathroom, or are they shared?',
   'building.dimensions': 'What are the building and land sizes (length × width)?',
   'fixtures.kitchens': 'How many kitchens are there?',
-  'fixtures.basins': 'How many wash basins in total, including those in the bathrooms?',
+  'fixtures.basins': 'How many wash basins are there in the whole building?',
   'building.floorHeightM': 'What is the height of each floor (between 2 and 10 m)?',
   'fixtures.outdoorTaps': 'Are there taps outside the house (garden, vehicle washing)?',
-  'fixtures.upperFloorTaps':
-    'Are there extra taps on the upper floor (laundry area, upstairs kitchen)?',
+  'fixtures.upperFloorTaps': 'Are there extra taps on the upper floor (laundry area, balcony)?',
   'fixtures.wudhuTaps': 'How many ablution taps are there (all ablution areas)?',
   'fixtures.wudhuAreas': 'How many ablution areas are the taps split over?',
   'fixtures.urinals': 'How many urinals are in the men’s restroom?',

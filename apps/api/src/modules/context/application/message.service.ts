@@ -1326,7 +1326,15 @@ export class MessageService {
       userText,
       'clarification_answer',
     );
-    const card = followUpCard(merged, conversation.language);
+    const next = followUpCard(merged, conversation.language);
+    // Jawaban kartu dihitung seperti jawaban yang diketik (OQ-75). Dulu ukuran dan keran yang
+    // dipilih di kartu tercatat, tetapi solusinya tetap yang lama (temuan tim 2026-12-30).
+    const computes =
+      next?.kind === 'cta' &&
+      next.action === 'ANALYZE' &&
+      merged.useCase === undefined &&
+      (result.changed.length > 0 || confirmed.changed);
+    const card: AssistantCard | null = computes ? { ...next, auto: true } : next;
     // Giliran jawaban kartu tidak pernah bisu (laporan pemilik 2026-10-07: kasus teknis yang sisa
     // pertanyaannya angka tidak punya kartu lanjutan → layar diam). Teksnya deterministik.
     // Kasus yang baru dipilih dibuka dengan kalimat pembukanya, seperti giliran pertamanya.
@@ -1439,7 +1447,8 @@ function clarificationReply(
     return technicalGuidance(state, locale, { withIntro: opensCase });
   if (state.useCase?.kind === 'irrigation')
     return irrigationGuidance(state, locale, { withIntro: false });
-  return understoodReply(state, card?.kind ?? null, locale) ?? '';
+  const auto = card?.kind === 'cta' && card.auto === true;
+  return understoodReply(state, card?.kind ?? null, locale, undefined, auto) ?? '';
 }
 
 /** Subjek KASUS dari kebutuhan yang tercatat: jalur guna khusus bila ada, selain itu bangunan. */

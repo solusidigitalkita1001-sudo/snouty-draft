@@ -1,6 +1,6 @@
 # SNOUTY — Progress
 
-Last updated: 2026-12-29 · Current phase: **42 — audit produksi dan pertanyaan sehari-hari**
+Last updated: 2026-12-30 · Current phase: **42 — audit produksi dan pertanyaan sehari-hari**
 
 ## Summary
 
@@ -52,7 +52,7 @@ Last updated: 2026-12-29 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 60/60        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 62/62        |
 
 ## Blockers
 
@@ -7451,6 +7451,22 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       dengan tinggi itu dan disebut cukup atau tidaknya, tanpa mengubah kasus yang tersimpan.
       Uji di situs menemukan dua bentuk kalimat yang belum dikenali ("kalau torennya di lantai 3?",
       "kalau dudukannya cuma 1,5 meter cukup ga?"); contohnya ditambahkan.
+
+- [x] P42-61 Temuan Irvan di papan Bagspace (laporan SNTY-2026-12-0016)
+
+      "kamar mandi 3 dapur 1" tercatat benar, tetapi pertanyaan wastafel dan keran lantai atas ikut
+      menyebut kamar mandi dan dapur, sehingga terbaca menanyakan ulang. Kalimatnya diganti.
+      Jawaban yang dipilih di kartu kini langsung dihitung ulang, sama seperti yang diketik; dulu
+      ukuran dan keran tercatat tetapi solusinya tetap yang lama. "km 3 dapur 1 lantai 2" kini
+      dibaca dua lantai; lantai yang disebut sebagai letak tetap letak.
+
+- [x] P42-62 Skenario kartu uji tim dicoba lebih dulu, dan 30 pertanyaan baru
+
+      25 dari 30 pertanyaan yang belum pernah dicoba langsung tepat (penilaian sendiri, satu putaran).
+      Yang meleset diberi contoh atau topik: letak stop kran, sedot septic tank (2–3 tahun, anjuran
+      praktisi sanitasi, belum divalidasi), saringan air, meteran yang jalan sendiri, rembesan halus,
+      galian tanpa pasir. "Setengah hektar", "6 baris" hidroponik, dan "turun 30 meter" kini terbaca.
+      Limbah proses pabrik langsung diarahkan ke tim teknis, bukan ditanya "maksudnya yang mana?".
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU

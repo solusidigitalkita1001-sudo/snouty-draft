@@ -987,6 +987,18 @@ describe('runProductQuestion — SPESIFIKASI', () => {
     expect(text(events)).toBe(PRODUCT_ANSWER_COPY.noSourcedAnswer);
     expect(events.at(-1)?.type).toBe('message.end');
   });
+
+  it('cairan di luar cakupan → tim teknis, bukan "maksudnya yang mana?" (uji 2026-12-30)', async () => {
+    const message = 'pabrik tekstil mau buang limbah proses, pipa apa yang tahan?';
+    const events = await runProductQuestion(
+      failingAi,
+      catalog({}),
+      noQuestions,
+      input(message, { intent: 'knowledge_question' }),
+    );
+    expect(text(events)).toContain('yang menghitung tim teknis Pralon');
+    expect(cards(events)).toEqual([{ kind: 'cta', action: 'CONTACT_TECHNICAL' }]);
+  });
 });
 
 describe('runProductQuestion — batas klaim (audit anti-halusinasi 2026-10-09)', () => {

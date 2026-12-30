@@ -3478,6 +3478,46 @@
       "text": "klo dapurnya pindah lantai 2 gmn",
       "caseChange": null,
       "source": "uji situs 2026-12-29"
+    },
+    {
+      "text": "ada rembesan halus di sambungan pipa, gimana nutupnya?",
+      "topics": ["perbaikan bocor"],
+      "source": "uji situs 2026-12-30"
+    },
+    {
+      "text": "meteran air muter terus padahal keran ditutup semua",
+      "topics": ["tagihan air naik"],
+      "source": "uji situs 2026-12-30"
+    },
+    {
+      "text": "pipa pvc boleh ditanam langsung di tanah tanpa pasir?",
+      "topics": ["penimbunan"],
+      "source": "uji situs 2026-12-30"
+    },
+    {
+      "text": "stop kran taruhnya di mana aja sebaiknya?",
+      "topics": ["letak stop kran"],
+      "source": "uji situs 2026-12-30"
+    },
+    {
+      "text": "septic tank harus dikuras berapa tahun sekali?",
+      "topics": ["sedot septic tank"],
+      "source": "uji situs 2026-12-30"
+    },
+    {
+      "text": "saringan air sebelum toren perlu ga?",
+      "topics": ["saringan air"],
+      "source": "uji situs 2026-12-30"
+    },
+    {
+      "text": "bedanya stop kran putar sama ball valve apa",
+      "topics": ["jenis katup"],
+      "source": "uji situs 2026-12-30"
+    },
+    {
+      "text": "toren perlu ga sih buat rumah 1 lantai",
+      "topics": ["perlu toren"],
+      "source": "uji situs 2026-12-30"
     }
   ]
 }

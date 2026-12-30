@@ -59,14 +59,18 @@ const top = (ranking: readonly { label: string; score: number }[] | undefined) =
 async function useCaseRanker(
   data: ReturnType<typeof loadUnderstandingData>,
   encoder: TextEncoder,
+  cache: FileVectorCache,
 ): Promise<(message: string) => Promise<string>> {
   const catalog = data.catalogs.find((c) => c.name === 'use-case');
   if (!catalog) return async () => '-';
   const examples = Object.entries(catalog.labels).flatMap(([label, texts]) =>
     (texts as readonly string[]).map((text) => ({ label, text: text.trim().toLowerCase() })),
   );
-  const vectors = await encoder.encode(examples.map((e) => e.text));
-  const embedded = examples.map((e, i) => ({ ...e, vector: vectors[i]! }));
+  const fresh = examples.filter((e) => cache.get(encoder.id, e.text) === undefined);
+  const vectors = await encoder.encode(fresh.map((e) => e.text));
+  fresh.forEach((e, i) => cache.set(encoder.id, e.text, vectors[i]!));
+  await cache.flush();
+  const embedded = examples.map((e) => ({ ...e, vector: cache.get(encoder.id, e.text)! }));
   return async (message: string) => {
     const [query] = await encoder.encode([message.trim().toLowerCase()]);
     return rank(query!, embedded)
@@ -81,15 +85,16 @@ it.skipIf(!process.env['PROBE'])(
   async () => {
     const data = loadUnderstandingData(findDataDir()!);
     const encoder = new OllamaEncoder();
+    // Contoh yang tidak berubah tidak disandikan ulang: putaran kedua hitungan detik, bukan menit.
+    const cache = new FileVectorCache(process.env['UNDERSTANDING_CACHE_DIR']);
     const service = new UnderstandingService(
       data.catalogs,
       new EntityLexicon(data.vocabulary),
       encoder,
-      // Contoh yang tidak berubah tidak disandikan ulang: putaran kedua hitungan detik, bukan menit.
-      new FileVectorCache(process.env['UNDERSTANDING_CACHE_DIR']),
+      cache,
     );
     await service.whenReady();
-    const rankUseCase = await useCaseRanker(data, encoder);
+    const rankUseCase = await useCaseRanker(data, encoder, cache);
     const lines: string[] = [];
     for (const t of readFileSync(process.env['PROBE']!, 'utf8').split(/\r?\n/).filter(Boolean)) {
       const u = await service.understand(t);

@@ -1658,6 +1658,36 @@
       "answerFirst": "unless_requirement",
       "question": "Ada video tutorialnya?",
       "questionEn": "Is there a video tutorial?"
+    },
+    {
+      "topic": "letak stop kran",
+      "text": "Pasang stop kran di titik yang suatu saat perlu dimatikan sendiri:\n\n- **Sesudah meteran PDAM atau pompa,** untuk mematikan air seluruh rumah.\n- **Di pipa keluar toren,** supaya bisa memperbaiki pipa tanpa mengosongkan toren.\n- **Di pipa masuk tiap kamar mandi dan dapur,** jadi yang lain tetap bisa dipakai.\n- **Di depan kloset, wastafel, dan pemanas air,** yang paling sering diservis.\n\nTaruh di tempat yang mudah dijangkau, jangan ikut tertutup keramik.",
+      "textEn": "Put a stop valve wherever you may need to shut one part off on its own:\n\n- **After the water meter or pump,** to shut off the whole house.\n- **On the tank outlet,** so pipes can be repaired without draining the tank.\n- **On the pipe into each bathroom and the kitchen,** so the rest stays usable.\n- **In front of the toilet, washbasin, and water heater,** which are serviced most often.\n\nKeep them easy to reach and never tiled over.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Di mana saja stop kran perlu dipasang?",
+      "questionEn": "Where should stop valves be installed?"
+    },
+    {
+      "topic": "sedot septic tank",
+      "text": "Patokan umumnya **2 sampai 3 tahun sekali**, jangan menunggu penuh. Rumah yang penghuninya banyak atau tangkinya kecil perlu lebih sering.\n\nSegera sedot kalau:\n\n- Air kloset lambat turun padahal pipanya tidak tersumbat.\n- Tercium bau dari kloset atau sekitar tangki.\n- Tanah di dekat tangki basah.\n\nPakai jasa sedot resmi supaya lumpurnya dibuang ke tempat pengolahan. Angka itu anjuran praktisi sanitasi, belum divalidasi tim teknis Pralon.",
+      "textEn": "The usual guideline is **every 2 to 3 years**, without waiting for it to fill up. A large household or a small tank needs it more often.\n\nHave it emptied soon if:\n\n- The toilet drains slowly although the pipe is not blocked.\n- There is a smell from the toilet or around the tank.\n- The ground near the tank is wet.\n\nUse a licensed service so the sludge goes to a treatment site. The figure is advice from sanitation practitioners, not yet validated by the Pralon technical team.",
+      "source": "Anjuran USAID IUWASH Tangguh (Iman Utomo) 2–3 tahun sekali, dikutip detikProperti 2024 (detik.com d-7481906); teks SNI 2398:2017 belum diperiksa langsung — REQUIRES_DOMAIN_VALIDATION",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Seberapa sering septic tank perlu disedot?",
+      "questionEn": "How often should a septic tank be emptied?"
+    },
+    {
+      "topic": "saringan air",
+      "text": "Kalau airnya keruh atau berpasir, pasang saringan **sebelum toren** supaya kotorannya tidak mengendap di dalamnya.\n\n- **Air sumur:** taruh sesudah pompa, sebelum masuk toren.\n- **Air PDAM yang jernih:** tidak wajib. Cukup kuras toren secara berkala.\n- **Untuk minum:** pasang filter terpisah di keran dapur, bukan untuk seluruh rumah.\n\nBeri stop kran di depan dan belakangnya supaya mudah dibersihkan. Saringan yang kotor membuat air mengecil, jadi cek itu dulu kalau alirannya melemah.",
+      "textEn": "If the water is cloudy or sandy, fit the filter **before the tank** so dirt does not settle inside it.\n\n- **Well water:** put it after the pump, before the tank.\n- **Clear mains water:** not essential. Just clean the tank regularly.\n- **For drinking:** fit a separate filter at the kitchen tap rather than for the whole house.\n\nPut a stop valve on each side so it is easy to clean. A dirty filter weakens the flow, so check it first if the water slows down.",
+      "source": "Praktik umum instalasi pipa rumah; belum divalidasi tim teknis Pralon",
+      "complete": true,
+      "answerFirst": "unless_requirement",
+      "question": "Di mana sebaiknya filter air dipasang?",
+      "questionEn": "Where should the water filter go?"
     }
   ]
 }

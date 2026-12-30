@@ -253,9 +253,17 @@ describe('label pilihan (review putaran 3, 3c/3e)', () => {
     }
   });
 
-  it('wastafel ditanya total, termasuk yang di kamar mandi', () => {
+  it('wastafel ditanya untuk seluruh bangunan', () => {
     const [question] = houseRefinementQuestions((path) => path !== 'fixtures.basins');
-    expect(question!.question).toBe('Ada berapa wastafel total, termasuk yang di kamar mandi?');
+    expect(question!.question).toBe('Ada berapa wastafel di seluruh bangunan?');
+  });
+
+  // Temuan tim 2026-12-30: "kamar mandi 3 dapur 1" sudah tercatat, tetapi kata kamar mandi dan
+  // dapur di pertanyaan wastafel dan keran terbaca seperti menanyakan jumlahnya lagi.
+  it('pertanyaan lain tidak menyebut kamar mandi atau dapur yang sudah dijawab', () => {
+    const answered = ['fixtures.bathrooms', 'fixtures.kitchens'];
+    for (const question of houseRefinementQuestions((path) => answered.includes(path)))
+      expect(question.question).not.toMatch(/kamar mandi|dapur/i);
   });
 });
 

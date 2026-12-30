@@ -139,7 +139,12 @@ export {
   unknownDefault,
 } from './cases/profiles.js';
 export type { CaseId, CaseProfile } from './cases/profiles.js';
-export { extractTechnicalContext, renovationCue, workTypeOf } from './cases/extractor.js';
+export {
+  extractTechnicalContext,
+  renovationCue,
+  spellOutHectares,
+  workTypeOf,
+} from './cases/extractor.js';
 export type { ExtractedParameter } from './cases/extractor.js';
 export {
   MAX_QUESTIONS,

@@ -237,7 +237,10 @@
       "pipa d 4 inch kuat dilindas mobil ngga?",
       "pipa di bawah carport dilewati mobil aman?",
       "berapa dalam pipa harus ditanam?",
-      "how deep should the pipe be buried?"
+      "how deep should the pipe be buried?",
+      "pipa ditanam langsung di tanah tanpa dikasih pasir boleh?",
+      "nanam pipa ngga pakai alas pasir gapapa?",
+      "can i bury the pipe straight in soil without sand?"
     ],
     "uji tekanan lapangan": [
       "cara tes tekanan setelah pasang?",
@@ -1186,7 +1189,10 @@
       "pipa kebor waktu masang rak",
       "pipa di tembok bolong kena bor",
       "sambungan pipa di dapur ngerembes",
-      "sambungan pvc rembes, lemnya kurang rata?"
+      "sambungan pvc rembes, lemnya kurang rata?",
+      "sambungan pipa ada rembesan dikit, nutupnya gimana",
+      "nutup rembesan halus di sambungan paralon",
+      "ada tetesan halus di sambungan, cara nutupnya apa"
     ],
     "warna pipa": [
       "pipa abu-abu sama coklat bedanya apa",
@@ -1776,7 +1782,6 @@
       "ball valve itu apa?",
       "katup buat keran utama pakai yang mana",
       "bedanya gate valve sama ball valve",
-      "stop kran pasang di mana saja?",
       "what is the difference between a ball valve and a stop valve?",
       "jenis katup pipa apa saja",
       "check valve fungsinya apa",
@@ -2217,7 +2222,11 @@
       "why is my water bill so high?",
       "rekening pdam naik padahal pemakaian sama",
       "bagaimana mengecek kebocoran pipa?",
-      "how do i check for a hidden leak?"
+      "how do i check for a hidden leak?",
+      "meteran muter sendiri padahal semua keran sudah ditutup",
+      "angka meteran jalan terus walau ngga ada yang pakai air",
+      "jarum meteran air gerak terus padahal air ga dipakai",
+      "the water meter keeps spinning with every tap closed"
     ],
     "kamar mandi rembes": [
       "kamar mandi lantai 2 rembes ke bawah",
@@ -2669,6 +2678,39 @@
       "do you have a video of this?",
       "where can I watch the video?",
       "ada video tutorialnya?"
+    ],
+    "letak stop kran": [
+      "stop kran pasang di mana saja?",
+      "stop kran sebaiknya dipasang di titik mana aja",
+      "posisi stop kran di rumah yang bener",
+      "perlu berapa stop kran di rumah",
+      "tiap kamar mandi perlu stop kran sendiri ga",
+      "keran penutup dipasang di sebelah mana",
+      "di mana saja stop kran perlu dipasang?",
+      "where should i put the shut-off valves?",
+      "which spots need a stop valve?"
+    ],
+    "sedot septic tank": [
+      "septic tank disedot berapa tahun sekali",
+      "kapan septic tank harus dikuras",
+      "berapa lama sekali sedot wc",
+      "septic tank penuh tandanya apa",
+      "wc perlu disedot rutin ga",
+      "jadwal kuras septik tank",
+      "seberapa sering septic tank perlu disedot?",
+      "how often should a septic tank be emptied?",
+      "when do i need to pump out the septic tank?"
+    ],
+    "saringan air": [
+      "perlu pasang filter air sebelum toren ga",
+      "saringan air dipasang di mana",
+      "filter air sebelum atau sesudah toren",
+      "penyaring air sumur ditaruh sebelah mana",
+      "pasang saringan di pipa masuk toren",
+      "water filter rumah posisinya di mana",
+      "di mana sebaiknya filter air dipasang?",
+      "where should the water filter go?",
+      "do i need a filter before the tank?"
     ]
   }
 }

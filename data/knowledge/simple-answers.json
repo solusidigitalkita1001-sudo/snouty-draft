@@ -2,6 +2,24 @@
   "$comment": "Penjelasan versi gampang (audit live 2026-12-25): dipakai ketika pengguna bilang tidak paham sesudah sebuah jawaban. Satu entri = satu pokok bahasan, dicocokkan lewat topik `knowledge-topic` atau keluarga produk pertanyaan sebelumnya. Isinya hanya menyederhanakan fakta yang sudah ada di pipe-facts.json atau pipe-knowledge.ts — tidak menambah klaim atau angka baru. Entri paling khusus ditulis lebih dulu.",
   "answers": [
     {
+      "topics": ["letak stop kran"],
+      "text": "Gampangnya, satu untuk seluruh rumah, satu di toren, dan satu di tiap kamar mandi.",
+      "textEn": "Put simply, one for the whole house, one at the tank, and one per bathroom.",
+      "source": "pipe-facts: letak stop kran"
+    },
+    {
+      "topics": ["sedot septic tank"],
+      "text": "Gampangnya, sedot tiap 2 sampai 3 tahun, jangan tunggu penuh.",
+      "textEn": "Put simply, empty it every 2 to 3 years and do not wait until it is full.",
+      "source": "pipe-facts: sedot septic tank"
+    },
+    {
+      "topics": ["saringan air"],
+      "text": "Gampangnya, taruh saringannya sebelum toren supaya kotorannya tidak masuk.",
+      "textEn": "Put simply, put the filter before the tank so dirt stays out.",
+      "source": "pipe-facts: saringan air"
+    },
+    {
       "topics": ["video tutorial"],
       "text": "Gampangnya, kalau ada videonya, munculnya di bawah jawaban saya. Kalau tidak, saya tuliskan langkahnya.",
       "textEn": "Put simply, if there is a video it shows below my answer. If not, I will write the steps.",

@@ -7,7 +7,8 @@
  * Hanya bila deretnya memang bergaya begitu: kata benda berikutnya juga diikuti angka, dan kata
  * benda di depan tidak didahului angkanya sendiri ("2 lantai 3 kamar mandi 1 dapur" tetap utuh).
  */
-export function separateTrailingCounts(message: string, nouns: readonly string[]): string {
+export function separateTrailingCounts(input: string, nouns: readonly string[]): string {
+  const message = floorsInList(input, nouns);
   const noun = `(?:${nouns.join('|')})(?:nya)?`;
   const counted = `${noun}\\s*[:=]?\\s*\\d{1,2}(?![\\d.,]*\\d)`;
   const chained = new RegExp(`(?<!\\d\\s*)\\b(${counted})(?=\\s+${counted})`, 'gi');
@@ -19,4 +20,30 @@ export function separateTrailingCounts(message: string, nouns: readonly string[]
   if (text === message) return message;
   // "2 lantai kamar mandi 3, …": angka lantainya jangan ikut terbaca jumlah kamar mandi.
   return text.replace(new RegExp(`(\\d\\s*${noun})(?=\\s+${counted},)`, 'gi'), '$1,');
+}
+
+const FLOOR_COUNT = String.raw`(?:lantai|lt)\s*(\d{1,2})(?![\d.,]*\d)`;
+
+/**
+ * "km 3 dapur 1 lantai 2": di deret berisi sedikitnya dua jumlah lain, "lantai 2" adalah jumlah
+ * lantainya, bukan lantai kedua. Ia ditulis ulang menjadi "2 lantai" supaya terbaca parser jumlah.
+ * Lantai yang disebut sebagai letak ("di lantai 2") atau lebih dari satu kali dibiarkan.
+ */
+function floorsInList(message: string, nouns: readonly string[]): string {
+  const floors = [...message.matchAll(new RegExp(String.raw`\b${FLOOR_COUNT}`, 'gi'))];
+  if (floors.length !== 1) return message;
+  const counted = String.raw`(?:${nouns.join('|')})(?:nya)?\s*[:=]?\s*\d{1,2}`;
+  const listed = [...message.matchAll(new RegExp(String.raw`\b${counted}\b`, 'gi'))];
+  if (listed.length < 3) return message; // dua jumlah lain + lantainya sendiri
+  // "3 kamar mandi 2 lantai 1 dapur": angkanya di depan, jadi "lantai 1" bukan jumlah lantai.
+  if (/\d\s*$/.test(message.slice(0, listed[0]!.index))) return message;
+  const inList = new RegExp(
+    String.raw`(^\s*|[,;]\s*|\b${counted}\s+(?:dan\s+)?)${FLOOR_COUNT}(?=\s*(?:$|[,;.]|dan\b|${counted}))`,
+    'i',
+  );
+  return message.replace(inList, (_match, before: string, count: string) => {
+    const lead = before.trimEnd();
+    const separator = lead === '' ? '' : /[,;]$/.test(lead) ? ' ' : ', ';
+    return `${lead}${separator}${count} lantai,`;
+  });
 }

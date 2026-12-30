@@ -112,6 +112,7 @@ import {
   reformat,
 } from './pipe-knowledge.js';
 import type { ReplyTurn, ReplyWriter } from './reply-writer.js';
+import { useCasePolicy } from '../../policy/scope.js';
 import type { UnansweredReason } from '../../unanswered/domain/unanswered-sentence.js';
 import { answerText, aspectLabel, overviewText, productAnswerCopy } from './product-answer-text.js';
 import {
@@ -1013,6 +1014,19 @@ async function answerConcept(
         ? runsReply(input.solution, locale, drainageOnly)
         : null;
     if (runs !== null) return { text: runs, cards: [] };
+    // "buang limbah proses, pipa apa yang tahan?": bahannya diputuskan tim teknis, jadi menawarkan
+    // pertanyaan lain hanya memutar pelanggannya (uji 2026-12-30).
+    if (u.mentionsOutOfScopeFluid) {
+      const policy = useCasePolicy(
+        { outOfScopeFluid: true, outOfScopeSystem: false, temperatureC: null },
+        locale,
+      );
+      return {
+        text: policy.kind === 'policy' ? policy.reasons[0]! : COPY.noSourcedAnswer,
+        cards: [{ kind: 'cta', action: 'CONTACT_TECHNICAL' }],
+        unanswered: 'technical_handoff',
+      };
+    }
     const suggestions = suggestedQuestions(u, locale);
     if (suggestions.length > 0) {
       return {

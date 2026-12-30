@@ -69,6 +69,24 @@ function hectares(squareMetres: number): number {
   return Math.round((squareMetres / 10_000) * 10_000) / 10_000;
 }
 
+/**
+ * Luas yang ditulis dengan kata: "setengah hektar" → "0,5 hektar", "satu setengah hektar" →
+ * "1,5 hektar", "sehektar" → "1 hektar". Dulu luasnya ditanyakan lagi (uji 2026-12-30).
+ */
+export function spellOutHectares(message: string): string {
+  const unit = String.raw`(?=\s*(?:ha|hektare?)\b)`;
+  return message
+    .replace(new RegExp(String.raw`\bsatu\s+setengah${unit}`, 'gi'), '1,5')
+    .replace(new RegExp(String.raw`\b(\d+)\s+setengah${unit}`, 'gi'), '$1,5')
+    .replace(
+      new RegExp(String.raw`\b(?:setengah|separuh|separo|half an?|half)${unit}`, 'gi'),
+      '0,5',
+    )
+    .replace(new RegExp(String.raw`\bseperempat${unit}`, 'gi'), '0,25')
+    .replace(/\bhalf an?\s+hectare\b/gi, '0,5 hectare')
+    .replace(/\bsehektare?\b/gi, '1 hektar');
+}
+
 export function extractTechnicalContext(
   message: string,
   caseId: CaseId | null = null,
@@ -80,7 +98,7 @@ export function extractTechnicalContext(
 ): readonly ExtractedParameter[] {
   const out: ExtractedParameter[] = [];
   const seen = new Set<ParameterKey>();
-  let text = ` ${message.toLowerCase()} `;
+  let text = ` ${spellOutHectares(message.toLowerCase())} `;
   // Isyarat kualitatif dibaca dari kalimat utuh: angka yang sudah "diambil" tidak boleh
   // menghilangkan kata di sekitarnya ("sumur bor 60 m" tetap berarti sumbernya sumur).
   const whole = text;
@@ -176,6 +194,16 @@ export function extractTechnicalContext(
       }
     },
   );
+  // "dari mata air, jarak 2 km turun 30 meter": airnya mengalir ke bawah sejauh itu. Di air hujan
+  // "turun" milik talangnya, bukan beda tinggi sumbernya.
+  if (caseId !== 'stormwater' && caseId !== 'culvert') {
+    take(
+      new RegExp(
+        `\\b(?:turun|menurun|dropping|drops|descending)(?:nya)?\\s+(?:sekitar\\s+|kira-kira\\s+)?${NUM}\\s*${M}\\b`,
+      ),
+      (m) => add('static_head', -num(m[1]!), m[0], 'm'),
+    );
+  }
   take(
     /(lebih rendah|lebih tinggi|lower|higher)\s+(?:dari|than)\s+(?:the\s+)?(lahan|rumah|tandon|tujuan|titik|field|land|house|tank|destination)/,
     (m) => {
@@ -278,7 +306,7 @@ export function extractTechnicalContext(
       ),
       (m) => add('reservoir_distance', num(m[1]!), m[0], 'm'),
     );
-    take(new RegExp(`(\\d+)\\s*(?:buah\\s+|batang\\s+)?(?:${GULLY})\\b`), (m) =>
+    take(new RegExp(`(\\d+)\\s*(?:buah\\s+|batang\\s+)?(?:${GULLY}|baris|rows?)\\b`), (m) =>
       add('gully_count', Number(m[1]), m[0], 'talang'),
     );
     take(
