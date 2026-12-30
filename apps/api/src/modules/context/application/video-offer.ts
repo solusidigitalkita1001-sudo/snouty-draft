@@ -229,6 +229,7 @@ const VIDEO_FOR_KNOWLEDGE_TOPIC: Readonly<Record<KnowledgeTopicLabel, VideoTopic
   'pompa nyala terus': null,
   'sumur resapan': null,
   'kloset ke septic tank': null,
+  'septic tank ke resapan': null,
   'pipa bekas': null,
   'pipa kolam ikan': null,
   'air toren panas': null,

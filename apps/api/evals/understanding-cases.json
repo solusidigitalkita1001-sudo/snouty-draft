@@ -3537,6 +3537,21 @@
       "text": "pake pompa aja",
       "intent": "requirement_mutation",
       "source": "P42-75, uji situs 2026-12-30"
+    },
+    {
+      "text": "pipa buat septictank ke resapan pake apa",
+      "topics": ["septic tank ke resapan"],
+      "source": "P42-76, uji situs 2026-12-30"
+    },
+    {
+      "text": "dari septic tank ke sumur resapan pipanya ukuran berapa",
+      "topics": ["septic tank ke resapan"],
+      "source": "P42-76, uji situs 2026-12-30"
+    },
+    {
+      "text": "pipa ke sumur resapan air hujan ukuran berapa",
+      "topics": ["sumur resapan"],
+      "source": "P42-76, uji situs 2026-12-30"
     }
   ]
 }

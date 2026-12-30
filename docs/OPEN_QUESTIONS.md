@@ -635,6 +635,16 @@ grafiknya — dan kurvanya tidak lurus, jadi tidak boleh ditebak dengan interpol
 contoh itu. Jadi daftarnya tetap datang dari tim teknis Pralon, yang membaca grafik itu atau
 memakai cara yang biasa dipakai Pralon; lihat OQ-88 soal kode mana yang mengikat.
 
+### OQ-117 — Pipa keluaran septic tank ke resapan (P42-76, 2026-12-30)
+
+**Status:** open · **Blocks:** tidak ada
+**Konteks:** ukuran, kemiringan, dan lubang pipa resapan tidak ditemukan di sumber publik; teks SNI 2398 belum
+diperiksa langsung. Satu jurnal menyebut edisi 2022 dengan jarak 15 m ke sumber air, sumber lain memakai
+edisi 2017 dengan 10 m.
+**Usulan default:** pipa kelas D 4" (tidak mengecil dari pipa kloset) dan jarak minimal 10 m, bertanda belum
+divalidasi.
+**Yang perlu ahli:** ukuran dan kemiringan pipa keluaran, serta edisi SNI 2398 yang berlaku.
+
 ### OQ-116 — Koefisien limpasan untuk atap rumah (P42-70, 2026-12-30)
 
 **Status:** open · **Blocks:** tidak ada

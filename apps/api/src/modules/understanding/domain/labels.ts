@@ -182,6 +182,7 @@ export const KNOWLEDGE_TOPICS = [
   'pompa nyala terus',
   'sumur resapan',
   'kloset ke septic tank',
+  'septic tank ke resapan',
   'pipa bekas',
   'pipa kolam ikan',
   'air toren panas',

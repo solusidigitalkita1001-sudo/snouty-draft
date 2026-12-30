@@ -1310,6 +1310,16 @@
       "questionEn": "How do I build a soakaway?"
     },
     {
+      "topic": "septic tank ke resapan",
+      "text": "Pakai pipa uPVC kelas D ukuran 4\", sama dengan pipa kloset yang masuk ke tangkinya. Jalur buangan tidak boleh mengecil ke arah alirannya.\n\n- Lubang keluar tangki dipasang lebih rendah dari lubang masuknya, dan pipanya terus menurun ke resapan.\n- Resapannya minimal 10 meter dari sumur air bersih.\n- Resapan septic tank dipisah dari sumur resapan air hujan.\n\nPanjang dan bentuk resapannya mengikuti daya serap tanah, jadi perlu dicek di lokasi. Angka ukuran dan jaraknya acuan umum, belum divalidasi tim teknis Pralon.",
+      "textEn": "Use 4\" uPVC class D pipe, the same as the toilet pipe entering the tank. A drain must not get smaller in the direction of flow.\n\n- The tank outlet sits lower than the inlet, and the pipe keeps falling towards the soakaway.\n- Keep the soakaway at least 10 metres from a clean-water well.\n- Keep the septic soakaway separate from the rainwater soakaway.\n\nThe length and shape of the soakaway depend on how well the soil drains, so check that on site. The size and distance are general references, not yet validated by the Pralon technical team.",
+      "source": "IPC 704.2 (ukuran pipa buangan tidak mengecil searah aliran) dengan FIXTURE_MIN kloset 4\"; jarak 10 m SNI 2398:2017 sebagaimana dikutip detikProperti; ukuran khusus pipa keluaran menunggu OQ-117 — REQUIRES_DOMAIN_VALIDATION",
+      "complete": true,
+      "answerFirst": "always",
+      "question": "Pipa dari septic tank ke resapan pakai apa?",
+      "questionEn": "Which pipe goes from the septic tank to the soakaway?"
+    },
+    {
       "topic": "kloset ke septic tank",
       "text": "Yang membatasi bukan jaraknya, tapi kemiringan pipanya. Pipa kloset turun sekitar 2 cm tiap meter, jadi jarak 10 meter berarti ujungnya 20 cm lebih rendah.\n\n- Makin dekat dan makin lurus, makin jarang mampet.\n- Pakai pipa kelas D ukuran 4\".\n- Kalau jalurnya panjang atau berbelok, pasang bak kontrol supaya gampang dibersihkan.\n\nAngka kemiringan dan ukurannya acuan International Plumbing Code, belum divalidasi tim teknis Pralon.",
       "textEn": "The limit is not the distance but the slope. A toilet pipe falls about 2 cm per metre, so 10 metres means the far end sits 20 cm lower.\n\n- The shorter and straighter the run, the less often it clogs.\n- Use 4\" class D pipe.\n- On a long run or one with bends, add an inspection chamber so it is easy to clear.\n\nThe slope and size are International Plumbing Code references, not yet validated by the Pralon technical team.",
