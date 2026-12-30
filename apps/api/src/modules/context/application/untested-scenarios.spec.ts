@@ -1,5 +1,5 @@
 /** P42-70..73: temuan putaran uji 2026-12-30 atas skenario yang belum dicoba tim. */
-import { computeGravity } from '@snouty/engineering';
+import { computeGravity, extractTechnicalContext } from '@snouty/engineering';
 import { describe, expect, it } from 'vitest';
 import { gravityHighlights, gravityPlanFrom } from '../../recommendation/domain/gravity-view.js';
 import { emptyRequirementState } from '../domain/requirement-state.factory.js';
@@ -40,6 +40,19 @@ describe('banyak rumah adalah satu jaringan', () => {
     const estate = 'perumahan 40 rumah mau dialirin air dari sumur bor, jaraknya 300 meter';
     expect(caseFromHouseCount(estate)).toBe('residential_cluster');
     expect(caseFromHouseCount('bangun 12 unit rumah')).toBe('residential_cluster');
+  });
+
+  it('jarak yang disebut sesudah sumurnya bukan kedalaman sumur', () => {
+    const read = (text: string) =>
+      Object.fromEntries(
+        extractTechnicalContext(text, 'residential_cluster').map((p) => [p.key, p.value]),
+      );
+    const far = read('perumahan 40 rumah mau dialirin air dari sumur bor, jaraknya 300 meter');
+    expect(far).toMatchObject({ route_length: 300, number_of_connections: 40 });
+    expect(far).not.toHaveProperty('well_depth');
+    expect(read('perumahan 40 rumah, sumur bor kedalaman 60 meter')).toMatchObject({
+      well_depth: 60,
+    });
   });
 
   it('satu rumah, lantai, atau unit barang bukan perumahan', () => {

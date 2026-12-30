@@ -334,8 +334,9 @@ export function extractTechnicalContext(
   if (!isPondLike(caseId)) {
     take(
       new RegExp(
-        // "jarak sumur ke rumah 30 meter" adalah jarak, bukan kedalaman (uji 2026-12-25).
-        `(?<!jarak\\s+(?:dari\\s+)?)(?:sumur|kedalaman|dalamnya|well depth|borehole depth)(?!\\s+(?:ke|sampai|to)\\b)\\D{0,20}?${NUM}\\s*${M}\\b`,
+        // "jarak sumur ke rumah 30 meter" adalah jarak, bukan kedalaman (uji 2026-12-25); begitu juga
+        // "dari sumur bor, jaraknya 300 meter" (uji situs 2026-12-30).
+        `(?<!jarak\\s+(?:dari\\s+)?)(?:sumur|kedalaman|dalamnya|well depth|borehole depth)(?!\\s+(?:ke|sampai|to)\\b)(?:(?!jarak|sejauh|distance)\\D){0,20}?${NUM}\\s*${M}\\b`,
       ),
       (m) => {
         add('well_depth', num(m[1]!), m[0], 'm');
