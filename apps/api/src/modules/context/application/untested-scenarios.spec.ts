@@ -1,6 +1,7 @@
 /** P42-70..73: temuan putaran uji 2026-12-30 atas skenario yang belum dicoba tim. */
 import { computeGravity, extractTechnicalContext } from '@snouty/engineering';
 import { describe, expect, it } from 'vitest';
+import { understood } from '../../understanding/testing/understood.js';
 import { gravityHighlights, gravityPlanFrom } from '../../recommendation/domain/gravity-view.js';
 import { emptyRequirementState } from '../domain/requirement-state.factory.js';
 import {
@@ -11,6 +12,7 @@ import {
   isTechnicalComplete,
 } from '../domain/technical.js';
 import { compareFittings } from '../infrastructure/fitting-roles.js';
+import { certainIntent } from './intent-router.js';
 
 const T0 = '2026-12-30T00:00:00.000Z';
 
@@ -71,5 +73,20 @@ describe('beda dua jenis fitting', () => {
   it('satu jenis saja, atau bercampur bahan, bukan urusannya', () => {
     expect(compareFittings(['elbow'], 'id')).toBeNull();
     expect(compareFittings(['elbow', 'hdpe'], 'id')).toBeNull();
+  });
+});
+
+describe('pompa yang ditanyakan, bukan disebutkan', () => {
+  it('dijawab cara memilihnya; menyebut pompa sebagai sumber tetap mengubah kebutuhan', () => {
+    const asked = understood('pake pompa apa', {
+      intent: 'use_question',
+      knowledgeTopics: ['pompa'],
+    });
+    const stated = understood('pake pompa aja', {
+      intent: 'requirement_mutation',
+      knowledgeTopics: ['pompa'],
+    });
+    expect(certainIntent(asked, false)?.intent).toBe('PRODUCT_LOOKUP');
+    expect(certainIntent(stated, true)?.intent).not.toBe('PRODUCT_LOOKUP');
   });
 });

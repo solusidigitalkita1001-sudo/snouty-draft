@@ -3518,6 +3518,25 @@
       "text": "toren perlu ga sih buat rumah 1 lantai",
       "topics": ["perlu toren"],
       "source": "uji situs 2026-12-30"
+    },
+    { "text": "lagi apa nih", "intent": "greeting", "source": "P42-75, uji situs 2026-12-30" },
+    { "text": "sibuk ga jo", "intent": "greeting", "source": "P42-75, uji situs 2026-12-30" },
+    {
+      "text": "pake pompa apa",
+      "intent": "use_question",
+      "topics": ["pompa"],
+      "source": "P42-75, uji situs 2026-12-30"
+    },
+    {
+      "text": "enaknya pompa yang mana",
+      "intent": "use_question",
+      "topics": ["pompa"],
+      "source": "P42-75, uji situs 2026-12-30"
+    },
+    {
+      "text": "pake pompa aja",
+      "intent": "requirement_mutation",
+      "source": "P42-75, uji situs 2026-12-30"
     }
   ]
 }

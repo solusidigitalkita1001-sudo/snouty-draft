@@ -127,8 +127,8 @@
     },
     {
       "topic": "panjang batang",
-      "text": "Ya — panjang yang tertulis di nama produk, misalnya \"x 6 Meter\", adalah panjang satu batang, dan ukuran inci atau mm di nama itu adalah ukuran pipanya. Panjang batangnya berbeda per jenis pipa.",
-      "textEn": "Yes — the length written in the product name, for example \"x 6 Meter\", is the length of one pipe, and the inch or mm size in that name is the pipe size. Pipe lengths differ per pipe type.",
+      "text": "Panjang yang tertulis di nama produk, misalnya \"x 6 Meter\", adalah panjang satu batang, dan ukuran inci atau mm di nama itu adalah ukuran pipanya. Panjang batangnya berbeda per jenis pipa.",
+      "textEn": "The length written in the product name, for example \"x 6 Meter\", is the length of one pipe, and the inch or mm size in that name is the pipe size. Pipe lengths differ per pipe type.",
       "source": "Katalog aktif Pralon",
       "catalog": {
         "families": [

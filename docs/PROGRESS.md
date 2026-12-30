@@ -52,7 +52,7 @@ Last updated: 2026-12-30 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 74/74        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 75/75        |
 
 ## Blockers
 
@@ -7524,3 +7524,5 @@ katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.
 - [x] P42-72 "Terus solusinya?" sesudah WC mampet dijawab dengan urutan mengatasinya
 - [x] P42-73 Beda dua jenis fitting dijawab dari fungsinya, bukan daftar produk
 - [x] P42-74 "Dari sumur bor, jaraknya 300 meter" dicatat sebagai jarak, bukan kedalaman sumur
+- [x] P42-75 Sapaan santai ("lagi apa nih") dibalas sapaan, "pake pompa apa" dijawab cara memilih pompa,
+      dan jawaban panjang batang tidak lagi dibuka "Ya"
