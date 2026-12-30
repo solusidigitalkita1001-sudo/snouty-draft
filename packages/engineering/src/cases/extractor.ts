@@ -87,6 +87,15 @@ export function spellOutHectares(message: string): string {
     .replace(/\bsehektare?\b/gi, '1 hektar');
 }
 
+/**
+ * "Kolamnya jadi 2" sama dengan "jadi 2 kolam" (uji situs 2026-12-30: jumlahnya tidak terbaca).
+ * Angkanya harus berdiri sendiri: "kolamnya jadi 2 meter" dan "rumahnya jadi 2 lantai" bukan jumlah.
+ */
+const COUNT_AFTER_NOUN =
+  /\b(kolam|petak|tambak|ponds?|talang|baris|rows?|cabang|branches|rumah|houses|unit|kavling|sambungan)(?:nya)?\s+(?:jadi|menjadi|becomes?|to)\s+(\d+)(?=\s*(?:(?:buah|aja|saja|deh|dong|ya|dulu|dan|only|and)\b|[,;!?]|\.(?!\d)|$))/g;
+
+const countBeforeNoun = (text: string): string => text.replace(COUNT_AFTER_NOUN, 'jadi $2 $1');
+
 export function extractTechnicalContext(
   message: string,
   caseId: CaseId | null = null,
@@ -98,7 +107,7 @@ export function extractTechnicalContext(
 ): readonly ExtractedParameter[] {
   const out: ExtractedParameter[] = [];
   const seen = new Set<ParameterKey>();
-  let text = ` ${spellOutHectares(message.toLowerCase())} `;
+  let text = countBeforeNoun(` ${spellOutHectares(message.toLowerCase())} `);
   // Isyarat kualitatif dibaca dari kalimat utuh: angka yang sudah "diambil" tidak boleh
   // menghilangkan kata di sekitarnya ("sumur bor 60 m" tetap berarti sumbernya sumur).
   const whole = text;

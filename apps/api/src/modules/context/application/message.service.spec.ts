@@ -499,19 +499,21 @@ describe('MessageService — subjek percakapan & pertanyaan perusahaan (Fase 16)
     const { say, subject } = await conversation();
     await say('pralon itu apa?');
     const about = await say('PT nya jo');
+    expect(about).toMatch(/^Perjalanan Pralon/);
+    expect(about).toContain('Argo Manunggal Group');
     expect(about).toContain('berkantor pusat di **Synergy Building**');
     expect(about).toContain('ISO 9001');
     expect(about).not.toContain('PT Pralon adalah produsen');
     expect(about).not.toContain('Pipa uPVC PRALON');
     expect(subject()).toMatchObject({ kind: 'company', topic: 'corporate' });
-    expect(await say('boleh')).toContain('Mutunya dijaga');
+    expect(await say('boleh')).toContain('**Visi** Pralon');
   });
 
   it('lanjutan tanpa nama Pralon dibaca tentang perusahaannya; yang sudah jelas sendiri tidak', async () => {
     const { say, subject } = await conversation();
     await say('pralon itu apa?');
     expect(await say('kantornya?')).toContain('Synergy Building');
-    expect(await say('punya siapa?')).toContain('Untuk kepemilikannya, tim Pralon');
+    expect(await say('punya siapa?')).toContain('Argo Manunggal Group');
     // Bingung sungguhan tetap ditanggapi sebagai bingung, bukan dijawab profil perusahaan.
     await say('ga ngerti');
     expect(subject()).toMatchObject({ topic: 'ownership' });

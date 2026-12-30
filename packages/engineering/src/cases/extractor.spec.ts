@@ -507,3 +507,21 @@ describe('air minum ternak (OQ-109)', () => {
     );
   });
 });
+
+describe('jumlah yang disebut sesudah bendanya (2026-12-30)', () => {
+  it('"kolamnya jadi 2" sama dengan "jadi 2 kolam"', () => {
+    expect(facts('kolamnya jadi 2', 'fish_pond')).toMatchObject({ number_of_ponds: 2 });
+    expect(facts('kolamnya jadi 5 aja', 'fish_pond')).toMatchObject({ number_of_ponds: 5 });
+    expect(facts('talangnya jadi 8', 'hydroponic')).toMatchObject({ gully_count: 8 });
+  });
+
+  it('angka yang bersatuan bukan jumlah', () => {
+    for (const said of [
+      'kolamnya jadi 2 meter',
+      'kolamnya jadi 2,5 m',
+      'kolamnya jadi 4 x 6 meter',
+    ])
+      expect(facts(said, 'fish_pond')).not.toHaveProperty('number_of_ponds');
+    expect(facts('rumahnya jadi 2 lantai')).not.toHaveProperty('number_of_connections');
+  });
+});

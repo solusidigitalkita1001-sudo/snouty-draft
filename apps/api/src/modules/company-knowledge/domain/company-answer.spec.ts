@@ -70,7 +70,7 @@ describe('composeCompanyAnswer — bentuk obrolan', () => {
     expect(all.text).toContain('Situs resminya www.pralon.com.');
     // Yang belum punya sumber disebut sekali, dengan jalan keluarnya.
     expect(all.text).toContain(
-      'Untuk jaringan distribusi, visi, misi, program keberlanjutan, dan afiliasi, tim Pralon bisa mengirimkan profil perusahaan resminya.',
+      'Untuk jaringan distribusi, program keberlanjutan, dan afiliasi, tim Pralon bisa mengirimkan profil perusahaan resminya.',
     );
     expect(all.needsTeam).toBe(true);
     const done = answer({
@@ -81,23 +81,43 @@ describe('composeCompanyAnswer — bentuk obrolan', () => {
     expect(done.text).toMatch(/^Itu sudah semua yang bisa saya ceritakan tentang Pralon\./);
   });
 
-  it('pabrik: lokasi yang belum dipegang dikatakan dulu, lalu proses produksinya', () => {
+  it('pabrik: lokasinya dulu, lalu proses produksinya', () => {
     const a = answer({ topic: 'manufacturing' });
-    expect(a.text).toMatch(
-      /^Lokasi pabriknya belum saya pegang; yang bisa saya ceritakan adalah proses produksinya\./,
-    );
+    expect(a.text).toMatch(/^Pabrik Pralon ada di \*\*Cimanggis\*\*\./);
     expect(a.text).toContain('Pipa uPVC dibuat bertahap');
   });
 
-  it('visi misi tanpa sumber → jalan keluarnya tim Pralon; sejarah terjawab tanpa "materi internal"', () => {
+  it('visi dan misi terjawab dari sumbernya', () => {
     const vm = answer({ topic: 'vision_mission' });
-    expect(vm.text).toContain(
-      'Untuk visi dan misi, tim Pralon bisa mengirimkan profil perusahaan resminya.',
-    );
-    expect(vm.needsTeam).toBe(true);
-    const history = answer({ topic: 'history' });
-    expect(history.text).toMatch(/^Perjalanan Pralon/);
-    expect(history.text).toContain('Perjalanan Pralon mencakup');
+    expect(vm.text).toContain('perusahaan terdepan dalam penyediaan material bangunan');
+    expect(vm.text).toContain('**Misinya**');
+    expect(vm.needsTeam).toBe(false);
+  });
+
+  it('"milestone pralon" lalu "jelasin satu-satu": garis waktu, penjelasan, lalu tidak buntu (2026-12-30)', () => {
+    const first = answer({ topic: 'history' });
+    for (const year of ['1963', '1974', '1975', '1995']) expect(first.text).toContain(year);
+    expect(first.text).not.toContain('Penjelasannya satu per satu');
+    expect(first.text).toContain('Mau saya lanjutkan dengan penjelasan tiap tahapnya');
+    const explained = answer({
+      topic: 'history',
+      depth: 'detailed',
+      alreadyShown: sectionsShownAt('standard', 'history'),
+    });
+    expect(explained.text).toMatch(/^Penjelasannya satu per satu/);
+    expect(explained.text).toContain('Argo Manunggal Group');
+    const after = answer({
+      topic: 'history',
+      depth: 'comprehensive',
+      alreadyShown: sectionsShownAt('detailed', 'history'),
+    });
+    expect(after.text).toMatch(/^Soal itu sudah semuanya\. Yang lain masih bisa saya ceritakan/);
+  });
+
+  it('tahun yang sumbernya bertentangan dan klaim "pelopor" tidak ditampilkan', () => {
+    const all = SECTIONS.map((s) => `${s.text.id} ${s.text.en}`).join(' ');
+    expect(all).not.toMatch(/\b(1980|1985|2000)\b/);
+    expect(all).not.toMatch(/pelopor|pioneer|pertama di Indonesia/i);
   });
 
   it('TEST F: topik produk tanpa katalog → dikatakan belum tersedia, tetap tentang perusahaan', () => {

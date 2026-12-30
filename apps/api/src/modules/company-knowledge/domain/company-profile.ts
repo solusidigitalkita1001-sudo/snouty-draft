@@ -5,10 +5,8 @@
  * bukan dari katalog produk. Hanya bagian yang TERVERIFIKASI yang pernah ditampilkan; bagian
  * yang belum ada sumbernya disebut sebagai "belum bisa saya verifikasi", tidak dikarang.
  *
- * Sumber bagian hari ini (docs/OPEN_QUESTIONS.md OQ-54): yang bisa dibuktikan dari sistem ini
- * sendiri — nama merek, domain resmi, dan ragam produk dari katalog Pralon yang aktif. Sejarah,
- * pabrik, sertifikasi, visi-misi, kontak menunggu dokumen resmi dari pemilik; isi `SECTIONS`
- * dengan sumbernya, dan tampilan mengikuti.
+ * Sumber tiap bagian tercatat di `source` (docs/OPEN_QUESTIONS.md OQ-54): materi internal HRGA, situs
+ * resmi, dan dua terbitan yang bisa diperiksa. Tahun yang sumbernya bertentangan tidak ditampilkan.
  */
 import type { Locale } from '@snouty/shared-types';
 
@@ -25,6 +23,7 @@ export type CompanySectionId =
   | 'distribution'
   | 'contact'
   | 'milestones'
+  | 'milestone_details'
   | 'sustainability'
   | 'affiliations'
   | 'ownership'
@@ -58,6 +57,7 @@ export const SECTION_LABELS: Readonly<Record<CompanySectionId, Bilingual>> = {
   quality: { id: 'Komitmen mutu', en: 'Quality commitments' },
   certifications: { id: 'Standar dan sertifikasi', en: 'Standards and certifications' },
   milestones: { id: 'Sejarah', en: 'History' },
+  milestone_details: { id: 'Sejarah lengkap', en: 'Detailed history' },
   distribution: { id: 'Distribusi', en: 'Distribution' },
   vision: { id: 'Visi', en: 'Vision' },
   mission: { id: 'Misi', en: 'Mission' },
@@ -82,6 +82,10 @@ export const SECTION_ORDER = Object.keys(SECTION_LABELS) as readonly CompanySect
  * hanya yang disebut konsisten, dan tanpa angka yang ditandai konflik.
  */
 const KNOWLEDGE_MASTER = 'Snouty Product Knowledge Master v1.0 (materi internal HRGA, 2026-10)';
+/** Situs resmi (halaman About Us), dibaca lewat mesin pencari 2026-12-30: situsnya menolak akses otomatis. */
+const OFFICIAL_SITE = 'pralon.co.id/about-us dan pralon.com/about-pralon (2026-12-30)';
+const SWA = 'SWA, "Pralon, Pelopor Pipa Paralon di Indonesia" (swa.co.id/read/229920)';
+const CAMPUS_REPORT = 'Laporan magang UMN di PT Pralon, Bab II (kc.umn.ac.id/39007)';
 
 export const SECTIONS: readonly CompanySection[] = [
   {
@@ -135,10 +139,42 @@ export const SECTIONS: readonly CompanySection[] = [
   {
     id: 'milestones',
     text: {
-      id: 'Perjalanan Pralon mencakup:\n\n- awal produksi pipa uPVC di Indonesia\n- joint venture\n- mulai memproduksi HDPE\n- ekspansi pabrik\n- produksi conduit, subduct, dan fitting injeksi\n\nTahun dan urutan pastinya ada di profil perusahaan resmi yang bisa dikirimkan tim Pralon.',
-      en: "Pralon's journey includes:\n\n- early uPVC pipe production in Indonesia\n- a joint venture\n- the start of HDPE production\n- plant expansion\n- conduit, subduct, and injection-moulded fitting production\n\nExact years and order are in the official company profile, which the Pralon team can send.",
+      id: 'Perjalanan Pralon:\n\n- **1963**: pipa PVC merek Pralon mulai diproduksi, dirintis oleh Pandji Wisaksana\n- **1974**: pembangunan pabrik di Cimanggis dimulai\n- **1975**: joint venture dengan Marubeni dan Sekisui dari Jepang\n- **1995**: kerja sama dengan Aronkasei dari Jepang\n\nProduknya lalu berkembang ke pipa HDPE, conduit, subduct, pipa jacking, dan fitting injeksi.',
+      en: "Pralon's journey:\n\n- **1963**: PVC pipe under the Pralon name goes into production, started by Pandji Wisaksana\n- **1974**: construction of the Cimanggis plant begins\n- **1975**: joint venture with Marubeni and Sekisui of Japan\n- **1995**: partnership with Aronkasei of Japan\n\nThe range has since grown to HDPE pipe, conduit, subduct, jacking pipe, and injection-moulded fittings.",
     },
-    source: `${KNOWLEDGE_MASTER} §29.2 (menunggu validasi korporat)`,
+    source: `${OFFICIAL_SITE}; ${CAMPUS_REPORT} §2.1; ${KNOWLEDGE_MASTER} §29.2`,
+  },
+  {
+    id: 'milestone_details',
+    text: {
+      id: 'Penjelasannya satu per satu:\n\n- **1963, awal berdiri**: waktu itu saluran air umumnya memakai pipa besi. Pralon mulai membuat pipa PVC di Indonesia, dan mereknya begitu dikenal sampai orang menyebut pipa plastik sebagai "paralon".\n- **Nama Pralon**: gabungan "Pra" dari Prakarsa dan "lon" dari Eslon, merek pipa Jepang.\n- **1974, Cimanggis**: pabrik baru mulai dibangun di Cimanggis.\n- **1975, Marubeni dan Sekisui**: usaha patungan dengan dua perusahaan Jepang ini meningkatkan mutu produk dan layanan teknisnya.\n- **1995, Aronkasei**: kerja sama dengan perusahaan Jepang ini memperkuat daya saing dan kapasitas untuk memenuhi pasar Indonesia.\n- **Ragam produk**: dari pipa uPVC bertambah ke HDPE, conduit, subduct, pipa jacking, dan fitting injeksi.',
+      en: 'One by one:\n\n- **1963, the start**: water lines then were mostly iron pipe. Pralon began making PVC pipe in Indonesia, and the brand became so familiar that Indonesians call plastic pipe "paralon".\n- **The name Pralon**: "Pra" from Prakarsa and "lon" from Eslon, a Japanese pipe brand.\n- **1974, Cimanggis**: construction of a new plant in Cimanggis begins.\n- **1975, Marubeni and Sekisui**: the joint venture with these two Japanese companies raised product quality and technical service.\n- **1995, Aronkasei**: the partnership with this Japanese company strengthened competitiveness and capacity for the Indonesian market.\n- **The range**: from uPVC pipe it grew to HDPE, conduit, subduct, jacking pipe, and injection-moulded fittings.',
+    },
+    source: `${OFFICIAL_SITE}; ${SWA}; ${CAMPUS_REPORT} §2.1; ${KNOWLEDGE_MASTER} §29.2`,
+  },
+  {
+    id: 'ownership',
+    text: {
+      id: 'Pralon adalah bagian dari **Argo Manunggal Group**, satu grup dengan Fumira dan Cakratunggal Steel.',
+      en: 'Pralon is part of the **Argo Manunggal Group**, alongside Fumira and Cakratunggal Steel.',
+    },
+    source: SWA,
+  },
+  {
+    id: 'vision',
+    text: {
+      id: '**Visi** Pralon adalah menjadi perusahaan terdepan dalam penyediaan material bangunan berkualitas tinggi, lewat inovasi berkelanjutan, sumber daya manusia yang andal, dan teknologi terkini.',
+      en: "Pralon's **vision** is to be a leading provider of high-quality building materials through continuous innovation, capable people, and the latest technology.",
+    },
+    source: `${OFFICIAL_SITE}; ${CAMPUS_REPORT} §2.1.1`,
+  },
+  {
+    id: 'mission',
+    text: {
+      id: '**Misinya**:\n\n- membuat produk bermutu yang mudah didapat, ramah lingkungan, dan sepadan dengan harganya\n- terus berinovasi dalam proses dan teknologi sesuai kebutuhan pasar\n- menjadi tempat kerja yang membanggakan bagi karyawan untuk berkembang\n- menghasilkan pertumbuhan berkelanjutan bagi para pemangku kepentingan\n\nNilai yang dipegang: Passion for Excellence, Respect to Others, Agent of Change, Learning & Growth, Open Minded & Innovative, dan Never Forget Integrity.',
+      en: 'The **mission**:\n\n- make quality products that are easy to obtain, environmentally friendly, and good value\n- keep innovating in processes and technology to meet market needs\n- be a workplace employees are proud of and can grow in\n- deliver sustainable growth for stakeholders\n\nIts values: Passion for Excellence, Respect to Others, Agent of Change, Learning & Growth, Open Minded & Innovative, and Never Forget Integrity.',
+    },
+    source: `${OFFICIAL_SITE}; ${CAMPUS_REPORT} §2.1.1`,
   },
   {
     id: 'contact',

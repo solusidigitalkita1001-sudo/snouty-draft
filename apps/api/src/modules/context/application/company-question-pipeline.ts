@@ -49,7 +49,7 @@ export async function runCompanyQuestion(
   const previous = input.subject;
   const alreadyShown =
     resolvedFromPrevious && previous?.kind === 'company' && previous.topic === subject.topic
-      ? sectionsShownAt(previous.depth)
+      ? sectionsShownAt(previous.depth, previous.topic)
       : 0;
   const answer = await knowledge.answer({
     depth: subject.depth,

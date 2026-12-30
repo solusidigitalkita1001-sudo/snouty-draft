@@ -410,7 +410,12 @@ proses produksi, mutu, sertifikasi (daftar nama, tanpa nomor), tonggak sejarah (
 sambungan lem & rubber ring, jenis fitting, penyimpanan, perawatan & gangguan, proses, uji mutu,
 penimbunan, uji tekanan lapangan — semuanya kualitatif; angka yang dokumen tandai "perlu validasi"
 (tekanan kerja per kelas, tebal dinding, waktu kering lem, kedalaman galian) **tidak** dibawa.
-**Masih terbuka:** visi, misi, distribusi, keberlanjutan, afiliasi; Certificate Register (nomor &
+**Status 2026-12-30 (P42-69):** tahun 1963, 1974, 1975, 1995, pendiri, pabrik Cimanggis, visi, misi, nilai, dan grup
+induk diisi dari situs resmi (terbaca lewat mesin pencari), laporan magang UMN Bab II, dan SWA. Tahun
+bergabung dengan Argo Manunggal tidak ditampilkan karena sumbernya bertentangan (1980, 1985, 2000).
+Pabrik Karawang 2012, GPCI 2015, dan APIN 2018 baru disebut ChatGPT (merujuk Company Profile 2022),
+jadi menunggu dokumennya. **Usulan default:** ketiganya masuk begitu Company Profile 2022 diterima.
+**Masih terbuka:** distribusi, keberlanjutan, afiliasi; Certificate Register (nomor &
 masa berlaku); profil korporat resmi untuk tahun/urutan tonggak; Product Specification resmi
 (tekanan kerja, dimensi) supaya angka boleh ditampilkan.
 

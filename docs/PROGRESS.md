@@ -52,7 +52,7 @@ Last updated: 2026-12-30 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 67/67        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 69/69        |
 
 ## Blockers
 
@@ -7515,3 +7515,7 @@ katalog: "Bend All Flange 11 1/4º PE 3150 mm" di ekspor ERP kemungkinan 315 mm.
   - Jawaban tentang perusahaan: ikhtisar satu kalimat, lalu produk, pemakaian, mutu, dan sertifikasi
     sebagai poin; proses produksi sebagai langkah bernomor. Faktanya tidak ditambah.
   - Jarak paragraf dan poin dirapatkan untuk semua jawaban.
+- [x] P42-68 "Kolamnya jadi 2" mengganti jumlah kolam yang tercatat; angka bersatuan tetap bukan jumlah
+- [x] P42-69 Sejarah Pralon dengan tahunnya, visi, misi, nilai, pabrik, dan grup induk (laporan pemilik
+      2026-12-30). "Milestone" menampilkan garis waktu, "jelasin satu-satu" menjelaskan tiap tahap, dan
+      topik yang habis menawarkan bagian lain. Tahun yang sumbernya bertentangan tidak ditampilkan.
