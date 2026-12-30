@@ -112,7 +112,9 @@ describe('parameter kurang membawa teks Inggris', () => {
       const def = parameterDefinition(m.key);
       expect(m.label).toBe(def.label);
       expect(m.labelEn).toBe(def.labelEn);
-      expect(m.questionEn).toBe(def.questionEn);
+      // Teks khusus kasusnya menang atas teks umum registry.
+      const own = caseProfile('stormwater').questions?.[m.key]?.questionEn;
+      expect(m.questionEn).toBe(own ?? def.questionEn);
       expect(m.optionLabelsEn).toEqual(def.optionLabelsEn);
     }
   });

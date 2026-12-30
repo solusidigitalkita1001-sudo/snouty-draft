@@ -102,6 +102,7 @@ import { CatalogUnavailableError } from '../../product-catalog/domain/catalog.er
 import type { ProductQuestionService } from '../../product-knowledge/application/product-question.service.js';
 import { endEvent } from './message-pipeline.js';
 import { dimensionAnswer, typesMadeInSize } from './dimension-answer.js';
+import { compareFittings } from '../infrastructure/fitting-roles.js';
 import { simpleAnswerFor } from '../infrastructure/simple-answers.js';
 import { pipeStandardRows } from '../../product-knowledge/infrastructure/pipe-standards.loader.js';
 import {
@@ -413,6 +414,17 @@ export async function runProductQuestion(
       u.intent.label === 'follow_up_reference') &&
     parseSize(input.message) !== null &&
     u.families.some((family) => input.lexicon.isFittingFamily(family));
+  const fittings =
+    asksComparison(u) && parseSize(input.message) === null
+      ? compareFittings(u.families, locale)
+      : null;
+  if (fittings !== null) {
+    return [
+      { type: 'message.start', messageId: input.messageId },
+      { type: 'token', text: fittings },
+      endEvent(input.messageId),
+    ];
+  }
   if (
     !sizeOfSubject &&
     !asksFitting &&

@@ -1,0 +1,25 @@
+{
+  "$comment": "Fungsi tiap jenis fitting (P42-73): dipakai bila dua jenis atau lebih dibandingkan. Kuncinya nama keluarga di vocabulary.json `fittingFamilies`. Hanya fungsi, tanpa angka.",
+  "roles": {
+    "elbow": {
+      "name": "Elbow",
+      "text": "untuk belokan. Dua lubang, menyambung dua pipa yang arahnya berubah, biasanya 45 atau 90 derajat.",
+      "textEn": "for turns. Two openings, joining two pipes where the line changes direction, usually 45 or 90 degrees."
+    },
+    "tee": {
+      "name": "Tee",
+      "text": "untuk percabangan. Tiga lubang berbentuk huruf T, jadi satu jalur bisa dibagi ke dua arah.",
+      "textEn": "for branches. Three openings in a T shape, so one line can feed two directions."
+    },
+    "socket": {
+      "name": "Socket (sok)",
+      "text": "untuk sambungan lurus. Dua lubang yang sama besar, menyambung dua pipa berukuran sama.",
+      "textEn": "for straight joints. Two equal openings, joining two pipes of the same size."
+    },
+    "reducer": {
+      "name": "Reducer",
+      "text": "untuk perubahan ukuran. Lubangnya berbeda, menyambung pipa besar ke pipa yang lebih kecil.",
+      "textEn": "for size changes. Its openings differ, joining a larger pipe to a smaller one."
+    }
+  }
+}

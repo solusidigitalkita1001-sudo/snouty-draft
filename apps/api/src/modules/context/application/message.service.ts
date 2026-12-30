@@ -78,6 +78,7 @@ import { answerableTopics } from './knowledge-answer.js';
 import { pondSupplyQuestion, simpleSolutionReason, solutionReasonReply } from './solution-facts.js';
 import { simpleAnswerFor } from '../infrastructure/simple-answers.js';
 import {
+  caseFromHouseCount,
   applyTechnicalAnswers,
   detectTechnicalCase,
   technicalAnswerValue,
@@ -1011,10 +1012,12 @@ export class MessageService {
     return empty ? whole : { ...inner, text: whole.text };
   }
 
-  private understand(text: string): Promise<MessageUnderstanding> {
-    return this.understanding
-      ? this.understanding.understand(text)
-      : Promise.resolve(unavailableUnderstanding(text));
+  private async understand(text: string): Promise<MessageUnderstanding> {
+    if (!this.understanding) return unavailableUnderstanding(text);
+    const u = await this.understanding.understand(text);
+    return u.useCase === null && u.mentionsRequirement
+      ? { ...u, useCase: caseFromHouseCount(text) }
+      : u;
   }
 
   /** Kosakata entitas; tanpa layanan pemahaman, kosakata kosong (tidak ada nama yang dikenali). */

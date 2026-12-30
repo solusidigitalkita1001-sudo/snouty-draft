@@ -97,6 +97,20 @@ export function detectTechnicalCase(
   return useCase;
 }
 
+/** Dari jumlah ini, rumah-rumahnya dilayani satu jaringan, bukan instalasi di dalam satu rumah. */
+const CLUSTER_MIN_HOUSES = 5;
+const HOUSE_COUNT = /\b(\d{1,5})\s*(?:unit\s+|buah\s+)?(?:rumah|kavling|kk|houses|homes)\b/i;
+
+/**
+ * Kasus untuk pesan yang jenisnya seri di pemeringkat tetapi menyebut banyak rumah. "Perumahan 40
+ * rumah, air dari sumur bor 300 meter" seri antara sumur dan perumahan, jatuh ke satu rumah tinggal,
+ * dan 40 rumahnya hilang (uji situs 2026-12-30). Yang dibaca nilainya, bukan kalimatnya.
+ */
+export function caseFromHouseCount(message: string): CaseId | null {
+  const houses = Number(HOUSE_COUNT.exec(message)?.[1] ?? 0);
+  return houses >= CLUSTER_MIN_HOUSES ? 'residential_cluster' : null;
+}
+
 function parametersOf(state: RequirementState): Readonly<Record<string, TechnicalParameter>> {
   return state.useCase?.kind === 'technical' ? state.useCase.parameters : {};
 }

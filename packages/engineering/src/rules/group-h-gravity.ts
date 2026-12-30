@@ -311,6 +311,12 @@ export interface RationalResult {
   readonly designFlowLs: number;
 }
 
+/**
+ * 5 m²: kanopi teras. Batas lama 100 m² menolak hampir semua atap rumah (uji situs 2026-12-30: atap
+ * 8 × 12 m dinyatakan "datanya sudah cukup" lalu gagal dihitung). Rumusnya sendiri tidak berubah.
+ */
+const MIN_CATCHMENT_HA = 0.0005;
+
 export const ENG_403: RuleVersion<RationalInput, RationalResult> = {
   ruleId: 'ENG-403',
   version: 1,
@@ -319,7 +325,7 @@ export const ENG_403: RuleVersion<RationalInput, RationalResult> = {
     const o = (raw ?? {}) as Record<string, unknown>;
     return {
       catchmentHa: requireNumber('ENG-403', 'catchmentHa', o['catchmentHa'], {
-        min: 0.01,
+        min: MIN_CATCHMENT_HA,
         max: 10_000,
       }),
       rainfallMmPerHour: requireNumber('ENG-403', 'rainfallMmPerHour', o['rainfallMmPerHour'], {
@@ -1509,7 +1515,7 @@ export const ENG_417: RuleVersion<DownspoutCountInput, DownspoutCountResult> = {
     const o = (raw ?? {}) as Record<string, unknown>;
     return {
       catchmentHa: requireNumber('ENG-417', 'catchmentHa', o['catchmentHa'], {
-        min: 0.001,
+        min: MIN_CATCHMENT_HA,
         max: 10_000,
       }),
       spacingM: requireNumber('ENG-417', 'spacingM', o['spacingM'], { min: 3, max: 60 }),
@@ -1574,7 +1580,7 @@ export const ENG_418: RuleVersion<DownspoutFlowInput, DownspoutFlowResult> = {
         ? {}
         : {
             catchmentHa: requireNumber('ENG-418', 'catchmentHa', o['catchmentHa'], {
-              min: 0.001,
+              min: MIN_CATCHMENT_HA,
               max: 10_000,
             }),
           }),

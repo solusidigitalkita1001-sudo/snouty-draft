@@ -315,6 +315,13 @@ export const CASE_PROFILES: readonly CaseProfile[] = [
       rainfall_intensity: 'RAINFALL_INTENSITY_150MMH',
       downspouts: 'DOWNSPOUT_SPACING_15M',
     },
+    questions: {
+      route_length: {
+        question:
+          'Panjang pipa dari talang atau saluran sampai ke pembuangannya kira-kira berapa meter?',
+        questionEn: 'About how many metres of pipe run from the gutter or drain to the outfall?',
+      },
+    },
     label: 'Drainase air hujan',
     labelEn: 'Stormwater drainage',
     description: 'Limpasan hujan dari tangkapan ke saluran/outfall.',

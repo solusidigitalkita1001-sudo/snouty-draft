@@ -220,9 +220,12 @@ function downspoutValue(split: StormwaterSplit, locale: Locale): string {
   const en = locale === 'en';
   const count = en ? `${split.downspouts} points` : `${split.downspouts} titik`;
   if (split.catchmentPerDownspoutHa === 0) return count;
-  return en
-    ? `${count} (${id(split.catchmentPerDownspoutHa, locale)} ha of catchment each)`
-    : `${count} (tangkapan ${id(split.catchmentPerDownspoutHa, locale)} ha per turunan)`;
+  // Atap rumah dalam hektar terbaca nol; di bawah 0,01 ha luasnya disebut dalam meter persegi.
+  const share =
+    split.catchmentPerDownspoutHa < 0.01
+      ? `${Math.round(split.catchmentPerDownspoutHa * 10_000)} m²`
+      : `${id(split.catchmentPerDownspoutHa, locale)} ha`;
+  return en ? `${count} (${share} of catchment each)` : `${count} (tangkapan ${share} per turunan)`;
 }
 
 export function gravityHighlights(

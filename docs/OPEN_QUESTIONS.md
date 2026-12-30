@@ -635,6 +635,14 @@ grafiknya — dan kurvanya tidak lurus, jadi tidak boleh ditebak dengan interpol
 contoh itu. Jadi daftarnya tetap datang dari tim teknis Pralon, yang membaca grafik itu atau
 memakai cara yang biasa dipakai Pralon; lihat OQ-88 soal kode mana yang mengikat.
 
+### OQ-116 — Koefisien limpasan untuk atap rumah (P42-70, 2026-12-30)
+
+**Status:** open · **Blocks:** tidak ada
+**Konteks:** air hujan dari atap dihitung dengan koefisien 0,6, yaitu angka kawasan perumahan. Atap hampir
+tidak meresapkan air, jadi angka itu bisa membuat pipanya kekecilan.
+**Usulan default:** tetap 0,6 dan bertanda anggapan sampai tim teknis Pralon menetapkan angka untuk atap.
+**Yang perlu ahli:** koefisien limpasan atap genteng, metal, dan dak beton.
+
 ### OQ-86 — Air hujan atap: satu jalur untuk seluruh tangkapan, atau dibagi per talang (P31-61, 2026-10-27)
 
 **Status:** diputuskan 2026-10-27 (pemilik: dibagi per turunan talang) · **Dikerjakan:** P31-65
