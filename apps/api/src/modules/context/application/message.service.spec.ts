@@ -335,6 +335,18 @@ describe('MessageService — subjek percakapan & pertanyaan perusahaan (Fase 16)
         intent: 'company_question',
         companyTopic: 'company_profile',
       },
+      'Pralon PT nya jo': { intent: 'company_question' },
+      'kantornya?': {
+        intent: 'confused',
+        intentRanking: [{ label: 'confused', score: 0.66, example: '' }],
+      },
+      'Pralon kantornya?': { intent: 'company_question', companyTopic: 'contact' },
+      'Pralon punya siapa?': { intent: 'company_question', companyTopic: 'ownership' },
+      'ga ngerti': {
+        intent: 'confused',
+        intentRanking: [{ label: 'confused', score: 1, example: '' }],
+      },
+      'Pralon ga ngerti': { intent: 'company_question' },
       boleh: { intent: 'follow_up_continue' },
       'data nya secara lengkap dong': { intent: 'follow_up_more', depth: 'comprehensive' },
       'semuanya, tolong tampilin': { intent: 'follow_up_more', depth: 'comprehensive' },
@@ -476,11 +488,33 @@ describe('MessageService — subjek percakapan & pertanyaan perusahaan (Fase 16)
 
   it('subjek yang sama tidak menulis snapshot baru; subjek baru menulis `subject_change`', async () => {
     const { say, store } = await conversation();
-    await say('pralon itu apa?');
+    await say('company profile PT Pralon');
     expect(store.append).toHaveBeenCalledTimes(1);
     expect(store.append.mock.calls[0]![2]).toBe('subject_change');
-    await say('PT Pralon yang gw maksud');
+    await say('company profile PT Pralon');
     expect(store.append).toHaveBeenCalledTimes(1);
+  });
+
+  it('"PT nya jo" sesudah ikhtisar: tentang perusahaannya, tanpa mengulang produk (2026-12-30)', async () => {
+    const { say, subject } = await conversation();
+    await say('pralon itu apa?');
+    const about = await say('PT nya jo');
+    expect(about).toContain('Kantor pusatnya di Synergy Building');
+    expect(about).toContain('ISO 9001');
+    expect(about).not.toContain('PT Pralon adalah produsen');
+    expect(about).not.toContain('uPVC standar PRALON');
+    expect(subject()).toMatchObject({ kind: 'company', topic: 'corporate' });
+    expect(await say('boleh')).toContain('Mutunya dijaga');
+  });
+
+  it('lanjutan tanpa nama Pralon dibaca tentang perusahaannya; yang sudah jelas sendiri tidak', async () => {
+    const { say, subject } = await conversation();
+    await say('pralon itu apa?');
+    expect(await say('kantornya?')).toContain('Synergy Building');
+    expect(await say('punya siapa?')).toContain('Untuk kepemilikannya, tim Pralon');
+    // Bingung sungguhan tetap ditanggapi sebagai bingung, bukan dijawab profil perusahaan.
+    await say('ga ngerti');
+    expect(subject()).toMatchObject({ topic: 'ownership' });
   });
 });
 

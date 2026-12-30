@@ -52,7 +52,7 @@ Last updated: 2026-12-30 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 64/64        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 66/66        |
 
 ## Blockers
 
@@ -7483,6 +7483,22 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       yang sama. Beberapa kolam: pipa masuk kini sampai ke kolam terakhir; dulu berhenti di kolam
       pertama, jadi batangnya kurang. Lebih dari 40 kolam dihitung tanpa denah. Angka awalnya belum
       divalidasi (OQ-115). Irigasi menyusul setelah tim mencobanya (keputusan pemilik 2026-12-30).
+
+- [x] P42-65 "Tambah 1 kolam lagi" menambah, bukan menimpa
+
+      Ditemukan saat memeriksa rilis P42-64 di situs: 3 kolam lalu "tambah 1 kolam lagi" tercatat
+      1 kolam. Tambah dan kurang kini dihitung dari jumlah yang tercatat juga untuk kolam, rumah
+      cluster, cabang, dan baris talang; "jadi 5 kolam" tetap berarti lima. Kasus teknis yang sudah
+      punya hasil kini langsung dihitung ulang saat datanya berubah, sama seperti rumah.
+
+- [x] P42-66 Lanjutan pendek tentang perusahaan (laporan pemilik 2026-12-30)
+
+      "pralon itu apa sih?" lalu "PT nya jo" dijawab "belum punya acuannya". Delapan lanjutan sejenis
+      dicoba di situs ("ceritain perusahaannya dong", "udah lama?", "kantornya?", "punya siapa?")
+      dan semuanya meleset, karena nama Pralon tidak disebut lagi. Pesan yang tidak terbaca sendiri
+      kini dibaca bersama perusahaan yang sedang dibahas. Jawabannya kantor, sertifikasi, dan
+      sejarah, bukan daftar produk yang baru saja diceritakan. Kepemilikan dijawab bahwa tim Pralon
+      yang bisa mengirimkannya; datanya belum ada (OQ-54).
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU

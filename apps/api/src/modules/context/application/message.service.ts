@@ -37,6 +37,7 @@ import {
 import { isFollowUp, isRequirement } from '../../understanding/domain/labels.js';
 import { composeCompanyAnswer } from '../../company-knowledge/domain/company-answer.js';
 import { SECTIONS } from '../../company-knowledge/domain/company-profile.js';
+import { COMPANY_BRAND } from '../../company-knowledge/domain/company-profile.js';
 import { runCompanyQuestion } from './company-question-pipeline.js';
 import {
   isChoiceFollowUp,
@@ -135,6 +136,9 @@ import type {
   UnansweredSentenceRecorder,
 } from '../../unanswered/domain/unanswered-sentence.js';
 import type { Logger } from 'pino';
+
+/** Skor "bingung" di bawah ini hanya kemiripan lemah, bukan orang yang memang bingung. */
+const CLEARLY_CONFUSED_SCORE = 0.75;
 
 /** Pertanyaan hasil yang menyebut sendiri nilainya: "1 inci aja gimana", "perlu pompa ga". */
 const NAMES_ITS_VALUE: ReadonlySet<string> = new Set(['try_size', 'pump']);
@@ -308,7 +312,7 @@ export class MessageService {
 
     // Satu pemahaman per giliran (P16-11): intent, kedalaman, format, topik, keluarga produk —
     // dari contoh (data) + penyandi teks, puluhan milidetik. Semua keputusan di bawah membacanya.
-    const u = await this.understandInContext(conversationId, actor, text);
+    const u = await this.understandInContext(conversationId, actor, text, state.subject);
     timer.mark('understand');
     if (userMessageId !== null && u.intent) this.tagIntent(userMessageId, u.intent.label);
 
@@ -934,8 +938,11 @@ export class MessageService {
     conversationId: string,
     actor: ConversationOwner,
     text: string,
+    subject?: ConversationSubject,
   ): Promise<MessageUnderstanding> {
     const alone = await this.withoutOpening(await this.understand(text));
+    const aboutCompany = subject?.kind === 'company' ? await this.asCompanyFollowUp(alone) : null;
+    if (aboutCompany !== null) return aboutCompany;
     const opener = socialKind(alone) === 'question_opener';
     if (!opener && !isUnread(alone)) return alone;
     const history = await this.conversations.messages(conversationId, actor);
@@ -953,6 +960,32 @@ export class MessageService {
     return topics.length === 0
       ? alone
       : { ...alone, intent: joined.intent, knowledgeTopics: topics };
+  }
+
+  /**
+   * Lanjutan pendek saat yang dibahas perusahaannya: "PT nya jo", "punya siapa?", "kantornya?"
+   * tidak menyebut Pralon lagi, jadi sendirian ia tidak terbaca (laporan pemilik 2026-12-30: dijawab
+   * "belum punya acuannya"). Dibaca ulang bersama nama yang sedang dibahas; hanya dipakai bila
+   * hasilnya memang pertanyaan perusahaan. Pesan yang sudah jelas sendiri tidak disentuh.
+   */
+  private async asCompanyFollowUp(
+    alone: MessageUnderstanding,
+  ): Promise<MessageUnderstanding | null> {
+    const unsure =
+      alone.intent === null ||
+      (alone.intent.label === 'confused' &&
+        (alone.intentRanking[0]?.score ?? 1) < CLEARLY_CONFUSED_SCORE);
+    const ownSubject =
+      alone.mentionsOwnBrand ||
+      alone.knowledgeTopics.length > 0 ||
+      alone.families.length > 0 ||
+      alone.productAspect !== null ||
+      // "Kantornya?" terbaca jenis bangunan; "kantor 2 lantai" membawa data bangunan sungguhan.
+      extractionToUpdates({}, alone.text).some((update) => update.path !== 'building.type');
+    if (!unsure || ownSubject) return null;
+    const named = await this.understand(`${COMPANY_BRAND} ${alone.text}`);
+    if (named.intent?.label !== 'company_question') return null;
+    return { ...alone, intent: named.intent, companyTopic: named.companyTopic };
   }
 
   /**

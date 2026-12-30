@@ -1,10 +1,11 @@
 /** P42-58 — ubahan yang diketik setelah hitungannya ada mengubah kasusnya, bukan mengulang hasilnya. */
 import { describe, expect, it } from 'vitest';
-import type { RequirementState } from '@snouty/shared-types';
+import type { Recommendation, RequirementState } from '@snouty/shared-types';
 import { understood } from '../../understanding/testing/understood.js';
 import { withCompleteness } from '../domain/completeness.js';
 import { mergeRequirement, type FieldUpdate } from '../domain/context-merger.js';
 import { emptyRequirementState } from '../domain/requirement-state.factory.js';
+import { applyTechnicalFacts } from '../domain/technical.js';
 import { tankChangeOf } from '../domain/tank-change.js';
 import { optionalQuestionCard, runUnderstanding } from './message-pipeline.js';
 
@@ -74,6 +75,52 @@ describe('pertanyaan tambahan cukup sekali (uji tim 2026-12-30)', () => {
     expect(ids(optionalQuestionCard(change('water.source', 'pump'), 'id', house))).toEqual([
       'water.wellDepthM',
     ]);
+  });
+});
+
+describe('jumlah di kasus teknis ditambah atau dikurangi (uji situs 2026-12-30)', () => {
+  const ponds = (n: number) =>
+    applyTechnicalFacts(emptyRequirementState(T0), 'fish_pond', `${n} kolam lele 4 x 6 meter`)
+      .state;
+  const countAfter = (message: string, op: 'add' | 'remove' | null) => {
+    const { state } = applyTechnicalFacts(ponds(3), 'fish_pond', message, { countChange: op });
+    return state.useCase?.kind === 'technical'
+      ? state.useCase.parameters['number_of_ponds']?.value
+      : undefined;
+  };
+
+  it('tambah dan kurangi dihitung dari jumlah yang tercatat', () => {
+    expect(countAfter('tambah 1 kolam lagi', 'add')).toBe(4);
+    expect(countAfter('kurangi 1 kolam', 'remove')).toBe(2);
+    expect(countAfter('kurangi 5 kolam', 'remove')).toBe(1);
+  });
+
+  it('hasil akhir yang disebut tetap nilai barunya', () => {
+    expect(countAfter('tambah jadi 5 kolam', 'add')).toBe(5);
+    expect(countAfter('5 kolam', null)).toBe(5);
+  });
+
+  it('setelah ada hasilnya, ubahan langsung dihitung ulang', async () => {
+    const result = await runUnderstanding(null, {
+      messageId: '01JBMESSAGE00000000000000AB',
+      message: 'tambah 1 kolam lagi',
+      decision: {
+        intent: 'REQUIREMENT_STATEMENT',
+        confidence: 1,
+        shouldExtract: true,
+        mutatesState: true,
+      },
+      state: ponds(3),
+      now: T0,
+      understanding: understood('tambah 1 kolam lagi', { mutationOp: 'add' }),
+      solution: { stale: false, recommendation: {} as Recommendation },
+    });
+    expect(
+      result.events.some((e) => e.type === 'card' && e.card.kind === 'cta' && e.card.auto === true),
+    ).toBe(true);
+    expect(result.events.map((e) => (e.type === 'token' ? e.text : '')).join('')).toContain(
+      '4 kolam',
+    );
   });
 });
 

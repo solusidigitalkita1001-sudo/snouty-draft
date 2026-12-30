@@ -34,7 +34,12 @@
       "tambah jalur air untuk nyiram taman di lantai atas",
       "tambahkan satu titik air di balkon",
       "add a pipe for the garden on the terrace",
-      "add one more water line for plants upstairs"
+      "add one more water line for plants upstairs",
+      "tambah satu kolam lagi",
+      "tambahin 2 kolam",
+      "tambah 3 rumah lagi",
+      "tambah satu baris talang",
+      "add one more pond"
     ],
     "remove": [
       "kurangi satu wastafel",
@@ -55,7 +60,10 @@
       "kurangi satu kamar mandi",
       "wastafelnya ngga jadi",
       "jangan pakai toren",
-      "batalkan yang di lantai dua"
+      "batalkan yang di lantai dua",
+      "kurangi satu kolam",
+      "kurangin 2 rumah",
+      "remove one pond"
     ],
     "none": [
       "ubah jadi 3 lantai",
@@ -86,7 +94,11 @@
       "kenapa ukurannya segitu?",
       "yang mana buat kamar mandi?",
       "lebih bagus pvc atau hdpe buat rumah 2 lantai?",
-      "ukuran hdpe ada apa aja?"
+      "ukuran hdpe ada apa aja?",
+      "kolamnya jadi 5",
+      "kolamnya ada 3",
+      "jumlah rumahnya 12 unit",
+      "kolamnya 4 x 6 meter"
     ]
   }
 }

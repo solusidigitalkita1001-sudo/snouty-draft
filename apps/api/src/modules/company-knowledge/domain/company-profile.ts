@@ -27,6 +27,7 @@ export type CompanySectionId =
   | 'milestones'
   | 'sustainability'
   | 'affiliations'
+  | 'ownership'
   | 'website';
 
 export interface Bilingual {
@@ -62,6 +63,7 @@ export const SECTION_LABELS: Readonly<Record<CompanySectionId, Bilingual>> = {
   mission: { id: 'Misi', en: 'Mission' },
   sustainability: { id: 'Keberlanjutan', en: 'Sustainability' },
   affiliations: { id: 'Afiliasi', en: 'Affiliations' },
+  ownership: { id: 'Kepemilikan', en: 'Ownership' },
   contact: { id: 'Kontak dan kanal resmi', en: 'Contact and official channels' },
   website: { id: 'Situs resmi', en: 'Official website' },
 };

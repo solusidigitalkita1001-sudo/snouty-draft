@@ -23,7 +23,7 @@ import {
 export const COMPANY_ENTITY = 'PT Pralon';
 
 /** Topik perusahaan — bagian profil yang ditanyakan; `company_overview` bila tidak ada yang spesifik. */
-export type CompanyTopic = CompanyTopicLabel | 'company_overview';
+export type CompanyTopic = CompanyTopicLabel | 'company_overview' | 'corporate';
 
 const DEPTH_ORDER: readonly AnswerDepth[] = ['brief', 'standard', 'detailed', 'comprehensive'];
 
@@ -96,14 +96,24 @@ export function resolveCompanySubject(
       resolvedFromPrevious: true,
     };
   }
-  const topic = companyTopicOf(u);
+  const asked = companyTopicOf(u);
+  // Ditanya lagi tentang perusahaannya sesudah ikhtisar: lanjut ke sisi perusahaannya, bukan
+  // mengulang ikhtisar yang sama.
+  const topic =
+    previous?.kind === 'company' &&
+    (previous.topic === 'company_overview' || previous.topic === 'corporate') &&
+    (asked === 'company_overview' || (asked === 'company_profile' && !u.mentionsOwnBrand))
+      ? 'corporate'
+      : asked;
   return {
     subject: {
       kind: 'company',
       entity: COMPANY_ENTITY,
       topic,
       // Profil utuh yang diminta eksplisit ("company profile") sudah lebih dari sekadar ringkasan.
-      depth: requested ?? (topic === 'company_profile' ? 'detailed' : 'standard'),
+      depth:
+        requested ??
+        (topic === 'company_profile' || topic === 'corporate' ? 'detailed' : 'standard'),
     },
     resolvedFromPrevious: previous?.kind === 'company',
   };

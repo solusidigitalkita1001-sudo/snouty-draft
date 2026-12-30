@@ -642,6 +642,7 @@ export async function runUnderstanding(
       (!!input.solution || caseState.useCase.parameters['material'] !== undefined);
     const stated = applyTechnicalFacts(caseState, technicalCase, input.message, {
       switchesMaterial,
+      countChange: input.understanding?.mutationOp ?? null,
     });
     // Bahan yang diketik ("pakai hdpe aja"); yang sudah terbaca parser nilai ("pipa hdpe") menang.
     const typed = typedAnswers(
@@ -680,7 +681,10 @@ export async function runUnderstanding(
     // Permintaan menghitung yang memang membuat kasusnya lengkap: hitungannya dijalankan di
     // giliran ini dan kalimatnya mengatakan itu. Bila masih ada parameter kritis tanpa anggapan,
     // yang ditanya tetap ditanya — `technicalNudge` menyebut namanya.
-    const computing = assumed !== null && card?.kind === 'cta';
+    // Hasilnya sudah ada dan datanya berubah: dihitung ulang langsung, sama seperti rumah.
+    const recomputes = !!input.solution && !firstTurn && facts.captured.length > 0 && facts.changed;
+    const computing =
+      (assumed !== null || recomputes) && issues.length === 0 && card?.kind === 'cta';
     const guidance =
       issues.length > 0
         ? issues.join(' ')

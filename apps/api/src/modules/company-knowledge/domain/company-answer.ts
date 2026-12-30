@@ -51,10 +51,16 @@ const TOPIC_SECTIONS: Readonly<Record<string, readonly CompanySectionId[]>> = {
   certifications: ['certifications', 'quality'],
   vision_mission: ['vision', 'mission'],
   contact: ['contact', 'website', 'distribution'],
+  ownership: ['ownership'],
+  // "PT-nya jo" sesudah "pralon itu apa sih?": yang diminta perusahaannya, bukan daftar produk yang
+  // baru saja diceritakan (laporan pemilik 2026-12-30).
+  corporate: ['contact', 'certifications', 'milestones', 'markets', 'manufacturing', 'quality'],
 };
 
 /** Ikhtisar perusahaan tidak memuat hitungan keluarga katalog — itu milik pertanyaan produk. */
-const PROFILE_SECTIONS = SECTION_ORDER.filter((id) => id !== 'product_categories');
+const PROFILE_SECTIONS = SECTION_ORDER.filter(
+  (id) => id !== 'product_categories' && id !== 'ownership',
+);
 
 /** Berapa bagian yang diceritakan per kedalaman; `comprehensive` = semuanya. */
 const DEPTH_LIMIT: Readonly<Record<AnswerDepth, number>> = {
@@ -83,6 +89,7 @@ const NEXT_PHRASE: Readonly<Record<CompanySectionId, { id: string; en: string }>
   mission: { id: 'misinya', en: 'its mission' },
   sustainability: { id: 'keberlanjutannya', en: 'sustainability' },
   affiliations: { id: 'afiliasinya', en: 'affiliations' },
+  ownership: { id: 'kepemilikannya', en: 'its ownership' },
   contact: { id: 'kontaknya', en: 'contact details' },
   website: { id: 'situs resminya', en: 'the official website' },
 };

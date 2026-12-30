@@ -10,6 +10,7 @@
  * Sampai kalkulator sebuah kasus tersedia, muaranya validasi teknis terstruktur: data yang sudah
  * rapi diteruskan ke tim teknis, bukan angka yang dikarang.
  */
+import type { MutationOpLabel } from '../../understanding/domain/labels.js';
 import {
   activeParameters,
   caseProfile,
@@ -142,13 +143,47 @@ function withParameters(
   return { ...state, useCase };
 }
 
+/** Jumlah benda yang bisa ditambah atau dikurangi; ukuran dan jarak selalu nilai barunya. */
+const COUNT_PARAMETERS: readonly ParameterKey[] = [
+  'number_of_ponds',
+  'number_of_units',
+  'number_of_connections',
+  'number_of_branches',
+  'gully_count',
+];
+
+/**
+ * "Tambah 1 kolam lagi" atas 3 kolam berarti 4 (uji situs 2026-12-30: tercatat 1 kolam). Angka yang
+ * disebut sebagai hasil akhirnya ("jadi 5 kolam", "total 5") tetap nilai barunya.
+ */
+function changedCount(
+  fact: { readonly key: ParameterKey; readonly value: number | string | boolean },
+  current: TechnicalParameter | undefined,
+  message: string,
+  op: MutationOpLabel | null,
+): number | string | boolean {
+  if (op === null || !COUNT_PARAMETERS.includes(fact.key)) return fact.value;
+  if (typeof fact.value !== 'number' || typeof current?.value !== 'number') return fact.value;
+  if (/\b(?:jadi|menjadi|total(?:nya)?|semuanya|to|becomes?)\s+(?:ada\s+)?\d/i.test(message)) {
+    return fact.value;
+  }
+  return Math.max(1, current.value + (op === 'add' ? fact.value : -fact.value));
+}
+
 /** Fakta tersurat di pesan dicatat sebagai `known`; pernyataan terbaru pengguna menang. */
 export function applyTechnicalFacts(
   state: RequirementState,
   caseId: CaseId,
   message: string,
   /** Pesan mengganti pilihan bahan untuk pipa BARU: "ganti ke hdpe aja" bukan isyarat renovasi. */
-  { switchesMaterial = false }: { readonly switchesMaterial?: boolean } = {},
+  {
+    switchesMaterial = false,
+    countChange = null,
+  }: {
+    readonly switchesMaterial?: boolean;
+    /** Arah ubahan jumlah yang dikenali dari contoh: "tambah 1 kolam" atas 3 kolam berarti 4. */
+    readonly countChange?: MutationOpLabel | null;
+  } = {},
 ): {
   readonly state: RequirementState;
   readonly changed: boolean;
@@ -165,8 +200,13 @@ export function applyTechnicalFacts(
   const next: Record<string, TechnicalParameter> = { ...parametersOf(state) };
   let changed = state.useCase?.kind !== 'technical' || state.useCase.caseId !== caseId;
   const captured: ParameterKey[] = [];
-  for (const fact of facts) {
-    const current = next[fact.key];
+  const sameCase = state.useCase?.kind === 'technical' && state.useCase.caseId === caseId;
+  for (const stated of facts) {
+    const current = next[stated.key];
+    const fact = {
+      ...stated,
+      value: sameCase ? changedCount(stated, current, message, countChange) : stated.value,
+    };
     if (current && current.origin === 'known' && current.value === fact.value) continue;
     next[fact.key] = {
       label: parameterDefinition(fact.key).label,

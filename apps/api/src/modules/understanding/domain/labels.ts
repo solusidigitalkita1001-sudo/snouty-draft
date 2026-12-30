@@ -82,6 +82,8 @@ export const COMPANY_TOPICS = [
   'manufacturing',
   'certifications',
   'vision_mission',
+  /** Pemilik atau pemegang saham: belum ada sumbernya, dikatakan apa adanya. */
+  'ownership',
   'contact',
 ] as const;
 export type CompanyTopicLabel = (typeof COMPANY_TOPICS)[number];

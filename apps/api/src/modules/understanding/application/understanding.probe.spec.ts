@@ -106,6 +106,7 @@ it.skipIf(!process.env['PROBE'])(
           u.productAspect ?? '-',
           JSON.stringify(u.knowledgeTopics),
           top(u.topicRanking),
+          `perusahaan=${u.companyTopic ?? '-'}`,
           u.useCase ?? '-',
           await rankUseCase(t),
           JSON.stringify(u.families),
@@ -113,6 +114,7 @@ it.skipIf(!process.env['PROBE'])(
           `hemat=${u.savingRequest ?? '-'}`,
           `hasil=${u.resultQuestion ?? '-'}`,
           `ubah=${u.caseChange ?? '-'}`,
+          `jumlah=${u.mutationOp ?? '-'}`,
           `bahan=${u.chosenMaterial ?? '-'} tanya=${u.askedMaterials.join('+')}`,
         ].join(' | '),
       );
