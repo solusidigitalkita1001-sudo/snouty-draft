@@ -63,6 +63,13 @@ export interface FlowSitePlanShape {
   readonly connectionLabel: string;
   /** Sudah diatur pengguna, bukan denah awal. */
   readonly arranged: boolean;
+  /** Hanya denah kolam: ukuran kolam (panjang ke arah saluran buang), saluran buang, pipa kuras. */
+  readonly pond?: {
+    readonly lengthM: number;
+    readonly widthM: number;
+    readonly depthM: number;
+    readonly channel: readonly { readonly x: number; readonly y: number }[];
+  };
 }
 
 export interface FlowSchematicShape {
@@ -171,13 +178,28 @@ export function pondSchematic(
     .node('pipe', t('PIPA KURAS', 'DRAIN PIPE'), flowOf(result.drainFlowLs, locale), true)
     .link('drain', '')
     .node('outlet', t('SALURAN BUANG', 'OUTFALL'));
-  return finish(
+  const schematic = finish(
     b,
     null,
     t('SK-02 KOLAM', 'SK-02 POND'),
     t('ISI & KURAS', 'FILL & DRAIN'),
     catalogVersionLabel,
   );
+  if (result.layout === null) return schematic;
+  const { main, houses, channel } = result.layout;
+  return {
+    ...schematic,
+    plan: {
+      main,
+      houses,
+      sourceTitle: t('SUMBER AIR', 'WATER SOURCE'),
+      pump: null,
+      mainLabel: pipe(result.inletSize, result.inletFamily),
+      connectionLabel: pipe(result.drainSize, result.drainFamily),
+      arranged: result.arranged,
+      pond: { lengthM: input.lengthM, widthM: input.widthM, depthM: result.depthM, channel },
+    },
+  };
 }
 
 // ── Hidroponik talang pipa ──────────────────────────────────────────────────

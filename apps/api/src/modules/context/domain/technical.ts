@@ -100,6 +100,16 @@ function parametersOf(state: RequirementState): Readonly<Record<string, Technica
   return state.useCase?.kind === 'technical' ? state.useCase.parameters : {};
 }
 
+/** Data yang digambarkan denah: berubah satu saja, denahnya tidak lagi cocok. */
+const LAYOUT_PARAMETERS: readonly ParameterKey[] = [
+  'number_of_connections',
+  'number_of_units',
+  'route_length',
+  'number_of_ponds',
+  'pond_length',
+  'pond_width',
+];
+
 function withParameters(
   state: RequirementState,
   caseId: CaseId,
@@ -115,14 +125,11 @@ function withParameters(
       ? state.useCase.switchOffer
       : undefined;
   // Nilai asumsi dan denah yang diatur pengguna ikut selama kasusnya sama. Denah gugur begitu
-  // jumlah rumah atau panjang jalurnya berubah: gambarnya tidak lagi menggambarkan kebutuhannya.
+  // jumlah rumah, ukuran kolam, atau panjang jalurnya berubah: gambarnya tidak lagi menggambarkan kebutuhannya.
   const same =
     state.useCase?.kind === 'technical' && state.useCase.caseId === caseId ? state.useCase : null;
   const unchanged = (key: ParameterKey) => same?.parameters[key]?.value === parameters[key]?.value;
-  const layout =
-    unchanged('number_of_connections') && unchanged('number_of_units') && unchanged('route_length')
-      ? same?.siteLayout
-      : undefined;
+  const layout = LAYOUT_PARAMETERS.every(unchanged) ? same?.siteLayout : undefined;
   const useCase: TechnicalUseCase = {
     kind: 'technical',
     caseId,

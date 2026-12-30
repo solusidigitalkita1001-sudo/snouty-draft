@@ -4,7 +4,12 @@
  */
 import { describe, expect, it } from 'vitest';
 import { computePond } from '@snouty/engineering';
+import type { FlowSchematic, RequirementState } from '@snouty/shared-types';
+import { arrangeSite } from '../application/analysis.service.js';
+import { emptyRequirementState } from '../../context/domain/requirement-state.factory.js';
+import { flowSchematicFor } from './flow-schematic.js';
 import {
+  pondInputFrom,
   pondAssumptionsFrom,
   pondBomItemsFrom,
   pondHighlights,
@@ -88,5 +93,58 @@ describe('tampilan kolam: penjelasan trace dua bahasa (P15-04b)', () => {
     en.forEach((line, i) => expect(line.reason).not.toBe(id[i]!.reason));
     expect(en[0]!.reason).toContain('Filling flow');
     expect(pondBomItemsFrom(enResult, enTraces, 'en')[0]!.basis).toContain('Inlet pipe');
+  });
+});
+
+describe('denah kolam yang diatur pengguna', () => {
+  const known = (value: number) => ({ value, status: 'known' as const, source: 'user_stated' });
+  const pond = (extra: Record<string, unknown> = {}): RequirementState =>
+    ({
+      ...emptyRequirementState('2026-12-30T00:00:00.000Z'),
+      useCase: {
+        kind: 'technical',
+        caseId: 'fish_pond',
+        parameters: { pond_length: known(6), pond_width: known(4), ...extra },
+      },
+    }) as unknown as RequirementState;
+  const planOf = (state: RequirementState) => {
+    const plan = (flowSchematicFor(state, 'uji', 'id') as FlowSchematic).plan!;
+    return { main: plan.main, houses: plan.houses, channel: plan.pond!.channel };
+  };
+  const routeOf = (state: RequirementState) =>
+    state.useCase?.kind === 'technical' ? state.useCase.parameters['route_length']?.value : null;
+
+  it('disimpan, dipakai menghitung, lalu bisa dikembalikan', () => {
+    const start = pond();
+    const plan = planOf(start);
+    const next = arrangeSite(
+      start,
+      { ...plan, main: [{ x: -15, y: 0 }, ...plan.main.slice(1)] },
+      'id',
+    );
+    expect(computePond(pondInputFrom(next)!)).toMatchObject({ arranged: true, mainLengthM: 25 });
+    // Jarak yang tidak pernah disebut tidak berubah menjadi pernyataan pengguna.
+    expect(routeOf(next)).toBeUndefined();
+    expect(planOf(arrangeSite(next, null, 'id'))).toEqual(plan);
+  });
+
+  it('jarak yang pernah disebut ikut denah dan kembali saat denahnya dikembalikan', () => {
+    const start = pond({ route_length: known(20) });
+    const plan = planOf(start);
+    const next = arrangeSite(
+      start,
+      { ...plan, main: [{ x: -10, y: 0 }, ...plan.main.slice(1)] },
+      'id',
+    );
+    expect(routeOf(next)).toBe(30);
+    expect(routeOf(arrangeSite(next, null, 'id'))).toBe(20);
+  });
+
+  it('denah tanpa saluran buang atau dengan jumlah kolam lain ditolak', () => {
+    const plan = planOf(pond());
+    expect(() => arrangeSite(pond(), { main: plan.main, houses: plan.houses }, 'id')).toThrow();
+    expect(() => arrangeSite(pond({ number_of_ponds: known(2) }), plan, 'id')).toThrow(
+      /Jumlah kolam/,
+    );
   });
 });

@@ -1,13 +1,13 @@
 'use client';
 
 /**
- * Denah cluster berskala meter yang bisa digeser (permintaan pemilik 2026-12-26: "skemanya bisa
+ * Denah cluster atau kolam berskala meter yang bisa digeser (permintaan pemilik 2026-12-26: "skemanya bisa
  * digeser-geser sesuai denah yang dimau"). Panjang pipa di atas gambar ikut berubah saat digeser;
  * ukuran pipa dan daftar belanja menyusul setelah pengguna menghitung ulang.
  *
  * Tanpa `onArrange` gambarnya diam (tautan bagikan, halaman cetak).
  */
-import { measureSitePlan, type SitePlanLayout } from '@snouty/engineering';
+import { measurePondPlan, measureSitePlan, pondDrainMeters } from '@snouty/engineering';
 import type { FlowSitePlan } from '@snouty/shared-types';
 import {
   useEffect,
@@ -28,6 +28,7 @@ import {
   removePoint,
   sameLayout,
   turnSegment,
+  type PlanLayout,
   type PlanTarget,
 } from './arrange-plan';
 import { useContainerWidth } from './fit-width';
@@ -35,7 +36,7 @@ import { schematicCopy } from './schematic-copy';
 import styles from './schematic.module.css';
 
 /** `null` = kembalikan denah awal. Hasilnya `false` bila belum tersimpan atau terhitung. */
-export type ArrangeSite = (layout: SitePlanLayout | null) => Promise<boolean>;
+export type ArrangeSite = (layout: PlanLayout | null) => Promise<boolean>;
 
 const GRID_M = 5;
 const MIN_SCALE = 4;
@@ -43,6 +44,7 @@ const MAX_SCALE = 14;
 /** Batas tombol perbesar. */
 const MAX_ZOOM_SCALE = 28;
 const MAX_CANVAS_PX = 2400;
+const MIN_POND_PX = 34;
 const MAX_HEIGHT_PX = 460;
 const ZOOM_STEP = 1.6;
 /** Ruang tepi dalam piksel: kotak sumber dan rumah tetap utuh walau denahnya dikecilkan. */
@@ -71,12 +73,17 @@ export function SitePlanCanvas({
 }) {
   const locale = useLocale().locale;
   const COPY = schematicCopy(locale).plan;
-  const saved = useMemo<SitePlanLayout>(
-    () => ({ main: plan.main, houses: plan.houses }),
-    [plan.main, plan.houses],
+  const pond = plan.pond;
+  const saved = useMemo<PlanLayout>(
+    () => ({
+      main: plan.main,
+      houses: plan.houses,
+      ...(plan.pond ? { channel: plan.pond.channel } : {}),
+    }),
+    [plan.main, plan.houses, plan.pond],
   );
   const [layout, setLayout] = useState(saved);
-  const [frame, setFrame] = useState(() => frameOf(saved));
+  const [frame, setFrame] = useState(() => frameOf(saved, pond));
   const [zoom, setZoom] = useState(1);
   const [selected, setSelected] = useState<PlanTarget | null>(null);
   const [status, setStatus] = useState<'idle' | 'saving' | 'failed'>('idle');
@@ -85,32 +92,42 @@ export function SitePlanCanvas({
     readonly target: PlanTarget;
     readonly x: number;
     readonly y: number;
-    readonly from: SitePlanLayout;
+    readonly from: PlanLayout;
     moved: boolean;
   } | null>(null);
 
   useEffect(() => {
     setLayout(saved);
-    setFrame(frameOf(saved));
+    setFrame(frameOf(saved, pond));
     setSelected(null);
     setStatus('idle');
-  }, [saved]);
+  }, [saved, pond]);
 
   const editable = onArrange !== undefined && status !== 'saving';
   const dirty = !sameLayout(layout, saved);
-  const measure = measureSitePlan(layout);
+  const pondMeasure = pond
+    ? measurePondPlan({ ...layout, channel: layout.channel ?? pond.channel }, pond)
+    : null;
+  const measure = pondMeasure
+    ? { ...pondMeasure, taps: pondMeasure.inletRuns.map((run) => run.from) }
+    : measureSitePlan(layout);
   const width = containerWidth || FALLBACK_WIDTH;
   const fitScale = Math.min((width - 2 * EDGE_PX) / frame.widthM, MAX_HEIGHT_PX / frame.heightM);
+  // Kolam yang lebih kecil dari ini tidak bisa dipegang jari; denahnya digulir saja.
+  const minScale = pond
+    ? Math.max(MIN_SCALE, MIN_POND_PX / Math.min(pond.widthM, pond.lengthM))
+    : MIN_SCALE;
   const startScale = Math.min(
-    MAX_SCALE,
+    pond ? MAX_ZOOM_SCALE : MAX_SCALE,
     Math.max(
       // Denah tegak tidak boleh mendorong tombolnya keluar layar.
       fitScale,
-      Math.min(MIN_SCALE, MAX_CANVAS_PX / frame.widthM),
+      Math.min(minScale, MAX_CANVAS_PX / frame.widthM),
     ),
   );
   const smallest = Math.min(startScale, fitScale);
   const largest = Math.max(startScale, MAX_ZOOM_SCALE);
+  // Kolam kecil boleh digambar lebih besar dari cluster supaya kolamnya terbaca.
   const scale = Math.min(largest, Math.max(smallest, startScale * zoom));
   const canvasWidth = Math.max(width, frame.widthM * scale + 2 * EDGE_PX);
   const canvasHeight = frame.heightM * scale + 2 * EDGE_PX;
@@ -142,9 +159,9 @@ export function SitePlanCanvas({
     `${value.toLocaleString(locale === 'en' ? 'en-US' : 'id-ID', { maximumFractionDigits: 1 })} m`;
 
   /** Perubahan yang sudah selesai: bingkai gambar menyesuaikan, supaya tidak ada yang keluar. */
-  const settle = (next: SitePlanLayout) => {
+  const settle = (next: PlanLayout) => {
     setLayout(next);
-    setFrame(frameOf(next));
+    setFrame(frameOf(next, pond));
     setStatus('idle');
   };
 
@@ -200,13 +217,22 @@ export function SitePlanCanvas({
           },
         }
       : {};
+  const pondSize = pond ? `${metres(pond.widthM).replace(' m', '')} × ${metres(pond.lengthM)}` : '';
+  const pondWidth = (pond?.widthM ?? 0) * scale;
+  const pondLength = (pond?.lengthM ?? 0) * scale;
+  const line = (from: PlanLayout['main'][number], to: PlanLayout['main'][number]) => ({
+    x1: px(from.x),
+    y1: py(from.y),
+    x2: px(to.x),
+    y2: py(to.y),
+  });
   const className = (target: PlanTarget) =>
     [
       editable ? styles.planMovable : '',
       editable && isSame(selected, target) ? styles.planSelected : '',
     ].join(' ');
 
-  const save = (next: SitePlanLayout | null) => {
+  const save = (next: PlanLayout | null) => {
     if (onArrange === undefined) return;
     setSelected(null);
     setStatus('saving');
@@ -229,20 +255,44 @@ export function SitePlanCanvas({
   return (
     <>
       <dl className={styles.planFacts} aria-live="polite">
-        <div>
-          <dt>{COPY.main}</dt>
-          <dd>
-            {metres(measure.mainLengthM)}
-            <span>{dirty ? COPY.sizePending : plan.mainLabel}</span>
-          </dd>
-        </div>
-        <div>
-          <dt>{COPY.connections(layout.houses.length)}</dt>
-          <dd>
-            {metres(measure.connectionTotalM)}
-            <span>{dirty ? COPY.sizePending : plan.connectionLabel}</span>
-          </dd>
-        </div>
+        {pond && pondMeasure ? (
+          <>
+            {/* Ukurannya dari debit, jadi tidak berubah saat digeser. */}
+            <div>
+              <dt>{COPY.pondInlet}</dt>
+              <dd>
+                {metres(pondMeasure.mainLengthM + pondMeasure.connectionTotalM)}
+                <span>{plan.mainLabel}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>{COPY.pondDrain}</dt>
+              <dd>
+                {metres(
+                  pondDrainMeters(layout.houses.length, pond.depthM, pondMeasure.drainTotalM),
+                )}
+                <span>{plan.connectionLabel}</span>
+              </dd>
+            </div>
+          </>
+        ) : (
+          <>
+            <div>
+              <dt>{COPY.main}</dt>
+              <dd>
+                {metres(measure.mainLengthM)}
+                <span>{dirty ? COPY.sizePending : plan.mainLabel}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>{COPY.connections(layout.houses.length)}</dt>
+              <dd>
+                {metres(measure.connectionTotalM)}
+                <span>{dirty ? COPY.sizePending : plan.connectionLabel}</span>
+              </dd>
+            </div>
+          </>
+        )}
         {plan.pump !== null && (
           <div>
             <dt>{COPY.pump}</dt>
@@ -252,7 +302,9 @@ export function SitePlanCanvas({
       </dl>
 
       <div className={styles.planZoom}>
-        {onArrange !== undefined && <p className={styles.moveHint}>{COPY.hint}</p>}
+        {onArrange !== undefined && (
+          <p className={styles.moveHint}>{pond ? COPY.pondHint : COPY.hint}</p>
+        )}
         <button
           type="button"
           className={styles.moveBarButton}
@@ -302,31 +354,123 @@ export function SitePlanCanvas({
             <rect width={canvasWidth} height={canvasHeight} className={styles.canvasBg} />
             <rect width={canvasWidth} height={canvasHeight} fill="url(#snouty-plan-grid)" />
 
-            {layout.houses.map((point, index) => (
+            {pond && layout.channel && (
+              <g
+                className={className({ kind: 'channel', index: 0 })}
+                {...interactive({ kind: 'channel', index: 0 }, COPY.channel)}
+              >
+                {layout.channel.slice(1).map((to, index) => (
+                  <g key={`channel-${index}`}>
+                    <line
+                      {...line(layout.channel![index]!, to)}
+                      className={styles.planHit}
+                      strokeWidth="26"
+                    />
+                    <line
+                      {...line(layout.channel![index]!, to)}
+                      className={styles.planChannel}
+                      strokeWidth="10"
+                    />
+                  </g>
+                ))}
+                <text
+                  x={px((layout.channel[0]!.x + layout.channel[layout.channel.length - 1]!.x) / 2)}
+                  y={
+                    py((layout.channel[0]!.y + layout.channel[layout.channel.length - 1]!.y) / 2) +
+                    24
+                  }
+                  textAnchor="middle"
+                  className={styles.planNumber}
+                >
+                  {COPY.channel}
+                </text>
+              </g>
+            )}
+
+            {pond &&
+              layout.houses.map((point, index) => {
+                const target = { kind: 'house', index } as const;
+                return (
+                  <g
+                    key={`pond-${index}`}
+                    className={className(target)}
+                    {...interactive(target, COPY.pond(index + 1))}
+                  >
+                    <rect
+                      x={px(point.x) - pondWidth / 2}
+                      y={py(point.y) - pondLength / 2}
+                      width={pondWidth}
+                      height={pondLength}
+                      rx="4"
+                      className={styles.planPond}
+                    />
+                    {pondWidth >= 24 && pondLength >= 24 && (
+                      <text
+                        x={px(point.x) - pondWidth / 2 + 6}
+                        y={py(point.y) - pondLength / 2 + 17}
+                        className={styles.planNumber}
+                      >
+                        {index + 1}
+                      </text>
+                    )}
+                    {pondWidth >= 84 && pondLength >= 84 && (
+                      <text
+                        x={px(point.x) - pondWidth / 2 + 6}
+                        y={py(point.y) - pondLength / 2 + 32}
+                        className={styles.planSize}
+                      >
+                        {pondSize}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+
+            {pondMeasure?.drainRuns.map((run, index) => (
+              <g key={`drain-${index}`} className={styles.planTap}>
+                <line {...line(run.from, run.to)} className={styles.planDrain} strokeWidth="4" />
+                <circle
+                  cx={px(run.from.x)}
+                  cy={py(run.from.y)}
+                  r="5"
+                  className={styles.planStandpipe}
+                />
+              </g>
+            ))}
+            {pondMeasure?.inletRuns.map((run, index) => (
               <line
-                key={`run-${index}`}
-                x1={px(point.x)}
-                y1={py(point.y)}
-                x2={px(measure.taps[index]!.x)}
-                y2={py(measure.taps[index]!.y)}
-                className={styles.pipeFixture}
+                key={`inlet-${index}`}
+                {...line(run.from, run.to)}
+                className={[styles.pipeMain, styles.planTap].join(' ')}
                 strokeWidth="3"
               />
             ))}
 
+            {!pond &&
+              layout.houses.map((point, index) => (
+                <line
+                  key={`run-${index}`}
+                  x1={px(point.x)}
+                  y1={py(point.y)}
+                  x2={px(measure.taps[index]!.x)}
+                  y2={py(measure.taps[index]!.y)}
+                  className={styles.pipeFixture}
+                  strokeWidth="3"
+                />
+              ))}
+
             {layout.main.slice(1).map((to, index) => {
               const from = layout.main[index]!;
               const target = { kind: 'segment', index } as const;
-              const line = { x1: px(from.x), y1: py(from.y), x2: px(to.x), y2: py(to.y) };
               return (
                 <g
                   key={`segment-${index}`}
                   className={className(target)}
                   {...interactive(target, COPY.segment(index + 1))}
                 >
-                  <line {...line} className={styles.planHit} strokeWidth="22" />
+                  <line {...line(from, to)} className={styles.planHit} strokeWidth="22" />
                   <line
-                    {...line}
+                    {...line(from, to)}
                     className={[styles.pipeMain, styles.planPipe].join(' ')}
                     strokeWidth="4"
                   />
@@ -345,31 +489,32 @@ export function SitePlanCanvas({
               />
             ))}
 
-            {layout.houses.map((point, index) => {
-              const target = { kind: 'house', index } as const;
-              const [cx, cy] = [px(point.x), py(point.y)];
-              return (
-                <g
-                  key={`house-${index}`}
-                  className={className(target)}
-                  {...interactive(target, COPY.house(index + 1))}
-                >
-                  <rect
-                    x={cx - house / 2}
-                    y={cy - house / 2}
-                    width={house}
-                    height={house}
-                    rx="4"
-                    className={styles.fixtureBox}
-                  />
-                  {numbered && (
-                    <text x={cx} y={cy + 4} textAnchor="middle" className={styles.planNumber}>
-                      {index + 1}
-                    </text>
-                  )}
-                </g>
-              );
-            })}
+            {!pond &&
+              layout.houses.map((point, index) => {
+                const target = { kind: 'house', index } as const;
+                const [cx, cy] = [px(point.x), py(point.y)];
+                return (
+                  <g
+                    key={`house-${index}`}
+                    className={className(target)}
+                    {...interactive(target, COPY.house(index + 1))}
+                  >
+                    <rect
+                      x={cx - house / 2}
+                      y={cy - house / 2}
+                      width={house}
+                      height={house}
+                      rx="4"
+                      className={styles.fixtureBox}
+                    />
+                    {numbered && (
+                      <text x={cx} y={cy + 4} textAnchor="middle" className={styles.planNumber}>
+                        {index + 1}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
 
             {editable &&
               layout.main.slice(1).map((point, i) => {
@@ -385,6 +530,28 @@ export function SitePlanCanvas({
                       cx={px(point.x)}
                       cy={py(point.y)}
                       r="8"
+                      className={styles.junction}
+                      strokeWidth="3"
+                    />
+                  </g>
+                );
+              })}
+
+            {editable &&
+              pond &&
+              layout.channel?.map((point, index) => {
+                const target = { kind: 'channelPoint', index } as const;
+                return (
+                  <g
+                    key={`channel-point-${index}`}
+                    className={className(target)}
+                    {...interactive(target, COPY.channelPoint(index + 1))}
+                  >
+                    <circle cx={px(point.x)} cy={py(point.y)} r="15" className={styles.planHit} />
+                    <circle
+                      cx={px(point.x)}
+                      cy={py(point.y)}
+                      r="7"
                       className={styles.junction}
                       strokeWidth="3"
                     />
@@ -436,7 +603,7 @@ export function SitePlanCanvas({
       {onArrange !== undefined && (
         <div className={styles.planBar}>
           {status === 'saving' ? (
-            <span role="status">{COPY.saving}</span>
+            <span role="status">{pond ? COPY.pondSaving : COPY.saving}</span>
           ) : (
             <>
               {selected?.kind === 'segment' && (

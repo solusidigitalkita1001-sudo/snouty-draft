@@ -16,7 +16,7 @@ import type {
 
 import { apiFetch, authHeaders } from '../auth/session';
 import { devicePlaceHeaders } from '../onboarding/device-place';
-import type { SitePlanLayout } from '@snouty/engineering';
+import type { PlanLayout } from '../schematic/arrange-plan';
 import type { Locale } from '@snouty/shared-types';
 
 const BASE = '/api/v1';
@@ -376,10 +376,10 @@ export async function patchRequirement(
   return ((await response.json()) as { state: RequirementState }).state;
 }
 
-/** Simpan denah cluster (`null` = denah awal); hasilnya kebutuhan terbaru, `null` bila ditolak. */
+/** Simpan denah cluster atau kolam (`null` = denah awal); hasilnya kebutuhan terbaru, `null` bila ditolak. */
 export async function saveSiteLayout(
   conversationId: string,
-  layout: SitePlanLayout | null,
+  layout: PlanLayout | null,
 ): Promise<RequirementState | null> {
   const response = await apiFetch(
     `${BASE}/conversations/${encodeURIComponent(conversationId)}/site-layout`,

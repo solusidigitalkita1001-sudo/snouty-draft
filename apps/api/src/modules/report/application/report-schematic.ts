@@ -7,7 +7,7 @@
  * setiap label, ukuran, dan elevasi berasal dari topologi skema yang dibekukan ke payload.
  * **Fungsi murni:** topologi masuk, string SVG keluar; setiap teks di-escape.
  */
-import { measureSitePlan } from '@snouty/engineering';
+import { measurePondPlan, measureSitePlan, pondDrainMeters } from '@snouty/engineering';
 import {
   isFlowSchematic,
   type AnySchematic,
@@ -32,6 +32,8 @@ export interface SchematicColors {
   readonly gridLine: string;
   readonly floorLine: string;
   readonly nodeBorder: string;
+  /** Air kolam. */
+  readonly water: string;
 }
 
 /** Lebar gambar di halaman A4 (kolom isi ±184 mm); tinggi mengikuti isi. */
@@ -51,7 +53,10 @@ export function renderSchematicSvg(
   colors: SchematicColors,
 ): string {
   if (!isFlowSchematic(schematic)) return buildingSvg(schematic, locale, colors);
-  return schematic.plan ? planSvg(schematic.plan, colors) : flowSvg(schematic, colors);
+  if (!schematic.plan) return flowSvg(schematic, colors);
+  return schematic.plan.pond
+    ? pondPlanSvg(schematic.plan, schematic.plan.pond, locale, colors)
+    : planSvg(schematic.plan, colors);
 }
 
 // ── Skema bangunan (lantai per lantai) — metrik dari `schematic-view.tsx` ──
@@ -239,21 +244,129 @@ function flowSvg(schematic: FlowSchematic, c: SchematicColors): string {
 const PLAN_MARGIN_M = 8;
 const PLAN_MAX_HEIGHT = 560;
 const PLAN_LABEL_BAND = 30;
+const POND_MARGIN_M = 4;
+
+const planMetres = (value: number) => `${String(Math.round(value * 10) / 10).replace('.', ',')} m`;
+
+/** Skala dan letak denah di kanvas laporan. */
+function planFrame(points: FlowSitePlan['main'], marginM: number) {
+  const xs = points.map((p) => p.x);
+  const ys = points.map((p) => p.y);
+  const [minX, minY] = [Math.min(...xs), Math.min(...ys)];
+  const widthM = Math.max(...xs) - minX + 2 * marginM;
+  const heightM = Math.max(...ys) - minY + 2 * marginM;
+  const scale = Math.min(CANVAS_WIDTH / widthM, PLAN_MAX_HEIGHT / heightM);
+  const offsetX = (CANVAS_WIDTH - widthM * scale) / 2;
+  return {
+    scale,
+    x: (value: number) => (value - minX + marginM) * scale + offsetX,
+    y: (value: number) => (value - minY + marginM) * scale + PLAN_LABEL_BAND,
+    height: heightM * scale + PLAN_LABEL_BAND,
+  };
+}
+
+function planSource(
+  plan: FlowSitePlan,
+  x: (value: number) => number,
+  y: (value: number) => number,
+  c: SchematicColors,
+): string {
+  const source = plan.main[0]!;
+  const width = Math.max(44, plan.sourceTitle.length * 7 + 14);
+  // Sumber di tepi gambar: kotaknya digeser ke dalam supaya tulisannya utuh.
+  const left = Math.min(CANVAS_WIDTH - width - 4, Math.max(4, x(source.x) - width / 2));
+  return (
+    `<rect x="${n(left)}" y="${n(y(source.y) - 12)}" width="${n(width)}" height="24" rx="4" fill="${c.surface}" stroke="${c.ink}" stroke-width="2"/>` +
+    text(left + 7, y(source.y) + 4, plan.sourceTitle, MONO, 10.5, c.ink, 500)
+  );
+}
+
+/** Denah kolam: kolam sesuai ukurannya, pipa masuk, dan pipa kuras ke saluran buangnya. */
+function pondPlanSvg(
+  plan: FlowSitePlan,
+  pond: NonNullable<FlowSitePlan['pond']>,
+  locale: Locale,
+  c: SchematicColors,
+): string {
+  const [halfW, halfL] = [pond.widthM / 2, pond.lengthM / 2];
+  const points = [
+    ...plan.main,
+    ...pond.channel,
+    ...plan.houses.flatMap((h) => [
+      { x: h.x - halfW, y: h.y - halfL },
+      { x: h.x + halfW, y: h.y + halfL },
+    ]),
+  ];
+  const { x, y, scale, height } = planFrame(points, POND_MARGIN_M);
+  const measure = measurePondPlan({ ...plan, channel: pond.channel }, pond);
+  const run = (
+    from: { readonly x: number; readonly y: number },
+    to: { readonly x: number; readonly y: number },
+    stroke: string,
+    width: number,
+  ) => line(x(from.x), y(from.y), x(to.x), y(to.y), stroke, width);
+  const chain = (path: FlowSitePlan['main'], stroke: string, width: number) =>
+    path
+      .slice(1)
+      .map((to, i) => run(path[i]!, to, stroke, width))
+      .join('');
+  const en = locale === 'en';
+  const channelLabelY =
+    (y(pond.channel[0]!.y) + y(pond.channel[pond.channel.length - 1]!.y)) / 2 + 20;
+  const drainM = pondDrainMeters(plan.houses.length, pond.depthM, measure.drainTotalM);
+  const ponds = plan.houses
+    .map(
+      (h, i) =>
+        `<rect x="${n(x(h.x - halfW))}" y="${n(y(h.y - halfL))}" width="${n(pond.widthM * scale)}" height="${n(pond.lengthM * scale)}" rx="3" fill="${c.water}" fill-opacity="0.26" stroke="${c.water}" stroke-width="1.5"/>` +
+        (pond.widthM * scale >= 16
+          ? text(x(h.x - halfW) + 4, y(h.y - halfL) + 13, String(i + 1), MONO, 10, c.ink)
+          : ''),
+    )
+    .join('');
+  return svg(
+    CANVAS_WIDTH,
+    height,
+    c,
+    '',
+    text(
+      14,
+      20,
+      `${en ? 'Inlet pipe' : 'Pipa masuk'} ${plan.mainLabel} · ${planMetres(measure.mainLengthM + measure.connectionTotalM)}`,
+      MONO,
+      10.5,
+      c.actionText,
+      500,
+    ) +
+      text(
+        CANVAS_WIDTH / 2,
+        20,
+        `${en ? 'Drain pipe' : 'Pipa kuras'} ${plan.connectionLabel} · ${planMetres(drainM)}`,
+        MONO,
+        10.5,
+        c.muted,
+      ) +
+      chain(pond.channel, c.nodeBorder, 8) +
+      text(
+        (x(pond.channel[0]!.x) + x(pond.channel[pond.channel.length - 1]!.x)) / 2 - 40,
+        channelLabelY,
+        en ? 'Discharge channel' : 'Saluran buang',
+        MONO,
+        10,
+        c.muted,
+      ) +
+      ponds +
+      measure.drainRuns.map((r) => run(r.from, r.to, c.muted, 3)).join('') +
+      measure.inletRuns.map((r) => run(r.from, r.to, c.pipeMain, 2.5)).join('') +
+      chain(plan.main, c.pipeMain, 4) +
+      planSource(plan, x, y, c),
+  );
+}
 
 function planSvg(plan: FlowSitePlan, c: SchematicColors): string {
   const points = [...plan.main, ...plan.houses];
-  const xs = points.map((p) => p.x);
-  const ys = points.map((p) => p.y);
-  const widthM = Math.max(...xs) - Math.min(...xs) + 2 * PLAN_MARGIN_M;
-  const heightM = Math.max(...ys) - Math.min(...ys) + 2 * PLAN_MARGIN_M;
-  const scale = Math.min(CANVAS_WIDTH / widthM, PLAN_MAX_HEIGHT / heightM);
-  const offsetX = (CANVAS_WIDTH - widthM * scale) / 2;
-  const x = (value: number) => (value - Math.min(...xs) + PLAN_MARGIN_M) * scale + offsetX;
-  const y = (value: number) => (value - Math.min(...ys) + PLAN_MARGIN_M) * scale + PLAN_LABEL_BAND;
-  const height = heightM * scale + PLAN_LABEL_BAND;
+  const { x, y, scale, height } = planFrame(points, PLAN_MARGIN_M);
   const house = Math.min(30, Math.max(7, 4.6 * scale));
   const { taps, mainLengthM, connectionTotalM } = measureSitePlan(plan);
-  const metres = (value: number) => `${String(Math.round(value * 10) / 10).replace('.', ',')} m`;
 
   const runs = plan.houses
     .map((h, i) => line(x(h.x), y(h.y), x(taps[i]!.x), y(taps[i]!.y), c.pipeFixture, 2))
@@ -272,18 +385,16 @@ function planSvg(plan: FlowSitePlan, c: SchematicColors): string {
           : ''),
     )
     .join('');
-  const source = plan.main[0]!;
-  const sourceWidth = Math.max(44, plan.sourceTitle.length * 7 + 14);
   return svg(
     CANVAS_WIDTH,
     height,
     c,
     '',
-    text(14, 20, `${plan.mainLabel} · ${metres(mainLengthM)}`, MONO, 10.5, c.actionText, 500) +
+    text(14, 20, `${plan.mainLabel} · ${planMetres(mainLengthM)}`, MONO, 10.5, c.actionText, 500) +
       text(
         CANVAS_WIDTH / 2,
         20,
-        `${plan.connectionLabel} · ${metres(connectionTotalM)}`,
+        `${plan.connectionLabel} · ${planMetres(connectionTotalM)}`,
         MONO,
         10.5,
         c.muted,
@@ -291,16 +402,7 @@ function planSvg(plan: FlowSitePlan, c: SchematicColors): string {
       runs +
       main +
       houses +
-      `<rect x="${n(x(source.x) - sourceWidth / 2)}" y="${n(y(source.y) - 12)}" width="${n(sourceWidth)}" height="24" rx="4" fill="${c.surface}" stroke="${c.ink}" stroke-width="2"/>` +
-      text(
-        x(source.x) - sourceWidth / 2 + 7,
-        y(source.y) + 4,
-        plan.sourceTitle,
-        MONO,
-        10.5,
-        c.ink,
-        500,
-      ),
+      planSource(plan, x, y, c),
   );
 }
 

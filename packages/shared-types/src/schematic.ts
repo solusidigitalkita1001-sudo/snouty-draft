@@ -116,6 +116,13 @@ export interface FlowSitePlan {
   readonly connectionLabel: string;
   /** Sudah diatur pengguna, bukan denah awal. */
   readonly arranged: boolean;
+  /** Hanya denah kolam: ukuran kolam (panjang ke arah saluran buang), saluran buang, pipa kuras. */
+  readonly pond?: {
+    readonly lengthM: number;
+    readonly widthM: number;
+    readonly depthM: number;
+    readonly channel: readonly { readonly x: number; readonly y: number }[];
+  };
 }
 
 export interface FlowSchematic {

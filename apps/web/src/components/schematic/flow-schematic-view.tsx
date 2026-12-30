@@ -179,17 +179,30 @@ export function FlowSchematicView({
       )}
 
       <div className={styles.legend}>
-        {COPY.flowLegend.map((item) => (
-          <span key={item.role} className={styles.legendItem}>
-            <span
-              className={[
-                styles.legendSwatch,
-                swatchClass(item.role as 'main' | 'branch' | 'fixture_connection'),
-              ].join(' ')}
-            />
-            {item.label}
-          </span>
-        ))}
+        {schematic.plan?.pond
+          ? (
+              [
+                [COPY.plan.pondInlet, styles.swatchMain],
+                [COPY.plan.pondDrain, styles.swatchDrain],
+                [COPY.plan.channel, styles.swatchChannel],
+              ] as const
+            ).map(([label, swatch]) => (
+              <span key={label} className={styles.legendItem}>
+                <span className={[styles.legendSwatch, swatch].join(' ')} />
+                {label}
+              </span>
+            ))
+          : COPY.flowLegend.map((item) => (
+              <span key={item.role} className={styles.legendItem}>
+                <span
+                  className={[
+                    styles.legendSwatch,
+                    swatchClass(item.role as 'main' | 'branch' | 'fixture_connection'),
+                  ].join(' ')}
+                />
+                {item.label}
+              </span>
+            ))}
       </div>
 
       {/* Invarian S-1 — catatan kedua, juga tanpa syarat. */}

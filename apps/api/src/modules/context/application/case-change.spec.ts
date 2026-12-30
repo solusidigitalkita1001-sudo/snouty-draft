@@ -6,7 +6,7 @@ import { withCompleteness } from '../domain/completeness.js';
 import { mergeRequirement, type FieldUpdate } from '../domain/context-merger.js';
 import { emptyRequirementState } from '../domain/requirement-state.factory.js';
 import { tankChangeOf } from '../domain/tank-change.js';
-import { runUnderstanding } from './message-pipeline.js';
+import { optionalQuestionCard, runUnderstanding } from './message-pipeline.js';
 
 const T0 = '2026-12-29T00:00:00.000Z';
 const stated = (path: FieldUpdate['path'], value: unknown): FieldUpdate => ({
@@ -57,6 +57,25 @@ const turn = async (
   };
 };
 const standOf = (state: RequirementState) => state.assumptionOverrides?.['TANK_STAND_1M'];
+
+describe('pertanyaan tambahan cukup sekali (uji tim 2026-12-30)', () => {
+  const ids = (card: ReturnType<typeof optionalQuestionCard>) =>
+    card?.kind === 'clarification' ? card.questions.map((q) => q.id) : [];
+  const change = (path: FieldUpdate['path'], value: unknown) =>
+    withCompleteness(mergeRequirement(house, [stated(path, value)], T0).state);
+
+  it('sebelum ada hitungan ditanyakan; sesudahnya ubahan tidak menanyakannya lagi', () => {
+    const more = change('fixtures.bathrooms', 4);
+    expect(ids(optionalQuestionCard(more, 'id', null))).toContain('fixtures.basins');
+    expect(optionalQuestionCard(more, 'id', house)).toBeNull();
+  });
+
+  it('hal yang baru muncul karena ubahannya tetap ditanyakan', () => {
+    expect(ids(optionalQuestionCard(change('water.source', 'pump'), 'id', house))).toEqual([
+      'water.wellDepthM',
+    ]);
+  });
+});
 
 describe('toren yang dinaikkan atau dipindah', () => {
   it('tinggi yang ditetapkan menjadi dudukan di atas atap dan dihitung ulang', async () => {

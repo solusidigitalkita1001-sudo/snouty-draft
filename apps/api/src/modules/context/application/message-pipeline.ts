@@ -670,7 +670,11 @@ export async function runUnderstanding(
     // Kalimat pembuka kasus hanya di giliran pertama; giliran berikutnya langsung data + pertanyaan.
     const firstTurn = input.state.useCase?.kind !== 'technical' || caseSwitch?.kind === 'switch';
     const card = technicalFollowUp(applied.state, locale);
-    const questions = technicalQuestionCard(applied.state, locale);
+    const questions = optionalQuestionCard(
+      applied.state,
+      locale,
+      input.solution ? input.state : null,
+    );
     // Data yang saling bertentangan ditanyakan balik lebih dulu — sebelum panduan dan tombol hitung.
     const issues = technicalInputIssues(applied.state, locale);
     // Permintaan menghitung yang memang membuat kasusnya lengkap: hitungannya dijalankan di
@@ -1237,7 +1241,10 @@ ${sentences}`
         : { text: fallback };
     events.push({ type: 'token', text: written.text });
   }
-  const refinement = card?.kind === 'cta' ? technicalQuestionCard(merged, locale) : null;
+  const refinement =
+    card?.kind === 'cta'
+      ? optionalQuestionCard(merged, locale, input.solution ? input.state : null)
+      : null;
   if (refinement) events.push({ type: 'card', card: refinement });
   if (card && !repeatedHandoff) events.push({ type: 'card', card });
 
@@ -1727,6 +1734,33 @@ export function technicalQuestionCard(
   if (caseProfile(state.useCase.caseId).calculatorStatus !== 'available') return null;
   const { card } = planTechnicalClarification(state, locale);
   return card.length > 0 ? { kind: 'clarification', questions: card } : null;
+}
+
+/**
+ * Pertanyaan tambahan cukup sekali, di hitungan pertama (keputusan pemilik 2026-12-30: "tambah 1
+ * kamar mandi" dibalas dengan pertanyaan wastafel dan keran yang sama lagi). `computedFrom` =
+ * kebutuhan sebelum giliran ini bila solusinya sudah pernah dihitung: yang ditanya hanya hal yang
+ * baru muncul karena ubahannya, misalnya kedalaman sumur setelah sumbernya diganti ke pompa.
+ */
+export function optionalQuestionCard(
+  state: RequirementState,
+  locale: Locale,
+  computedFrom: RequirementState | null,
+): AssistantCard | null {
+  const card = technicalQuestionCard(state, locale);
+  if (computedFrom === null || card?.kind !== 'clarification') return card;
+  const before = technicalQuestionCard(computedFrom, locale);
+  const offered = new Set(
+    before?.kind === 'clarification' ? before.questions.map((question) => question.id) : [],
+  );
+  // Kasusnya berganti (rumah → kolam): semua pertanyaannya memang baru.
+  if (caseKeyOf(state) !== caseKeyOf(computedFrom)) return card;
+  const questions = card.questions.filter((question) => !offered.has(question.id));
+  return questions.length > 0 ? { ...card, questions } : null;
+}
+
+function caseKeyOf(state: RequirementState): string {
+  return state.useCase?.kind === 'technical' ? state.useCase.caseId : (state.useCase?.kind ?? '');
 }
 
 /**

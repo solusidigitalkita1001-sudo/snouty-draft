@@ -6,6 +6,7 @@
 import {
   applyAssumption,
   assumptionDescription,
+  isPondPlan,
   type PondInput,
   type PondResult,
 } from '@snouty/engineering';
@@ -53,6 +54,7 @@ export function pondInputFrom(state: RequirementState): PondInput | null {
   const ponds = numberOf(p['number_of_ponds']);
   const fillTimeHours = numberOf(p['fill_time_hours']);
   const routeLengthM = numberOf(p['route_length']);
+  const layout = state.useCase.siteLayout;
   return {
     lengthM,
     widthM,
@@ -60,6 +62,9 @@ export function pondInputFrom(state: RequirementState): PondInput | null {
     ...(ponds !== undefined ? { ponds: Math.max(1, Math.round(ponds)) } : {}),
     ...(fillTimeHours !== undefined ? { fillTimeHours } : {}),
     ...(routeLengthM !== undefined ? { routeLengthM } : {}),
+    ...(layout !== undefined && isPondPlan(layout)
+      ? { plan: { main: layout.main, houses: layout.houses, channel: layout.channel } }
+      : {}),
   };
 }
 
@@ -182,7 +187,9 @@ export function pondAssumptionsFrom(
         ? 'fill_time_hours'
         : parameter === 'pond_depth'
           ? 'pond_depth'
-          : 'pond_length';
+          : parameter === 'number_of_ponds'
+            ? 'number_of_ponds'
+            : 'pond_length';
   return [
     {
       text:

@@ -246,6 +246,8 @@ export {
   tapSegment,
 } from './site-plan.js';
 export type { PlanPoint, SitePlanLayout, SitePlanMeasure } from './site-plan.js';
+export { isPondPlan, MAX_PLAN_PONDS, measurePondPlan, pondDrainMeters } from './pond-plan.js';
+export type { PipeRun, PondPlanLayout, PondPlanMeasure, PondSize } from './pond-plan.js';
 export { BuildingOccupancyUnknownError, computeBuildingWater } from './compute-building.js';
 export { computeHouseDrainage } from './compute-house-waste.js';
 export type {

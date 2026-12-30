@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { computePond } from './compute-pond.js';
+import { measurePondPlan } from './pond-plan.js';
 
 describe('computePond', () => {
   const r = computePond({ lengthM: 4, widthM: 4 });
@@ -46,5 +47,76 @@ describe('computePond', () => {
     expect(given.volumeM3).toBe(76.8);
     expect(given.bom.find((l) => l.item === 'Tee')?.quantity).toBe(3);
     expect(given.designFlowLs).toBeGreaterThan(r.designFlowLs);
+  });
+});
+
+describe('denah kolam (uji tim 2026-12-30)', () => {
+  const rods = (r: ReturnType<typeof computePond>, item: string) =>
+    r.bom.find((line) => line.item === item)?.quantity;
+
+  it('satu kolam: denah awal memberi panjang yang sama dengan hitungan sebelumnya', () => {
+    const r = computePond({ lengthM: 4, widthM: 4 });
+    const m = measurePondPlan(r.layout!, { lengthM: 4, widthM: 4, depthM: 1 });
+    expect(m).toMatchObject({
+      mainLengthM: 10,
+      connectionTotalM: 2,
+      drainTotalM: 3,
+      approachM: 10,
+      bends: 0,
+    });
+    expect(rods(r, 'Pipa PVC AW')).toBe(3);
+  });
+
+  it('beberapa kolam: pipa masuk sampai ke kolam terakhir, bukan berhenti di yang pertama', () => {
+    const r = computePond({ lengthM: 6, widthM: 4, ponds: 5, routeLengthM: 10 });
+    expect(r.mainLengthM).toBe(30);
+    expect(rods(r, 'Pipa PVC AW')).toBe(10);
+    expect(r.appliedAssumptionIds).toContain('POND_GAP_1M');
+  });
+
+  it('terlalu banyak untuk digambar: tetap dihitung dengan panjang deretnya', () => {
+    const r = computePond({ lengthM: 6, widthM: 4, ponds: 41, routeLengthM: 10 });
+    expect(r.layout).toBeNull();
+    expect(r.mainLengthM).toBe(210);
+  });
+
+  it('denah yang digeser menentukan bahannya; anggapan letaknya gugur', () => {
+    const start = computePond({ lengthM: 4, widthM: 4 }).layout!;
+    const plan = {
+      ...start,
+      main: [
+        { x: 0, y: 0 },
+        { x: 0, y: -20 },
+        { x: 10, y: -20 },
+      ],
+      channel: start.channel.map((p) => ({ x: p.x, y: p.y + 10 })),
+    };
+    const r = computePond({ lengthM: 4, widthM: 4, plan });
+    // Turunan terpendek kini dari sumbernya: 8 m ke tepi kiri, 2 m ke bawah.
+    expect(measurePondPlan(plan, { lengthM: 4, widthM: 4, depthM: 1 }).connectionTotalM).toBe(8.2);
+    expect(r).toMatchObject({ arranged: true, mainLengthM: 30 });
+    expect(rods(r, 'Pipa PVC AW')).toBe(10);
+    expect(rods(r, 'Pipa PVC D')).toBe(4);
+    expect(r.bom.find((l) => l.item === 'Elbow 90°')?.quantity).toBe(4);
+    expect(r.appliedAssumptionIds).not.toContain('POND_INLET_ROUTE_10M');
+    // Ukurannya dari debit, bukan dari letak.
+    expect(r.inletSize).toBe(computePond({ lengthM: 4, widthM: 4 }).inletSize);
+  });
+
+  it('jumlah kolam di denah tidak cocok: denah awal yang dipakai', () => {
+    const plan = computePond({ lengthM: 4, widthM: 4 }).layout!;
+    expect(computePond({ lengthM: 4, widthM: 4, ponds: 2, plan }).arranged).toBe(false);
+  });
+
+  it('pipa yang melewati kolam tidak butuh turunan', () => {
+    const start = computePond({ lengthM: 4, widthM: 4 }).layout!;
+    const plan = {
+      ...start,
+      main: [
+        { x: 0, y: 4 },
+        { x: 20, y: 4 },
+      ],
+    };
+    expect(measurePondPlan(plan, { lengthM: 4, widthM: 4, depthM: 1 }).connectionTotalM).toBe(0);
   });
 });

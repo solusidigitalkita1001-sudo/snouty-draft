@@ -1,5 +1,5 @@
 /** Denah cluster yang bisa digeser (permintaan pemilik 2026-12-26). */
-import { computeNetwork, networkSchematic } from '@snouty/engineering';
+import { computeNetwork, computePond, networkSchematic, pondSchematic } from '@snouty/engineering';
 import type { FlowSchematic } from '@snouty/shared-types';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
@@ -58,5 +58,47 @@ describe('SitePlanCanvas', () => {
     expect(out.disabled).toBe(false);
     for (let i = 0; i < 6 && !out.disabled; i += 1) fireEvent.click(out);
     expect(out.disabled).toBe(true);
+  });
+});
+
+describe('denah kolam (uji tim 2026-12-30)', () => {
+  const pond = (ponds = 1) => {
+    const input = { lengthM: 6, widthM: 4, ponds };
+    return pondSchematic(input, computePond(input), 'x', 'id') as FlowSchematic;
+  };
+
+  it('kolam, pipa, dan saluran buangnya tergambar; panjangnya sama dengan daftar bahan', () => {
+    render(<SchematicView schematic={pond(3)} onArrange={vi.fn()} />);
+    for (const name of ['Kolam 1', 'Kolam 3', 'Saluran buang', 'Jalur pipa 1']) {
+      expect(screen.getByRole('button', { name })).toBeTruthy();
+    }
+    // 10 m ke kolam pertama + 2 × 5 m + 3 × 2 m turunan.
+    expect(screen.getByText('26 m')).toBeTruthy();
+  });
+
+  it('saluran buang digeser: pipa kurasnya memanjang, ukurannya tetap, denahnya terkirim', async () => {
+    const onArrange = vi.fn().mockResolvedValue(true);
+    render(<SchematicView schematic={pond()} onArrange={onArrange} />);
+    expect(screen.getByText('5,3 m')).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Saluran buang' }), { key: 'ArrowDown' });
+    expect(screen.getByText('6,3 m')).toBeTruthy();
+    expect(screen.queryByText('menunggu dihitung ulang')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Hitung ulang dengan denah ini' }));
+    await waitFor(() => expect(onArrange).toHaveBeenCalledTimes(1));
+    expect(onArrange.mock.calls[0]![0].channel[0].y).toBe(10);
+  });
+
+  it('pipanya digeser: kolamnya tinggal di tempat', () => {
+    render(<SchematicView schematic={pond()} onArrange={vi.fn()} />);
+    expect(screen.getByText('12 m')).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Jalur pipa 1' }), { key: 'ArrowUp' });
+    expect(screen.getByText('13 m')).toBeTruthy();
+  });
+
+  it('tautan bagikan: denahnya diam', () => {
+    render(<SchematicView schematic={pond()} />);
+    expect(screen.queryByRole('button', { name: 'Kolam 1' })).toBeNull();
+    expect(screen.getAllByText('Saluran buang').length).toBeGreaterThan(0);
+    expect(screen.queryByText(/riser/)).toBeNull();
   });
 });

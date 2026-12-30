@@ -1,6 +1,6 @@
 /**
- * Mengatur denah cluster di layar: geser rumah, titik pipa, atau satu ruas jalan beserta rumah yang
- * tersambung padanya. Fungsi murni di atas titik-titik dalam meter; ukuran pipa dan daftar belanja
+ * Mengatur denah di layar. Cluster: geser rumah, titik pipa, atau satu ruas jalan beserta rumah yang
+ * tersambung padanya. Kolam: kolam, pipa, dan saluran buang bergeser sendiri-sendiri. Fungsi murni di atas titik-titik dalam meter; ukuran pipa dan daftar belanja
  * dihitung ulang di server dari denah yang sama.
  */
 import {
@@ -10,11 +10,17 @@ import {
   type SitePlanLayout,
 } from '@snouty/engineering';
 
+/** Denah kolam membawa saluran buangnya; `houses` berisi titik tengah kolamnya. */
+export type PlanLayout = SitePlanLayout & { readonly channel?: readonly PlanPoint[] | undefined };
+
 export type PlanTarget =
   | { readonly kind: 'house'; readonly index: number }
   | { readonly kind: 'point'; readonly index: number }
   /** Ruas pipa utama dari titik `index` ke `index + 1`. */
-  | { readonly kind: 'segment'; readonly index: number };
+  | { readonly kind: 'segment'; readonly index: number }
+  /** Seluruh saluran buang, dan salah satu titiknya. */
+  | { readonly kind: 'channel'; readonly index: number }
+  | { readonly kind: 'channelPoint'; readonly index: number };
 
 /** Letak dibulatkan ke setengah meter: lebih halus dari itu tidak berarti di denah perkiraan. */
 const SNAP_M = 0.5;
@@ -29,33 +35,49 @@ const shifted = (p: PlanPoint, dx: number, dy: number): PlanPoint => ({
 });
 
 export function moveTarget(
-  layout: SitePlanLayout,
+  layout: PlanLayout,
   target: PlanTarget,
   dx: number,
   dy: number,
-): SitePlanLayout {
-  const { main, houses } = layout;
+): PlanLayout {
+  const { main, houses, channel } = layout;
+  if (target.kind === 'channel' || target.kind === 'channelPoint') {
+    const whole = target.kind === 'channel';
+    return {
+      ...layout,
+      channel: channel?.map((p, i) => (whole || i === target.index ? shifted(p, dx, dy) : p)),
+    };
+  }
   if (target.kind === 'house') {
-    return { main, houses: houses.map((h, i) => (i === target.index ? shifted(h, dx, dy) : h)) };
+    return {
+      ...layout,
+      houses: houses.map((h, i) => (i === target.index ? shifted(h, dx, dy) : h)),
+    };
   }
   if (target.kind === 'point') {
-    return { main: main.map((p, i) => (i === target.index ? shifted(p, dx, dy) : p)), houses };
+    return {
+      ...layout,
+      main: main.map((p, i) => (i === target.index ? shifted(p, dx, dy) : p)),
+    };
   }
   // Dibulatkan sekali supaya rumah dan pipanya bergeser sama jauh.
   const [mx, my] = [snap(dx), snap(dy)];
   return {
+    ...layout,
     main: main.map((p, i) =>
       i === target.index || i === target.index + 1 ? { x: p.x + mx, y: p.y + my } : p,
     ),
     houses: houses.map((h) =>
-      tapSegment(h, main) === target.index ? { x: h.x + mx, y: h.y + my } : h,
+      channel === undefined && tapSegment(h, main) === target.index
+        ? { x: h.x + mx, y: h.y + my }
+        : h,
     ),
   };
 }
 
 /** Putar sebuah ruas 90° di titik awalnya, bersama rumah dan jalur sesudahnya. */
-export function turnSegment(layout: SitePlanLayout, index: number): SitePlanLayout {
-  const { main, houses } = layout;
+export function turnSegment(layout: PlanLayout, index: number): PlanLayout {
+  const { main, houses, channel } = layout;
   const pivot = main[index];
   if (pivot === undefined || index >= main.length - 1) return layout;
   const turned = (p: PlanPoint): PlanPoint => ({
@@ -63,17 +85,20 @@ export function turnSegment(layout: SitePlanLayout, index: number): SitePlanLayo
     y: snap(pivot.y + (p.x - pivot.x)),
   });
   return {
+    ...layout,
     main: main.map((p, i) => (i > index ? turned(p) : p)),
-    houses: houses.map((h) => (tapSegment(h, main) >= index ? turned(h) : h)),
+    houses: houses.map((h) =>
+      channel === undefined && tapSegment(h, main) >= index ? turned(h) : h,
+    ),
   };
 }
 
-export function canAddBend(layout: SitePlanLayout): boolean {
+export function canAddBend(layout: PlanLayout): boolean {
   return layout.main.length < MAX_PLAN_POINTS;
 }
 
 /** Titik baru di tengah ruas, siap digeser menjadi belokan. */
-export function addBend(layout: SitePlanLayout, index: number): SitePlanLayout {
+export function addBend(layout: PlanLayout, index: number): PlanLayout {
   const a = layout.main[index];
   const b = layout.main[index + 1];
   if (a === undefined || b === undefined || !canAddBend(layout)) return layout;
@@ -85,19 +110,19 @@ export function addBend(layout: SitePlanLayout, index: number): SitePlanLayout {
 }
 
 /** Sumber air (titik pertama) dan dua titik terakhir yang tersisa tidak bisa dihapus. */
-export function canRemovePoint(layout: SitePlanLayout, index: number): boolean {
+export function canRemovePoint(layout: PlanLayout, index: number): boolean {
   return index > 0 && layout.main.length > 2;
 }
 
-export function removePoint(layout: SitePlanLayout, index: number): SitePlanLayout {
+export function removePoint(layout: PlanLayout, index: number): PlanLayout {
   if (!canRemovePoint(layout, index)) return layout;
   return { ...layout, main: layout.main.filter((_, i) => i !== index) };
 }
 
-export function sameLayout(a: SitePlanLayout, b: SitePlanLayout): boolean {
+export function sameLayout(a: PlanLayout, b: PlanLayout): boolean {
   const same = (p: readonly PlanPoint[], q: readonly PlanPoint[]) =>
     p.length === q.length && p.every((point, i) => point.x === q[i]!.x && point.y === q[i]!.y);
-  return same(a.main, b.main) && same(a.houses, b.houses);
+  return same(a.main, b.main) && same(a.houses, b.houses) && same(a.channel ?? [], b.channel ?? []);
 }
 
 export interface PlanFrame {
@@ -110,14 +135,28 @@ export interface PlanFrame {
 /** Ruang kosong di sekeliling denah, supaya ada tempat untuk menggeser keluar. */
 const MARGIN_M = 8;
 const MIN_HEIGHT_M = 36;
+/** Kolam kecil: ruang yang sama dengan cluster membuat kolamnya setitik. */
+const POND_MARGIN_M = 4;
 
-export function frameOf(layout: SitePlanLayout): PlanFrame {
-  const points = [...layout.main, ...layout.houses];
+export function frameOf(
+  layout: PlanLayout,
+  pond?: { readonly lengthM: number; readonly widthM: number },
+): PlanFrame {
+  const [halfW, halfL] = [(pond?.widthM ?? 0) / 2, (pond?.lengthM ?? 0) / 2];
+  const points = [
+    ...layout.main,
+    ...(layout.channel ?? []),
+    ...layout.houses.flatMap((h) => [
+      { x: h.x - halfW, y: h.y - halfL },
+      { x: h.x + halfW, y: h.y + halfL },
+    ]),
+  ];
+  const margin = pond ? POND_MARGIN_M : MARGIN_M;
   const xs = points.map((p) => p.x);
   const ys = points.map((p) => p.y);
-  const minX = Math.min(...xs) - MARGIN_M;
-  const width = Math.max(...xs) + MARGIN_M - minX;
+  const minX = Math.min(...xs) - margin;
+  const width = Math.max(...xs) + margin - minX;
   const middle = (Math.min(...ys) + Math.max(...ys)) / 2;
-  const height = Math.max(MIN_HEIGHT_M, Math.max(...ys) - Math.min(...ys) + 2 * MARGIN_M);
+  const height = Math.max(pond ? 0 : MIN_HEIGHT_M, Math.max(...ys) - Math.min(...ys) + 2 * margin);
   return { minX, minY: middle - height / 2, widthM: width, heightM: height };
 }

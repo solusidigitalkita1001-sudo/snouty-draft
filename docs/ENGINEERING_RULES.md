@@ -421,8 +421,10 @@ ENG-301  V = panjang × lebar × tinggi air × jumlah kolam        tinggi air 1 
 ENG-302  Q_isi = V / t_isi                                       t_isi 3 jam bila tak disebut
 ENG-102  D_masuk dari Q_isi pada 1,5 m/s → PVC AW
 ENG-303  Q_kuras = V_kolam / t_kuras ; D_kuras = √(4Q/πv), v 1 m/s   t_kuras 1 jam → PVC D
-ENG-304  BOM: pipa masuk = jalur (10 m bila tak disebut) + 2 m/kolam ; pipa kuras = (air + 0,3) +
-         1 + ½ panjang kolam per kolam ; elbow, tee (kolam > 1), stop kran, sok drat, lem
+ENG-304  BOM dari denah: pipa masuk = jalur sampai kolam terakhir + turunan ke tiap kolam ;
+         pipa kuras = (air + 0,3) per kolam + jarak ke saluran buang ; elbow (+1 per belokan),
+         tee (kolam > 1), stop kran, sok drat, lem. Denah awal: sumber 10 m bila tak disebut,
+         turunan 2 m, kolam berderet jarak 1 m, saluran buang 1 m di luar dinding (OQ-115)
 ```
 
 Contoh: 4 × 4 m, air 1 m → 16 m³, 1,48 l/s, pipa masuk 1½" AW, pipa kuras 3" D.

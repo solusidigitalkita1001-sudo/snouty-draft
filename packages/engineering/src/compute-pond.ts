@@ -6,6 +6,13 @@
 
 import { assumptionReader, type AssumptionOverrides } from './parameters/assumptions.js';
 import { DEFAULT_ENGINEERING_LOCALE, type EngineeringLocale } from './parameters/locale.js';
+import {
+  defaultPondPlan,
+  MAX_PLAN_PONDS,
+  measurePondPlan,
+  pondRowLengths,
+  type PondPlanLayout,
+} from './pond-plan.js';
 import { gateEngineProvenance, type Provenance } from './provenance.js';
 import type { CalculationTrace } from './compute-solution.js';
 import type { RuleVersion } from './rule.js';
@@ -19,7 +26,10 @@ export interface PondInput {
   readonly ponds?: number;
   readonly fillTimeHours?: number;
   readonly drainTimeHours?: number;
+  /** Jarak sumber air ke kolam pertama. */
   readonly routeLengthM?: number;
+  /** Denah yang sudah diatur pengguna; diabaikan bila jumlah kolamnya berbeda. */
+  readonly plan?: PondPlanLayout;
 }
 
 export interface PondResult {
@@ -33,6 +43,11 @@ export interface PondResult {
   readonly drainFamily: 'PVC D';
   readonly drainFlowLs: number;
   readonly ponds: number;
+  readonly depthM: number;
+  /** `null` bila kolamnya terlalu banyak untuk digambar satu per satu. */
+  readonly layout: PondPlanLayout | null;
+  readonly arranged: boolean;
+  readonly mainLengthM: number;
   readonly bom: readonly PondBomLine[];
   readonly appliedAssumptionIds: readonly string[];
   readonly traces: readonly CalculationTrace[];
@@ -71,7 +86,22 @@ export function computePond(
   const ponds = input.ponds ?? 1;
   const fillTimeHours = input.fillTimeHours ?? use('POND_FILL_TIME_3H');
   const drainTimeHours = input.drainTimeHours ?? use('POND_DRAIN_TIME_1H');
-  const routeLengthM = input.routeLengthM ?? use('POND_INLET_ROUTE_10M');
+  const arranged = input.plan !== undefined && input.plan.houses.length === ponds;
+  // Denah yang diatur pengguna sudah memuat jarak sumber dan antar kolamnya: tidak ada anggapan.
+  const row = arranged
+    ? null
+    : {
+        ponds,
+        lengthM: input.lengthM,
+        widthM: input.widthM,
+        routeLengthM: input.routeLengthM ?? use('POND_INLET_ROUTE_10M'),
+        gapM: ponds > 1 ? use('POND_GAP_1M') : 0,
+      };
+  const layout = row === null ? input.plan! : ponds <= MAX_PLAN_PONDS ? defaultPondPlan(row) : null;
+  const lengths =
+    layout === null
+      ? pondRowLengths(row!)
+      : measurePondPlan(layout, { lengthM: input.lengthM, widthM: input.widthM, depthM });
   const inletVelocity = use('DESIGN_VELOCITY_PLASTIC');
   const drainVelocity = use('DRAIN_VELOCITY_GRAVITY');
 
@@ -85,9 +115,11 @@ export function computePond(
   });
   const bom = run(ENG_304, {
     ponds,
-    lengthM: input.lengthM,
     depthM,
-    routeLengthM,
+    mainLengthM: lengths.mainLengthM,
+    connectionTotalM: lengths.connectionTotalM,
+    drainTotalM: lengths.drainTotalM,
+    bends: lengths.bends,
     inletSize: inlet.mainSize,
     drainSize: drain.drainSize,
   });
@@ -103,6 +135,10 @@ export function computePond(
     drainFamily: 'PVC D',
     drainFlowLs: drain.drainFlowLs,
     ponds,
+    depthM,
+    layout,
+    arranged,
+    mainLengthM: lengths.mainLengthM,
     bom: bom.lines,
     appliedAssumptionIds: [...new Set(applied)],
     traces,

@@ -8,6 +8,7 @@
  * perpipaan. Semua `REQUIRES_DOMAIN_VALIDATION`.
  */
 
+import { pondDrainMeters } from '../pond-plan.js';
 import { localized, requireInt, requireNumber, type RuleVersion } from '../rule.js';
 import { round1, round2 } from '../units.js';
 import { NOMINAL_SIZES } from './group-e-irrigation.js';
@@ -185,9 +186,15 @@ export const ENG_303: RuleVersion<DrainSizeInput, DrainSizeResult> = {
 
 export interface PondBomInput {
   readonly ponds: number;
-  readonly lengthM: number;
   readonly depthM: number;
-  readonly routeLengthM: number;
+  /** Pipa masuk dari sumber sampai kolam terakhir. */
+  readonly mainLengthM: number;
+  /** Turunan ke bibir semua kolam. */
+  readonly connectionTotalM: number;
+  /** Pipa kuras mendatar semua kolam sampai saluran buang. */
+  readonly drainTotalM: number;
+  /** Belokan pipa masuk di denah. */
+  readonly bends: number;
   readonly inletSize: string;
   readonly drainSize: string;
 }
@@ -205,28 +212,33 @@ export interface PondBomResult {
 
 export const ENG_304: RuleVersion<PondBomInput, PondBomResult> = {
   ruleId: 'ENG-304',
-  version: 1,
+  version: 2,
   category: 'material',
   parseInput: (raw) => {
     const o = (raw ?? {}) as Record<string, unknown>;
     return {
       ponds: requireInt('ENG-304', 'ponds', o['ponds'], { min: 1, max: 500 }),
-      lengthM: requireNumber('ENG-304', 'lengthM', o['lengthM'], { min: 0.5, max: 500 }),
       depthM: requireNumber('ENG-304', 'depthM', o['depthM'], { min: 0.2, max: 5 }),
-      routeLengthM: requireNumber('ENG-304', 'routeLengthM', o['routeLengthM'], {
+      mainLengthM: requireNumber('ENG-304', 'mainLengthM', o['mainLengthM'], {
         min: 1,
-        max: 5_000,
+        max: 300_000,
       }),
+      connectionTotalM: requireNumber('ENG-304', 'connectionTotalM', o['connectionTotalM'], {
+        min: 0,
+        max: 300_000,
+      }),
+      drainTotalM: requireNumber('ENG-304', 'drainTotalM', o['drainTotalM'], {
+        min: 0,
+        max: 300_000,
+      }),
+      bends: requireInt('ENG-304', 'bends', o['bends'], { min: 0, max: 1_000 }),
       inletSize: String(o['inletSize'] ?? ''),
       drainSize: String(o['drainSize'] ?? ''),
     };
   },
   compute: (input) => {
-    // Pipa masuk: jalur dari sumber + 2 m per kolam (turun ke bibir kolam).
-    const inletMeters = Math.ceil(input.routeLengthM + 2 * input.ponds);
-    // Pipa kuras per kolam: pipa tegak (tinggi air + 0,3 m), tembus dinding, lalu ke saluran
-    // sejauh ±setengah panjang kolam.
-    const drainMeters = Math.ceil(input.ponds * (input.depthM + 0.3 + 1 + input.lengthM / 2));
+    const inletMeters = Math.ceil(input.mainLengthM + input.connectionTotalM);
+    const drainMeters = Math.ceil(pondDrainMeters(input.ponds, input.depthM, input.drainTotalM));
     const lines: PondBomLine[] = [
       {
         item: 'Pipa PVC AW',
@@ -234,7 +246,12 @@ export const ENG_304: RuleVersion<PondBomInput, PondBomResult> = {
         quantity: Math.ceil(inletMeters / ROD_METERS),
         unit: 'batang',
       },
-      { item: 'Elbow 90°', size: input.inletSize, quantity: 2 + input.ponds, unit: 'pcs' },
+      {
+        item: 'Elbow 90°',
+        size: input.inletSize,
+        quantity: 2 + input.ponds + input.bends,
+        unit: 'pcs',
+      },
       { item: 'Katup / stop kran', size: input.inletSize, quantity: input.ponds, unit: 'pcs' },
       {
         item: 'Pipa PVC D',
@@ -262,16 +279,18 @@ export const ENG_304: RuleVersion<PondBomInput, PondBomResult> = {
     return { inletMeters, drainMeters, lines };
   },
   sourceReference:
-    'Estimasi tata letak: pipa masuk = jalur + 2 m/kolam; pipa kuras = tegak (air + 0,3 m) + tembus 1 m + ½ panjang kolam; batang 4 m',
+    'Denah kolam: pipa masuk = jalur sampai kolam terakhir + turunan ke tiap kolam; pipa kuras = tegak (air + 0,3 m) + jarak ke saluran buang; batang 4 m',
   validationStatus: PENDING,
   testCases: [
     {
-      name: '1 kolam 4 m, air 1 m, jalur 10 m, masuk 1½", kuras 3"',
+      name: '1 kolam, air 1 m, jalur 10 m + turunan 2 m, ke saluran 3 m, masuk 1½", kuras 3"',
       input: {
         ponds: 1,
-        lengthM: 4,
         depthM: 1,
-        routeLengthM: 10,
+        mainLengthM: 10,
+        connectionTotalM: 2,
+        drainTotalM: 3,
+        bends: 0,
         inletSize: '1½"',
         drainSize: '3"',
       },
@@ -292,8 +311,8 @@ export const ENG_304: RuleVersion<PondBomInput, PondBomResult> = {
   ],
   explain: (input, output, locale) =>
     localized(locale, {
-      id: `Pipa masuk ±${output.inletMeters} m (jalur ${input.routeLengthM} m + 2 m per kolam) PVC AW ${input.inletSize}; pipa kuras ±${output.drainMeters} m PVC D ${input.drainSize} (tegak + tembus + ½ panjang kolam) untuk ${input.ponds} kolam; batang 4 m.`,
-      en: `Inlet pipe ±${output.inletMeters} m (route ${input.routeLengthM} m + 2 m per pond) PVC AW ${input.inletSize}; drain pipe ±${output.drainMeters} m PVC D ${input.drainSize} (standpipe + wall pass-through + ½ pond length) for ${input.ponds} ponds; 4 m pipe lengths.`,
+      id: `Pipa masuk ±${output.inletMeters} m (jalur ${input.mainLengthM} m + turunan ke kolam ${input.connectionTotalM} m) PVC AW ${input.inletSize}; pipa kuras ±${output.drainMeters} m PVC D ${input.drainSize} (pipa tegak + jarak ke saluran buang ${input.drainTotalM} m) untuk ${input.ponds} kolam; batang 4 m.`,
+      en: `Inlet pipe ±${output.inletMeters} m (route ${input.mainLengthM} m + drops to the ponds ${input.connectionTotalM} m) PVC AW ${input.inletSize}; drain pipe ±${output.drainMeters} m PVC D ${input.drainSize} (standpipe + ${input.drainTotalM} m to the discharge channel) for ${input.ponds} ponds; 4 m pipe lengths.`,
     }),
 };
 

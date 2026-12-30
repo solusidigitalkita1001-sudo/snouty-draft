@@ -38,7 +38,6 @@ import {
   computeHouseDrainage,
   computeBuildingWater,
   computeNetwork,
-  type SitePlanLayout,
   computeRenovation,
   computeHydroponic,
   computePond,
@@ -197,7 +196,11 @@ import {
   clusterTeeSize,
 } from '../domain/cluster-view.js';
 import { fittingKindOf } from '../../product-catalog/domain/product-types.js';
-import { SiteLayoutRejectedError, withSiteLayout } from '../domain/site-layout.js';
+import {
+  SiteLayoutRejectedError,
+  withSiteLayout,
+  type ArrangedLayout,
+} from '../domain/site-layout.js';
 import { mainSizeChoices } from '../domain/main-size.js';
 import { withCalculationSteps } from '../domain/calculation-steps.js';
 import {
@@ -2041,12 +2044,12 @@ export function overrideAssumption(
 }
 
 /**
- * Simpan denah cluster setelah hitung coba (pola `overrideAssumption`): denah yang membuat hitungan
+ * Simpan denah cluster atau kolam setelah hitung coba (pola `overrideAssumption`): denah yang membuat hitungan
  * gagal ditolak saat disimpan, bukan saat Susun rekomendasi.
  */
 export function arrangeSite(
   state: RequirementState,
-  layout: SitePlanLayout | null,
+  layout: ArrangedLayout | null,
   locale: Locale,
 ): RequirementState {
   const next = withSiteLayout(state, layout);

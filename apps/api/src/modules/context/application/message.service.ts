@@ -88,7 +88,7 @@ import {
   endEvent,
   followUpCard,
   materialFitFor,
-  technicalQuestionCard,
+  optionalQuestionCard,
   runUnderstanding,
   understoodReply,
 } from './message-pipeline.js';
@@ -1339,7 +1339,12 @@ export class MessageService {
     // pertanyaannya angka tidak punya kartu lanjutan → layar diam). Teksnya deterministik.
     // Kasus yang baru dipilih dibuka dengan kalimat pembukanya, seperti giliran pertamanya.
     const text = clarificationReply(merged, card, conversation.language, caseChoice.switched);
-    const questions = technicalQuestionCard(merged, conversation.language);
+    const computed = (await this.activeSolution?.latestFor(conversationId)) ?? null;
+    const questions = optionalQuestionCard(
+      merged,
+      conversation.language,
+      computed === null ? null : state,
+    );
     const cards = [questions, card].filter((c): c is AssistantCard => c !== null);
     const messageId = ulid();
     await this.conversations.appendAssistantMessage(conversationId, text, cards, null, messageId);

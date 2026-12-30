@@ -2074,3 +2074,19 @@ memilih bahannya; bangunan belum.
 **Usulan default:** hitungannya tetap PVC, dan itu dikatakan beserta kapan HDPE cocok, lalu
 ditawarkan ke tim teknis. Menghitung pipa di dalam rumah dengan HDPE butuh keputusan tim teknis
 tentang kelas pipa, fitting, dan cara sambungnya.
+
+### OQ-115 — Angka awal denah kolam (P42-64, 2026-12-30)
+
+**Status:** terbuka; default di bawah sudah berlaku di kode dan ditandai asumsi di hasilnya
+
+Yang perlu dipastikan tim teknis Pralon:
+
+- Kolam berderet dengan jarak 1 m (`POND_GAP_1M`), sumber air 10 m dari kolam pertama bila tidak
+  disebut (`POND_INLET_ROUTE_10M`).
+- Pipa masuk 2 m dari bibir kolam dan saluran buang 1 m di luar dindingnya pada denah awal.
+- Satu elbow dan satu stop kran per kolam, ditambah satu elbow per belokan pipa masuk (ENG-304).
+- Ukuran pipa dihitung dari debit saja. Kehilangan tekanan di pipa masuk yang panjang belum
+  dihitung, jadi menggeser sumber air menjauh menambah batang tetapi tidak membesarkan pipa.
+
+**Usulan default:** angka di atas. Jarak kolam dan sumber tidak lagi berpengaruh begitu pengguna
+mengatur denahnya sendiri.

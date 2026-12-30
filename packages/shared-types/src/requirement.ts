@@ -351,8 +351,10 @@ export interface TechnicalUseCase {
   readonly siteLayout?: {
     readonly main: readonly { readonly x: number; readonly y: number }[];
     readonly houses: readonly { readonly x: number; readonly y: number }[];
-    /** Panjang jalur sebelum denahnya diatur, untuk "kembalikan denah awal". */
-    readonly statedRouteLengthM: number;
+    /** Hanya kolam: garis saluran buang; `houses` berisi titik tengah kolamnya. */
+    readonly channel?: readonly { readonly x: number; readonly y: number }[];
+    /** Panjang jalur sebelum denahnya diatur; kosong bila tidak pernah disebut (kolam). */
+    readonly statedRouteLengthM?: number;
   };
   /**
    * Pesan menyebut pekerjaan di instalasi yang ada ("renovasi", "pipa lama") tanpa jenisnya

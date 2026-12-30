@@ -55,6 +55,8 @@ const SiteLayoutBody = z
       .object({
         main: z.array(PlanPointBody).min(2).max(MAX_PLAN_POINTS),
         houses: z.array(PlanPointBody).min(1).max(MAX_PLAN_HOUSES),
+        // Kolam: garis saluran buang.
+        channel: z.array(PlanPointBody).min(2).max(MAX_PLAN_POINTS).optional(),
       })
       .strict()
       .nullable(),
@@ -197,7 +199,7 @@ export class RecommendationController {
     return { state: saved.state };
   }
 
-  /** Denah cluster yang digeser pengguna: disimpan di kasusnya, web lalu menghitung ulang. */
+  /** Denah cluster atau kolam yang digeser pengguna: disimpan di kasusnya, web lalu menghitung ulang. */
   @Put('conversations/:id/site-layout')
   async arrangeSite(
     @Param() params: unknown,

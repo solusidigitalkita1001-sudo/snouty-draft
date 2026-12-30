@@ -52,7 +52,7 @@ Last updated: 2026-12-30 · Current phase: **42 — audit produksi dan pertanyaa
 | 39 Putaran internal kedua                                             | live            | 8/8          |
 | 40 Keputusan pemilik OQ-96..104                                       | live            | 62/62        |
 | 41                                                                    | live            | 3/3          |
-| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 62/62        |
+| 42 Audit produksi, pertanyaan sehari-hari, denah cluster              | berjalan        | 64/64        |
 
 ## Blockers
 
@@ -7467,6 +7467,22 @@ buried water lines?" yang ragu di antara tiga label produk — kalimat probe asl
       praktisi sanitasi, belum divalidasi), saringan air, meteran yang jalan sendiri, rembesan halus,
       galian tanpa pasir. "Setengah hektar", "6 baris" hidroponik, dan "turun 30 meter" kini terbaca.
       Limbah proses pabrik langsung diarahkan ke tim teknis, bukan ditanya "maksudnya yang mana?".
+
+- [x] P42-63 Pertanyaan tambahan cukup sekali (temuan Irvan, laporan SNTY-2026-12-0017)
+
+      "Tambah 1 kamar mandi" setelah hitungannya jadi masih menanyakan wastafel dan keran lagi.
+      Keputusan pemilik 2026-12-30: ditanya sekali di hitungan pertama. Sesudahnya yang ditanya
+      hanya hal yang baru muncul karena ubahannya, misalnya kedalaman sumur setelah sumbernya
+      diganti ke pompa.
+
+- [x] P42-64 Denah kolam ikan yang bisa digeser (permintaan Januar)
+
+      Kolam digambar sesuai ukurannya, dengan pipa masuk dari sumber dan pipa kuras ke saluran
+      buang. Kolam, sumber, jalur pipa, dan saluran buang bisa digeser; panjang pipanya langsung
+      berubah dan daftar belanjanya dihitung dari denah itu. PDF dan tautan bagikan memakai denah
+      yang sama. Beberapa kolam: pipa masuk kini sampai ke kolam terakhir; dulu berhenti di kolam
+      pertama, jadi batangnya kurang. Lebih dari 40 kolam dihitung tanpa denah. Angka awalnya belum
+      divalidasi (OQ-115). Irigasi menyusul setelah tim mencobanya (keputusan pemilik 2026-12-30).
 
 Keputusan pemilik 2026-12-27: OQ-110 dan OQ-111 disetujui; semua target usulan di
 "Prosedur pemakaian dan target" bagian 8 berlaku, dicatat mulai pemakaian Januari 2027; server GPU

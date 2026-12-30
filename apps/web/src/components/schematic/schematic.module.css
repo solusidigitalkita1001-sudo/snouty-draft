@@ -465,11 +465,52 @@
   pointer-events: none;
 }
 
+.planPond {
+  fill: color-mix(in srgb, var(--snouty-mascot-water) 26%, var(--snouty-surface));
+  stroke: var(--snouty-mascot-water);
+  stroke-width: 1.5;
+}
+
+.planChannel {
+  stroke: var(--snouty-node-border);
+}
+
+.planMovable:hover .planChannel,
+.planMovable:focus-visible .planChannel,
+.planSelected .planChannel {
+  stroke: var(--snouty-action);
+}
+
+.planDrain {
+  stroke: var(--snouty-ink-4);
+}
+
+.planStandpipe {
+  fill: var(--snouty-ink-4);
+}
+
+.swatchDrain {
+  height: 4px;
+  background: var(--snouty-ink-4);
+}
+
+.swatchChannel {
+  height: 7px;
+  background: var(--snouty-node-border);
+}
+
 .planNumber {
   font-family: var(--snouty-font-mono);
   font-size: 12px;
   font-weight: 500;
   fill: var(--snouty-ink);
+  pointer-events: none;
+}
+
+.planSize {
+  font-family: var(--snouty-font-mono);
+  font-size: 11px;
+  fill: var(--snouty-ink-4);
   pointer-events: none;
 }
 

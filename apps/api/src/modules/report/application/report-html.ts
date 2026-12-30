@@ -376,6 +376,7 @@ function schematicSection(p: ReportPayload, t: ReportCopy, n: number): string {
     gridLine: C['snouty-grid-line'],
     floorLine: C['snouty-floor-line'],
     nodeBorder: C['snouty-node-border'],
+    water: C['snouty-mascot-water'],
   });
   return `<section class="page">
   ${sectionHead(p, t, n, t.schematicTitle)}
